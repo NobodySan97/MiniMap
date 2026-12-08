@@ -67,11 +67,12 @@ We gratefully acknowledge the creators and community contributors whose publicly
 * **Copyright:** © 2022-2026 UE4SS Team
 * **Usage:** Instrumental during offline engine research, C++ telemetry discovery, and road network topological extraction.
 
-### Tabler Icons
+### Tabler Icons & Font Awesome Free
 * **Repository / Website:** [https://tabler.io/icons](https://tabler.io/icons) | [GitHub: tabler/tabler-icons](https://github.com/tabler/tabler-icons)
 * **License:** [MIT License](https://github.com/tabler/tabler-icons/blob/main/LICENSE)
 * **Copyright:** © 2020-2026 Paweł Kuna
 * **Usage:** Vector icon glyphs utilized in HTML visualization panels and diagnostic test previews.
+* **Font Awesome Free:** [https://fontawesome.com](https://fontawesome.com) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) — Vector pin and POI glyph geometries rendered on the map overlay (`src/PoiIcons.cs`).
 
 ---
 

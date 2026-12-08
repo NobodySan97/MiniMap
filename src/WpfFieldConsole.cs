@@ -99,6 +99,7 @@ namespace ScumMiniMap {
         internal DrawingGroup Icon;
         internal int IconColor;
         internal Pen Outline;
+        internal bool IsBadge;
     }
     internal sealed class WpfPoiCache {
         internal bool Clustering;
@@ -118,6 +119,8 @@ namespace ScumMiniMap {
         static readonly Brush tacticalHitSurface=WpfFieldTheme.ColorBrush("#01000000");
         static readonly Brush deathInk=WpfFieldTheme.ColorBrush("#FF654F");
         static readonly Pen groundPen2=FrozenPen(WpfFieldTheme.Ground,2),groundPen15=FrozenPen(WpfFieldTheme.Ground,1.5),cyanPen2=FrozenPen(WpfFieldTheme.Cyan,2),inkPen1=FrozenPen(WpfFieldTheme.Ink,1),deathPen2=FrozenPen(deathInk,2);
+        static readonly Brush outpostZoneFill=WpfFieldTheme.ColorBrush("#245FB846");
+        static readonly Pen outpostZonePen=FrozenPen(WpfFieldTheme.ColorBrush("#E05FB846"),2);
         static readonly StreamGeometry playerArrowGeometry=BuildPlayerArrowGeometry();
         static readonly Dictionary<long,Pen> routePenCache=new Dictionary<long,Pen>();
         static Pen FrozenPen(Brush brush,double thickness,DashStyle dash=null) {
@@ -322,7 +325,7 @@ namespace ScumMiniMap {
             if(cameraFrame==null) { cameraFrame=new DispatcherTimer(DispatcherPriority.Render,Dispatcher) { Interval=TimeSpan.FromMilliseconds(33) };cameraFrame.Tick+=(s,e)=>PresentCameraFrame(); }
             cameraFrame.Start();
         }
-        sealed class PoiStamp { internal Point At;internal double Radius,Scale;internal DrawingGroup Icon;internal Pen Outline; }
+        sealed class PoiStamp { internal Point At;internal double Radius,Scale;internal DrawingGroup Icon;internal Pen Outline;internal bool IsBadge; }
         sealed class PoiSceneTile { internal Rect Bounds;internal DrawingGroup Drawing; }
         static readonly System.Threading.SemaphoreSlim poiBuildSlots=new System.Threading.SemaphoreSlim(1);
         System.Threading.CancellationTokenSource poiBuild;
@@ -334,7 +337,7 @@ namespace ScumMiniMap {
             var drawing=new DrawingGroup();int index=0;
             using(var context=drawing.Open())foreach(var stamp in stamps) {
                 if((index++&127)==0)cancel.ThrowIfCancellationRequested();
-                context.DrawEllipse(WpfFieldTheme.Ground,stamp.Outline,stamp.At,stamp.Radius,stamp.Radius);
+                if(stamp.IsBadge)context.DrawEllipse(WpfFieldTheme.Ground,stamp.Outline,stamp.At,stamp.Radius,stamp.Radius);
                 context.PushTransform(new MatrixTransform(stamp.Scale,0,0,stamp.Scale,stamp.At.X,stamp.At.Y));context.DrawDrawing(stamp.Icon);context.Pop();
             }
             drawing.Freeze();return drawing;
@@ -738,6 +741,15 @@ namespace ScumMiniMap {
         void DrawGridLabels(DrawingContext dc,double left,double top,double side) {
             for(int row=0;row<5;row++)for(int col=0;col<5;col++)Label(dc,""+"DCBAZ"[row]+(4-col),new Point(left+col*side/5+8,top+row*side/5+8),WpfFieldTheme.Ink,Math.Max(9,State.LabelSize));
         }
+        void DrawOutpostZones(DrawingContext dc,double left,double top,double side,Rect viewport) {
+            if(State.Store==null||!State.Store.MasterEnabled||!State.Store.IsCategoryEnabled(ScumMapStore.OutpostCategoryId))return;
+            double r=ScumMapStore.OutpostZoneRadiusNorm*side;if(r<1)return;
+            foreach(var m in State.Store.OutpostMarkers) {
+                var at=new Point(left+m.X*side,top+m.Y*side);
+                if(at.X+r<viewport.Left||at.X-r>viewport.Right||at.Y+r<viewport.Top||at.Y-r>viewport.Bottom)continue;
+                dc.DrawEllipse(outpostZoneFill,outpostZonePen,at,r,r);
+            }
+        }
         void DrawHabitats(DrawingContext dc,double left,double top,double side,Rect viewport) {
             if(State.Store==null||!State.Store.MasterEnabled)return;
             foreach(var habitat in State.Store.Habitats.AsEnumerable().Reverse().Where(State.Store.IsHabitatEnabled)) {
@@ -785,6 +797,7 @@ namespace ScumMiniMap {
                 DrawTerrainLayer(dc,span,span,worldLeft,worldTop,side,dpi,0);
                 if(State.GridOpacity>0&&State.Grid) { dc.PushOpacity(State.GridOpacity/100.0);DrawGridLines(dc,worldLeft,worldTop,side,viewport);dc.Pop(); }
                 DrawHabitats(dc,worldLeft,worldTop,side,viewport);
+                DrawOutpostZones(dc,worldLeft,worldTop,side,viewport);
                 if(State.History&&State.Trail!=null&&State.Trail.Length>1) {
                     DrawLine(dc,State.Trail.Select(p=>new Point(worldLeft+p.X*side,worldTop+p.Y*side)),RoutePen(FrozenBrush(State.HistoryColor),2,true));
                 }
@@ -831,6 +844,7 @@ namespace ScumMiniMap {
                     dc.Pop();
                 }
                 DrawHabitats(dc,left,top,side,layerViewport);
+                DrawOutpostZones(dc,left,top,side,layerViewport);
             }
             }
             if((pass==MapPass.All||pass==MapPass.Trail)&&!useCompactScene&&State.History&&State.Trail.Length>1)DrawLine(dc,State.Trail.Select(point),RoutePen(FrozenBrush(State.HistoryColor),2,true));
@@ -1040,18 +1054,30 @@ namespace ScumMiniMap {
         static readonly Dictionary<string,DrawingGroup> poiIcons=new Dictionary<string,DrawingGroup>();
         static readonly Queue<string> poiIconOrder=new Queue<string>();
         static readonly Dictionary<string,Pen> poiOutlinePens=new Dictionary<string,Pen>();
+        static double PoiIconScale(WpfPoiCluster cluster,bool compact) {
+            return cluster.IsBadge?(cluster.Members.Count>1?(compact?9:11):cluster.Radius*1.45)/12:Math.Max(.65,cluster.Radius/7.2);
+        }
         void DrawPoi(DrawingContext dc,Point at,ScumMapCategory category,WpfPoiCluster cluster) {
             EnsurePoiAssets(category,cluster);
             double radius=cluster.Radius;
-            dc.DrawEllipse(WpfFieldTheme.Ground,cluster.Outline,at,radius,radius);
-            double scale=(cluster.Members.Count>1?(Compact?9:11):radius*1.45)/12;
+            if(cluster.IsBadge)dc.DrawEllipse(WpfFieldTheme.Ground,cluster.Outline,at,radius,radius);
+            double scale=PoiIconScale(cluster,Compact);
             var transform=new Matrix(scale,0,0,scale,0,0);if(renderRotation!=0)transform.Rotate(-renderRotation);transform.Translate(at.X,at.Y);
             dc.PushTransform(new MatrixTransform(transform));dc.DrawDrawing(cluster.Icon);dc.Pop();
         }
         void EnsurePoiAssets(ScumMapCategory category,WpfPoiCluster cluster) {
             int color=category==null?unchecked((int)0xFFA4B1BC):category.ColorBackground;
+            if(cluster.Members.Count==1) {
+                cluster.IsBadge=false;cluster.Outline=null;
+                if(cluster.Icon==null||cluster.IconColor!=color) {
+                    cluster.Icon=PoiIcons.GetPinDrawing(category,PoiSymbol(category));
+                    cluster.IconColor=color;
+                }
+                return;
+            }
+            cluster.IsBadge=true;
             if(cluster.Icon==null) {
-                string label=cluster.Members.Count>1?(cluster.Members.Count>99?"99+":cluster.Members.Count.ToString(CultureInfo.InvariantCulture)):PoiSymbol(category);
+                string label=cluster.Members.Count>99?"99+":cluster.Members.Count.ToString(CultureInfo.InvariantCulture);
                 string key=label;
                 DrawingGroup icon;
                 if(!poiIcons.TryGetValue(key,out icon)) {

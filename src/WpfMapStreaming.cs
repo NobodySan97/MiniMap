@@ -104,7 +104,7 @@ namespace ScumMiniMap {
                 foreach(var cluster in index.Query(cellBounds)) {
                     if(Math.Floor(cluster.Point.X*side/span)!=key.X||Math.Floor(cluster.Point.Y*side/span)!=key.Y)continue;
                     ScumMapCategory category;State.Store.CategoryById.TryGetValue(cluster.Members[0].CategoryId,out category);EnsurePoiAssets(category,cluster);
-                    stamps.Add(new PoiStamp { At=new Point(cluster.Point.X*side,cluster.Point.Y*side),Radius=cluster.Radius,Scale=(cluster.Members.Count>1?11:cluster.Radius*1.45)/12,Icon=cluster.Icon,Outline=cluster.Outline });
+                    stamps.Add(new PoiStamp { At=new Point(cluster.Point.X*side,cluster.Point.Y*side),Radius=cluster.Radius,Scale=PoiIconScale(cluster,false),Icon=cluster.Icon,Outline=cluster.Outline,IsBadge=cluster.IsBadge });
                 }
                 if(stamps.Count==0) { emptyPoiCells.Add(key);continue; }
                 var tile=new StreamedPoiTile { Key=key,Bounds=new Rect(key.X*span-24,key.Y*span-24,span+48,span+48) };
