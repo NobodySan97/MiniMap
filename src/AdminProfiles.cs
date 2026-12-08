@@ -227,10 +227,18 @@ namespace ScumMiniMap {
         }
         internal IList<AdminAsset> Assets(string server) {
             server=PlayerDatabase.ServerName(server).ToUpperInvariant();var result=new List<AdminAsset>();
+            bool loggedRowError=false;
             using(var db=Open())using(var query=db.Prepare("SELECT kind,id,name,owner,owner_db,alias,x,y,z,seen,last_access FROM assets WHERE server=? ORDER BY kind,name,id",server))while(query.Read()) {
+                double x,y,z;DateTime seen;
+                if(!double.TryParse(query.Text(6),NumberStyles.Float,CultureInfo.InvariantCulture,out x)||double.IsNaN(x)||double.IsInfinity(x)
+                    ||!double.TryParse(query.Text(7),NumberStyles.Float,CultureInfo.InvariantCulture,out y)||double.IsNaN(y)||double.IsInfinity(y)
+                    ||!double.TryParse(query.Text(8),NumberStyles.Float,CultureInfo.InvariantCulture,out z)||double.IsNaN(z)||double.IsInfinity(z)
+                    ||!DateTime.TryParseExact(query.Text(9),"o",CultureInfo.InvariantCulture,DateTimeStyles.RoundtripKind,out seen)) {
+                    if(!loggedRowError) { loggedRowError=true;Program.LogException("AdminAssetParse",new FormatException("Skipped malformed asset row in SQLite: "+query.Text(1))); }
+                    continue;
+                }
                 result.Add(new AdminAsset { Kind=query.Text(0),Id=query.Text(1),Name=query.Text(2),OwnerId=query.Text(3),OwnerDatabaseId=query.Text(4),AliasId=query.Text(5),
-                    Location=new Position { X=double.Parse(query.Text(6),CultureInfo.InvariantCulture),Y=double.Parse(query.Text(7),CultureInfo.InvariantCulture),Z=double.Parse(query.Text(8),CultureInfo.InvariantCulture) },
-                    SeenUtc=DateTime.ParseExact(query.Text(9),"o",CultureInfo.InvariantCulture,DateTimeStyles.RoundtripKind),LastAccess=query.Text(10) });
+                    Location=new Position { X=x,Y=y,Z=z },SeenUtc=seen,LastAccess=query.Text(10) });
             }
             // Vehicle STEAMID tags identify the individual registration. The trailing
             // ownership field can point at another squad member; do not use that
@@ -260,8 +268,19 @@ namespace ScumMiniMap {
         }
         internal string Squad(string server,string id) {
             server=PlayerDatabase.ServerName(server).ToUpperInvariant();using(var db=Open())using(var query=db.Prepare("SELECT squad_name,squad_id,name,rank,status,seen FROM members WHERE server=? AND squad_id=(SELECT squad_id FROM members WHERE server=? AND id=?) ORDER BY name",server,server,id)) {
-                var lines=new List<string>();while(query.Read()) { if(lines.Count==0)lines.Add(Localization.T("ProfileSquadHeader",query.Text(0),query.Text(1),DateTime.ParseExact(query.Text(5),"o",CultureInfo.InvariantCulture,DateTimeStyles.RoundtripKind).ToLocalTime()));lines.Add(Localization.T("ProfileSquadMember",query.Text(2),query.Text(3),Localization.Get(query.Text(4)=="Online"?"ProfileOnline":query.Text(4)=="Offline"?"ProfileOffline":"ProfileUnknownStatus"))); }
-                return lines.Count==0?Localization.Get("ProfileNoSquad"):string.Join(Environment.NewLine,lines);
+                var members=new List<string>();string squadName=null,squadId=null;DateTime imported=DateTime.MinValue;bool importedFound=false,loggedRowError=false;
+                while(query.Read()) {
+                    squadName=query.Text(0);squadId=query.Text(1);DateTime seen;
+                    if(DateTime.TryParseExact(query.Text(5),"o",CultureInfo.InvariantCulture,DateTimeStyles.RoundtripKind,out seen)) {
+                        if(!importedFound) { imported=seen;importedFound=true; }
+                    }else if(!loggedRowError) {
+                        loggedRowError=true;Program.LogException("AdminSquadParse",new FormatException("Skipped malformed member timestamp in SQLite: "+query.Text(2)));
+                    }
+                    members.Add(Localization.T("ProfileSquadMember",query.Text(2),query.Text(3),Localization.Get(query.Text(4)=="Online"?"ProfileOnline":query.Text(4)=="Offline"?"ProfileOffline":"ProfileUnknownStatus")));
+                }
+                if(members.Count==0)return Localization.Get("ProfileNoSquad");
+                var lines=new List<string> { Localization.T("ProfileSquadHeader",squadName,squadId,importedFound?imported.ToLocalTime():DateTime.MinValue) };
+                lines.AddRange(members);return string.Join(Environment.NewLine,lines);
             }
         }
         internal IList<SquadMember> SquadMembers(string server,string id) {
@@ -271,9 +290,15 @@ namespace ScumMiniMap {
             return result.AsReadOnly();
         }
         internal IList<AdminPlayer> Players(string server) {
-            server=PlayerDatabase.ServerName(server).ToUpperInvariant();var result=new List<AdminPlayer>();
-            using(var db=Open())using(var query=db.Prepare("SELECT id,name,platform,seen FROM members WHERE server=? ORDER BY name",server))while(query.Read())
-                result.Add(new AdminPlayer { Id=query.Text(0),Name=query.Text(1),PlatformName=query.Text(2),SeenUtc=DateTime.ParseExact(query.Text(3),"o",CultureInfo.InvariantCulture,DateTimeStyles.RoundtripKind),InSnapshot=false });
+            server=PlayerDatabase.ServerName(server).ToUpperInvariant();var result=new List<AdminPlayer>();bool loggedRowError=false;
+            using(var db=Open())using(var query=db.Prepare("SELECT id,name,platform,seen FROM members WHERE server=? ORDER BY name",server))while(query.Read()) {
+                DateTime seen;
+                if(!DateTime.TryParseExact(query.Text(3),"o",CultureInfo.InvariantCulture,DateTimeStyles.RoundtripKind,out seen)) {
+                    if(!loggedRowError) { loggedRowError=true;Program.LogException("AdminPlayerParse",new FormatException("Skipped malformed member timestamp in SQLite: "+query.Text(0))); }
+                    continue;
+                }
+                result.Add(new AdminPlayer { Id=query.Text(0),Name=query.Text(1),PlatformName=query.Text(2),SeenUtc=seen,InSnapshot=false });
+            }
             return result.AsReadOnly();
         }
     }

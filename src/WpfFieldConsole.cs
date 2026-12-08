@@ -536,7 +536,7 @@ namespace ScumMiniMap {
             return ink;
         }
         Brush OwnerInk(string ownerId) { return string.IsNullOrEmpty(ownerId)?(string.IsNullOrEmpty(State.LocalPeerId)?FrozenBrush(State.RouteColor):MemberInk(State.LocalPeerId)):MemberInk(ownerId); }
-        Brush RouteInk(string key) { return OwnerInk(string.IsNullOrEmpty(key)?null:key.Substring(0,key.LastIndexOf(':'))); }
+        Brush RouteInk(string key) { int split=string.IsNullOrEmpty(key)?-1:key.LastIndexOf(':');return OwnerInk(split<0?key:key.Substring(0,split)); }
         void DrawRoutePlan(DrawingContext dc,SquadRoutePlan plan,Brush ink,Func<DrawingPoint,Point> point) {
             for(int i=0;i<plan.Legs.Length;i++)DrawStreamedRoute(dc,plan.Legs[i],ink,plan.Verified[i],point);
         }

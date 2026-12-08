@@ -314,7 +314,7 @@ namespace ScumMiniMap {
                         string encrypted=parts[roster?3:2],peerId=null;
                         if(encrypted!="-")try {
                             string decoded=PrivatePositions.Open(Convert.FromBase64String(groupKeySnapshot),Convert.FromBase64String(encrypted));
-                            if(decoded.StartsWith("member-name-v2:",StringComparison.Ordinal)) { peerId=decoded.Substring(15,32);if(peerId.Length!=32||!peerId.All(Uri.IsHexDigit)||decoded[47]!=':')throw new InvalidDataException();decoded=decoded.Substring(48); }
+                            if(decoded.StartsWith("member-name-v2:",StringComparison.Ordinal)) { if(decoded.Length<48||decoded[47]!=':')throw new InvalidDataException();peerId=decoded.Substring(15,32);if(!peerId.All(Uri.IsHexDigit))throw new InvalidDataException();decoded=decoded.Substring(48); }
                             else if(decoded.StartsWith("member-name-v1:",StringComparison.Ordinal))decoded=decoded.Substring(15);else throw new InvalidDataException();
                             ValidateName(decoded);label=decoded;
                         }catch { label=Localization.Get("PrivateGroupSurvivor")+" · "+parts[0].Substring(0,8);peerId=null; }

@@ -1,4 +1,4 @@
-# SCUM MiniMap v2.3.31
+# SCUM MiniMap v2.3.32
 
 SCUM MiniMap is an external map overlay and road-navigation utility for SCUM, built for the Skynett community. This fork ([`NobodySan97/MiniMap`](https://github.com/NobodySan97/MiniMap), forked from [`Mike-Rafone-SCUM/MiniMap`](https://github.com/Mike-Rafone-SCUM/MiniMap)) includes a WPF tactical map, compact minimap HUD, Settings, first-time setup guide, Squad GPS, and Zone Creator.
 

@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.3.32] - 2026-12-08
+
+- **Admin database resilience:** Malformed timestamps, coordinates or player rows in the local admin profile and player databases are skipped and logged once instead of failing the whole squad, player or asset view; unsupported schema versions still fail closed.
+- **Transactional map annotations:** Zone and waypoint sidecars are serialized before writing and committed together, restoring the zones file if the waypoint commit fails and leaving no `.tmp` or `.bak` residue.
+- **Zone import and relay hardening:** The automatic zone-import busy state is always cleared, relay roster labels validate their minimum decoded length before indexing, and field-console route links without a colon no longer throw.
+
 ## [2.3.31] - 2026-12-08
 
 - **Outpost Safe-Zone Circles:** Added translucent green `#5FB846` trader safe-zone circles (`0.03125` normalized radius) around all four SCUM Outposts (`A0`, `B4`, `C2`, `Z3`) on the WPF tactical map, compact HUD, and legacy renderer, synchronized with POI category toggles.

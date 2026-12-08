@@ -63,6 +63,8 @@ static class AdminPlayerTests {
         Check(db.Load("Server A").Single(player=>player.InSnapshot).SeenUtc==Now.AddMinutes(1),"Invalid refreshes preserve the previous population and capture time");
         db.SelectServer("Quoted ' server; DROP TABLE players; --");db.Import("Quoted ' server; DROP TABLE players; --",First,Now);
         Check(db.Load("Server A").Count==2 && db.Load("Quoted ' server; DROP TABLE players; --").Count==1,"Server names and Unicode player data are bound values, never SQL text");
+        using(var raw=new LocalSqliteDatabase(path,connection=>{}))raw.Execute("UPDATE players SET seen_utc='not-a-date' WHERE server_key='SERVER A' AND platform_id='76561198000000001'");
+        Check(db.Load("Server A").Count==1,"Malformed stored players are skipped instead of failing the whole directory");
         using(var raw=new LocalSqliteDatabase(path,connection=>{}))raw.Execute("PRAGMA user_version=999");
         bool failed=false;try { db.Load("Server A"); }catch(IOException) { failed=true; }Check(failed,"Unsupported database schemas are rejected before directory reads or writes");
     }
@@ -116,6 +118,8 @@ static class AdminPlayerTests {
         Check(db.Assets("Server A").Count==2 && db.Assets("Server A").Any(asset=>asset.Kind=="Flag") && db.Assets("Server B").Count==1,"A new vehicle snapshot removes missing vehicles without clearing flags or another server");
         db.Import("Server A",squad.Replace("Flag ID: 51","Flag ID: 52"),Now.AddMinutes(2));
         Check(db.Assets("Server A").Single(asset=>asset.Kind=="Flag").Id=="52","Refreshing a squad replaces its previously imported flag locations");
+        using(var raw=new LocalSqliteDatabase(Path.Combine(root,"profiles.db"),connection=>{}))raw.Execute("UPDATE members SET seen='not-a-date' WHERE server='SERVER A' AND id=?",owner);
+        Check(db.Squad("Server A",alias).Contains("TEST SQUAD") && db.Players("Server A").All(player=>player.Id!=owner),"Malformed member timestamps skip the row without breaking squad or player views");
         Reject(()=>db.Import("",vehicle,Now),"Profile imports require a selected server");
         using(var future=new LocalSqliteDatabase(Path.Combine(root,"future-profiles.db"),connection=>connection.Execute("PRAGMA user_version=99"))) {}
         try { new AdminProfileDatabase(Path.Combine(root,"future-profiles.db")).Assets("Server A");throw new Exception("Future profile schema accepted"); }

@@ -534,6 +534,43 @@ static class MapRenderingTests {
         Check(importRejected && Directory.GetDirectories(Path.Combine(pathsA.Folder,"imports")).Length==2 &&
             ZoneStore.Load(Path.Combine(importA,"zones.tsv"))[0].Name=="Old polygon",
             "Failed import leaves no partial folder and preserves existing imports");
+
+        string txnFolder=Path.Combine(folder,"save-transaction");
+        Directory.CreateDirectory(txnFolder);
+        string txnZones=Path.Combine(txnFolder,"zones.tsv"),txnWaypoints=Path.Combine(txnFolder,"customwaypoints.tsv");
+        ZoneStore.Save(txnZones,new List<MapZone>{oldPolygon});
+        ZoneStore.Save(txnWaypoints,new List<MapZone>{oldWaypoint});
+        Func<bool> txnClean=()=>Directory.GetFiles(txnFolder,"*.tmp").Length==0 && Directory.GetFiles(txnFolder,"*.bak").Length==0;
+        MapSidecarStore.SaveFiles(txnZones,txnWaypoints,new List<MapZone>{newPolygon,newWaypoint});
+        Check(ZoneStore.Load(txnZones)[0].Name=="Map B polygon" && ZoneStore.Load(txnWaypoints)[0].Name=="Map B waypoint" && txnClean(),
+            "Paired sidecar save commits both annotation files without residue");
+        byte[] txnCommittedZones=File.ReadAllBytes(txnZones);
+        File.Delete(txnWaypoints);Directory.CreateDirectory(txnWaypoints);
+        bool secondFailed=false;
+        try { MapSidecarStore.SaveFiles(txnZones,txnWaypoints,new List<MapZone>{oldPolygon,oldWaypoint}); }
+        catch(IOException) { secondFailed=true; }
+        Check(secondFailed && File.ReadAllBytes(txnZones).SequenceEqual(txnCommittedZones) && txnClean(),
+            "Failed waypoint commit restores the zones file and leaves no residue");
+        Directory.Delete(txnWaypoints);
+        ZoneStore.Save(txnWaypoints,new List<MapZone>{oldWaypoint});
+        byte[] txnWaypointsBytes=File.ReadAllBytes(txnWaypoints);
+        using(var locked=new FileStream(txnWaypoints,FileMode.Open,FileAccess.ReadWrite,FileShare.None)) {
+            secondFailed=false;
+            try { MapSidecarStore.SaveFiles(txnZones,txnWaypoints,new List<MapZone>{oldPolygon,oldWaypoint}); }
+            catch(IOException) { secondFailed=true; }
+            Check(secondFailed && File.ReadAllBytes(txnZones).SequenceEqual(txnCommittedZones) && txnClean(),
+                "Locked waypoint file rolls back the zones file without residue");
+        }
+        Check(File.ReadAllBytes(txnWaypoints).SequenceEqual(txnWaypointsBytes),"Locked waypoint file retains its original content");
+        string freshFolder=Path.Combine(txnFolder,"fresh");
+        Directory.CreateDirectory(freshFolder);
+        string freshZones=Path.Combine(freshFolder,"zones.tsv"),freshWaypoints=Path.Combine(freshFolder,"customwaypoints.tsv");
+        Directory.CreateDirectory(freshWaypoints);
+        secondFailed=false;
+        try { MapSidecarStore.SaveFiles(freshZones,freshWaypoints,new List<MapZone>{oldPolygon,oldWaypoint}); }
+        catch(IOException) { secondFailed=true; }
+        Check(secondFailed && !File.Exists(freshZones) && Directory.GetFiles(freshFolder,"*.tmp").Length==0 && Directory.GetFiles(freshFolder,"*.bak").Length==0,
+            "Failed first-time save removes the new zones file and leaves no residue");
     }
     static byte[] SolidTile(int width) {
         using(var tile=new Bitmap(width,512))

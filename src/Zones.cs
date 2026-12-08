@@ -230,9 +230,8 @@ namespace ScumMiniMap {
             }
             return result;
         }
-        public static void Save(string path,List<MapZone> zones) {
+        internal static List<string> Serialize(List<MapZone> zones) {
             if(zones==null || zones.Count>MaxZones) throw new InvalidDataException("Too many zones to save.");
-            string temp=path+"."+Guid.NewGuid().ToString("N").Substring(0,12)+".tmp";
             var lines=new List<string>(); long total=0;
             foreach(MapZone z in zones) {
                 if(z==null || z.Name==null || z.Points==null || z.Points.Length==0 || z.Points.Length>MaxPoints || !Enum.IsDefined(typeof(ZoneCategory),z.Category))
@@ -248,6 +247,11 @@ namespace ScumMiniMap {
                 if(line.Length>MaxLineLength || total>MaxTextChars) throw new InvalidDataException("Zone data exceeds the size limit.");
                 lines.Add(line);
             }
+            return lines;
+        }
+        public static void Save(string path,List<MapZone> zones) {
+            List<string> lines=Serialize(zones);
+            string temp=path+"."+Guid.NewGuid().ToString("N").Substring(0,12)+".tmp";
             try {
                 File.WriteAllLines(temp,lines);
                 if(File.Exists(path))File.Replace(temp,path,null); else File.Move(temp,path);
@@ -634,10 +638,30 @@ namespace ScumMiniMap {
         internal static void SaveFiles(string zonesPath,string waypointsPath,List<MapZone> all) {
             if(all==null) throw new InvalidDataException("No map data was provided.");
             if(all.Count>ZoneStore.MaxZones) throw new InvalidDataException("Too many map annotations to save.");
-            List<MapZone> polygons=all.Where(zone=>!IsWaypoint(zone)).ToList();
-            List<MapZone> waypoints=all.Where(IsWaypoint).ToList();
-            ZoneStore.Save(zonesPath,polygons);
-            ZoneStore.Save(waypointsPath,waypoints);
+            List<string> zoneLines=ZoneStore.Serialize(all.Where(zone=>!IsWaypoint(zone)).ToList());
+            List<string> waypointLines=ZoneStore.Serialize(all.Where(IsWaypoint).ToList());
+            string token=Guid.NewGuid().ToString("N").Substring(0,12);
+            string zonesTemp=zonesPath+"."+token+".tmp",waypointsTemp=waypointsPath+"."+token+".tmp",zonesBackup=zonesPath+"."+token+".bak";
+            bool replacedZones=false,hadZones=File.Exists(zonesPath);
+            try {
+                File.WriteAllLines(zonesTemp,zoneLines);
+                File.WriteAllLines(waypointsTemp,waypointLines);
+                if(hadZones) { File.Replace(zonesTemp,zonesPath,zonesBackup); } else File.Move(zonesTemp,zonesPath);
+                replacedZones=true;
+                if(File.Exists(waypointsPath)) File.Replace(waypointsTemp,waypointsPath,null); else File.Move(waypointsTemp,waypointsPath);
+            } catch {
+                if(replacedZones) {
+                    try {
+                        if(hadZones&&File.Exists(zonesBackup)) File.Replace(zonesBackup,zonesPath,null);
+                        else if(!hadZones&&File.Exists(zonesPath)) File.Delete(zonesPath);
+                    } catch { }
+                }
+                throw;
+            } finally {
+                if(File.Exists(zonesTemp)) try { File.Delete(zonesTemp); } catch { }
+                if(File.Exists(waypointsTemp)) try { File.Delete(waypointsTemp); } catch { }
+                if(File.Exists(zonesBackup)) try { File.Delete(zonesBackup); } catch { }
+            }
         }
     }
 
@@ -1302,12 +1326,13 @@ namespace ScumMiniMap {
             busy=true;
             spinAngle=0f;
             if(busyTimer!=null)busyTimer.Start();
-            source.Invalidate();
-            target.Invalidate();
-            instruction.Text=Localization.Get("ZeAligningLocally");
-            string folder=Path.GetDirectoryName(path),temp=Path.Combine(Path.GetTempPath(),"scum-zones-"+Guid.NewGuid().ToString("N"));
-            Directory.CreateDirectory(temp);
+            string temp=Path.Combine(Path.GetTempPath(),"scum-zones-"+Guid.NewGuid().ToString("N"));
             try {
+                source.Invalidate();
+                target.Invalidate();
+                instruction.Text=Localization.Get("ZeAligningLocally");
+                string folder=Path.GetDirectoryName(path);
+                Directory.CreateDirectory(temp);
                 string python=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","Python","Python312","python.exe");
                 string config=Path.Combine(folder,"python-path.txt");if(File.Exists(config))python=File.ReadAllText(config).Trim();
                 if(!File.Exists(python)) {

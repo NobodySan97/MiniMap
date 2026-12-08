@@ -142,15 +142,17 @@ namespace ScumMiniMap {
             });
         }
         internal IList<AdminPlayer> Load(string server) {
-            server=ServerName(server);var result=new List<AdminPlayer>();
+            server=ServerName(server);var result=new List<AdminPlayer>();bool loggedRowError=false;
             using(var db=Open())using(var query=db.Prepare("SELECT platform_id,name,platform_name,x,y,z,fame,balance,gold,seen_utc,in_snapshot FROM players WHERE server_key=? ORDER BY in_snapshot DESC,name COLLATE NOCASE,platform_id",server.ToUpperInvariant())) {
                 while(query.Read()) {
                     DateTime seen;double x,y,z;string id=query.Text(0);
                     if(!PlayerList.ValidId(id) || !double.TryParse(query.Text(3),NumberStyles.Float,CultureInfo.InvariantCulture,out x)
                         || !double.TryParse(query.Text(4),NumberStyles.Float,CultureInfo.InvariantCulture,out y) || !double.TryParse(query.Text(5),NumberStyles.Float,CultureInfo.InvariantCulture,out z)
                         || !DateTime.TryParseExact(query.Text(9),"o",CultureInfo.InvariantCulture,DateTimeStyles.RoundtripKind,out seen)
-                        || double.IsNaN(x) || double.IsNaN(y) || double.IsNaN(z) || Math.Abs(x)>2000000 || Math.Abs(y)>2000000 || Math.Abs(z)>2000000)
-                        throw new FormatException(Localization.Get("PlayersInvalid"));
+                        || double.IsNaN(x) || double.IsNaN(y) || double.IsNaN(z) || Math.Abs(x)>2000000 || Math.Abs(y)>2000000 || Math.Abs(z)>2000000) {
+                        if(!loggedRowError) { loggedRowError=true;Program.LogException("AdminPlayerLoad",new FormatException("Skipped malformed player row in SQLite: "+id)); }
+                        continue;
+                    }
                     result.Add(new AdminPlayer { Id=id,Name=query.Text(1),PlatformName=query.Text(2),Location=new Position { X=x,Y=y,Z=z },
                         Fame=query.Long(6),Balance=query.Long(7),Gold=query.Long(8),SeenUtc=seen,InSnapshot=query.Long(10)==1 });
                 }
