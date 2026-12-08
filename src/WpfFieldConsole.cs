@@ -1523,8 +1523,8 @@ namespace ScumMiniMap {
             var state=snapshot??engine.WpfSnapshot(false);hud.Width=state.HudWidth;hud.Height=state.HudHeight+(state.Status?60:0);
             var source=HwndSource.FromHwnd(handle);if(source==null||source.CompositionTarget==null)return;
             var size=source.CompositionTarget.TransformToDevice.Transform(new Point(hud.Width,hud.Height));
+            // Keep recovered monitor-clamping temporary so transient resolution switches never overwrite the user's saved HUD position.
             var bounds=RecoverHudBounds(new System.Drawing.Rectangle(state.HudLeft,state.HudTop,Math.Max(1,(int)Math.Ceiling(size.X)),Math.Max(1,(int)Math.Ceiling(size.Y))),System.Windows.Forms.Screen.AllScreens.Select(s=>s.WorkingArea).ToArray());
-            if(bounds.X!=state.HudLeft||bounds.Y!=state.HudTop)engine.WpfMoveHud(bounds.X,bounds.Y);
             bool raise=dialogs.Count==0&&(force||restore||refreshClock.ElapsedMilliseconds>=nextHudRaise);
             if(raise)nextHudRaise=refreshClock.ElapsedMilliseconds+2000;
             if(raise||restore||bounds!=lastHudBounds)SetWindowPos(handle,raise?new IntPtr(-1):IntPtr.Zero,bounds.X,bounds.Y,0,0,(uint)(0x0001|0x0010|0x0040|(raise?0:0x0004)));
