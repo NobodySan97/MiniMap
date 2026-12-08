@@ -10,10 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [2.3.30] - 2026-12-08
 
-- Smoothed compact WPF HUD motion and heading interpolation at 60 FPS with cached terrain rendering.
-- Expanded Squad GPS member swatch palette to 24 high-contrast distinguishable colors.
-- Improved keyboard/mouse hook resilience, fast foreground process lookup, session focus continuity, and modal/shutdown safety across WPF windows.
-- Configured auto-updater and GitHub Release tag workflow for `NobodySan97/MiniMap`.
+- **HUD & Squad GPS:** Smoothed compact WPF HUD position and heading interpolation to 60 FPS with cached terrain rendering, and expanded the Squad GPS member swatch palette from 16 to 24 high-contrast colours.
+- **Input & Hook Reliability:** Replaced keyboard and mouse hooks install-before-unhook so transitions never drop events, sped up foreground game detection with `OpenProcess` + `QueryFullProcessImageName`, allowed queued hotkeys across SCUM and MiniMap windows via `FocusStillInSession`, preserved Settings toggle bypass in `GameKeys`, and cleared `inputEditingText` on WPF deactivation/close.
+- **Window Focus, Modals & Shutdown Safety:** Restored minimized HUD via `SW_SHOWNOACTIVATE` before syncing `WindowState` (preventing focus theft), kept WPF update/admin confirmation dialogs above topmost WPF windows (`DialogOwner` / `UiDialogOwner`), guarded `CloseTactical` on exit (`exitRequested`), and prevented post-close crashes in auto-launch settings (`async void`) and admin command editing.
+- **Lifecycle, Auto-Update & CI:** Fixed `poiBuild` cancellation race on shutdown, guarded `RelayGroupStore.OpenSession` against disposal races, cleared `knownGamePid` on `Win32Exception` in `ScumAutoLaunch`, preserved `HttpWebResponse` `Retry-After` inspection in `UpdateService.FetchStream`, pointed `UpdateService.Repository` to `NobodySan97/MiniMap`, and added tag-based GitHub Release publishing in `.github/workflows/build.yml`.
 
 ## [2.3.29] - 2026-11-29
 

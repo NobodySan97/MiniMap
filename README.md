@@ -1,6 +1,14 @@
 # SCUM MiniMap v2.3.30
 
-SCUM MiniMap is an external map overlay and road-navigation utility for SCUM, made for the Skynett community. Version 2 uses WPF for the tactical map, compact minimap, Settings, setup guide and Zone Creator. The existing tracking and routing engine remains behind the new interface.
+SCUM MiniMap is an external map overlay and road-navigation utility for SCUM, made for the Skynett community. This fork ([`NobodySan97/MiniMap`](https://github.com/NobodySan97/MiniMap), forked from [`Mike-Rafone-SCUM/MiniMap`](https://github.com/Mike-Rafone-SCUM/MiniMap)) builds on the Version 2 WPF tactical map, compact minimap, Settings, setup guide and Zone Creator.
+
+## What's updated in this fork (v2.3.30)
+
+- **60 FPS compact HUD motion:** Smooth position and heading interpolation on the compact WPF minimap with cached terrain geometry.
+- **24 Squad GPS colours:** Expanded member swatch palette from 16 to 24 high-contrast colours for easier distinction in larger squads.
+- **Input & hook reliability:** Seamless keyboard/mouse hook replacement without unhooked gaps, fast `QueryFullProcessImageName` foreground process checks, session-aware queued hotkeys between SCUM and MiniMap windows, guaranteed Settings toggle access, and automatic clearing of stale WPF text-editing focus.
+- **Lifecycle, modal & shutdown hardening:** Restoring a minimized HUD uses `SW_SHOWNOACTIVATE` without stealing SCUM focus, update/admin dialogs stay above topmost WPF windows, exit no longer re-shows the HUD or sends an extra map key, and background races on POI streaming, auto-launch settings and relay group disposal are guarded.
+- **Fork auto-updater:** Configured [`UpdateService.Repository`](src/UpdateService.cs) and tag-triggered GitHub Releases for `NobodySan97/MiniMap`.
 
 ## Lithuanian and Swahili (v2.3.25)
 
@@ -103,7 +111,7 @@ To open downloaded zone TSVs from Explorer, use **Enable opening zone TSV files*
 
 ## Squad tools
 
-In **Private groups**, **Your shared member colour** offers 16 colours. Each person chooses their own colour, seen consistently by teammates on their player arrow, routes and markers, including older clients. It applies to all code-based private groups on this Windows profile and survives restart. Members can choose the same colour; coordinate choices if you want every teammate distinct. Changing colour briefly reconnects active groups while preserving Leave, host Disconnect, memberships and ownership. A teammate following the previous identity may need to select Follow teammate again after your colour changes.
+In **Squad GPS**, **Your shared member colour** offers 24 high-contrast colours. Each person chooses their own colour, seen consistently by teammates on their player arrow, routes and markers, including older clients. It applies to all code-based private groups on this Windows profile and survives restart. Members can choose the same colour; coordinate choices if you want every teammate distinct. Changing colour briefly reconnects active groups while preserving Leave, host Disconnect, memberships and ownership. A teammate following the previous identity may need to select Follow teammate again after your colour changes.
 
 Give a group a name when creating it, or edit its name in Squad GPS and choose **Save group name**. Any member with the group code can update its shared name; only the creator retains code-refresh controls. Names travel encrypted between connected members and are saved with each Windows-protected membership. A new member learns the name when another member is online. Renaming leaves invite codes unchanged. Names distinguish players and markers across multiple groups. Teammates use the same heading-arrow shape as your own marker and point in their own direction; the heading-display setting applies to both.
 
@@ -145,7 +153,7 @@ SCUM MiniMap does not read game memory or inject DLLs. This statement is not an 
 
 ## Release history, source and credits
 
-See [CHANGELOG.md](CHANGELOG.md) for release notes and previous releases. The source checkout uses `Build.ps1 -Configuration Release` or `Build.ps1 -Configuration Test`, both through the canonical build scripts; published output directories are immutable.
+See [CHANGELOG.md](CHANGELOG.md) and [GitHub Releases](https://github.com/NobodySan97/MiniMap/releases) for release notes and previous releases (upstream base: [`Mike-Rafone-SCUM/MiniMap`](https://github.com/Mike-Rafone-SCUM/MiniMap)). The source checkout uses `Build.ps1 -Configuration Release` or `Build.ps1 -Configuration Test`, both through the canonical build scripts; published output directories are immutable.
 
 Community map datasets, wildlife regions, bundled fonts and other third-party resources retain their existing credits and licenses. See [ATTRIBUTION.md](ATTRIBUTION.md) for full details. SCUM artwork, game definitions and trademarks belong to their respective owners.
 
