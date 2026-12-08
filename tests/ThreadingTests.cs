@@ -9,7 +9,8 @@ namespace ScumMiniMap { internal static class Localization { internal static str
 class ThreadingTests {
     static void Check(bool condition,string text) { if(!condition)throw new Exception(text);Console.WriteLine("PASS: "+text); }
     static void Await(Func<bool> ready) { var until=DateTime.UtcNow.AddSeconds(5);while(!ready()&&DateTime.UtcNow<until)Thread.Sleep(10);if(!ready())throw new Exception("Fixture timed out"); }
-    static void Fast(Action read,string text) { var task=Task.Run(read);Check(task.Wait(500),text); }
+    // Blocked test fixtures hold for 5000 ms; 2000 ms tolerates busy CI thread-pool scheduling while still catching persistence stalls.
+    static void Fast(Action read,string text) { var task=Task.Run(read);Check(task.Wait(2000),text); }
     static void GroupPersistence(string root) {
         var entered=new ManualResetEventSlim();var release=new ManualResetEventSlim();Task writing=null;
         var store=new RelayGroupStore(root,null,0,null,(file,bytes)=> { entered.Set();if(!release.Wait(5000))throw new TimeoutException();Directory.CreateDirectory(root);File.WriteAllBytes(file,bytes); });

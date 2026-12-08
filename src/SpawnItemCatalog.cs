@@ -137,9 +137,40 @@ namespace ScumMiniMap {
             compatibility=snapshot;CompatibilityCount=count;
         }
 
+        string cachedCompactLanguage;
+        Dictionary<string,string> cachedItemCompactNames;
+        Dictionary<string,string> cachedCategoryCompactNames;
+        void EnsureCompactCache() {
+            string lang=Localization.CurrentCode;
+            if(cachedCompactLanguage==lang && cachedItemCompactNames!=null) return;
+            var itemNames=new Dictionary<string,string>(Items.Count,StringComparer.OrdinalIgnoreCase);
+            var catNames=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+            foreach(var item in Items) {
+                itemNames[item.Id]=Compact(item.DisplayName);
+                if(!catNames.ContainsKey(item.Category)) catNames[item.Category]=Compact(Localization.GetSpawnCategoryName(item.Category,item.Category));
+                if(!catNames.ContainsKey(item.Subcategory)) catNames[item.Subcategory]=Compact(Localization.GetSpawnCategoryName(item.Subcategory,item.Subcategory));
+            }
+            cachedItemCompactNames=itemNames;
+            cachedCategoryCompactNames=catNames;
+            cachedCompactLanguage=lang;
+        }
+        static string Decompose(string value) {
+            if(string.IsNullOrEmpty(value)) return "";
+            try { return value.Normalize(NormalizationForm.FormD); }
+            catch(ArgumentException) {
+                var valid=new StringBuilder(value.Length);
+                for(int i=0;i<value.Length;i++) {
+                    int length=char.IsHighSurrogate(value[i])&&i+1<value.Length&&char.IsLowSurrogate(value[i+1])?2:1;
+                    try { valid.Append(value.Substring(i,length).Normalize(NormalizationForm.FormD)); }
+                    catch(ArgumentException) { valid.Append(' '); }
+                    i+=length-1;
+                }
+                return valid.ToString();
+            }
+        }
         static string Compact(string value) {
             var compact=new StringBuilder();
-            foreach(char c in value.Normalize(NormalizationForm.FormD)) {
+            foreach(char c in Decompose(value)) {
                 if(System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c)==System.Globalization.UnicodeCategory.NonSpacingMark)continue;
                 if(char.IsLetterOrDigit(c))compact.Append(c=='ł'||c=='Ł'?'L':char.ToUpperInvariant(c));
             }
@@ -148,9 +179,18 @@ namespace ScumMiniMap {
 
         bool Matches(SpawnItem item,string term) {
             foreach(string field in searchText[item.Id])if(field.IndexOf(term,StringComparison.Ordinal)>=0)return true;
-            if(Compact(item.DisplayName).IndexOf(term,StringComparison.Ordinal)>=0)return true;
-            if(Compact(Localization.GetSpawnCategoryName(item.Category,item.Category)).IndexOf(term,StringComparison.Ordinal)>=0)return true;
-            if(Compact(Localization.GetSpawnCategoryName(item.Subcategory,item.Subcategory)).IndexOf(term,StringComparison.Ordinal)>=0)return true;
+            string nameCompact;
+            if(cachedItemCompactNames!=null && cachedItemCompactNames.TryGetValue(item.Id,out nameCompact)) {
+                if(nameCompact.IndexOf(term,StringComparison.Ordinal)>=0)return true;
+            } else if(Compact(item.DisplayName).IndexOf(term,StringComparison.Ordinal)>=0)return true;
+            string catCompact;
+            if(cachedCategoryCompactNames!=null && cachedCategoryCompactNames.TryGetValue(item.Category,out catCompact)) {
+                if(catCompact.IndexOf(term,StringComparison.Ordinal)>=0)return true;
+            } else if(Compact(Localization.GetSpawnCategoryName(item.Category,item.Category)).IndexOf(term,StringComparison.Ordinal)>=0)return true;
+            string subCompact;
+            if(cachedCategoryCompactNames!=null && cachedCategoryCompactNames.TryGetValue(item.Subcategory,out subCompact)) {
+                if(subCompact.IndexOf(term,StringComparison.Ordinal)>=0)return true;
+            } else if(Compact(Localization.GetSpawnCategoryName(item.Subcategory,item.Subcategory)).IndexOf(term,StringComparison.Ordinal)>=0)return true;
             return false;
         }
 
@@ -163,6 +203,7 @@ namespace ScumMiniMap {
 
         // Category membership determines the gun seeds. Their verified compatible items may cross categories.
         internal IList<SpawnItemSearchResult> SearchWithRelations(string query,Func<SpawnItem,bool> filter) {
+            EnsureCompactCache();
             var terms=new List<string>();
             foreach(string word in (query??"").Split((char[])null,StringSplitOptions.RemoveEmptyEntries)) {
                 string term=Compact(word);if(term.Length>0 && !terms.Contains(term))terms.Add(term);
@@ -170,18 +211,21 @@ namespace ScumMiniMap {
             var direct=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var related=new Dictionary<string,List<SpawnItem>>(StringComparer.OrdinalIgnoreCase);
             var adapters=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            bool[] matchedTerms=terms.Count>0?new bool[terms.Count]:null;
             foreach(var item in Items) {
                 if(filter!=null && !filter(item))continue;
                 bool include=true;
-                foreach(string term in terms) {
-                    if(!Matches(item,term)) { include=false;break; }
+                bool weaponTerm=false;
+                for(int i=0;i<terms.Count;i++) {
+                    bool hit=Matches(item,terms[i]);
+                    matchedTerms[i]=hit;
+                    if(hit)weaponTerm=true; else include=false;
                 }
                 if(include)direct.Add(item.Id);
                 IList<Compatibility> edges;
-                if(terms.Count==0 || !compatibility.TryGetValue(item.Id,out edges))continue;
-                var remaining=new List<string>();bool weaponTerm=false;
-                foreach(string term in terms) { if(Matches(item,term))weaponTerm=true;else remaining.Add(term); }
-                if(!weaponTerm)continue;
+                if(terms.Count==0 || !weaponTerm || !compatibility.TryGetValue(item.Id,out edges))continue;
+                var remaining=new List<string>();
+                for(int i=0;i<terms.Count;i++)if(!matchedTerms[i])remaining.Add(terms[i]);
                 foreach(var edge in edges) {
                     bool compatibleMatch=true;
                     foreach(string term in remaining)if(!Matches(edge.Item,term)) { compatibleMatch=false;break; }

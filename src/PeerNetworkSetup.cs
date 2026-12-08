@@ -23,7 +23,7 @@ namespace ScumMiniMap {
             IPAddress address;return uri!=null&&uri.IsAbsoluteUri&&uri.Scheme=="http"&&string.IsNullOrEmpty(uri.UserInfo)&&string.IsNullOrEmpty(uri.Fragment)&&IPAddress.TryParse(uri.Host,out address)&&address.Equals(gateway);
         }
         internal static Uri Location(string response,IPAddress gateway) {
-            if(response==null||response.Length>8192||!response.StartsWith("HTTP/1.1 200",StringComparison.OrdinalIgnoreCase))return null;
+            if(response==null||response.Length>8192||(!response.StartsWith("HTTP/1.1 200",StringComparison.OrdinalIgnoreCase)&&!response.StartsWith("HTTP/1.0 200",StringComparison.OrdinalIgnoreCase)))return null;
             foreach(string line in response.Split('\n'))if(line.StartsWith("LOCATION:",StringComparison.OrdinalIgnoreCase)) {
                 Uri uri;if(Uri.TryCreate(line.Substring(9).Trim(),UriKind.Absolute,out uri)&&LocalEndpoint(uri,gateway))return uri;
             }
@@ -58,11 +58,16 @@ namespace ScumMiniMap {
                 byte[] body=Encoding.UTF8.GetBytes("<?xml version=\"1.0\"?><s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" s:encodingStyle=\"http://schemas.xmlsoap.org/soap/encoding/\"><s:Body><u:GetExternalIPAddress xmlns:u=\""+service+"\" /></s:Body></s:Envelope>");
                 request.ContentLength=body.Length;using(var stream=request.GetRequestStream())stream.Write(body,0,body.Length);
             }
-            using(var response=(HttpWebResponse)request.GetResponse()) {
-                if(response.StatusCode!=HttpStatusCode.OK||response.ContentLength>262144)throw new InvalidDataException();
-                using(var stream=response.GetResponseStream())using(var output=new MemoryStream()) {
-                    byte[] buffer=new byte[4096];int count;while((count=stream.Read(buffer,0,buffer.Length))>0) { if(output.Length+count>262144)throw new InvalidDataException();output.Write(buffer,0,count); }return output.ToArray();
+            try {
+                using(var response=(HttpWebResponse)request.GetResponse()) {
+                    if(response.StatusCode!=HttpStatusCode.OK||response.ContentLength>262144)throw new InvalidDataException();
+                    using(var stream=response.GetResponseStream())using(var output=new MemoryStream()) {
+                        byte[] buffer=new byte[4096];int count;while((count=stream.Read(buffer,0,buffer.Length))>0) { if(output.Length+count>262144)throw new InvalidDataException();output.Write(buffer,0,count); }return output.ToArray();
+                    }
                 }
+            } catch(WebException ex) {
+                if(ex.Response!=null)ex.Response.Close();
+                throw;
             }
         }
         internal static string Upnp(IPAddress gateway) {
@@ -72,8 +77,10 @@ namespace ScumMiniMap {
                 client.Client.SetSocketOption(SocketOptionLevel.IP,SocketOptionName.MulticastInterface,local.GetAddressBytes());client.Client.SetSocketOption(SocketOptionLevel.IP,SocketOptionName.MulticastTimeToLive,1);
                 byte[] request=Encoding.ASCII.GetBytes("M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: \"ssdp:discover\"\r\nMX: 1\r\nST: urn:schemas-upnp-org:device:InternetGatewayDevice:1\r\n\r\n");
                 client.Send(request,request.Length,new IPEndPoint(IPAddress.Parse("239.255.255.250"),1900));var timer=System.Diagnostics.Stopwatch.StartNew();
-                for(int count=0;count<16&&timer.ElapsedMilliseconds<1500;count++)try {
-                    client.Client.ReceiveTimeout=(int)Math.Max(1,1500-timer.ElapsedMilliseconds);var sender=new IPEndPoint(IPAddress.Any,0);byte[] reply=client.Receive(ref sender);if(!sender.Address.Equals(gateway))continue;
+                for(int count=0,ignored=0;count<16&&ignored<64&&timer.ElapsedMilliseconds<1500;)try {
+                    client.Client.ReceiveTimeout=(int)Math.Max(1,1500-timer.ElapsedMilliseconds);var sender=new IPEndPoint(IPAddress.Any,0);byte[] reply=client.Receive(ref sender);
+                    if(!sender.Address.Equals(gateway)) { ignored++;continue; }
+                    count++;
                     Uri location=Location(Encoding.ASCII.GetString(reply),gateway);if(location!=null&&!locations.Contains(location))locations.Add(location);
                 }catch(SocketException) { break; }
             }
@@ -103,7 +110,7 @@ namespace ScumMiniMap {
         internal static bool Ensure(string application,int port,IPeerFirewallPolicy policy) {
             var expected=Expected(application,port);var existing=policy.Get(expected.Name);if(existing!=null)return Matches(existing,expected);
             try { policy.Add(expected);if(Matches(policy.Get(expected.Name),expected))return true; }
-            catch(Exception) { if(Owned(policy.Get(expected.Name),expected))policy.Remove(expected.Name);throw; }
+            catch(Exception) { try { if(Owned(policy.Get(expected.Name),expected))policy.Remove(expected.Name); }catch(Exception) {} throw; }
             if(Owned(policy.Get(expected.Name),expected))policy.Remove(expected.Name);return false;
         }
         internal static bool Ensure(string application,int port) {

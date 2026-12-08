@@ -98,8 +98,12 @@ namespace ScumMiniMap {
             lock(lifecycle)cleanup=System.Threading.Tasks.Task.WhenAll(cleanup,renewing).ContinueWith(previous=> {
                 // A stopped session may finish discovery after a replacement
                 // host starts. It must not remove the replacement host's lease.
-                PeerRouter owner;if(!owners.TryGetValue(port,out owner)||owner!=this)return;
-                try { exchange(gateway,Request(port,true)); }catch(Exception) {}
+                PeerRouter owner;
+                if(((System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<int,PeerRouter>>)owners).Remove(new System.Collections.Generic.KeyValuePair<int,PeerRouter>(port,this))) {
+                    try { exchange(gateway,Request(port,true)); }catch(Exception) {}
+                } else if(owners.TryGetValue(port,out owner)&&owner==this) {
+                    try { exchange(gateway,Request(port,true)); }catch(Exception) {}
+                }
             },System.Threading.Tasks.TaskScheduler.Default);
         }
     }
@@ -107,57 +111,79 @@ namespace ScumMiniMap {
     internal sealed class PrivatePositions:IDisposable {
         internal const int MaximumPacketSize=131072;
         internal sealed class Peer { internal bool Online=true;internal string Id,Name;internal Position Position;internal DateTime Updated; }
-        readonly object gate=new object();readonly string folder,id=Guid.NewGuid().ToString("N"),name;
-        readonly byte[] key;readonly Timer timer;Position local;DateTime updated;volatile bool stopped;
+        readonly object gate=new object(),localGate=new object();readonly string folder,id=Guid.NewGuid().ToString("N"),name;
+        readonly byte[] key,encKey,macKey;readonly Timer timer;Position local;DateTime updated;volatile bool stopped;
         volatile Peer[] peers=new Peer[0];internal string Error { get;private set; }
         internal PrivatePositions(string folder,string secret,string name) {
             key=Convert.FromBase64String(secret.Trim());if(key.Length!=32)throw new ArgumentException("Use a generated group key.");
+            encKey=Derive(key,"positions encryption v1");macKey=Derive(key,"positions authentication v1");
             this.folder=Path.GetFullPath(folder);if(!Directory.Exists(this.folder))throw new DirectoryNotFoundException();
             this.name=(name??"").Trim();if(this.name.Length<1||this.name.Length>32||this.name.Any(char.IsControl))throw new ArgumentException("Use a name of 1–32 characters.");
             timer=new Timer(Tick,null,0,2000);
         }
         internal static string NewKey() { var bytes=new byte[32];using(var rng=RandomNumberGenerator.Create())rng.GetBytes(bytes);return Convert.ToBase64String(bytes); }
-        internal void Update(Position p,DateTime timestamp) { if(!Monitor.TryEnter(gate))return;try { local=p==null?null:new Position { X=p.X,Y=p.Y,Z=p.Z,Yaw=p.Yaw };updated=timestamp.ToUniversalTime(); }finally { Monitor.Exit(gate); } }
+        internal void Update(Position p,DateTime timestamp) { lock(localGate) { local=p==null?null:new Position { X=p.X,Y=p.Y,Z=p.Z,Yaw=p.Yaw };updated=timestamp.ToUniversalTime(); } }
         internal Peer[] Snapshot() { if(stopped)return new Peer[0];return peers.Where(p=>Fresh(p.Updated,DateTime.UtcNow)).ToArray(); }
         internal static bool Fresh(DateTime timestamp,DateTime now) { double age=(now-timestamp).TotalSeconds;return age>=-5&&age<=30; }
         static byte[] Derive(byte[] key,string purpose) { using(var hash=new HMACSHA256(key))return hash.ComputeHash(Encoding.UTF8.GetBytes(purpose)); }
         internal static byte[] Seal(byte[] key,string payload) {
-            using(var aes=Aes.Create()) { aes.Key=Derive(key,"positions encryption v1");aes.GenerateIV();byte[] plain=Encoding.UTF8.GetBytes(payload),cipher;
+            return SealDerived(Derive(key,"positions encryption v1"),Derive(key,"positions authentication v1"),payload);
+        }
+        internal static byte[] SealDerived(byte[] encryptionKey,byte[] authenticationKey,string payload) {
+            using(var aes=Aes.Create()) {
+                aes.Key=encryptionKey;aes.GenerateIV();
+                byte[] plain=Encoding.UTF8.GetBytes(payload),cipher;
                 using(var encrypt=aes.CreateEncryptor())cipher=encrypt.TransformFinalBlock(plain,0,plain.Length);
-                byte[] body=aes.IV.Concat(cipher).ToArray();using(var mac=new HMACSHA256(Derive(key,"positions authentication v1")))return body.Concat(mac.ComputeHash(body)).ToArray(); }
+                int bodyLength=16+cipher.Length;
+                byte[] packet=new byte[bodyLength+32];
+                Buffer.BlockCopy(aes.IV,0,packet,0,16);
+                Buffer.BlockCopy(cipher,0,packet,16,cipher.Length);
+                using(var mac=new HMACSHA256(authenticationKey)) {
+                    byte[] tag=mac.ComputeHash(packet,0,bodyLength);
+                    Buffer.BlockCopy(tag,0,packet,bodyLength,32);
+                }
+                return packet;
+            }
         }
         internal static string Open(byte[] key,byte[] packet) {
+            return OpenDerived(Derive(key,"positions encryption v1"),Derive(key,"positions authentication v1"),packet);
+        }
+        internal static string OpenDerived(byte[] encryptionKey,byte[] authenticationKey,byte[] packet) {
             if(packet.Length<64||packet.Length>MaximumPacketSize||(packet.Length-48)%16!=0)throw new InvalidDataException();
-            int size=packet.Length-32;byte[] tag;using(var mac=new HMACSHA256(Derive(key,"positions authentication v1")))tag=mac.ComputeHash(packet,0,size);
+            int size=packet.Length-32;byte[] tag;using(var mac=new HMACSHA256(authenticationKey))tag=mac.ComputeHash(packet,0,size);
             int difference=0;for(int i=0;i<32;i++)difference|=tag[i]^packet[size+i];if(difference!=0)throw new CryptographicException();
-            using(var aes=Aes.Create()) { aes.Key=Derive(key,"positions encryption v1");aes.IV=packet.Take(16).ToArray();using(var decrypt=aes.CreateDecryptor())return Encoding.UTF8.GetString(decrypt.TransformFinalBlock(packet,16,size-16)); }
+            byte[] iv=new byte[16];Buffer.BlockCopy(packet,0,iv,0,16);
+            using(var aes=Aes.Create()) { aes.Key=encryptionKey;aes.IV=iv;using(var decrypt=aes.CreateDecryptor())return Encoding.UTF8.GetString(decrypt.TransformFinalBlock(packet,16,size-16)); }
         }
         void Tick(object unused) {
             if(!Monitor.TryEnter(gate))return;
             try {
                 if(stopped)return;var now=DateTime.UtcNow;string path=Path.Combine(folder,id+".scumpos");
-                if(local!=null&&Fresh(updated,now)) {
-                    string payload=string.Join("\t",new[]{"1",name,updated.Ticks.ToString(CultureInfo.InvariantCulture),local.X.ToString("R",CultureInfo.InvariantCulture),local.Y.ToString("R",CultureInfo.InvariantCulture),local.Z.ToString("R",CultureInfo.InvariantCulture),local.Yaw.ToString("R",CultureInfo.InvariantCulture)});
-                    string temp=path+".tmp";File.WriteAllBytes(temp,Seal(key,payload));if(stopped) { File.Delete(temp);return; }if(File.Exists(path))File.Delete(path);File.Move(temp,path);
+                Position currentLocal;DateTime currentUpdated;
+                lock(localGate) { currentLocal=local;currentUpdated=updated; }
+                if(currentLocal!=null&&Fresh(currentUpdated,now)) {
+                    string payload=string.Join("\t",new[]{"1",name,currentUpdated.Ticks.ToString(CultureInfo.InvariantCulture),currentLocal.X.ToString("R",CultureInfo.InvariantCulture),currentLocal.Y.ToString("R",CultureInfo.InvariantCulture),currentLocal.Z.ToString("R",CultureInfo.InvariantCulture),currentLocal.Yaw.ToString("R",CultureInfo.InvariantCulture)});
+                    string temp=path+".tmp";File.WriteAllBytes(temp,SealDerived(encKey,macKey,payload));if(stopped) { File.Delete(temp);return; }
+                    if(File.Exists(path))File.Replace(temp,path,null);else File.Move(temp,path);
                 }else if(File.Exists(path))File.Delete(path);
                 var found=new System.Collections.Generic.List<Peer>();
                 foreach(var file in Directory.EnumerateFiles(folder,"*.scumpos").Take(128)) {
                     if(Path.GetFileNameWithoutExtension(file)==id)continue;
                     try {
-                        if(new FileInfo(file).Length>1024)continue;var fields=Open(key,File.ReadAllBytes(file)).Split('\t');
+                        if(new FileInfo(file).Length>1024)continue;var fields=OpenDerived(encKey,macKey,File.ReadAllBytes(file)).Split('\t');
                         if(fields.Length!=7||fields[0]!="1"||fields[1].Length<1||fields[1].Length>32||fields[1].Any(char.IsControl))continue;
                         long ticks;if(!long.TryParse(fields[2],out ticks)||ticks<0||ticks>DateTime.MaxValue.Ticks)continue;
                         var stamp=new DateTime(ticks,DateTimeKind.Utc);if(!Fresh(stamp,now))continue;
                         var values=new double[4];bool valid=true;for(int i=0;i<4;i++)valid&=double.TryParse(fields[i+3],NumberStyles.Float,CultureInfo.InvariantCulture,out values[i])&&!double.IsNaN(values[i])&&!double.IsInfinity(values[i])&&Math.Abs(values[i])<=(i==3?360:2000000);
                         if(valid)found.Add(new Peer { Name=fields[1],Updated=stamp,Position=new Position { X=values[0],Y=values[1],Z=values[2],Yaw=values[3] } });
-                    }catch(IOException) {}catch(CryptographicException) {}
+                    }catch(IOException) {}catch(UnauthorizedAccessException) {}catch(CryptographicException) {}catch(InvalidDataException) {}catch(FormatException) {}
                 }
                 peers=found.ToArray();Error=null;
             }catch(Exception error) { peers=new Peer[0];Error=error.Message; }finally { Monitor.Exit(gate); }
         }
         public void Dispose() {
             stopped=true;peers=new Peer[0];timer.Dispose();
-            System.Threading.Tasks.Task.Run(()=> { lock(gate) { local=null;try { File.Delete(Path.Combine(folder,id+".scumpos")); }catch(IOException) {}catch(UnauthorizedAccessException) {}Array.Clear(key,0,key.Length); } });
+            System.Threading.Tasks.Task.Run(()=> { lock(localGate) { local=null; } lock(gate) { try { File.Delete(Path.Combine(folder,id+".scumpos")); }catch(IOException) {}catch(UnauthorizedAccessException) {}Array.Clear(key,0,key.Length);Array.Clear(encKey,0,encKey.Length);Array.Clear(macKey,0,macKey.Length); } });
         }
     }
 }
@@ -174,7 +200,9 @@ namespace ScumMiniMap {
     internal sealed class DirectPositions:IDisposable {
         sealed class Publication { internal string Id;internal PrivatePositions.Peer Peer;internal long Sequence;internal DateTime Seen;internal SharedMapMarker[] Markers;internal bool Compact,IncludeMarkers=true; }
         sealed class Link { internal System.Net.Sockets.TcpClient Client;internal Stream Stream;internal string Id;internal readonly System.Collections.Generic.Dictionary<string,long> Sequences=new System.Collections.Generic.Dictionary<string,long>(); }
-        readonly object gate=new object();readonly byte[] key;readonly string id=Guid.NewGuid().ToString("N"),name;
+        static readonly UTF8Encoding Utf8Strict=new UTF8Encoding(false,true);
+        static byte[] DeriveSubkey(byte[] key,string purpose) { using(var hash=new HMACSHA256(key))return hash.ComputeHash(Encoding.UTF8.GetBytes(purpose)); }
+        readonly object gate=new object();readonly byte[] key,encKey,macKey;readonly string id=Guid.NewGuid().ToString("N"),name;
         readonly System.Collections.Generic.Dictionary<string,Publication> publications=new System.Collections.Generic.Dictionary<string,Publication>();
         readonly System.Collections.Generic.List<Link> links=new System.Collections.Generic.List<Link>();
         readonly System.Net.Sockets.TcpListener listener;readonly Timer timer;readonly bool host;
@@ -217,6 +245,7 @@ namespace ScumMiniMap {
             if(host&&relay)throw new ArgumentException();Relay=relay;relayCertificate=certificate??RelayCertificate;
             if(group!=null&&(group.Length!=32||!group.All(Uri.IsHexDigit)))throw new ArgumentException();relayGroup=group;
             key=Convert.FromBase64String(secret.Trim());if(key.Length!=32)throw new ArgumentException();
+            encKey=DeriveSubkey(key,"positions encryption v1");macKey=DeriveSubkey(key,"positions authentication v1");
             this.name=(name??"").Trim();if(this.name.Length<1||this.name.Length>32||this.name.Any(char.IsControl)||port<1024||port>65535)throw new ArgumentException();
             this.host=host;this.clock=clock??(()=>DateTime.UtcNow);
             Address=address;Port=port;
@@ -243,20 +272,29 @@ namespace ScumMiniMap {
         }
         void Connect(string address,int port) {
             var client=new System.Net.Sockets.TcpClient();
+            System.Net.Security.SslStream secure=null;
             try {
-                var task=client.ConnectAsync(address,port);if(!task.Wait(5000))throw new TimeoutException();
+                var task=client.ConnectAsync(address,port);
+                if(!task.Wait(5000)) {
+                    task.ContinueWith(t=> { var ignored=t.Exception; },System.Threading.Tasks.TaskContinuationOptions.OnlyOnFaulted);
+                    throw new TimeoutException();
+                }
                 client.SendTimeout=5000;client.ReceiveTimeout=5000;Stream stream=client.GetStream();
                 if(Relay) {
-                    var secure=new System.Net.Security.SslStream(stream,false,(sender,cert,chain,errors)=> {
+                    secure=new System.Net.Security.SslStream(stream,false,(sender,cert,chain,errors)=> {
                         if(cert==null)return false;using(var sha=SHA256.Create())return string.Equals(BitConverter.ToString(sha.ComputeHash(cert.GetRawCertData())).Replace("-",""),relayCertificate,StringComparison.OrdinalIgnoreCase);
                     });
                     secure.AuthenticateAsClient("minimap-relay",null,System.Security.Authentication.SslProtocols.Tls12,false);
-                    string line=relayGroup==null?"SCUMRELAY1 "+RelayRoom(key):memberToken==null?"SCUMGROUP1 "+relayGroup+" "+RelayRoom(key):(persistentMember?"SCUMGROUP4 ":"SCUMGROUP2 ")+relayGroup+" "+RelayRoom(key)+" "+memberToken+" "+Convert.ToBase64String(PrivatePositions.Seal(key,persistentMember?"member-name-v2:"+id+":"+name:"member-name-v1:"+name))+(string.IsNullOrEmpty(ownerToken)?"":" "+ownerToken);
+                    string line;
+                    lock(gate) {
+                        if(stopped) { secure.Dispose();client.Close();return; }
+                        line=relayGroup==null?"SCUMRELAY1 "+RelayRoom(key):memberToken==null?"SCUMGROUP1 "+relayGroup+" "+RelayRoom(key):(persistentMember?"SCUMGROUP4 ":"SCUMGROUP2 ")+relayGroup+" "+RelayRoom(key)+" "+memberToken+" "+Convert.ToBase64String(PrivatePositions.SealDerived(encKey,macKey,persistentMember?"member-name-v2:"+id+":"+name:"member-name-v1:"+name))+(string.IsNullOrEmpty(ownerToken)?"":" "+ownerToken);
+                    }
                     byte[] hello=Encoding.ASCII.GetBytes(line+"\n");secure.Write(hello,0,hello.Length);Array.Clear(hello,0,hello.Length);
                     byte[] reply=new byte[3];ReadExact(secure,reply);if(Encoding.ASCII.GetString(reply)!="OK\n")throw new InvalidDataException();stream=secure;
                 }
                 lock(gate) { if(stopped) { stream.Dispose();client.Close();return; }Attach(client,stream);if(Relay)ready=true; }
-            }catch(Exception e) { client.Close();if(!stopped) { error=e.Message; } }
+            }catch(Exception e) { if(secure!=null)secure.Dispose();client.Close();if(!stopped) { error=e.Message; } }
         }
         void Attach(System.Net.Sockets.TcpClient client,Stream stream=null) {
             client.NoDelay=true;client.SendTimeout=2000;client.ReceiveTimeout=10000;
@@ -275,9 +313,18 @@ namespace ScumMiniMap {
             }
         }
         static void ReadExact(Stream stream,byte[] bytes) { int offset=0;while(offset<bytes.Length) { int count=stream.Read(bytes,offset,bytes.Length-offset);if(count==0)throw new EndOfStreamException();offset+=count; } }
-        static void WriteFrame(Stream stream,byte[] packet,bool compact=false) { byte[] header=BitConverter.GetBytes(System.Net.IPAddress.HostToNetworkOrder(compact?packet.Length|unchecked((int)0x80000000):packet.Length));stream.Write(header,0,4);stream.Write(packet,0,packet.Length); }
+        static void WriteFrame(Stream stream,byte[] packet,bool compact=false) {
+            byte[] frame=new byte[4+packet.Length];
+            int length=compact?packet.Length|unchecked((int)0x80000000):packet.Length;
+            int net=System.Net.IPAddress.HostToNetworkOrder(length);
+            frame[0]=(byte)net;frame[1]=(byte)(net>>8);frame[2]=(byte)(net>>16);frame[3]=(byte)(net>>24);
+            Buffer.BlockCopy(packet,0,frame,4,packet.Length);
+            stream.Write(frame,0,frame.Length);
+        }
         Publication Decode(byte[] packet) {
-            string text=PrivatePositions.Open(key,packet);var lines=text.Split('\n');if(lines.Length>129)throw new InvalidDataException();var fields=lines[0].Split('\t');Guid identity;long incomingSequence;int age,heartbeatAge;
+            string text;
+            lock(gate) { if(stopped)return null;text=PrivatePositions.OpenDerived(encKey,macKey,packet); }
+            var lines=text.Split('\n');if(lines.Length>129)throw new InvalidDataException();var fields=lines[0].Split('\t');Guid identity;long incomingSequence;int age,heartbeatAge;
             // Version 3 carries capture age, not the sender's wall-clock time.
             // Comparing another PC's UTC clock silently hid one direction when
             // its clock was more than five seconds ahead of the receiver.
@@ -291,7 +338,7 @@ namespace ScumMiniMap {
             var markers=new System.Collections.Generic.List<SharedMapMarker>();var markerIds=new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
             foreach(string line in lines.Skip(1)) {
                 var values=line.Split('\t');double x,y;if(values.Length!=5||(values[1]!="D"&&values[1]!="W")||values[2].Length>512||!double.TryParse(values[3],NumberStyles.Float,CultureInfo.InvariantCulture,out x)||!double.TryParse(values[4],NumberStyles.Float,CultureInfo.InvariantCulture,out y))throw new InvalidDataException();
-                var marker=new SharedMapMarker { Id=values[0],Death=values[1]=="D",Name=new UTF8Encoding(false,true).GetString(Convert.FromBase64String(values[2])),X=x,Y=y,Owner=fields[2],OwnerId=fields[1] };
+                var marker=new SharedMapMarker { Id=values[0],Death=values[1]=="D",Name=Utf8Strict.GetString(Convert.FromBase64String(values[2])),X=x,Y=y,Owner=fields[2],OwnerId=fields[1] };
                 if(!SharedMapMarker.Valid(marker)||!markerIds.Add(marker.Id))throw new InvalidDataException();markers.Add(marker);
             }
             if(compact&&fields[10]=="="&&markers.Count!=0)throw new InvalidDataException();
@@ -303,7 +350,7 @@ namespace ScumMiniMap {
             var fields=new[]{publication.Compact?"4":"3",publication.Id,peer.Name,publication.Sequence.ToString(CultureInfo.InvariantCulture),age.ToString(CultureInfo.InvariantCulture),((int)Math.Max(0,(now-publication.Seen).TotalMilliseconds)).ToString(CultureInfo.InvariantCulture),p!=null?p.X.ToString("R",CultureInfo.InvariantCulture):"-",p!=null?p.Y.ToString("R",CultureInfo.InvariantCulture):"-",p!=null?p.Z.ToString("R",CultureInfo.InvariantCulture):"-",p!=null?p.Yaw.ToString("R",CultureInfo.InvariantCulture):"-"};
             if(publication.Compact)fields=fields.Concat(new[]{publication.IncludeMarkers?"M":"="}).ToArray();
             string markerRows=string.Concat((publication.IncludeMarkers?publication.Markers:new SharedMapMarker[0]).Select(marker=>"\n"+marker.Id+"\t"+(marker.Death?"D":"W")+"\t"+Convert.ToBase64String(Encoding.UTF8.GetBytes(marker.Name))+"\t"+marker.X.ToString("R",CultureInfo.InvariantCulture)+"\t"+marker.Y.ToString("R",CultureInfo.InvariantCulture)));
-            return PrivatePositions.Seal(key,string.Join("\t",fields)+markerRows);
+            return PrivatePositions.SealDerived(encKey,macKey,string.Join("\t",fields)+markerRows);
         }
         void Read(Link link) {
             try {
@@ -315,9 +362,17 @@ namespace ScumMiniMap {
                         if(host) { if(publication.Id==id||(link.Id!=null&&link.Id!=publication.Id)||links.Any(other=>other!=link&&other.Id==publication.Id))throw new InvalidDataException();link.Id=publication.Id; }
                         if(publication.Id==id)continue;
                         long previous;if(link.Sequences.TryGetValue(publication.Id,out previous)&&previous>=publication.Sequence)continue;
-                        if(link.Sequences.Count>=128&&!link.Sequences.ContainsKey(publication.Id))throw new InvalidDataException();
+                        if(link.Sequences.Count>=128&&!link.Sequences.ContainsKey(publication.Id)) {
+                            foreach(string staleId in link.Sequences.Keys.Where(k=>!publications.ContainsKey(k)).ToArray())link.Sequences.Remove(staleId);
+                            if(link.Sequences.Count>=128)throw new InvalidDataException();
+                        }
                         link.Sequences[publication.Id]=publication.Sequence;
-                        if(publications.Count>=32&&!publications.ContainsKey(publication.Id))throw new InvalidDataException();
+                        if(publications.Count>=32&&!publications.ContainsKey(publication.Id)) {
+                            string oldestKey=null;DateTime oldestSeen=DateTime.MaxValue;
+                            foreach(var kv in publications)if(kv.Value.Seen<oldestSeen) { oldestSeen=kv.Value.Seen;oldestKey=kv.Key; }
+                            if(oldestKey!=null)publications.Remove(oldestKey);
+                            else throw new InvalidDataException();
+                        }
                         if(publication.Markers==null) { Publication previousPublication;publication.Markers=publications.TryGetValue(publication.Id,out previousPublication)?previousPublication.Markers:new SharedMapMarker[0]; }
                         publications[publication.Id]=publication;ready=true;
                     }
@@ -350,7 +405,7 @@ namespace ScumMiniMap {
         }
         public void Dispose() {
             stopped=true;ready=false;timer.Dispose();if(listener!=null)listener.Stop();
-            lock(gate) { if(router!=null) { router.Dispose();router=null; }foreach(var link in links)link.Client.Close();publications.Clear();local=null;localMarkers=new SharedMapMarker[0];Array.Clear(key,0,key.Length); }
+            lock(gate) { if(router!=null) { router.Dispose();router=null; }foreach(var link in links)link.Client.Close();publications.Clear();local=null;localMarkers=new SharedMapMarker[0];Array.Clear(key,0,key.Length);Array.Clear(encKey,0,encKey.Length);Array.Clear(macKey,0,macKey.Length); }
         }
     }
 }

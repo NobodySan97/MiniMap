@@ -152,7 +152,6 @@ namespace ScumMiniMap {
 
         void FilterTree(string query) {
             PopulateTree(query);
-            UpdateSummary();
         }
 
         void PopulateTree(string query) {
@@ -217,8 +216,9 @@ namespace ScumMiniMap {
             summaryLabel.Text = Localization.T("PoiSummary", enabledCount, totalCats, enabledMarkers,enabledHabitats);
         }
         void ShowHabitatGuide() {
-            using(Form guide=new Form { Text=Localization.Get("HabitatGuide"),ClientSize=new Size(680,520),StartPosition=FormStartPosition.CenterParent,TopMost=true }) {
-                TextBox text=new TextBox { Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Dock=DockStyle.Fill,Font=OverlayTheme.UiFont(10),BackColor=Color.FromArgb(22,27,32),ForeColor=Color.WhiteSmoke };
+            using(Form guide=new Form { Text=Localization.Get("HabitatGuide"),ClientSize=new Size(680,520),StartPosition=FormStartPosition.CenterParent,TopMost=true })
+            using(Font guideFont=OverlayTheme.UiFont(10)) {
+                TextBox text=new TextBox { Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Dock=DockStyle.Fill,Font=guideFont,BackColor=Color.FromArgb(22,27,32),ForeColor=Color.WhiteSmoke };
                 var lines=new List<string> { Localization.Get("HabitatHelp"), "", Localization.Get("GuideFishingSource")+": https://davoonline.com/scummap/", Localization.Get("GuideHuntingSource")+": https://scum-map.com/en/catalog/scum/island", Localization.T("GuideRetrieved","2026-09-14"), "" };
                 foreach(var category in store.Categories.Where(c=>c.Id<0).OrderBy(c=>c.Section).ThenBy(c=>c.Name)) {
                     lines.Add(Localization.GetCategoryName(category.Name)+" — "+Localization.GetSectionName(category.Section));

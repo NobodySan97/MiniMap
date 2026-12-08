@@ -31,6 +31,7 @@ class WpfPreviewHarness {
  static TextBox SettingInput(Window window,string label) { return Children(window).OfType<StackPanel>().First(panel=>panel.Children.OfType<TextBlock>().Any(text=>text.Text==label)&&Children(panel).OfType<TextBox>().Any()).Children.OfType<FrameworkElement>().SelectMany(element=>Children(element).Concat(new[]{element})).OfType<TextBox>().First(); }
  static void EditNumber(TextBox input,string value) { input.Text=value;input.RaiseEvent(new System.Windows.Input.KeyboardFocusChangedEventArgs(System.Windows.Input.Keyboard.PrimaryDevice,0,input,null) { RoutedEvent=System.Windows.Input.Keyboard.LostKeyboardFocusEvent }); }
  [STAThread]static void Main(string[] args) {
+  System.Threading.Thread.CurrentThread.CurrentUICulture=new System.Globalization.CultureInfo("en-US");
   var assembly=Assembly.LoadFrom(args[0]);var type=assembly.GetType("ScumMiniMap.WpfFieldConsoleRuntime");
   var stateType=assembly.GetType("ScumMiniMap.WpfMapState");var surfaceType=assembly.GetType("ScumMiniMap.WpfMapSurface");var positionType=assembly.GetType("ScumMiniMap.Position");
   var rotationState=Activator.CreateInstance(stateType,true);var position=Activator.CreateInstance(positionType);stateType.GetField("Position",Hidden).SetValue(rotationState,position);stateType.GetField("RotateMap",Hidden).SetValue(rotationState,true);
@@ -525,7 +526,7 @@ var movedGps=Call(activeGpsFixture,"Clone");movedGps.GetType().GetField("Name").
      try { Check(stack.Length==2&&stack[1].Owner==parentSettings&&stack[1].Topmost&&stack[1].IsVisible&&!IsWindowEnabled(new System.Windows.Interop.WindowInteropHelper(parentSettings).Handle),"Private positions opens through the real nested modal path with settings ownership, topmost input and a disabled parent");Check(Children(stack[1]).OfType<TextBox>().First().IsEnabled&&Children(stack[1]).OfType<PasswordBox>().Single().IsEnabled,"Private connection input fields remain enabled inside the nested dialog"); }
      finally { if(stack.Length>1)stack[1].Close(); }
     }),System.Windows.Threading.DispatcherPriority.ApplicationIdle);
-    try { Children(parentSettings).OfType<Button>().Single(b=>(b.Content as string)=="Private positions").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Check(((System.Collections.IEnumerable)Field(runtime,"dialogs")).Cast<Window>().Single()==parentSettings&&IsWindowEnabled(new System.Windows.Interop.WindowInteropHelper(parentSettings).Handle),"Closing private positions restores the settings modal and input ownership"); }
+    try { var privatePositionsLabel=(string)getLocalized.Invoke(null,new object[]{"PrivatePositions"});Children(parentSettings).OfType<Button>().Single(b=>(b.Content as string)==privatePositionsLabel).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Check(((System.Collections.IEnumerable)Field(runtime,"dialogs")).Cast<Window>().Single()==parentSettings&&IsWindowEnabled(new System.Windows.Interop.WindowInteropHelper(parentSettings).Handle),"Closing private positions restores the settings modal and input ownership"); }
     finally { parentSettings.Close(); }
    }),System.Windows.Threading.DispatcherPriority.ApplicationIdle);
    Call(runtime,"Modal",parentSettings);Check(!((System.Collections.IEnumerable)Field(runtime,"dialogs")).Cast<Window>().Any(),"Nested private position dialogs release modal input gates on close");

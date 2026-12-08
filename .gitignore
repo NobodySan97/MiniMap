@@ -4,10 +4,12 @@
 
 # Build / release output
 /release/
+/build-*
 *.exe
 *.pdb
 *.zip
 *.partial
+*.tmp
 
 # Runtime / local user state
 *.log
@@ -18,6 +20,7 @@
 *.db
 *.sqlite
 private-groups.dat*
+private-member-color.dat
 /resources/settings.ini.*
 /resources/automatic.log
 /resources/last-detection.json

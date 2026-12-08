@@ -39,7 +39,7 @@ namespace ScumMiniMap {
             decimal numericValue;
             if(NumericMode && Quantity.Length==0)return "Enter the numeric value to send.";
             if(Quantity.Length>0 && !decimal.TryParse(Quantity,NumberStyles.AllowLeadingSign|NumberStyles.AllowDecimalPoint,CultureInfo.InvariantCulture,out numericValue))return "Enter a numeric value using a decimal point (for example 0, 0.5 or 1), or leave it empty.";
-            if(!Valid(Command) || !Valid(Build(true)))return "Enter a single command beginning with #. The complete command must fit within 512 characters.";
+            if(!Valid(Command) || !Valid(Build(true)) || (IsBoolean && !Valid(Build(false))))return "Enter a single command beginning with #. The complete command must fit within 512 characters.";
             return null;
         }
         internal static bool Valid(string command) {
@@ -69,6 +69,7 @@ namespace ScumMiniMap {
             if(!File.Exists(path))return Defaults();
             var result=new List<AdminCommand>();var legacy=new List<AdminCommand>();
             foreach(string line in File.ReadAllLines(path)) {
+                if(string.IsNullOrWhiteSpace(line)) continue;
                 string[] fields=line.Split('\t'); if(fields.Length!=2 && fields.Length!=5 && fields.Length!=7)throw new FormatException("Invalid saved admin button.");
                 string name=Encoding.UTF8.GetString(Convert.FromBase64String(fields[0])),command=Encoding.UTF8.GetString(Convert.FromBase64String(fields[1]));
                 if(string.IsNullOrWhiteSpace(name) || name.Length>80 || !Valid(command))throw new FormatException("Invalid saved admin button.");
@@ -95,8 +96,12 @@ namespace ScumMiniMap {
                 if(c.ValidationError()!=null)throw new FormatException(c.ValidationError());
                 lines.Add(Convert.ToBase64String(Encoding.UTF8.GetBytes(c.Name))+"\t"+Convert.ToBase64String(Encoding.UTF8.GetBytes(c.IsBoolean?c.ToggleBaseCommand():c.Command))+"\t"+(c.IsBoolean?"1":"0")+"\t"+Convert.ToBase64String(Encoding.UTF8.GetBytes(c.Quantity))+"\t"+Convert.ToBase64String(Encoding.UTF8.GetBytes(c.ExtraStrings))+"\t"+(c.ToggleNumeric?"1":"0")+"\t"+(c.NumericMode?"1":"0"));
             }
-            Directory.CreateDirectory(Path.GetDirectoryName(path));File.WriteAllLines(path+".tmp",lines);
-            if(File.Exists(path))File.Replace(path+".tmp",path,null);else File.Move(path+".tmp",path);
+            string dir=Path.GetDirectoryName(path);if(!string.IsNullOrEmpty(dir))Directory.CreateDirectory(dir);
+            string temp=path+".tmp";
+            try {
+                File.WriteAllLines(temp,lines);
+                if(File.Exists(path))File.Replace(temp,path,null);else File.Move(temp,path);
+            } finally { if(File.Exists(temp))try { File.Delete(temp); }catch(IOException) {}catch(UnauthorizedAccessException) {} }
         }
     }
 
@@ -144,7 +149,7 @@ namespace ScumMiniMap {
     }
 
     static partial class Native {
-        internal static bool AdminInputInProgress;
+        internal static volatile bool AdminInputInProgress;
         internal static bool AdminKeysHeld() {
             for(int key=1;key<256;key++) if((GetAsyncKeyState(key)&0x8000)!=0)return true;
             return false;
@@ -412,7 +417,7 @@ namespace ScumMiniMap {
         internal const int AdminControlsCollapsedWidth=28;
         internal const int AdminControlsCollapsedHeight=132;
         internal const int AdminControlsGap=4;
-        bool adminCommandBusy;
+        volatile bool adminCommandBusy;
         bool relativeTeleportBusy;
         Position lastTeleportSource;
         TeleportDirection relativeTeleportDirection=TeleportDirection.Up;
@@ -657,6 +662,7 @@ namespace ScumMiniMap {
             }
             else if(!visible && adminCommandsPanel.Visible)adminCommandsPanel.Hide();
         }
+        static readonly Font AdminCommandPreviewFont=new Font("Consolas",7.5f);
         void PositionFullMapAdminControls() {
             if(adminCommandsPanel==null || adminCommandsPanel.IsDisposed)return;
             if(WpfAdminControls) {
@@ -864,14 +870,18 @@ namespace ScumMiniMap {
                     bool returnControls=adminControlsCommandReturn;
                     try {
                         if(closing || form.IsDisposed)return;
-                        if(edit(command)) { if(adding)commands.Add(command);persist(); }
+                        bool updated=edit(command);
+                        if(closing || form.IsDisposed)return;
+                        if(updated) { if(adding)commands.Add(command);persist(); }
                     } catch(Exception error) {
                         Program.LogException("AdminCommandEditor",error);
                         if(!closing && !form.IsDisposed)RunUiModal(()=>MessageBox.Show(SettingsVisible?this:null,"Could not edit command: "+error.Message));
                     } finally {
                         commandEditorPending=false;
-                        adminControlsCommandReturn=returnControls;
-                        if(!closing && !form.IsDisposed)AdminControlsMapModeChanged();
+                        if(!closing && !form.IsDisposed) {
+                            adminControlsCommandReturn=returnControls;
+                            AdminControlsMapModeChanged();
+                        }
                     }
                 }));
             };
@@ -899,7 +909,7 @@ namespace ScumMiniMap {
                     var change=new SidebarButton { Name="EditAdminCommand",Text=Localization.Get("AdminEditCommand"),Left=112,Top=38,Width=48,Height=22,
                         Anchor=AnchorStyles.Top|AnchorStyles.Right,AutoEllipsis=true };change.Click+=(s,e)=>requestEdit(command,false);
                     var remove=new SidebarButton { Name="RemoveAdminCommand",Text=Localization.Get("AdminRemoveCommand"),Left=166,Top=38,Width=64,Height=22,
-                        Anchor=AnchorStyles.Top|AnchorStyles.Right,AutoEllipsis=true };remove.Click+=(s,e)=>{ commands.Remove(command);persist(); };
+                        Anchor=AnchorStyles.Top|AnchorStyles.Right,AutoEllipsis=true };remove.Click+=(s,e)=>{ if(adminCommandBusy || relativeTeleportBusy || commandEditorPending || closing)return;commands.Remove(command);persist(); };
                     row.Controls.Add(send);
                     if(command.NumericMode) {
                         numericInput=new TextBox {Name="AdminNumericValue",Left=10,Top=38,Width=88,Height=22,Text=command.Quantity,MaxLength=32};
@@ -914,7 +924,7 @@ namespace ScumMiniMap {
                     }
                     row.Controls.Add(change);row.Controls.Add(remove);
                     commandPreview=new Label { Text=command.IsBoolean?command.ToggleBaseCommand()+(command.ToggleNumeric?" 1/0":" true/false")+(command.Quantity.Length>0?" "+command.Quantity:"")+(command.ExtraStrings.Length>0?" "+command.ExtraStrings:""):command.Build(),
-                        Left=10,Top=66,Width=220,Height=16,Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right,Font=new Font("Consolas",7.5f),TextAlign=ContentAlignment.MiddleLeft,AutoEllipsis=true,ForeColor=FullMapSidebarStyle.Muted };
+                        Left=10,Top=66,Width=220,Height=16,Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right,Font=AdminCommandPreviewFont,TextAlign=ContentAlignment.MiddleLeft,AutoEllipsis=true,ForeColor=FullMapSidebarStyle.Muted };
                     row.Controls.Add(commandPreview);
                     if(numericInput!=null)numericInput.TextChanged+=(s,e)=> {
                         var candidate=new AdminCommand(command.Name,command.Command) {NumericMode=true,Quantity=numericInput.Text.Trim(),ExtraStrings=command.ExtraStrings};
@@ -1122,20 +1132,20 @@ namespace ScumMiniMap {
                 result.StopReason="keyboard-monitor";
                 result.Error=Localization.Get("SpawnCartMonitorUnavailable");
                 LogAdminCommandStatus("blocked","keyboard-monitor",commands.Count,0,IntPtr.Zero);
-                if(showFailures)RunUiModal(() => MessageBox.Show(panel??this,result.Error));return result;
+                if(showFailures)RunUiModal(() => MessageBox.Show(AdminMessageOwner(panel,this),result.Error));return result;
             }
             if(chat.Paused || inventoryInputLocked) {
                 result.StopReason=chat.Paused?"chat-open":"inventory-open";
                 result.Error=Localization.Get("SpawnCartCloseChatInventory");
                 LogAdminCommandStatus("blocked",chat.Paused?"chat-open":"inventory-open",commands.Count,0,IntPtr.Zero);
-                if(showFailures)RunUiModal(() => MessageBox.Show(panel??this,result.Error));return result;
+                if(showFailures)RunUiModal(() => MessageBox.Show(AdminMessageOwner(panel,this),result.Error));return result;
             }
             IntPtr game=Native.AdminGameWindow();
             if(game==IntPtr.Zero || (!Native.IsOurWindow(Native.GetForegroundWindow()) && Native.GetForegroundWindow()!=game)) {
                 result.StopReason=game==IntPtr.Zero?"no-game-window":"unrelated-foreground";
                 result.Error=Localization.Get(game==IntPtr.Zero?"SpawnCartGameUnavailable":"SpawnCartForegroundBlocked");
                 LogAdminCommandStatus("blocked",game==IntPtr.Zero?"no-game-window":"unrelated-foreground",commands.Count,0,game);
-                if(showFailures)RunUiModal(() => MessageBox.Show(panel??this,result.Error));return result;
+                if(showFailures)RunUiModal(() => MessageBox.Show(AdminMessageOwner(panel,this),result.Error));return result;
             }
             var returnTools=new List<Form>();
             bool returnControls=panel!=null && Object.ReferenceEquals(panel,adminCommandsPanel) && panel.Visible;
@@ -1221,12 +1231,16 @@ namespace ScumMiniMap {
                         if(!publication.Ready) { stoppedGate=publication.StopReason;return false; }
                         clipboardLeaseSequence=commandSequence;sequence=commandSequence;return true;
                     }
-                    Clipboard.SetText(commands[index]);uint writtenSequence=Native.GetClipboardSequenceNumber();
-                    if(Clipboard.GetText()!=commands[index] || Native.GetClipboardSequenceNumber()!=writtenSequence) {
-                        stoppedGate="clipboard-verification";commandSequence=0;return false;
+                    try {
+                        Clipboard.SetText(commands[index]);uint writtenSequence=Native.GetClipboardSequenceNumber();
+                        if(Clipboard.GetText()!=commands[index] || Native.GetClipboardSequenceNumber()!=writtenSequence) {
+                            stoppedGate="clipboard-verification";commandSequence=0;return false;
+                        }
+                        commandSequence=writtenSequence;
+                        clipboardLeaseSequence=commandSequence;sequence=commandSequence;return true;
+                    } catch(System.Runtime.InteropServices.ExternalException) {
+                        stoppedGate="clipboard-busy";commandSequence=0;return false;
                     }
-                    commandSequence=writtenSequence;
-                    clipboardLeaseSequence=commandSequence;sequence=commandSequence;return true;
                 },async(index,submitted)=> {
                     opened=false;
                     Native.CopyError="";
@@ -1248,6 +1262,7 @@ namespace ScumMiniMap {
                     else if(!string.IsNullOrEmpty(Native.CopyError)) { nativeFailure=Native.CopyError;stoppedGate="native-input-rejected"; }
                     return chatClosed;
                 },Task.Delay,allowed,onSubmitted);
+                Native.AdminInputInProgress=false;
                 if((capturePlayers || captureVehicles || captureSquadId!=null || captureReport) && result.SubmittedCount==1) {
                     // No more input is injected here. A click or focus returning to
                     // our tool can stop chat cleanup without invalidating SCUM's
@@ -1290,12 +1305,17 @@ namespace ScumMiniMap {
                 if(showFailures && !result.ChatClosed && !closing && (panel==null || !panel.IsDisposed)
                     && (Native.GetForegroundWindow()==game || Native.IsOurWindow(Native.GetForegroundWindow()))) {
                     if(panel!=null && !Object.ReferenceEquals(panel,adminCommandsPanel) && !(playerToolsAwaitingReopen && IsPlayerTool(panel))) { panel.Show();if(!diagnosticMode)panel.Activate(); }
-                    RunUiModal(() => MessageBox.Show(panel??overlay,(result.Error??Native.AdminDispatchGateError(result.StopReason)??Localization.Get("SpawnCartFocusUnavailable"))+" ["+result.StopReason+"]"));
+                    RunUiModal(() => MessageBox.Show(AdminMessageOwner(panel,UiDialogOwner),(result.Error??Native.AdminDispatchGateError(result.StopReason)??Localization.Get("SpawnCartFocusUnavailable"))+" ["+result.StopReason+"]"));
                 }
                 note=showFailures?(result.SubmittedCount>0?(result.ChatClosed?"Admin command submitted; Escape sent to close chat. Check SCUM for the result.":"Admin command submitted; chat cleanup interrupted."):(result.Error??Localization.Get("SpawnCartFocusUnavailable"))+" ["+result.StopReason+"]"):
                     Localization.T("SpawnCartSubmittedStatus",result.SubmittedCount,commands.Count);
             }
             return result;
+        }
+        static IWin32Window AdminMessageOwner(Form panel,IWin32Window fallback) {
+            if(panel!=null && !panel.IsDisposed)return panel;
+            var wpfOwner=WpfFieldConsoleRuntime.Active!=null?WpfFieldConsoleRuntime.Active.DialogOwner:null;
+            return wpfOwner??fallback;
         }
     }
 }

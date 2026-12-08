@@ -1,164 +1,150 @@
 # Offline localized catalogue; native-speaker review pending.
+Weapon_DT11B_Sawed_Off	"The Mule" DT11B fupi
 Cal_22	Risasi — .22
 Cal_22_Ammobox	.22 Sanduku la Risasi
 Cal_22_Crafted	Risasi zilizotengenezwa kwa mikono — .22
 Cal_22_TR	Risasi za kuonyesha njia — .22
 Cal_22_Ammobox_TR	.22 Sanduku la Risasi la Tracer
-Cal_30-06	Risasi — .30-06
-Cal_30-06_Ammobox	.30-06 Sanduku la Risasi
 Cal_30-06_AP	Risasi za kutoboa kinga — .30-06 (AP)
 Cal_30-06_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — .30-06 (AP)
+Cal_30-06	Risasi — .30-06
+Cal_30-06_Ammobox	.30-06 Sanduku la Risasi
 Cal_30-06_Ammobox_AP	.30-06 Sanduku la Risasi za Kutoboa Silaha
 Cal_30-06_Crafted	Risasi zilizotengenezwa kwa mikono — .30-06
 Cal_30-06_TR	Risasi za kuonyesha njia — .30-06
 Cal_30-06_Ammobox_TR	.30-06 Sanduku la Risasi za Tracer
-Cal_308	Risasi — .308
-Cal_308_Ammobox	.308 Sanduku la Risasi
 Cal_308_AP	Risasi za kutoboa kinga — .308 (AP)
 Cal_308_Ammobox_AP	.308 AP Sanduku la Risasi
 Cal_308_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — .308 (AP)
+Cal_308	Risasi — .308
+Cal_308_Ammobox	.308 Sanduku la Risasi
 Cal_308_Crafted	Risasi zilizotengenezwa kwa mikono — .308
 WeaponSuppressor_308_Black	Kipunguza sauti — .308
 Cal_308_TR	Risasi za kuonyesha njia — .308 (TR)
 Cal_308_Ammobox_TR	.308 TR Sanduku la Risasi
-Cal_338	Risasi — .338
-Cal_338_Ammobox	.338 Sanduku la Risasi
 Cal_338_AP	Risasi za kutoboa kinga — .338 (AP)
 Cal_338_Ammobox_AP	.338 AP Sanduku la Risasi
 Cal_338_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — .338 (AP)
+Cal_338	Risasi — .338
+Cal_338_Ammobox	.338 Sanduku la Risasi
 Cal_338_Crafted	Risasi zilizotengenezwa kwa mikono — .338
 WeaponSuppressor_338_Black	Kipunguza sauti — .338
 WeaponSuppressor_338_Green	.338 Mkandamizaji Kijani
 WeaponSuppressor_338_Tan	.338 Mkandamizaji Tan
 Cal_338_TR	Risasi za kuonyesha njia — .338 (TR)
 Cal_338_Ammobox_TR	.338 Sanduku la Risasi la Tracer
-Cal_357_Viper	Risasi — .357
-Cal_357_Ammobox	.357 Sanduku la Risasi
 Cal_357_Viper_AP	Risasi za kutoboa kinga — .357 (AP)
 Cal_357_Viper_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — .357 (AP)
+Cal_357_Viper	Risasi — .357
+Cal_357_Ammobox	.357 Sanduku la Risasi
 Cal_357_Ammobox_AP	.357 Sanduku la Risasi za Kutoboa Silaha
 Cal_357_Viper_Crafted	Risasi zilizotengenezwa kwa mikono — .357
 Cal_357_Viper_TR	Risasi za kuonyesha njia — .357
 Cal_357_Ammobox_TR	.357 Sanduku la Risasi la Tracer
+Cal_38_AP	Risasi za kutoboa kinga — .38 (AP)
+Cal_38_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — .38 (AP)
 Cal_38	Risasi — .38
 Cal_38_Ammobox	.38 Sanduku la Risasi
 Cal_38_Ammobox_AP	.38 Sanduku la Risasi Mizunguko ya Kutoboa Silaha
 Cal_38_Ammobox_TR	.38 Mizunguko ya Sanduku la Kufuatilia Risasi
-Cal_38_AP	Risasi za kutoboa kinga — .38 (AP)
-Cal_38_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — .38 (AP)
 Cal_38_Crafted	Risasi zilizotengenezwa kwa mikono — .38
 Cal_38_TR	Risasi za kuonyesha njia — .38 (TR)
+Cal_44_Viper_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — .44 (AP)
 Cal_44_Viper	Risasi — .44
 Cal_44_Viper_Ammobox	.44 Sanduku la Risasi
-Cal_44_Viper_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — .44 (AP)
 Cal_44_Viper_Ammobox_AP	.44 Sanduku la Risasi za Kutoboa Silaha
 Cal_44_Viper_AP	Risasi za kutoboa kinga — .44
 Cal_44_Viper_Crafted	Risasi zilizotengenezwa kwa mikono — .44
 Cal_44_Viper_TR	Risasi za kuonyesha njia — .44
 Cal_44_Viper_Ammobox_TR	.44 Sanduku la Risasi la Tracer
+Cal_45_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — .45 ACP (AP)
 Cal_45	Risasi — .45 ACP
 Cal_45_Ammobox	.45 ACP Sanduku la Risasi
-Cal_45_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — .45 ACP (AP)
 Cal_45_AP	Risasi za kutoboa kinga — .45 ACP
 Cal_45_AP_Ammobox	.45 ACP Sanduku la Risasi za Kutoboa Silaha
 Cal_45_Crafted	Risasi zilizotengenezwa kwa mikono — .45 ACP
 WeaponSuppressor_45ACP	Kipunguza sauti — .45 ACP
 Cal_45_TR	Risasi za kuonyesha njia — .45 ACP
 Cal_45_Ammobox_TR	.45 ACP Sanduku la Risasi za Tracer
-Cal_50_AE	Risasi — .50 AE
-Cal_50_AE_Ammobox	.50 AE Sanduku la Risasi
 Cal_50_AE_AP	Risasi za kutoboa kinga — .50 AE (AP)
 Cal_50_AE_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — .50 AE (AP)
+Cal_50_AE	Risasi — .50 AE
+Cal_50_AE_Ammobox	.50 AE Sanduku la Risasi
 Cal_50_AE_AP_Ammobox	.50 AE Sanduku la Risasi za Kutoboa Silaha
 Cal_50_AE_Crafted	Risasi zilizotengenezwa kwa mikono — .50 AE
 Cal_50_AE_TR	Risasi za kuonyesha njia — .50 AE
 Cal_50_AE_Ammobox_TR	.50 AE Sanduku la Risasi za Tracer
+Cal_50BMG_AP	Risasi za kutoboa kinga — .50 BMG (AP)
 Cal_50BMG	Risasi — .50 BMG
 Cal_50BMG_Ammobox	.50 BMG Sanduku la Risasi
-Cal_50BMG_AP	Risasi za kutoboa kinga — .50 BMG (AP)
 Cal_50BMG_AP_Ammobox	.50 BMG Sanduku la Risasi za Kutoboa Silaha
 Cal_50BMG_Crafted	Risasi zilizotengenezwa kwa mikono — .50 BMG
 Cal_50BMG_TR	Risasi za kuonyesha njia — .50 BMG
 Cal_50BMG_Ammobox_TR	.50 BMG Sanduku la Risasi za Tracer
-Weapon_DT11B_Sawed_Off	"The Mule" DT11B fupi
-12_Gauge_Birdshot	12 Katriji ya Kupima Ndege
+12_Gauge_BirdShot	12 Katriji ya Kupima Ndege
 12_Gauge_Buckshot	12 Gauge Buckshot Cartridge
 12_Gauge_Buckshot_Crafted	12 Gauge Buckshot Iliyoboreshwa ya Cartridge
 12_Gauge_Slug	12 Gauge Slug Shot Cartridge
 WeaponSuppressor_12_Gauge	Kipunguza sauti — kaliba 12
 Cal_40x46	Grenade ya 40x46
-Cal_5_45x39mm	Risasi — 5.45x39mm
-Cal_5_45x39mm_Ammobox	Sanduku la Risasi la 5.45x39mm
 Cal_5_45x39mm_AP	Risasi za kutoboa kinga — 5.45x39mm (AP)
 Cal_5_45x39mm_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — 5.45x39mm (AP)
+Cal_5_45x39mm	Risasi — 5.45x39mm
+Cal_5_45x39mm_Ammobox	Sanduku la Risasi la 5.45x39mm
 Cal_5_45x39mm_AP_Ammobox	Sanduku la Risasi la Kutoboa Silaha la 5.45x39mm
 Cal_5_45x39mm_Crafted	Risasi zilizotengenezwa kwa mikono — 5.45x39mm
 WeaponSuppressor_5_45x39	Kipunguza sauti — 5.45x39mm
 Cal_5_45x39mm_TR	Risasi za kuonyesha njia — 5.45x39mm
 Cal_5_45x39mm_Ammobox_TR	Sanduku la Risasi za Tracer la 5.45x39mm
-Cal_5_56x45mm	Risasi — 5.56x45mm
-Cal_5_56x45mm_Ammobox	Sanduku la Risasi la 5.56x45mm
 Cal_5_56x45mm_AP	Risasi za kutoboa kinga — 5.56x45mm (AP)
 Cal_5_56x45mm_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — 5.56x45mm (AP)
+Cal_5_56x45mm	Risasi — 5.56x45mm
+Cal_5_56x45mm_Ammobox	Sanduku la Risasi la 5.56x45mm
 Cal_5_56x45mm_AP_Ammobox	Sanduku la Risasi la Kutoboa Silaha la 5.56x45mm
 Cal_5_56x45mm_Crafted	Risasi zilizotengenezwa kwa mikono — 5.56x45mm
 Cal_5_56x45mm_TR	Risasi za kuonyesha njia — 5.56x45mm
 Cal_5_56x45mm_Ammobox_TR	Sanduku la Risasi za Tracer la 5.56x45mm
-Cal_7_62x39mm	Risasi — 7.62x39mm
-Cal_7_62x39mm_Ammobox	Sanduku la Risasi la 7.62x39mm
 Cal_7_62x39mm_AP	Risasi za kutoboa kinga — 7.62x39mm (AP)
 Cal_7_62x39mm_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — 7.62x39mm (AP)
+Cal_7_62x39mm	Risasi — 7.62x39mm
+Cal_7_62x39mm_Ammobox	Sanduku la Risasi la 7.62x39mm
 Cal_7_62x39mm_AP_Ammobox	Sanduku la Risasi la Kutoboa Silaha la 7.62x39mm
 Cal_7_62x39mm_Crafted	Risasi zilizotengenezwa kwa mikono — 7.62x39mm
 Cal_7_62x39mm_TR	Risasi za kuonyesha njia — 7.62x39mm
 Cal_7_62x39mm_Ammobox_TR	Sanduku la Risasi za Tracer la 7.62x39mm
-Cal_7_62x54mmR	Risasi — 7.62x54mmR
-Cal_7_62x54mmR_Ammobox	Sanduku la Risasi la 7.62x54mmR
 Cal_7_62x54mmR_AP	Risasi za kutoboa kinga — 7.62x54mmR (AP)
 Cal_7_62x54mmR_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — 7.62x54mmR (AP)
+Cal_7_62x54mmR	Risasi — 7.62x54mmR
+Cal_7_62x54mmR_Ammobox	Sanduku la Risasi la 7.62x54mmR
 Cal_7_62x54mmR_AP_Ammobox	Sanduku la Risasi la Kutoboa Silaha la 7.62x54mmR
 Cal_7_62x54mmR_Crafted	Risasi zilizotengenezwa kwa mikono — 7.62x54mmR
 Cal_7_62x54mmR_TR	Risasi za kuonyesha njia — 7.62x54mmR
 Cal_7_62x54mmR_Ammobox_TR	Sanduku la Risasi za Tracer la 7.62x54mmR
-Cal_7_92x57mm	Risasi — 7.92x57mm
-Cal_7_92x57mm_Ammobox	Sanduku la Risasi la 7.92x57mm
 Cal_7_92x57mm_AP	Risasi za kutoboa kinga — 7.92x57mm (AP)
 Cal_7_92x57mm_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — 7.92x57mm (AP)
+Cal_7_92x57mm	Risasi — 7.92x57mm
+Cal_7_92x57mm_Ammobox	Sanduku la Risasi la 7.92x57mm
 Cal_7_92x57mm_AP_Ammobox	Sanduku la Risasi la Kutoboa Silaha la 7.92x57mm
 Cal_7_92x57mm_Crafted	Risasi zilizotengenezwa kwa mikono — 7.92x57mm
 Cal_7_92x57mm_TR	Risasi za kuonyesha njia — 7.92x57mm
 Cal_7_92x57mm_Ammobox_TR	Sanduku la Risasi za Tracer la 7.92x57mm
-Cal_9mm	Risasi — 9mm
-Cal_9mm_Ammobox	Sanduku la Risasi la 9mm
 Cal_9mm_AP	Risasi za kutoboa kinga — 9mm (AP)
 Cal_9mm_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — 9mm (AP)
+Cal_9mm	Risasi — 9mm
+Cal_9mm_Ammobox	Sanduku la Risasi la 9mm
 Cal_9mm_AP_Ammobox	Sanduku la Risasi la Kutoboa Silaha la 9mm
 Cal_9mm_Crafted	Risasi zilizotengenezwa kwa mikono — 9mm
 Cal_9mm_TR	Risasi za kuonyesha njia — 9mm
 Cal_9mm_Ammobox_TR	Sanduku la Risasi za Tracer la 9mm
-Cal_9x39mm	Risasi — 9x39mm
-Cal_9x39mm_Ammobox	Sanduku la Risasi la 9x39mm
 Cal_9x39mm_AP	Risasi za kutoboa kinga — 9x39mm (AP)
 Cal_9x39mm_AP_CR	Risasi za kutoboa kinga zilizotengenezwa kwa mikono — 9x39mm (AP)
+Cal_9x39mm	Risasi — 9x39mm
+Cal_9x39mm_Ammobox	Sanduku la Risasi la 9x39mm
 Cal_9x39mm_AP_Ammobox	Sanduku la Risasi la Kutoboa Silaha la 9x39mm
 Cal_9x39mm_Crafted	Risasi zilizotengenezwa kwa mikono — 9x39mm
 Cal_9x39mm_TR	Risasi za kuonyesha njia — 9x39mm
 Cal_9x39mm_Ammobox_TR	Sanduku la Risasi za Tracer la 9x39mm
-Absinthe	Absinthe Father
 WeaponScope_ACOG_01	ACOG
-ActivatedCharcoal_01	Mkaa Ulioamilishwa - Malengelenge
-ActivatedCharcoal_02	Mkaa Ulioamilishwa - Sanduku
-ActivatedCharcoal_03	Mkaa Ulioamilishwa - Jar
-Compass_Advanced	Dira ya hali ya juu
-Lock_Security_Lvl3	Ulinzi wa Kina wa Kufuli
-Lockpick_Advanced_Item	Advanced Lockpick
-Aeroplane_Repair_Kit	Seti ya Kurekebisha Ndege
-African_Biltong	Biltong ya Kiafrika
-Agaricus_Augustus	Agaricus Augustus
-Agaricus_Campestris	Agaricus Campestris
-Aloe_Vera	Jani la Agave
-WeaponSights_AimPRO	Kilengezi cha nukta nyekundu — AimPRO
-Air_Pump	Bomba la hewa
 Weapon_AK15	AK-15
 Weapon_AK47	AK-47
 Magazine_AK15	Kasha la risasi — AK15
@@ -172,6 +158,37 @@ Weapon_Parts_AKM	Sehemu za Silaha za AKM
 Weapon_Parts_AKS_74U	Sehemu za Silaha za AKS 74U
 Weapon_AKS_74U	AKS-74U
 Magazine_AKS_74U	Kasha la risasi — AKS-74U
+Weapon_AS_Val	AS Val
+Weapon_Parts_AS_Val	Sehemu za Silaha za AS
+WeaponFlashlight_AS_Val	AS Val/VSS Tochi
+Magazine_AS_Val	Kasha la risasi — AS Val/VSS
+Weapon_AT4_HEAT	AT4 HEAT
+Weapon_AWM	AWM
+Weapon_AWM_Desert	AWM Jangwa
+Weapon_AWM_Green	AWM Kijani
+Magazine_AWM	Kasha la risasi — AWM
+Weapon_AWM_Snake	AWM Nyoka
+Weapon_Parts_AWM	Sehemu za Silaha za AWM
+Weapon_AWP	AWP
+Weapon_AWP_Desert	AWP Jangwa
+Weapon_AWP_Green	AWP Kijani
+Magazine_AWP	Kasha la risasi — AWP
+Weapon_AWP_Snake	AWP Nyoka
+Weapon_Parts_AWP	Sehemu za Silaha za AWP
+Absinthe	Absinthe Father
+ActivatedCharcoal_01	Mkaa Ulioamilishwa - Malengelenge
+ActivatedCharcoal_02	Mkaa Ulioamilishwa - Sanduku
+ActivatedCharcoal_03	Mkaa Ulioamilishwa - Jar
+Compass_Advanced	Dira ya hali ya juu
+Lock_Security_Lvl3	Ulinzi wa Kina wa Kufuli
+Lockpick_Advanced_Item	Advanced Lockpick
+Aeroplane_Repair_Kit	Seti ya Kurekebisha Ndege
+African_Biltong	Biltong ya Kiafrika
+Agaricus_Augustus	Agaricus Augustus
+Agaricus_Campestris	Agaricus Campestris
+Aloe_Vera	Jani la Agave
+WeaponSights_AimPRO	Kilengezi cha nukta nyekundu — AimPRO
+Air_Pump	Bomba la hewa
 Bag_of_Almonds	Lozi
 Amanita_Muscaria	Amanita Muscaria
 Amanita_Pantherina	Amanita Pantherina
@@ -199,6 +216,13 @@ Antibiotic_Pill_Single	Antibiotics - 1000mg
 Antibiotics_01	Antibiotics - Malengelenge - 1000mg
 Antibiotics_02	Antibiotics - Sanduku - 1000mg
 Antibiotics_03	Antibiotics - Jar - 1000mg
+Apex_Gauntlers_01_02	Glavu za mifupa za mwindaji mkuu
+Bone_Spear	Mkuki wa mfupa wa mwindaji mkuu
+ApexBoots_01	Buti za mwindaji mkuu
+Weapon_Hunter85_Ivory	Hunter 85 ya pembe za ndovu ya mwindaji mkuu
+Apex_Jacket_01	Jaketi ya mwindaji mkuu
+1H_Apex_Knife	Kisu cha mwindaji mkuu
+Apex_Trousers_01	Suruali ya mwindaji mkuu
 Apple	Apple
 Apple_2	Apple
 Crab_Apple	Apple
@@ -212,10 +236,6 @@ Armor_Tactical_Vest_01_02	Silaha Tactical Vest
 Armor_Tactical_Vest_01_03	Silaha Tactical Vest
 Armor_Tactical_Vest_01_04	Silaha Tactical Vest
 Armor_Tactical_Vest_01_05	Silaha Tactical Vest
-Weapon_AS_Val	AS Val
-Weapon_Parts_AS_Val	Sehemu za Silaha za AS
-WeaponFlashlight_AS_Val	AS Val/VSS Tochi
-Magazine_AS_Val	Kasha la risasi — AS Val/VSS
 Aspirin	Aspirini
 Military_Backpack_01_01	Mkoba wa Kushambulia
 Military_Backpack_01_02	Mkoba wa Kushambulia
@@ -226,22 +246,13 @@ Military_Backpack_01_06	Mkoba wa Kushambulia
 Military_Backpack_01_07	Mkoba wa Kushambulia
 Military_Backpack_01_08	Mkoba wa Kushambulia
 Military_Backpack_01_09	Mkoba wa Kushambulia
-Weapon_AT4_HEAT	AT4 HEAT
 AtropineInjection	Sindano ya Atropine
-Weapon_AWM	AWM
-Weapon_AWM_Desert	AWM Jangwa
-Weapon_AWM_Green	AWM Kijani
-Magazine_AWM	Kasha la risasi — AWM
-Weapon_AWM_Snake	AWM Nyoka
-Weapon_Parts_AWM	Sehemu za Silaha za AWM
-Weapon_AWP	AWP
-Weapon_AWP_Desert	AWP Jangwa
-Weapon_AWP_Green	AWP Kijani
-Magazine_AWP	Kasha la risasi — AWP
-Weapon_AWP_Snake	AWP Nyoka
-Weapon_Parts_AWP	Sehemu za Silaha za AWP
 2H_Axe	Shoka
 WeaponCharm_Axe	Axe Weapon Charm
+Book_Cooking_BBQ	Kitabu cha upishi cha BBQ
+BCU_Chip	Chipu ya BCU
+BCULock_Item	Kufuli ya BCU
+WeaponCharm_BCU	Haiba ya Silaha ya BCU
 BabyFood	Chakula cha Mtoto
 Backpack_02_01	Mkoba
 Backpack_02_02	Mkoba
@@ -297,10 +308,6 @@ Bass_Fillet	Fillet ya Bass
 1H_Police_Baton	Kifimbo
 Batteries	Betri
 Weapon_BayRifferBlock21	Bay Riffer Block21
-Book_Cooking_BBQ	Kitabu cha upishi cha BBQ
-BCU_Chip	Chipu ya BCU
-BCULock_Item	Kufuli ya BCU
-WeaponCharm_BCU	Haiba ya Silaha ya BCU
 1H_Beam_Dildo	Beamasaurus Dildo
 Dish_Sandwich_Beans	Sandwichi ya Maharage
 Beenie_01	Beanie
@@ -332,6 +339,7 @@ Bear_Steak	Bear Steak
 Bear_Torso	Kubeba Torso
 Bear_Left_Torso_Half	Bear Torso Nusu
 Bear_Right_Torso_Half	Bear Torso Nusu
+WeaponCharm_BearTrap	Kipambo cha mtego wa dubu
 Bedroll	Bedroll
 BeefRavioli	Ravioli ya nyama
 BeefStew	Kitoweo cha Nyama
@@ -370,12 +378,12 @@ Christmas_Present_Kar98_01	Zawadi kubwa ya Krismasi
 Christmas_Present_Kar98_02	Zawadi kubwa ya Krismasi
 Christmas_Present_Laika_Alternator	Zawadi kubwa ya Krismasi
 Christmas_Present_M1	Zawadi kubwa ya Krismasi
-Christmas_Present_M1_01	Zawadi kubwa ya Krismasi
-Christmas_Present_M1_02	Zawadi kubwa ya Krismasi
 Christmas_Present_M16A4	Zawadi kubwa ya Krismasi
 Christmas_Present_M16A4_01	Zawadi kubwa ya Krismasi
 Christmas_Present_M16A4_02	Zawadi kubwa ya Krismasi
 Christmas_Present_M1887	Zawadi kubwa ya Krismasi
+Christmas_Present_M1_01	Zawadi kubwa ya Krismasi
+Christmas_Present_M1_02	Zawadi kubwa ya Krismasi
 Christmas_Present_M249	Zawadi kubwa ya Krismasi
 Christmas_Present_M82A1	Zawadi kubwa ya Krismasi
 Christmas_Present_M82A1_01	Zawadi kubwa ya Krismasi
@@ -389,10 +397,10 @@ Christmas_Present_MK18_02	Zawadi kubwa ya Krismasi
 Christmas_Present_MP5	Zawadi kubwa ya Krismasi
 Christmas_Present_MP5_01	Zawadi kubwa ya Krismasi
 Christmas_Present_MP5_02	Zawadi kubwa ya Krismasi
-Christmas_Present_Rager_Alternator	Zawadi kubwa ya Krismasi
 Christmas_Present_RPK	Zawadi kubwa ya Krismasi
 Christmas_Present_RPK_01	Zawadi kubwa ya Krismasi
 Christmas_Present_RPK_02	Zawadi kubwa ya Krismasi
+Christmas_Present_Rager_Alternator	Zawadi kubwa ya Krismasi
 Christmas_Present_SCAR_DMR	Zawadi kubwa ya Krismasi
 Christmas_Present_SCAR_L	Zawadi kubwa ya Krismasi
 Christmas_Present_SCAR_L_01	Zawadi kubwa ya Krismasi
@@ -417,8 +425,8 @@ Ghillie_Suit_Jacket_02	Black Ghillie Suti Juu
 BlackOlives	Mizeituni Nyeusi
 ColorCan_Black	Kopo la Rangi Nyeusi
 BlackPepper	Pilipili Nyeusi
-Blackberry	Blackberry
 Recurve_Bow_90	BlackHawk 90#
+Blackberry	Blackberry
 Weapon_BlackHawk_Crossbow	Upinde wa msalaba wa Blackhawk
 BlankSign	Ishara tupu
 Blast_Cap	Mlipuko Cap
@@ -452,6 +460,9 @@ Bow_MicroStabilizer	Bow Kiimarishaji
 Bolts_Package_Box	Sanduku la Bolts
 Nails_Package_Box	Sanduku la misumari
 Boxer_Briefs_01	Muhtasari wa Boxer
+BP_Base_Cauldron	Mchoro: Chungu cha kambi
+BP_Base_Hanging_JackOLantern	Mchoro: Taa ya boga inayoning’inia
+BP_Bed_Coffin	Mchoro: Kitanda cha jeneza
 F_Undershirt_Bra_01	Bra
 F_Undershirt_Bra_02	Bra
 F_Undershirt_Bra_03	Bra
@@ -469,6 +480,7 @@ Broccoli	Brokoli
 Broccoli_Seed_Bag	Mfuko wa Mbegu za Brokoli - Mfuko wa Mbegu za Brokoli
 Broccoli_Seeds	Mbegu za Broccoli
 Kilt_Brogue_Shoe_01	Kiatu cha Brogue
+WeaponCharm_Compass_Charm	Kipambo cha dira iliyovunjika
 Can03	Bubbles
 Buck_Head	Kichwa cha Buck
 Buck_Left_Back_Leg	Mguu wa Buck
@@ -483,11 +495,11 @@ Bulletproof_Vest_01_02	Vest isiyo na risasi
 Bulletproof_Vest_01_03	Vest isiyo na risasi
 Bulletproof_Vest_01_04	Vest isiyo na risasi
 Bulletproof_Vest_01_05	Vest isiyo na risasi
-Bundle_Of_Bobby_Pins	Kifungu cha pini za Bobby
 Bundle_Of_Bricks	Banda la Matofali
+Bundle_Rag_Stripes	Bundle Of strips Rag
+Bundle_Of_Bobby_Pins	Kifungu cha pini za Bobby
 Bundle_Of_Improvised_Lockpicks	Kifungu cha Lockpicks zilizoboreshwa
 Bundle_Of_Lockpicks	Kifungu cha Lockpicks
-Bundle_Rag_Stripes	Bundle Of strips Rag
 Bundle_Of_Rags	Kifurushi cha Matambara
 Bundle_Of_Safety_Pins	Kifurushi cha Pini za Usalama
 Bundle_Wooden_Plank	Bunda la Mbao za Mbao
@@ -502,6 +514,7 @@ C4	C4 Bomu
 C4_Detonator	C4 Detonator
 C4_Keypad	C4 Bodi ya Mzunguko wa Keypadi
 C4_CircuitBoard	C4 Bodi ya Mzunguko wa Kipima Muda
+CD_Player	Mchezaji wa CD
 Cabbage	Kabichi
 Cabbage_Seed_Bag	Mfuko wa Mbegu za Kabeji - Mfuko wa Mbegu za Kabeji
 Cabbage_Seeds	Mbegu za Kabeji
@@ -521,6 +534,8 @@ Camouflage_Jacket_02	Jacket ya Camouflage
 Camouflage_Jacket_03	Jacket ya Camouflage
 CanOpener	Je kopo
 Candle_01	Mshumaa
+Candleholder_Multiple	Kinara cha mishumaa mingi
+Candleholder_Single	Kinara cha mshumaa mmoja
 Candy_Bob	Candy Bob
 WeaponCharm_Candy_Cane	Silaha ya Silaha ya Pipi
 CandyCorn_01	Mahindi ya Pipi
@@ -544,10 +559,11 @@ PETBottle01	Soda ya Caramel
 PETBottle02	Soda ya Caramel
 Carbon_Arrow	Mshale wa Kaboni
 Ammo_Crossbow_Bolt_Carbon	Mshale wa upinde wa msalaba wa nyuzi za kaboni
-Weapon_CarbonHunter	Mwindaji wa Carbon
 Weapon_CarbonBear	Mwindaji wa Carbon Ironpaw
+Weapon_CarbonHunter	Mwindaji wa Carbon
 Magazine_CarbonHunter	Kasha la risasi — Mwindaji wa Carbon
 Weapon_Parts_Carbon_Hunter	Sehemu za Silaha za Wawindaji wa Carbon
+Aromatic_Bait_Paste_Lure	Kipande cha chambo cha wala nyama
 Fish_Carp	Samaki aina ya Carp
 Carp_Fillet	Fillet ya Carp
 Carp_Head	Kichwa cha Carp
@@ -562,8 +578,8 @@ CannedCatfood	Chakula cha Paka
 Fish_Catfish	Kambare
 Catfish_Fillet	Minofu ya Kambare
 Catfish_Head	Kichwa cha Kambare
+Cauldron	Chungu
 Cauliflower	Cauliflower
-CD_Player	Mchezaji wa CD
 Celery	Celery
 CementBag	Mfuko wa saruji
 Chainsaw	Chainsaw
@@ -622,14 +638,19 @@ Cocoa_Powder	Poda ya Kakao
 Coconut	Nazi
 Coffee	Kahawa
 Coffee_Cup	Kombe la Kahawa
+Coffin_Bed	Kitanda cha jeneza
 Can04	Kola
 ColorCan_ColdCyan	Kopo la Rangi ya Rangi ya Cyan Baridi
 ColorCan_ColdGrey	Rangi ya Rangi ya Kijivu baridi
 CombatBoots	Kupambana na buti
 Combat_Helmet_01	Kofia ya Kupambana
+Combat_Helmet_01_Event	Kofia ya Kupambana
 Combat_Helmet_02	Kofia ya Kupambana
+Combat_Helmet_02_Event	Kofia ya Kupambana
 Combat_Helmet_03	Kofia ya Kupambana
+Combat_Helmet_03_Event	Kofia ya Kupambana
 Combat_Helmet_04	Kofia ya Kupambana
+Combat_Helmet_04_Event	Kofia ya Kupambana
 M1_Vietnam_Helmet	Kofia ya Kupambana
 RH_Jacket	Jacket iliyochanganywa
 Compound_Bow	Upinde wa Kiwanja
@@ -655,10 +676,11 @@ Pot1	Chungu cha kupikia
 Copper_Coins	Sarafu za Shaba
 Coprinus_Comatus	Coprinus Comatus
 Corn	Mahindi
-Corn_flakes	Mahindi - flakes
 FishingBait_Corn	Chambo cha Samaki wa Mahindi
+Corn_flakes	Mahindi - flakes
 Corn_Seed_Bag	Mfuko wa Mbegu za Mahindi - Mfuko wa Mbegu za Mahindi
 Corn_Seeds	Mbegu za Mahindi
+Dish_Soup_CrowStew	Supu ya mzoga
 ColorCan_CottonCandy	Kopo la Rangi ya Pipi ya Pamba
 Hoodie_01	Hoodie ya Pamba
 Hoodie_02	Hoodie ya Pamba
@@ -677,6 +699,8 @@ Crackers	Crackers
 Cream	Cream
 Cricket	Kriketi
 FishingBait_Cricket	Cricket Samaki Bait
+CrowCorpse	Mzoga wa kunguru
+Crow_Meat	Nyama ya kunguru
 1H_Crowbar	Crowbar
 Fish_CrucianCarp	Carp ya Crucian
 Cruiser_Brakelight_Item	Mwanga wa Brake wa Cruiser
@@ -695,12 +719,6 @@ Currant	Currant
 Zombie_Impersonator_Suit	Suti ya Puppet iliyolaaniwa
 WeaponCharm_Ear	Haiba ya Silaha Iliyokatwa
 WeaponCharm_Finger	Haiba ya Silaha ya Kidole iliyokatwa
-Dentex_Fillet	Fillet ya Dantex
-ColorCan_DarkBrown	Jembe la Rangi ya Kahawia Iliyokolea
-ColorCan_DarkGreen	Jeneza la Rangi ya Kijani Kibichi
-ColorCan_DarkGrey	Rangi ya Kijivu Kilicho giza
-ColorCan_DarkUrban	Jembe la Rangi ya Mjini Giza
-Date	Tarehe
 Weapon_Deagle_357	DEagle .357
 Magazine_DEagle_357	Kasha la risasi — DEagle .357
 Magazine_DEagle_50	Kasha la risasi — DEagle .50
@@ -708,6 +726,14 @@ Weapon_Parts_Deagle_357	Sehemu za Silaha za DEagle 357
 Weapon_DEagle_50	DEagle 50
 Weapon_DEagle_50Gold	DEagle 50
 Weapon_Parts_DEagle_50	Sehemu za Silaha za DEagle 50
+Weapon_DT11B	DT11B
+Weapon_Parts_DT11b	Sehemu za Silaha za DT11B
+Dentex_Fillet	Fillet ya Dantex
+ColorCan_DarkBrown	Jembe la Rangi ya Kahawia Iliyokolea
+ColorCan_DarkGreen	Jeneza la Rangi ya Kijani Kibichi
+ColorCan_DarkGrey	Rangi ya Kijivu Kilicho giza
+ColorCan_DarkUrban	Jembe la Rangi ya Mjini Giza
+Date	Tarehe
 Christmas_Paper_01	Karatasi ya mapambo
 Christmas_Paper_02	Karatasi ya mapambo
 Christmas_Paper_03	Karatasi ya mapambo
@@ -755,6 +781,7 @@ Donkey_Steak	Nyama ya Punda
 Donkey_Torso	Kiwiliwili cha Punda
 FishingHook2	Ndoano ya Samaki Mbili
 FishingHookPack3	Pakiti ya Hook ya Samaki Mbili
+FishingHookPack3_SpecialistAngler	Pakiti ya ndoano pacha
 Double_Bang_Firecracker	Firecracker ya Double-Bang
 Christmas_tree	Douglas Fir
 Baseball_Cap_11	Dreamreaper Cap
@@ -764,9 +791,10 @@ Driving_Gloves_01_01	Gloves za Kuendesha
 Driving_Gloves_01_02	Gloves za Kuendesha
 Driving_Gloves_01_03	Gloves za Kuendesha
 Driving_Gloves_01_04	Gloves za Kuendesha
-Weapon_DT11B	DT11B
-Weapon_Parts_DT11B	Sehemu za Silaha za DT11B
+WeaponCharm_Duck	Kipambo cha shabaha ya bata
 Duct_Tape	Mkanda wa Mfereji
+EMP_Grenade	Grenade ya EMP
+1H_EMpossible_Knife	EMpossible Kisu
 2_pieces_Ear_Necklace	Mkufu wa Masikio
 4_pieces_Ear_Necklace	Mkufu wa Masikio
 6_pieces_Ear_Necklace	Mkufu wa Masikio
@@ -788,8 +816,6 @@ Emergency_bandage	Bandeji ya Dharura
 Emergency_bandage_Deluxe	Bandeji ya Dharura
 Emergency_bandage_Big	Kifurushi cha Bandeji ya Dharura
 Emergency_bandage_Big_Deluxe	Kifurushi cha Bandeji ya Dharura
-EMP_Grenade	Grenade ya EMP
-1H_EMpossible_Knife	EMpossible Kisu
 EmptyBag	Mfuko mtupu
 Christmas_Box	Sanduku Tupu
 Lock_Item_Advanced	Kufuli Imetekelezwa
@@ -824,8 +850,8 @@ Work_Jacket_03	Jacket ya Zima moto
 Working_pants_01_01	Suruali ya Zima moto
 Working_pants_01_02	Suruali ya Zima moto
 Working_pants_01_03	Suruali ya Zima moto
-Fireworks_Small	Fataki Ndogo
 Fireworks_Big	Fataki Ndogo - Fataki Kubwa
+Fireworks_Small	Fataki Ndogo
 Fish	Samaki
 FishingHook	Ndoano ya samaki
 FishItem	Kipengee cha samaki
@@ -834,7 +860,9 @@ WeaponCharm_Fish_Bowl	Silaha ya Silaha ya Fishbowl
 FishingFloater	Floater ya Uvuvi
 FishingFloater1	Floater ya Uvuvi
 FishingFloaterPack1	Ufungaji wa Floater ya Uvuvi
+FishingFloaterPack1_SpecialistAngler	Pakiti ya maboya ya kuvulia
 FishingFloaterPack2	Ufungaji wa Floater ya Uvuvi
+FishingFloaterPack2_SpecialistAngler	Pakiti ya maboya ya kuvulia 2
 Boonie_Hat_01	Kofia ya Uvuvi
 Boonie_Hat_02	Kofia ya Uvuvi
 Boonie_Hat_03	Kofia ya Uvuvi
@@ -926,6 +954,12 @@ Guitar	Gitaa
 Gun_Powder	Unga wa Bunduki
 Zombie_guts	Matumbo
 Halloween_Anonymous_Mask_01	Mask ya Guy Fawkes
+Weapon_SF19	HS SF19
+Magazine_SF19	Kasha la risasi — HS SF19
+Weapon_Parts_SF19	Sehemu za Silaha za HS SF19
+Weapon_HS9	HS-9
+Weapon_Parts_HS9	Sehemu za Silaha za HS-9
+Magazine_HS9	Kasha la risasi — HS9
 Halloween_Mask_BabyDoll_02	Mask ya Halloween
 Halloween_Mask_Clown_03	Mask ya Halloween
 Halloween_Mask_Greek	Mask ya Halloween
@@ -939,12 +973,14 @@ Halloween_Mask_Wooden_09	Mask ya Halloween
 Hand_Drill	Uchimbaji wa Mikono
 Hand_Fan_01	Fani ya Mkono
 WeaponSuppressor_Handgun	Kipunguza sauti — ya bastola
+Hanging_JackOLantern	Taa ya boga inayoning’inia
 WeaponCharm_Happy_Emoji	Furaha ya Silaha ya Emoji Haiba
 Harmonica	Harmonica
 Hazelnuts	Hazel
 ColorCan_HazyPurple	Kopo la Rangi ya Zambarau Hazy
 Head_Bags_01	Kichwa Gunia
 Hemostatic_Dressing	Mavazi ya Hemostatic
+Animal_Lure	Mchanganyiko wa chambo cha wala majani
 HH_Shoes_03_01	Viatu vya Kisigino cha Juu
 HH_Shoes_03_02	Viatu vya Kisigino cha Juu
 HH_Shoes_03_03	Viatu vya Kisigino cha Juu
@@ -995,16 +1031,9 @@ WeaponCharm_Horseshoe	Silaha ya Silaha ya Horseshoe
 Hose	Hose
 Hospital_Pants	Suruali za Hospitali
 Hospital_Shirt_01	Shati la Hospitali
-Weapon_SF19	HS SF19
-Magazine_SF19	Kasha la risasi — HS SF19
-Weapon_Parts_SF19	Sehemu za Silaha za HS SF19
-Weapon_HS9	HS-9
-Weapon_Parts_HS9	Sehemu za Silaha za HS-9
-Magazine_HS9	Kasha la risasi — HS9
 Prisoner_Left_Arm	Mkono wa Mwanadamu
 Prisoner_Right_Arm	Mkono wa Mwanadamu
 Human_Ears	Masikio ya Binadamu
-Prisoner_Left_Foot	Mguu wa mwanadamu
 Prisoner_Right_Foot	Mguu wa Binadamu
 Human_guts	Matumbo ya Binadamu
 Prisoner_Head	Kichwa cha Binadamu
@@ -1015,11 +1044,13 @@ Human_Skin	Ngozi ya Binadamu
 Human_Steak	Nyama ya Binadamu
 Human_Teeth	Meno ya Binadamu
 Prisoner_Torso	Kiwiliwili cha Binadamu
+Prisoner_Left_Foot	Mguu wa mwanadamu
 1H_Hunter	Mwindaji
 Weapon_Hunter85_V2	Hunter 85
 Magazine_Hunter85_V2	Kasha la risasi — Hunter 85
 Weapon_Parts_Hunter85	Sehemu za Silaha za Hunter 85
 WeaponSuppressor_Hunter	Kipunguza sauti — Mwindaji
+HuntersBlind_WoodlandHunter	Kibanda cha kujificha mwindaji
 WeaponScope_HuntingScope	Darubini ya kulenga — ya uwindaji
 Icing_Sugar	Icing Sugar
 ImprovisedCal50Turret	Imeboreshwa .50 Cal Turret
@@ -1074,6 +1105,7 @@ WeaponSuppressor_ImprovisedOilCan_01	Kipunguza sauti — iliyotengenezwa kwa kop
 PaintSprayer	Kinyunyizio cha rangi kilichoboreshwa
 Dish_Pasta_Improvised	Sahani ya Pasta iliyoboreshwa
 Weapon_Parts_Impro_Pistol	Sehemu za Silaha za Bastola zilizoboreshwa
+Improvised_Quiver_02_Event	Kifuko cha mishale kilichotengenezwa kwa mikono
 Improvised_Quiver_02_Rags	Kifuko cha mishale kilichotengenezwa kwa mikono
 Raincoat_Improvised	Koti ya mvua iliyoboreshwa
 Dish_Rice_Improvised	Sahani ya Mchele iliyoboreshwa
@@ -1111,6 +1143,7 @@ IntEA_Level2	Kiwango cha Ampule ya Kuboresha Ujasusi 2
 IntEA_Level3	Kiwango cha Ampule ya Kuboresha Ujasusi 3
 Lock_Item_Basic	Kufuli ya Chuma
 Isopropyl_alcohol	Pombe ya isopropyl
+Baseball_Cap_12	JW Cap
 Jack_o_Lantern_01	Jack-o'-taa
 Jack_o_Lantern_02	Jack-o'-taa
 Jack_o_Lantern_03	Jack-o'-taa
@@ -1143,7 +1176,6 @@ Jock_Jacket_04	Jacket ya Jock
 Joint01	Pamoja
 Weapon_Judge44	Jaji 44
 Weapon_Parts_Judge44	Hakimu 44 Sehemu za Silaha
-Baseball_Cap_12	JW Cap
 K6-3_Helmet	Kofia ya K6-3
 Weapon_98k_Karabiner	Kar98
 Kar98_Bayonet	Kar98 Bayonet
@@ -1185,6 +1217,7 @@ Weapon_Krueger	Krueger
 Magazine_Krueger	Kasha la risasi — Krueger
 Weapon_Parts_Krueger	Sehemu za Silaha za Krueger
 1H_Kunai	Kunai
+WeaponCharm_Emoji	LMAO Emoji Weapon Charm
 Laika_Engine_Alternator_Item	Mbadala wa Laika
 Laika_Body_ArmorHeavy_Left	Laika Silaha za Mwili Nzito Kushoto
 Laika_Body_ArmorHeavy_Right	Laika Silaha za Mwili Nzito Kulia
@@ -1246,12 +1279,11 @@ GlassBottle03	Juisi ya Lime
 PETBottle03	Soda ya chokaa
 PETBottle04	Soda ya chokaa
 Ganoderma_Lucidum	Uyoga wa Lingzhi
-WeaponCharm_Emoji	LMAO Emoji Weapon Charm
 Lockpick_Item	Lockpick
 LockpickingBoard	Bodi ya Kufunga Lockpicking
 ImprovisedRail_Long	Reli ya kufungia — ndefu iliyotengenezwa kwa mikono
-Long_Paddle	Kasia ndefu
 Long_wooden_stick	Fimbo ndefu ya Mbao
+Long_Paddle	Kasia ndefu
 Vest_01	Shati ya mikono mirefu
 Vest_02	Shati ya mikono mirefu
 Vest_03	Shati ya mikono mirefu
@@ -1313,6 +1345,20 @@ Weapon_MAC10	MAC-10
 Magazine_MAC10	Kasha la risasi — MAC-10
 WeaponSuppressor_MAC10	Kipunguza sauti — MAC-10
 Weapon_Parts_MAC10	Sehemu za Silaha za MAC-10
+Weapon_MK18	MK18
+WeaponSuppressor_MK18	Kipunguza sauti — MK18
+Weapon_Parts_MK18	Sehemu za Silaha za MK18
+1H_MK5000_Black	MK5000
+1H_MK5000_Metal	MK5000
+MMA_Glove_01	MMA Gloves
+Weapon_MP5	MP5
+Weapon_MP5_K	MP5 K
+Magazine_MP5	Kasha la risasi — MP5
+Weapon_MP5_SD	MP5 SD
+WeaponSuppressor_MP5	Kipunguza sauti — MP5
+Weapon_Parts_MP5	Sehemu za Silaha za MP5
+MP5_Rail_Short	MP5 reli
+WeaponSights_MRO_Red_Dot	Kilengezi cha nukta nyekundu — MRO
 Magnifying_Glass1	Kioo cha Kukuza
 Vodka	Majestic Bear Vodka
 Manchu_Bow_50	Manchu Upinde
@@ -1325,6 +1371,7 @@ Marine_Cap_05	Cap ya baharini
 Marine_Cap_06	Cap ya baharini
 Marine_Cap_07	Cap ya baharini
 Marine_Cap_08	Cap ya baharini
+Ultimate_QuestReward_Boots	Buti za bingwa wa uwindaji
 Matches	Mechi
 Mayonnaise	Mayonnaise
 FishingBait_Meat	Nyama Samaki Chambo
@@ -1334,6 +1381,7 @@ Medical_Glove_01	Gloves za Matibabu
 1H_Medieval_Sword	Upanga wa Zama za Kati
 Battery_Charger_Medium	Chaja ya Betri ya Wastani
 FishingHookPack2	Kifurushi cha Hook ya Kati
+FishingHookPack2_SpecialistAngler	Pakiti ya ndoano za wastani
 Lock_Security_Lvl2	Ulinzi wa Kufuli wa Kati
 Medium_Vehicle_StorageRack	Rack ya Uhifadhi wa Gari ya Kati
 FishingHook1	Ndoano ya Uvuvi ya Ukubwa wa Kati
@@ -1358,6 +1406,10 @@ Bundle_Of_Metal_Tips	Vidokezo vya Metal
 HH_Shoes_05_01	Viatu vya kati vya kisigino
 HH_Shoes_05_02	Viatu vya kati vya kisigino
 HH_Shoes_05_03	Viatu vya kati vya kisigino
+Bulletproof_Vest_01_Event	Fulana ya kivita ya kuzuia risasi (Tukio)
+Bulletproof_Vest_02_Event	Fulana ya kivita ya kuzuia risasi (Tukio)
+Bulletproof_Vest_03_Event	Fulana ya kivita ya kuzuia risasi (Tukio)
+Bulletproof_Vest_04_Event	Fulana ya kivita ya kuzuia risasi (Tukio)
 MilitaryBoots_JNA	Viatu vya kijeshi
 MilitaryBoots_Peace	Viatu vya kijeshi
 Military_Cap_01	Cap ya kijeshi
@@ -1402,20 +1454,11 @@ Military_Shirt_08	Shati ya Kijeshi
 1H_Military_Tomahawk	Tomahawk ya kijeshi
 Milk	Maziwa
 Leather_Shoes	Viatu vya Mirdas
-Weapon_MK18	MK18
-WeaponSuppressor_MK18	Kipunguza sauti — MK18
-Weapon_Parts_MK18	Sehemu za Silaha za MK18
-1H_MK5000_Black	MK5000
-1H_MK5000_Metal	MK5000
-MMA_Glove_01	MMA Gloves
 Mobile_Phone	Simu ya rununu
 Hazmat_Suit_Modern	Suti ya kisasa ya Hazmat
 Recurve_Bow_80	Mohawk 80#
 Sensor_Detonator	Kifuta Sensorer Mwendo
 Motorbike_Battery	Betri ya pikipiki
-Motorcycle_Boots_01	Boti za pikipiki
-Motorcycle_Boots_02	Boti za pikipiki
-Motorcycle_Boots_03	Boti za pikipiki
 Motorcycle_Glasses_01	Miwani ya Pikipiki
 Motorcycle_Glasses_02	Miwani ya Pikipiki
 Motorcycle_Jacket_01	Jacket ya pikipiki
@@ -1426,22 +1469,24 @@ Motorcycle_Mask_02	Mask ya pikipiki
 Motorcycle_Pants_01	Suruali ya Pikipiki
 Motorcycle_Pants_02	Suruali ya Pikipiki
 Motorcycle_Pants_03	Suruali ya Pikipiki
-Weapon_MP5	MP5
-Weapon_MP5_K	MP5 K
-Magazine_MP5	Kasha la risasi — MP5
-MP5_Rail_Short	MP5 reli
-Weapon_MP5_SD	MP5 SD
-WeaponSuppressor_MP5	Kipunguza sauti — MP5
-Weapon_Parts_MP5	Sehemu za Silaha za MP5
-WeaponSights_MRO_Red_Dot	Kilengezi cha nukta nyekundu — MRO
+Motorcycle_Boots_01	Boti za pikipiki
+Motorcycle_Boots_02	Boti za pikipiki
+Motorcycle_Boots_03	Boti za pikipiki
 Mulberry	Mulberry
 Mustard	Haradali
 Mutant_Animal_Skin	Mutant Animal Ngozi - Mutant Animal Ngozi
+Mutant_Bear_Hat_01	Kofia ya dubu mabadiliko
 Bear_Head_Mutant	Mutant Bear Head
 Mutant_Bear_Steak	Mutant Bear Steak - Mutant Bear Steak
+Mutant_Boar_Hat_01	Kofia ya ngiri mabadiliko
 Boar_Head_Mutant	Kichwa cha Nguruwe Mutant
 Buck_Head_Mutant	Mutant Buck Mkuu
+Mutant_Deer_Hat_01	Kofia ya paa mabadiliko
 Mutant_Buck_Steak	Mutant Deer Steak
+Mutant_Pork_Steak	Nyama ya nguruwe Steak - Mutant nyama ya nguruwe Steak
+Mutant_Jacket	Jaketi ya ngozi ya kiumbe mabadiliko
+Mutant_Pants	Suruali ya ngozi ya kiumbe mabadiliko
+Mutant_Wolf_Hat_01	Kofia ya mbwa mwitu mabadiliko
 Wolf_Head_Mutant	Mutant Wolf Mkuu
 Mutant_Wolf_Steak	Mutant Wolf Steak - Mutant Wolf Steak
 1H_N9_Black	N9 Bayonet
@@ -1451,19 +1496,23 @@ ColorCan_NavyBlue	Chombo cha Rangi ya Bluu ya Navy
 ColorCan_NavyGrey	Rangi ya Navy Grey Can
 Needle	Sindano
 Night_Vision_Goggles_01	Miwani ya Maono ya Usiku
-FishingLine_2	Laini ya nailoni, ya kati, 0.18 mm
 FishingLinePiece_2	Laini ya nailoni, ya kati, 0.18 mm
-FishingLine_3	Laini ya nailoni, nene, 0.25 mm
+FishingLine_2	Laini ya nailoni, ya kati, 0.18 mm
+FishingLine_2_SpecialistAngler	Mshipi wa nailoni wa kati, 0.18 mm
 FishingLinePiece_3	Laini ya nailoni, nene, 0.25 mm
-FishingLine_4	Laini ya nailoni, nene, 0.5 mm
+FishingLine_3	Laini ya nailoni, nene, 0.25 mm
+FishingLine_3_SpecialistAngler	Mshipi mnene wa nailoni, 0.25 mm
 FishingLinePiece_4	Laini ya nailoni, nene, 0.5 mm
-FishingLine_1	Laini ya nailoni, nyembamba, 0.12 mm
+FishingLine_4	Laini ya nailoni, nene, 0.5 mm
+FishingLine_4_SpecialistAngler	Mshipi mnene wa nailoni, 0.5 mm
 FishingLinePiece_1	Laini ya nailoni, nyembamba, 0.12 mm
-Oak_Nuts	Karanga za Oak
+FishingLine_1	Laini ya nailoni, nyembamba, 0.12 mm
+FishingLine_1_SpecialistAngler	Mshipi mwembamba wa nailoni, 0.12 mm
 Cal_40_OG-7V	OG-7V
+WeaponSights_OKP-7_Holographic	Kilengezi cha hologramu — OKP
+Oak_Nuts	Karanga za Oak
 WeaponCharm_Ogre	Haiba ya Silaha ya Zimwi
 Oil_Filter	Kichujio cha Mafuta
-WeaponSights_OKP-7_Holographic	Kilengezi cha hologramu — OKP
 Olives	Mzeituni
 Onion	Kitunguu
 Chips3	Pete za vitunguu
@@ -1475,16 +1524,20 @@ Open_Finger_Gloves_05	Fungua Gloves za Kidole
 Open_Finger_Gloves_06	Fungua Gloves za Kidole
 Opuntia_Fig	Opuntia Mtini
 Orange	Chungwa
-Can02	Juisi ya machungwa
 GlassBottle04	Juisi ya Machungwa
 Orange_Seed_Bag	Mfuko wa Mbegu za Machungwa - Mfuko wa Mbegu za Machungwa
 Orange_Seeds	Mbegu za Machungwa
+Can02	Juisi ya machungwa
 Fish_Orata	Samaki aina ya Orata
 Orata_Fillet	Fillet ya Orata
 Organic_Fertilizer	Mbolea ya Kikaboni
 HH_Boots_01	Viatu vya Juu ya Goti
 WeaponScope_Dragunov	Darubini ya kulenga — P-223
 P17_Bayonet	P17 Bayonet
+Cal_40_PG-7M	PG-7M
+WeaponScope_POSP	POSP 4x24V
+PromTrap	PROM-1 Mine
+WeaponScope_PU	Darubini ya kulenga — PU
 C4_Pack	Imepakia C4
 Padlock	Kufuli
 Painkillers_01	Maumivu - Malengelenge
@@ -1493,10 +1546,10 @@ PainKillers_03	Dawa za kutuliza maumivu - Jar
 Pajama_Pants	Suruali ya Pajama
 Pajama_Shirt_01	Shati ya Pajama
 Pan	Panua
-Inmate_pants	Suruali
 Inmate_Pants_01_Forest_DigitalDeluxe	Suruali
 Inmate_Pants_01_Snow_DigitalDeluxe	Suruali
 Inmate_Pants_01_South_DigitalDeluxe	Suruali
+Inmate_pants	Suruali
 Pantyhose_01	Pantyhose
 Paper	Karatasi
 Parachute	Parachuti
@@ -1507,7 +1560,7 @@ Party_Glasses_02	Miwani ya sherehe
 Pasta	Pasta
 Book_Cooking_Pasta	Kitabu cha kupikia cha Pasta
 Weapon_PeaceKeeper38	Mlinda Amani 38
-Weapon_Parts_PeaceKeeper38	Sehemu za Mlinda Amani 38
+Weapon_Parts_Peacekeeper38	Sehemu za Mlinda Amani 38
 Peach	Peach
 CannedPeach	Compote ya Peach
 Peach_Seed_Bag	Mfuko wa Mbegu za Peach - Mfuko wa Mbegu za Peach
@@ -1521,7 +1574,6 @@ Penicillin01	Penicillin
 Peppers_Seeds	Mbegu za Pilipili
 Peppers_Seed_Bag	Mfuko wa Mbegu za Pilipili - Mfuko wa Mbegu za Pilipili
 Pesticide	Dawa ya wadudu
-Cal_40_PG-7M	PG-7M
 2H_Pickaxe	Pickaxe
 Rubber_sheet	Kipande cha Mpira
 Pike_Fillet	Fillet ya Pike
@@ -1563,8 +1615,6 @@ Police_Shirt_01	Shati la Polisi
 pOLICE_Sweater_01	Sweta la Polisi
 Armor_Police_Vest_01	Vest Tactical ya Polisi
 Pork_Steak	Nyama ya nguruwe Steak
-Mutant_Pork_Steak	Nyama ya nguruwe Steak - Mutant nyama ya nguruwe Steak
-WeaponScope_POSP	POSP 4x24V
 PotassiumIodide_Pills_01	Vidonge vya Iodidi ya Potasiamu - Blister
 PotassiumIodide_Pills_02	Vidonge vya Iodidi ya Potasiamu - Sanduku
 PotassiumIodide_Pills_03	Vidonge vya Iodidi ya Potasiamu - Jar
@@ -1580,10 +1630,8 @@ Car_Lamp_Ceiling	Taa ya Umeme ya Premium
 PressureCookerBomb	Bomu la jiko la shinikizo
 Pressure_Dressing	Mavazi ya Shinikizo
 Compass_Primitive	Dira ya Awali
-PromTrap	PROM-1 Mine
 Fish_PrussianCarp	Carp ya Prussian
 Psilocybe_Cyanescens	Psilocybe Cynescens
-WeaponScope_PU	Darubini ya kulenga — PU
 Pumpkin	Malenge
 Pumpkin_Seed_Bag	Mfuko wa Mbegu za Maboga - Mfuko wa Mbegu za Maboga
 Pumpkin_Seeds	Mbegu za Maboga
@@ -1611,6 +1659,22 @@ HH_Wedge_Heels_01_03	Viatu vya Qipao
 HH_Wedge_Heels_01_04	Viatu vya Qipao
 HH_Wedge_Heels_01_05	Viatu vya Qipao
 HH_Wedge_Heels_01_06	Viatu vya Qipao
+ScopeRail_AK47	Adapta ya RIS
+RIS_Armor_Military_Front_Item	RIS Mbele ya Kijeshi ya Silaha
+RIS_Body_Military_Item	RIS Mwili wa Kijeshi
+RIS_BrakeLight_Center_Item	RIS Kituo cha Mwanga wa Brake
+RIS_BrakeLight_Left_Item	RIS Nuru ya Breki Kushoto
+RIS_BrakeLight_Right_Item	RIS Brake Light Right
+RIS_Headlight_Left_Item	RIS Mwangaza Kushoto
+RIS_Headlight_Right_Item	RIS Taa ya Kulia
+RIS_Plow_Civilian	RIS Jembe Raia
+RIS_Spikes_Military	RIS Spikes Kijeshi
+RIS_Wheel_Armor_Item	Silaha ya Magurudumu ya RIS
+Weapon_Parts_RPG	Sehemu za Silaha za RPG
+Weapon_RPG7	RPG7
+Weapon_RPK-74	RPK
+Magazine_RPK	Kasha la risasi — RPK
+Weapon_Parts_RPK-74	Sehemu za Silaha za RPK
 Rabbit_Left_Front	Sungura Kushoto Mbele
 Rabbit_Left_Back	Sungura Kushoto Hindquarter
 RabbitLeg	Mguu wa Sungura
@@ -1696,26 +1760,10 @@ Rider_Helmet_01	Kofia ya wapanda farasi
 Rider_Helmet_02	Kofia ya wapanda farasi
 Rider_Helmet_03	Kofia ya wapanda farasi
 Riot_Helmet_02	Kofia ya Kutuliza Ghasia
-ScopeRail_AK47	Adapta ya RIS
-RIS_Armor_Military_Front_Item	RIS Mbele ya Kijeshi ya Silaha
-RIS_Body_Military_Item	RIS Mwili wa Kijeshi
-RIS_BrakeLight_Center_Item	RIS Kituo cha Mwanga wa Brake
-RIS_BrakeLight_Left_Item	RIS Nuru ya Breki Kushoto
-RIS_BrakeLight_Right_Item	RIS Brake Light Right
-RIS_Headlight_Left_Item	RIS Mwangaza Kushoto
-RIS_Headlight_Right_Item	RIS Taa ya Kulia
-RIS_Plow_Civilian	RIS Jembe Raia
-RIS_Spikes_Military	RIS Spikes Kijeshi
-RIS_Wheel_Armor_Item	Silaha ya Magurudumu ya RIS
 Tobacco_Rolled	Tumbaku Iliyoviringishwa
 WeaponCharm_Roller_Skate	Roller Skate Weapon Charm
 Rope1	Kamba 5m
 Dog_Rose	Kiboko cha Rose
-Weapon_Parts_RPG	Sehemu za Silaha za RPG
-Weapon_RPG7	RPG7
-Weapon_RPK-74	RPK
-Magazine_RPK	Kasha la risasi — RPK
-Weapon_Parts_RPK-74	Sehemu za Silaha za RPK
 Rubber_band	Bendi ya Mpira
 Fish_Ruffe	Samaki aina ya Ruffe
 Ruffe_Fillet	Fillet ya Ruffe
@@ -1726,6 +1774,24 @@ Skirt_02_04	Skirt ya Ruffle
 Skirt_02_05	Skirt ya Ruffle
 Skirt_02_06	Skirt ya Ruffle
 Skirt_02_07	Skirt ya Ruffle
+Weapon_Parts_SCAR_L	Sehemu za Silaha za SCAR L
+Weapon_SCAR_DMR	SCAR-DMR
+Magazine_SCAR_DMR	Kasha la risasi — SCAR-DMR
+Weapon_Parts_SCAR_DMR	Sehemu za Silaha za SCAR-DMR
+Weapon_SCAR_L	SCAR-L
+Scum_Sunrise	SCUM Sunrise
+SCUMkin_Spice_Latte	SCUMkin Spice Latter
+Weapon_SDASS	SDASS 12M
+Weapon_Parts_SDASS	Sehemu za Silaha za SDASS
+Weapon_SKS	SKS
+SKS_Bayonet	SKS Bayonet
+Magazine_Clip_SKS	Kishikio cha risasi — SKS
+Weapon_Parts_SKS	Sehemu za Silaha za SKS
+Spon	SPON
+Weapon_SVD_Dragunov	SVD
+Magazine_SVD_Dragunov	Kasha la risasi — SVD
+WeaponSuppressor_SVD	Kipunguza sauti — SVD
+Weapon_Parts_SVD	Sehemu za Silaha za SVD
 Safety_Goggles	Miwaniko ya Usalama
 Safety_pin	PIN ya Usalama
 Salsify_roots	Salsify - mizizi
@@ -1740,11 +1806,6 @@ CannedSardine_Deluxe	Sardini
 Sardine_Fillet	Fillet ya Sardini
 FishingBait_Sardine	Sardini Samaki Bait
 1H_Scalpel	Scalpel
-Weapon_Parts_SCAR_L	Sehemu za Silaha za SCAR L
-Weapon_SCAR_DMR	SCAR-DMR
-Magazine_SCAR_DMR	Kasha la risasi — SCAR-DMR
-Weapon_Parts_SCAR_DMR	Sehemu za Silaha za SCAR-DMR
-Weapon_SCAR_L	SCAR-L
 Rabbit_Mask_01	Inatisha Sungura Mask
 School_Backpack_01	Mkoba wa Shule
 School_Backpack_Boy_02	Mkoba wa Shule
@@ -1757,12 +1818,11 @@ Recurve_Bow	Scorpion 40#
 1H_Scout_Black	Scout
 1H_Scout_White	Scout
 Screwdriver	bisibisi
-Scum_Sunrise	SCUM Sunrise
-SCUMkin_Spice_Latte	SCUMkin Spice Latter
-Weapon_SDASS	SDASS 12M
-Weapon_Parts_SDASS	Sehemu za Silaha za SDASS
 SeaSalt_01	Bahari ya Chumvi
 SeaSalt_02	Bahari ya Chumvi
+SeagullCorpse	Mzoga wa shakwe
+Seagull_Meat	Nyama ya shakwe
+1H_Hunters_Skinning_Knife_01	Kisu cha kuchunia cha mwindaji mzoefu
 WeaponSights_Sentry_RDRS	Sentry RDRS
 WeaponCharm_Sentry	Sentry Silaha Charm
 Weapon_Serpent357	Nyoka 357
@@ -1784,13 +1844,12 @@ Shemagh_Scarf_05	Shemagh Scarf
 Shemagh_Scarf_06	Shemagh Scarf
 Shemagh_Scarf_07	Shemagh Scarf
 Shemagh_Scarf_08	Shemagh Scarf
+Shimoro_Pants	Suruali za Sweat - Shimoro Suruali
 Shimoro_Vest	Shimoro Vest
-Inmate_shirt_01	Shati
 Inmate_Shirt_01_Forest_DigitalDeluxe	Shati
 Inmate_Shirt_01_South_DigitalDeluxe	Shati
+Inmate_shirt_01	Shati
 ImprovisedRail_Short	Reli ya kufungia — fupi iliyotengenezwa kwa mikono
-Short_Paddle_A	Pamba fupi
-Short_Paddle_B	Pamba fupi
 Shorts_Pants_01_01	Suruali Fupi
 Shorts_Pants_01_02	Suruali Fupi
 Shorts_Pants_01_03	Suruali Fupi
@@ -1806,6 +1865,8 @@ Short_Trousers_01_02	Suruali fupi
 Short_Trousers_01_03	Suruali fupi
 Short_Trousers_01_04	Suruali fupi
 Short_Trousers_01_05	Suruali fupi
+Short_Paddle_A	Pamba fupi
+Short_Paddle_B	Pamba fupi
 2H_Shovel_02	Jembe
 1H_Shuriken	Shuriken
 SidecarBike_Brakelight_Item	Sidecar Bike Brake Mwanga
@@ -1827,7 +1888,7 @@ Bear_Skinned	Dubu mwenye ngozi
 Boar_Skinned	Nguruwe mwenye ngozi
 Buck_Skinned	Buck mwenye ngozi
 Doe_Skinned	Doe mwenye ngozi
-Donkey_skinned	Punda wa ngozi
+Donkey_Skinned	Punda wa ngozi
 Goat_Skinned	Mbuzi wa ngozi
 Horse_Skinned	Farasi wa Ngozi
 Rabbit_Skinned	Sungura mwenye ngozi
@@ -1836,10 +1897,6 @@ Skirt_01_01	Sketi
 Skirt_01_02	Sketi
 Skirt_01_03	Sketi
 Skirt_02_08	Sketi
-Weapon_SKS	SKS
-SKS_Bayonet	SKS Bayonet
-Magazine_Clip_SKS	Kishikio cha risasi — SKS
-Weapon_Parts_SKS	Sehemu za Silaha za SKS
 Halloween_Mask_Scream	Mask ya Fuvu
 WeaponCharm_Skull	Haiba ya Silaha ya Fuvu
 Slav_Reviver	Slav Reviver
@@ -1865,12 +1922,12 @@ Slouch_Hat_01	Kofia ya Slouch
 Slouch_Hat_02	Kofia ya Slouch
 12_Gauge_Slug_Ammobox	Sanduku la Risasi la Slugs Shotgun
 Small_Animal_guts	Matumbo madogo ya wanyama
-Mine_02	Mgodi mdogo wa kupambana na wafanyakazi
 1H_Small_Axe	Shoka Ndogo
 Battery_Charger_Small	Chaja Ndogo ya Betri
 WeaponCharm_SmallBullet	Silaha Ndogo ya Silaha ya Risasi
 Christmas_Present_01	Zawadi ndogo ya Krismasi
 FishingHookPack1	Pakiti ya Ndoano ya Samaki Ndogo
+FishingHookPack1_SpecialistAngler	Pakiti ya ndoano ndogo
 Gasoline_Canister_Small	Mtungi mdogo wa Petroli
 Improvised_Bag_Small_02	Mkoba Mdogo Ulioboreshwa
 LogShed_2	Banda Ndogo ya Magogo
@@ -1885,6 +1942,7 @@ Wooden_Log_Small_01	Logi ndogo ya Mbao
 Wooden_Log_Small_02	Logi ndogo ya Mbao
 Wooden_Log_Small_03	Logi ndogo ya Mbao
 Wooden_Stick	Fimbo ndogo ya Mbao
+Mine_02	Mgodi mdogo wa kupambana na wafanyakazi
 Smartphone_Battery	Betri ya Simu mahiri
 Smoke_Grenade	grenade ya moshi
 Smoke_Grenade_Green	grenade ya moshi
@@ -1912,7 +1970,14 @@ Book_Cooking_Soup	Kitabu cha kupikia cha supu
 SoySauce	Mchuzi wa Soya
 2H_Shovel_01	Jembe Jembe
 CannedSpaghetti	Spaghetti Pamoja na Mipira ya Nyama
+Specialist_Angler_Backpack_01_01	Mkoba wa mvuvi mtaalamu
+Specialist_Angler_Boots	Buti za mvuvi mtaalamu
+Specialist_Angler_Waders	Suruali ya majini ya mvuvi mtaalamu
+StoneTippedArrow	Mshale wa mpiga upinde mtaalamu
 Snake_Skin_Bow	Specialist Archer Upinde
+Animal_Skin_Quiver_01	Kifuko cha mishale cha mpiga upinde mtaalamu
+Utility_Belt_Hunter	Mkanda wa mpelelezi mtaalamu
+Monocular	Darubini ya jicho moja ya mpelelezi mtaalamu
 WeaponScope_Spektral_DR	SpektralDR
 SpicesMix_01	Mchanganyiko wa viungo
 SpicesMix_02	Mchanganyiko wa viungo
@@ -1933,7 +1998,6 @@ MA1_Spitfire_02	Jacket ya Spitfire
 MA1_Spitfire_03	Jacket ya Spitfire
 MA1_Spitfire_04	Jacket ya Spitfire
 Spliff	Spliff
-Spon	SPON
 Dish_Sandwich_Spon	Sandwichi ya Spon
 Spoon	Kijiko
 Scottish_Sporran_Bag_01	Mfuko wa Sporran
@@ -1958,6 +2022,7 @@ Stabproof_Vest_01_06	Vest-Ushahidi wa Stab
 Stabproof_Vest_01_07	Vest-Ushahidi wa Stab
 Stabproof_Vest_01_08	Vest-Ushahidi wa Stab
 Stabproof_Vest_01_09	Vest-Ushahidi wa Stab
+SpecialistStalker_Tomahawk	Shoka la tomahawk la mfuatiliaji
 Credit_Card_Starter	Kadi ya Benki ya Starter
 Book_Cooking_Stew	Kitabu cha Kupikia cha Kitoweo
 Stinging_Nettle	Nettle Kuuma
@@ -1970,6 +2035,7 @@ Stockings_06	Soksi
 Stockings_07	Soksi
 Stockings_08	Soksi
 Stone	Jiwe
+WeaponCharm_StoneArrowhead	Kipambo cha ncha ya mshale wa jiwe
 1H_Stone_Axe	Shoka la Jiwe
 1H_ImprovisedKnife	Kisu cha Jiwe
 Ammo_Crossbow_Bolt_WoodenStoneTip	Mshale wa upinde wa msalaba wenye ncha ya jiwe
@@ -1982,10 +2048,6 @@ SugarBeet	Beet ya sukari
 Round_Sunglasses	Miwani ya jua
 WeaponCharm_Sunglasses_Emoji	Miwani ya jua haiba ya Silaha ya Emoji
 Super_Glue	Gundi ya Juu
-Weapon_SVD_Dragunov	SVD
-Magazine_SVD_Dragunov	Kasha la risasi — SVD
-WeaponSuppressor_SVD	Kipunguza sauti — SVD
-Weapon_Parts_SVD	Sehemu za Silaha za SVD
 Sweater_01	Sweta
 Sweater_02	Sweta
 Sweater_03	Sweta
@@ -2001,13 +2063,18 @@ Tracksuit_Pants_02_02	Suruali za jasho
 Tracksuit_Pants_02_03	Suruali za jasho
 Tracksuit_Pants_02_04	Suruali za jasho
 Tracksuit_Pants_02_05	Suruali za jasho
-Shimoro_Pants	Suruali za Sweat - Shimoro Suruali
 Canned_Corn	Nafaka Tamu
 CantaloupeMelon_Seed_Bag	Mfuko wa Mbegu za Tikiti Tamu
 WeaponCharm_Sword	Upanga Silaha Charm
 Syringe	Sindano
 TC_Backpack	Mkoba wa T0pCL4SS
 Baseball_Cap_13	T0pCL4SS Cap
+Weapon_590A11	TEC01 490
+Weapon_Parts_590A11	Sehemu za Silaha za TEC01 490
+Weapon_M9	TEC01 M9
+Weapon_M9_Silver	TEC01 M9
+WeaponCharm_TEC1	Haiba ya Silaha ya TEC1
+TNT	TNT
 Tactical_Gloves_01_01	Tactical Gloves
 Tactical_Gloves_01_02	Tactical Gloves
 Tactical_Gloves_01_03	Tactical Gloves
@@ -2017,13 +2084,6 @@ Tactical_Gloves_01_06	Tactical Gloves
 Tactical_Gloves_01_07	Tactical Gloves
 Tactical_Gloves_01_08	Tactical Gloves
 Police_Handgun_Holster	Tactical Handgun Holster
-Tactical_Handgun_Holster_01	holster tactical handgun
-Tactical_Handgun_Holster_02	holster tactical handgun
-Tactical_Handgun_Holster_03	holster tactical handgun
-Tactical_Handgun_Holster_04	holster tactical handgun
-Tactical_Handgun_Holster_05	holster tactical handgun
-Tactical_Handgun_Holster_06	holster tactical handgun
-Tactical_Handgun_Holster_07	holster tactical handgun
 Tactical_Jacket_01_01	Jacket Tactical
 Tactical_Jacket_01_02	Jacket Tactical
 Tactical_Jacket_01_03	Jacket Tactical
@@ -2050,6 +2110,13 @@ Tactical_Sweater_05	Sweta Tactical
 Tactical_Sweater_06	Sweta Tactical
 Tactical_Sweater_07	Sweta Tactical
 Tactical_Vest_01	Vest Tactical
+Tactical_Handgun_Holster_01	holster tactical handgun
+Tactical_Handgun_Holster_02	holster tactical handgun
+Tactical_Handgun_Holster_03	holster tactical handgun
+Tactical_Handgun_Holster_04	holster tactical handgun
+Tactical_Handgun_Holster_05	holster tactical handgun
+Tactical_Handgun_Holster_06	holster tactical handgun
+Tactical_Handgun_Holster_07	holster tactical handgun
 Takedown_Bow	Upinde wa Kuondoa
 2H_Tang_Dao	Tang Dao
 2H_Tang_Dao_Black_Dragon	Tang Dao Joka Jeusi
@@ -2069,11 +2136,6 @@ Tangerine_Seed_Bag	Mfuko wa Mbegu za Tangerine - Mfuko wa Mbegu za Tangerine
 Tangerine_Seeds	Mbegu za Tangerine
 Tea_Pack	Kifurushi cha Chai
 TearGasGrenade	Grenade ya Mabomu ya Machozi
-Weapon_590A11	TEC01 490
-Weapon_Parts_590A11	Sehemu za Silaha za TEC01 490
-Weapon_M9	TEC01 M9
-Weapon_M9_Silver	TEC01 M9
-WeaponCharm_TEC1	Haiba ya Silaha ya TEC1
 Tequila	Tequila
 The_Island_Special	Maalum ya Kisiwa
 Thermometer	Kipima joto
@@ -2082,7 +2144,6 @@ WeaponCharm_Tiger	Haiba ya Silaha ya Tiger
 RH_Tights	Inabana
 Tinder	Tinder
 Tire_Repair_Kit	Seti ya Kurekebisha Matairi
-TNT	TNT
 Toaster_Pastries	Keki za kibaniko
 Toaster_Pastries2	Keki za kibaniko
 Tobacco	Tumbaku
@@ -2131,6 +2192,7 @@ Tractor_WheelArmorHeavy_Front_Item	Silaha za Gurudumu la Trekta Nzito Mbele
 HighTop_Shoes	Viatu vya Mkufunzi
 1H_Traynors_Axe	Shoka la Traynor
 FishingHookPack4	Pakiti ya Hook ya Samaki ya Treble
+FishingHookPack4_SpecialistAngler	Pakiti ya ndoano tatu
 FishingHook3	Hook ya Uvuvi ya Treble
 Tree_Bark	Gome la Mti
 Tree_Branches	Tawi la Mti
@@ -2164,21 +2226,26 @@ Underpants_03	Suruali ya ndani
 Underpants_04	Suruali ya ndani
 Underpants_05	Suruali ya ndani
 F_Bra_Supporter_01	Shati ya ndani
+Scum_Shirt_Event_Black	Shati ya ndani
+Scum_Shirt_Event_Orange	Shati ya ndani
+Scum_Shirt_Event_White	Shati ya ndani
 Scum_Shirt_Supporter_Pack_Black_01	Shati ya ndani
 Undershirt_01	Shati ya ndani
 Cereal_UpNGo	UpNGo Nafaka
 Utility_Belt_01	Ukanda wa Huduma
 WeaponSights_V3_Holographic	Kilengezi cha hologramu — V3
-WeaponScope_Vampyr	Darubini ya kulenga — Vampyr
-VegetableOil	Mafuta ya Mboga
-ColorCan_VelvetBrown	Kopo la rangi ya Velvet Brown
-2H_Katana1	Katana ya Vhendya
 Weapon_VHS2_Rail	VHS 2
 Weapon_VHS2	VHS 2 CT
 Weapon_VHS_BG	VHS BG
 Weapon_Parts_VHSBG	Sehemu za Silaha za VHS BG
 Magazine_VHS2	Kasha la risasi — VHS
 Weapon_Parts_VHS	Sehemu za Silaha za VHS2
+Weapon_VSS_VZ	VSS VZ
+Weapon_Parts_VSS_VZ	Sehemu za Silaha za VSS VZ
+WeaponScope_Vampyr	Darubini ya kulenga — Vampyr
+VegetableOil	Mafuta ya Mboga
+ColorCan_VelvetBrown	Kopo la rangi ya Velvet Brown
+2H_Katana1	Katana ya Vhendya
 Vinegar	Siki
 Hazmat_Suit_Vintage	Suti ya Hazmat ya zabibu
 Vintage_Jail_Cap_01	Sura ya Jela ya Vintage
@@ -2191,8 +2258,43 @@ Geek_Goggels	Miwani ya Maono
 Vitamins_01	Vidonge vya Vitamini - Blister
 Vitamins_02	Vidonge vya Vitamini - Sanduku
 Vitamins_03	Vidonge vya Vitamini - Jar
-Weapon_VSS_VZ	VSS VZ
-Weapon_Parts_VSS_VZ	Sehemu za Silaha za VSS VZ
+WW_Engine_Alternator_Item	Mbadala wa WW
+WW_Bumper_Back_Item	WW Bumper ya Nyuma
+WW_Body_Back	WW Mwili Nyuma
+WW_Body_Front	WW Mbele ya Mwili
+WW_Body_Left	WW Mwili Kushoto
+WW_Body_Right	WW Mwili Kulia
+WW_Body_Top	WW Mwili Juu
+WW_Bumper_Armor_Back_Item	WW Bumper Silaha Nyuma
+WW_Door_ArmorHeavy_BackLeft_Item	WW Silaha ya Mlango Nzito Nyuma Kushoto
+WW_Door_ArmorHeavy_BackRight_Item	WW Silaha ya Mlango Nzito Nyuma Kulia
+WW_Door_ArmorHeavy_FrontLeft_Item	WW Mlango Silaha Nzito Mbele Kushoto
+WW_Door_ArmorHeavy_FrontRight_Item	WW Mlango Silaha Nzito Mbele Kulia
+WW_Door_ArmorLight_BackLeft_Item	WW Mlango wa Silaha Mwanga Nyuma Kushoto
+WW_Door_ArmorLight_BackRight_Item	WW Mlango Silaha Mwanga Nyuma Kulia
+WW_Door_ArmorLight_FrontLeft_Item	WW Mlango wa Silaha Mwanga Mbele Kushoto
+WW_Door_ArmorLight_FrontRight_Item	WW Mlango wa Silaha Mwanga Mbele Kulia
+WW_Door_BackLeft_Item	WW Mlango wa Nyuma Kushoto
+WW_Door_BackRight_Item	WW Mlango Nyuma Kulia
+WW_Door_FrontLeft_Item	WW Mlango wa Mbele Kushoto
+WW_Door_FrontRight_Item	WW Mlango wa mbele Kulia
+WW_Bumper_Front_Item	WW Bumper ya mbele
+WW_Body_ArmorHeavy_Top_Item	WW Silaha Nzito Juu
+WW_DoorHood_Item	Kifuniko cha WW
+WW_Lights_FrontLeft	WW Taa Mbele Kushoto
+WW_Lights_FrontRight	WW Taa Mbele Kulia
+WW_Lights_RearLeft	WW Taa Nyuma Kushoto
+WW_Lights_RearRight	WW Taa Nyuma ya Kulia
+WW_Seat_BackLeft_Item	WW Kiti Nyuma Kushoto
+WW_Seat_BackRight_Item	WW Kiti Nyuma Kulia
+WW_Seat_FrontLeft_Item	WW Kiti cha Mbele Kushoto
+WW_Seat_FrontRight_Item	WW Kiti cha Mbele Kulia
+WW_DoorTrunk_Item	WW Kigogo
+WW_DoorTrunk_ArmorHeavy_Item	WW Silaha ya Kigogo Nzito
+WW_DoorTrunk_ArmorLight_Item	WW Mwanga wa Silaha za Shina
+WW_Wheel_ArmorLight_FrontLeft_Item	WW Silaha ya Magurudumu Mbele Kushoto
+WW_Wheel_ArmorLight_FrontRight_Item	WW Silaha za Magurudumu Mbele ya Kulia
+WW2_German_Helmet_01	WW2 Kofia ya Kijerumani
 Waist_Bag_Small_01	Mfuko wa Kiuno
 Waist_Bag_Small_02	Mfuko wa Kiuno
 Waist_Bag_Small_03	Mfuko wa Kiuno
@@ -2260,7 +2362,17 @@ Wooden_Log_02	Logi ya mbao
 Wooden_Plank	Ubao wa Mbao
 Wooden_Spoon	Kijiko cha Mbao
 2H_Wooden_Sword	Upanga wa mbao
+T_Banner_WFP	Bendera ya msituni
+Hunt_Hearth	Meko ya msituni
+WoodlandHunter_AntlerBackpack_01	Mkoba wa mwindaji wa msituni
 Penobscot_Bow_40	Woodland Hunter Upinde
+WoodlandHunter_Hat_01	Kofia ya mwindaji wa msituni
+WoodlandHunter_Facemask	Barakoa ya mwindaji wa msituni
+WoodlandHunter_Poncho_01	Poncho ya mwindaji wa msituni
+WoodlandHunter_Quiver_01	Kifuko cha mishale cha mwindaji wa msituni
+1H_SkinningKnife	Kisu cha kuchunia cha mwindaji wa msituni
+Bench_WFP_01	Benchi ya ngozi ya msituni
+Chair_WFP_01	Kiti cha mto cha msituni
 Wool_Gloves_01_01	Gloves za Pamba
 Wool_Gloves_01_02	Gloves za Pamba
 Wool_Gloves_01_03	Gloves za Pamba
@@ -2275,43 +2387,6 @@ Working_Helmet_04	Kofia ya Kazi
 FishingBait_Worm	Chambo cha samaki wa minyoo
 Wushu_Spear_Metal	Wushu Spear Metal
 Wushu_Spear_Wooden	Wushu Spear Metal - Wushu Spear Wooden
-WW_Engine_Alternator_Item	Mbadala wa WW
-WW_Bumper_Back_Item	WW Bumper ya Nyuma
-WW_Body_Back	WW Mwili Nyuma
-WW_Body_Front	WW Mbele ya Mwili
-WW_Body_Left	WW Mwili Kushoto
-WW_Body_Right	WW Mwili Kulia
-WW_Body_Top	WW Mwili Juu
-WW_Bumper_Armor_Back_Item	WW Bumper Silaha Nyuma
-WW_Door_ArmorHeavy_BackLeft_Item	WW Silaha ya Mlango Nzito Nyuma Kushoto
-WW_Door_ArmorHeavy_BackRight_Item	WW Silaha ya Mlango Nzito Nyuma Kulia
-WW_Door_ArmorHeavy_FrontLeft_Item	WW Mlango Silaha Nzito Mbele Kushoto
-WW_Door_ArmorHeavy_FrontRight_Item	WW Mlango Silaha Nzito Mbele Kulia
-WW_Door_ArmorLight_BackLeft_Item	WW Mlango wa Silaha Mwanga Nyuma Kushoto
-WW_Door_ArmorLight_BackRight_Item	WW Mlango Silaha Mwanga Nyuma Kulia
-WW_Door_ArmorLight_FrontLeft_Item	WW Mlango wa Silaha Mwanga Mbele Kushoto
-WW_Door_ArmorLight_FrontRight_Item	WW Mlango wa Silaha Mwanga Mbele Kulia
-WW_Door_BackLeft_Item	WW Mlango wa Nyuma Kushoto
-WW_Door_BackRight_Item	WW Mlango Nyuma Kulia
-WW_Door_FrontLeft_Item	WW Mlango wa Mbele Kushoto
-WW_Door_FrontRight_Item	WW Mlango wa mbele Kulia
-WW_Bumper_Front_Item	WW Bumper ya mbele
-WW_Body_ArmorHeavy_Top_Item	WW Silaha Nzito Juu
-WW_DoorHood_Item	Kifuniko cha WW
-WW_Lights_FrontLeft	WW Taa Mbele Kushoto
-WW_Lights_FrontRight	WW Taa Mbele Kulia
-WW_Lights_RearLeft	WW Taa Nyuma Kushoto
-WW_Lights_RearRight	WW Taa Nyuma ya Kulia
-WW_Seat_BackLeft_Item	WW Kiti Nyuma Kushoto
-WW_Seat_BackRight_Item	WW Kiti Nyuma Kulia
-WW_Seat_FrontLeft_Item	WW Kiti cha Mbele Kushoto
-WW_Seat_FrontRight_Item	WW Kiti cha Mbele Kulia
-WW_DoorTrunk_Item	WW Kigogo
-WW_DoorTrunk_ArmorHeavy_Item	WW Silaha ya Kigogo Nzito
-WW_DoorTrunk_ArmorLight_Item	WW Mwanga wa Silaha za Shina
-WW_Wheel_ArmorLight_FrontLeft_Item	WW Silaha ya Magurudumu Mbele Kushoto
-WW_Wheel_ArmorLight_FrontRight_Item	WW Silaha za Magurudumu Mbele ya Kulia
-WW2_German_Helmet_01	WW2 Kofia ya Kijerumani
 WeaponSights_XPS300_Holographic	Kilengezi cha hologramu — XPS
 Yeast	Chachu
 Snowballs_02	Mpira wa theluji wa Njano

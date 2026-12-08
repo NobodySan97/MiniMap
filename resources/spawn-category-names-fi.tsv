@@ -135,3 +135,8 @@ KeyCardSector	Avainkortin sektori
 StackCount	Pinon koko
 Radiation	Säteily
 Weight	Paino (kg)
+helmet	Kypärät
+vest	Liivit
+appliance	Laitteet
+upgrade_furniture	Päivityshuonekalut
+upgrade_workstation	Päivitystyöpisteet

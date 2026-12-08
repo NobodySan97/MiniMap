@@ -60,7 +60,7 @@ namespace ScumMiniMap {
 
     public sealed class UpdateService {
         // Set to the release repository before distributing a build. No credentials are shipped.
-        public const string Repository = "Mike-Rafone-SCUM/MiniMap";
+        public const string Repository = "NobodySan97/MiniMap";
         readonly string repository;
         readonly string cacheDirectory;
         readonly Func<Uri,int,byte[]> fetch;
@@ -93,15 +93,14 @@ namespace ScumMiniMap {
                 UpdateRelease release=UpdateRelease.Parse(manifest);
                 TrySave(cachePath,manifest);
                 return release;
+            } catch(UpdateRetryException ex) {
+                TrySave(retryPath,ex.RetryAt.ToString("o",CultureInfo.InvariantCulture));
+                throw;
             } catch(WebException ex) {
-                var response=ex.Response as HttpWebResponse;
-                if(response!=null) using(response) {
-                    if((int)response.StatusCode==429 || (int)response.StatusCode==503 ||
-                       ((int)response.StatusCode==403 && response.Headers["Retry-After"]!=null)) {
-                        DateTime retry=RetryAfter(response.Headers["Retry-After"],DateTime.UtcNow);
-                        TrySave(retryPath,retry.ToString("o",CultureInfo.InvariantCulture));
-                        throw new UpdateRetryException(retry);
-                    }
+                DateTime retry;
+                if(TryReadRetryAfter(ex,out retry)) {
+                    TrySave(retryPath,retry.ToString("o",CultureInfo.InvariantCulture));
+                    throw new UpdateRetryException(retry);
                 }
                 throw;
             }
@@ -131,6 +130,14 @@ namespace ScumMiniMap {
             if(authoritative.Sha256!=release.Sha256 || authoritative.PackageSha256!=release.PackageSha256)
                 throw new InvalidDataException("The release identity changed. Check for updates again.");
             if(release.IsPackage) {
+                if(fetch==Fetch) {
+                    string tempZip=destination+"."+Guid.NewGuid().ToString("N")+".zip.partial";
+                    try {
+                        DownloadToFile(DownloadUri(release),128*1024*1024,tempZip,release.PackageSha256);
+                        using(var stream=File.OpenRead(tempZip))UpdatePackage.Extract(stream,destination,release);
+                        return;
+                    } finally { if(File.Exists(tempZip))try { File.Delete(tempZip); }catch(IOException) {}catch(UnauthorizedAccessException) {} }
+                }
                 byte[] package=fetch(DownloadUri(release),128*1024*1024);
                 using(var stream=new MemoryStream(package,false))if(InstallationAssets.Digest(stream)!=release.PackageSha256)throw new InvalidDataException("Update package checksum mismatch.");
                 UpdatePackage.Extract(package,destination,release);return;
@@ -138,12 +145,13 @@ namespace ScumMiniMap {
             // The caller chooses a new file. Never overwrite a running installation or existing file.
             string staging=destination+"."+Guid.NewGuid().ToString("N")+".partial";
             try {
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(staging)));
                 byte[] bytes=fetch(DownloadUri(release),128*1024*1024);
                 using(var stream=new FileStream(staging,FileMode.CreateNew,FileAccess.Write,FileShare.None)) stream.Write(bytes,0,bytes.Length);
                 release.VerifyFile(staging);
                 if(bytes.Length<2 || bytes[0]!='M' || bytes[1]!='Z') throw new InvalidDataException("The update is not a Windows executable.");
                 File.Move(staging,destination);
-            } finally { if(File.Exists(staging)) File.Delete(staging); }
+            } finally { if(File.Exists(staging))try { File.Delete(staging); }catch(IOException) {}catch(UnauthorizedAccessException) {} }
         }
         static void TrySave(string path,string text) {
             try { Directory.CreateDirectory(Path.GetDirectoryName(path)); File.WriteAllText(path,text); }
@@ -154,35 +162,83 @@ namespace ScumMiniMap {
             string host=uri.DnsSafeHost.ToLowerInvariant();
             return steam?host=="steamcommunity.com":host=="github.com" || host=="release-assets.githubusercontent.com" || host=="objects.githubusercontent.com" || host=="github-releases.githubusercontent.com";
         }
+        static void DownloadToFile(Uri uri,int limit,string path,string expectedSha256) {
+            FetchStream(uri,limit,false,input=> {
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                using(var sha=SHA256.Create())
+                using(var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
+                    byte[] buffer=new byte[32768];
+                    long total=0;int count;
+                    while((count=input.Read(buffer,0,buffer.Length))>0) {
+                        total+=count;
+                        if(total>limit)throw new InvalidDataException("Update response exceeds the size limit.");
+                        sha.TransformBlock(buffer,0,count,null,0);
+                        output.Write(buffer,0,count);
+                    }
+                    sha.TransformFinalBlock(new byte[0],0,0);
+                    string actual=BitConverter.ToString(sha.Hash).Replace("-","").ToLowerInvariant();
+                    if(!string.Equals(actual,expectedSha256,StringComparison.Ordinal))throw new InvalidDataException("Update package checksum mismatch.");
+                }
+            });
+        }
         static byte[] Fetch(Uri uri,int limit) { return FetchBounded(uri,limit,false); }
         internal static byte[] FetchBounded(Uri uri,int limit,bool steam) {
-            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
-            for(int redirect=0;redirect<=5;redirect++) {
-            if(!AllowedDownloadUri(uri,steam))throw new InvalidDataException("Unapproved download endpoint.");
-            var request=(HttpWebRequest)WebRequest.Create(uri);
-            request.UserAgent="SCUM-MiniMap/"+MapWindow.VersionString;
-            request.Timeout=15000;
-            request.ReadWriteTimeout=30000;
-            request.AllowAutoRedirect=false;
-            using(var response=(HttpWebResponse)request.GetResponse()) {
-                int status=(int)response.StatusCode;
-                if(status==301 || status==302 || status==303 || status==307 || status==308) {
-                    string location=response.Headers["Location"];
-                    if(redirect==5 || string.IsNullOrWhiteSpace(location))throw new InvalidDataException("Invalid download redirect.");
-                    uri=new Uri(uri,location);continue;
-                }
-                if(status!=200)throw new InvalidDataException("Unexpected download response.");
-                if(response.ContentLength>limit) throw new InvalidDataException("Update response exceeds the size limit.");
-                using(var input=response.GetResponseStream()) using(var output=new MemoryStream()) {
+            byte[] result=null;
+            FetchStream(uri,limit,steam,input=> {
+                using(var output=new MemoryStream()) {
                     byte[] buffer=new byte[32768];
                     int count;
                     while((count=input.Read(buffer,0,buffer.Length))>0) {
                         if(output.Length+count>limit) throw new InvalidDataException("Update response exceeds the size limit.");
                         output.Write(buffer,0,count);
                     }
-                    return output.ToArray();
+                    result=output.ToArray();
+                }
+            });
+            return result;
+        }
+        static bool TryReadRetryAfter(WebException ex,out DateTime retry) {
+            retry=DateTime.MinValue;
+            var response=ex==null?null:ex.Response as HttpWebResponse;
+            if(response==null)return false;
+            using(response) {
+                if((int)response.StatusCode==429 || (int)response.StatusCode==503 ||
+                   ((int)response.StatusCode==403 && response.Headers["Retry-After"]!=null)) {
+                    retry=RetryAfter(response.Headers["Retry-After"],DateTime.UtcNow);
+                    return true;
                 }
             }
+            return false;
+        }
+        static void FetchStream(Uri uri,int limit,bool steam,Action<Stream> consume) {
+            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+            for(int redirect=0;redirect<=5;redirect++) {
+                if(!AllowedDownloadUri(uri,steam))throw new InvalidDataException("Unapproved download endpoint.");
+                var request=(HttpWebRequest)WebRequest.Create(uri);
+                request.UserAgent="SCUM-MiniMap/"+MapWindow.VersionString;
+                request.Timeout=15000;
+                request.ReadWriteTimeout=30000;
+                request.AllowAutoRedirect=false;
+                HttpWebResponse response;
+                try { response=(HttpWebResponse)request.GetResponse(); }
+                catch(WebException ex) {
+                    DateTime retry;
+                    if(TryReadRetryAfter(ex,out retry))throw new UpdateRetryException(retry);
+                    if(ex.Response!=null)ex.Response.Close();
+                    throw;
+                }
+                using(response) {
+                    int status=(int)response.StatusCode;
+                    if(status==301 || status==302 || status==303 || status==307 || status==308) {
+                        string location=response.Headers["Location"];
+                        if(redirect==5 || string.IsNullOrWhiteSpace(location))throw new InvalidDataException("Invalid download redirect.");
+                        uri=new Uri(uri,location);continue;
+                    }
+                    if(status!=200)throw new InvalidDataException("Unexpected download response.");
+                    if(response.ContentLength>limit) throw new InvalidDataException("Update response exceeds the size limit.");
+                    using(var input=response.GetResponseStream())consume(input);
+                    return;
+                }
             }
             throw new InvalidDataException("Too many download redirects.");
         }
@@ -241,22 +297,25 @@ namespace ScumMiniMap {
             IUpdateProcess process;
             try { process=acquire(approved.ProcessId); }catch(ArgumentException) { return; }
             using(process) {
-                if(process.HasExited)return;
-                ValidateProcess(approved,process);
-                // Leave time for at least one graceful close request even with a short budget.
-                int first=Math.Min(500,Math.Max(0,graceMilliseconds-1));
-                if(first>0 && process.WaitForExit(first))return;
-                int remaining=graceMilliseconds-first;
-                while(remaining>0) {
+                try {
                     if(process.HasExited)return;
-                    ValidateProcess(approved,process);process.CloseMainWindow();
-                    int wait=Math.Min(250,remaining);remaining-=wait;
-                    if(process.WaitForExit(wait))return;
-                }
-                if(process.HasExited)return;
-                ValidateProcess(approved,process);
-                process.Kill();
-                if(!process.WaitForExit(forceWaitMilliseconds))throw new IOException("The approved MiniMap process did not exit; update cancelled.");
+                    ValidateProcess(approved,process);
+                    // Leave time for at least one graceful close request even with a short budget.
+                    int first=Math.Min(500,Math.Max(0,graceMilliseconds-1));
+                    if(first>0 && process.WaitForExit(first))return;
+                    int remaining=graceMilliseconds-first;
+                    while(remaining>0) {
+                        if(process.HasExited)return;
+                        ValidateProcess(approved,process);process.CloseMainWindow();
+                        int wait=Math.Min(250,remaining);remaining-=wait;
+                        if(process.WaitForExit(wait))return;
+                    }
+                    if(process.HasExited)return;
+                    ValidateProcess(approved,process);
+                    process.Kill();
+                    if(!process.WaitForExit(forceWaitMilliseconds))throw new IOException("The approved MiniMap process did not exit; update cancelled.");
+                } catch(InvalidOperationException) { if(!process.HasExited)throw; }
+                  catch(Win32Exception) { if(!process.HasExited)throw; }
             }
         }
         static void ValidateProcess(UpdateProcessIdentity approved,IUpdateProcess actual) {
@@ -329,7 +388,11 @@ namespace ScumMiniMap {
             }finally {
                 if(!committed) {
                     try { File.WriteAllText(config+".cancel","cancelled"); }catch(IOException){}
-                    CleanupHelper(statusPath);
+                    if(!CleanupHelper(statusPath)) {
+                        try { if(File.Exists(helper))File.Delete(helper); }catch(IOException){}catch(UnauthorizedAccessException){}
+                        try { if(File.Exists(config))File.Delete(config); }catch(IOException){}catch(UnauthorizedAccessException){}
+                        try { if(Directory.Exists(directory))Directory.Delete(directory,false); }catch(IOException){}catch(UnauthorizedAccessException){}
+                    }
                 }
             }
         }

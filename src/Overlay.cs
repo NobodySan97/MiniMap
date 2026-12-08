@@ -61,8 +61,10 @@ namespace ScumMiniMap {
             path.AddArc(rect.X,rect.Bottom-arc,arc,arc,90,90);
             path.CloseFigure();return path;
         }
+        static readonly Font DefaultMiniFont=new Font("Segoe UI",7f,FontStyle.Bold);
+        static readonly Font DefaultActionFont=new Font("Segoe UI",7.5f,FontStyle.Bold);
         internal static void DrawMiniButton(Graphics graphics,Rectangle rect,string text,bool selected) {
-            using(var font=new Font("Segoe UI",7f,FontStyle.Bold))DrawMiniButton(graphics,rect,text,selected,font,true,false);
+            DrawMiniButton(graphics,rect,text,selected,DefaultMiniFont,true,false);
         }
         internal static void DrawMiniButton(Graphics graphics,Rectangle rect,string text,bool selected,Font font,bool enabled,bool compact=true) {
             if(rect.Width<=0 || rect.Height<=0)return;
@@ -73,7 +75,7 @@ namespace ScumMiniMap {
             DrawText(graphics,rect,text,font,!enabled?Secondary:(selected?SelectedInk:MiniInk),compact);
         }
         internal static void DrawActionButton(Graphics graphics,Rectangle rect,string text,Color background) {
-            using(var font=new Font("Segoe UI",7.5f,FontStyle.Bold))DrawActionButton(graphics,rect,text,background,font,true,false);
+            DrawActionButton(graphics,rect,text,background,DefaultActionFont,true,false);
         }
         internal static void DrawActionButton(Graphics graphics,Rectangle rect,string text,Color background,Font font,bool enabled,bool compact=true) {
             if(rect.Width<=0 || rect.Height<=0)return;
@@ -111,9 +113,8 @@ namespace ScumMiniMap {
             if(sectionHeader) {
                 using(var fill=new SolidBrush(expanded?FullMapSidebarStyle.SectionExpanded:FullMapSidebarStyle.SectionCollapsed))e.Graphics.FillRectangle(fill,rect);
                 using(var border=new Pen(FullMapSidebarStyle.SectionBorder,1f))e.Graphics.DrawRectangle(border,rect);
-                using(var arrowFont=new Font("Segoe UI",7f,FontStyle.Bold))
                 using(var arrow=new SolidBrush(Enabled?FullMapSidebarStyle.Arrow:FullMapSidebarStyle.Secondary))
-                    e.Graphics.DrawString(expanded?"\u25bc":"\u25ba",arrowFont,arrow,6,6);
+                    e.Graphics.DrawString(expanded?"\u25bc":"\u25ba",OverlayTheme.CachedUiFont(7f,FontStyle.Bold),arrow,6,6);
                 using(var textBrush=new SolidBrush(Enabled?FullMapSidebarStyle.Ink:FullMapSidebarStyle.Secondary))
                 using(var format=new StringFormat { LineAlignment=StringAlignment.Center,Trimming=StringTrimming.EllipsisCharacter,
                     FormatFlags=StringFormatFlags.NoWrap })
@@ -383,20 +384,38 @@ namespace ScumMiniMap {
         // Fonts are registered once for GDI (TextRenderer) and GDI+ map drawing.
         static readonly System.Drawing.Text.PrivateFontCollection fieldFonts=new System.Drawing.Text.PrivateFontCollection();
         static readonly System.Collections.Generic.List<IntPtr> fontMemory=new System.Collections.Generic.List<IntPtr>();
-        static bool fontsLoaded;
+        static readonly object fontLoadLock=new object();
+        static volatile bool fontsLoaded;
         [DllImport("gdi32.dll")] static extern IntPtr AddFontMemResourceEx(IntPtr data,uint length,IntPtr reserved,ref uint count);
+        static readonly Font DefaultUiRegular9=new Font("Segoe UI",9f);
+        static readonly Font DefaultUiBold11=new Font("Segoe UI",11f,FontStyle.Bold);
+        [ThreadStatic] static System.Collections.Generic.Dictionary<long,Font> cachedUiFonts;
+        internal static Font CachedUiFont(float size,FontStyle style=FontStyle.Regular) {
+            if(cachedUiFonts==null)cachedUiFonts=new System.Collections.Generic.Dictionary<long,Font>();
+            long key=((long)BitConverter.DoubleToInt64Bits(size)<<4)|(uint)style;
+            Font cached;
+            if(cachedUiFonts.TryGetValue(key,out cached))return cached;
+            cached=UiFont(size,style);
+            if(cachedUiFonts.Count>=64)cachedUiFonts.Clear();
+            cachedUiFonts.Add(key,cached);
+            return cached;
+        }
         internal static Font UiFont(float size,FontStyle style=FontStyle.Regular) {
             if(!fontsLoaded) {
-                fontsLoaded=true;
-                foreach(string name in new[]{"BarlowSemiCondensed-Regular.ttf","BarlowSemiCondensed-SemiBold.ttf"}) {
-                    using(var stream=typeof(OverlayTheme).Assembly.GetManifestResourceStream(name)) {
-                        if(stream==null)continue;
-                        byte[] bytes=new byte[(int)stream.Length];int offset=0,read;
-                        while(offset<bytes.Length && (read=stream.Read(bytes,offset,bytes.Length-offset))>0)offset+=read;
-                        if(offset!=bytes.Length)continue;
-                        IntPtr memory=Marshal.AllocHGlobal(bytes.Length);Marshal.Copy(bytes,0,memory,bytes.Length);
-                        fontMemory.Add(memory);uint count=0;AddFontMemResourceEx(memory,(uint)bytes.Length,IntPtr.Zero,ref count);
-                        fieldFonts.AddMemoryFont(memory,bytes.Length);
+                lock(fontLoadLock) {
+                    if(!fontsLoaded) {
+                        foreach(string name in new[]{"BarlowSemiCondensed-Regular.ttf","BarlowSemiCondensed-SemiBold.ttf"}) {
+                            using(var stream=typeof(OverlayTheme).Assembly.GetManifestResourceStream(name)) {
+                                if(stream==null)continue;
+                                byte[] bytes=new byte[(int)stream.Length];int offset=0,read;
+                                while(offset<bytes.Length && (read=stream.Read(bytes,offset,bytes.Length-offset))>0)offset+=read;
+                                if(offset!=bytes.Length)continue;
+                                IntPtr memory=Marshal.AllocHGlobal(bytes.Length);Marshal.Copy(bytes,0,memory,bytes.Length);
+                                fontMemory.Add(memory);uint count=0;AddFontMemResourceEx(memory,(uint)bytes.Length,IntPtr.Zero,ref count);
+                                fieldFonts.AddMemoryFont(memory,bytes.Length);
+                            }
+                        }
+                        fontsLoaded=true;
                     }
                 }
             }
@@ -467,9 +486,9 @@ namespace ScumMiniMap {
 
         public static void Frame(Form form,string title,Action dismiss,int headerHeight=52) {
             form.FormBorderStyle=FormBorderStyle.None; form.TopMost=true; form.ShowInTaskbar=true;
-            form.Padding=new Padding(1); form.BackColor=Background; form.Font=new Font("Segoe UI",9);
+            form.Padding=new Padding(1); form.BackColor=Background; form.Font=DefaultUiRegular9;
             Panel header=new Panel { Dock=DockStyle.Top,Height=headerHeight,Padding=new Padding(14,8,8,8),BackColor=Surface };
-            Label caption=new Label { Text=title,Dock=DockStyle.Fill,TextAlign=ContentAlignment.MiddleLeft,Font=new Font("Segoe UI",11,FontStyle.Bold),ForeColor=Accent };
+            Label caption=new Label { Text=title,Dock=DockStyle.Fill,TextAlign=ContentAlignment.MiddleLeft,Font=DefaultUiBold11,ForeColor=Accent };
             Button close=new Button { Name="CloseWindow",Text=Localization.Get("Close"),Dock=DockStyle.Right,Width=62,TabStop=false,CausesValidation=false };
             close.Click+=(s,e)=>dismiss();
             caption.MouseDown+=(s,e)=> { if(e.Button==MouseButtons.Left) { ReleaseCapture(); SendMessage(form.Handle,0xA1,new IntPtr(2),IntPtr.Zero); } };
@@ -546,7 +565,7 @@ namespace ScumMiniMap {
 
         internal static void Menu(ContextMenuStrip menu) {
             menu.Renderer=new HudMenuRenderer(); menu.ShowImageMargin=false; menu.BackColor=Background; menu.ForeColor=Ink;
-            menu.Font=new Font("Segoe UI",9); menu.Padding=new Padding(5);
+            menu.Font=DefaultUiRegular9; menu.Padding=new Padding(5);
             foreach(ToolStripItem item in menu.Items) { item.Padding=new Padding(12,7,12,7); item.ForeColor=Ink; }
         }
 
@@ -608,6 +627,8 @@ namespace ScumMiniMap {
         PointF start,target;
         double began,duration,lastSample;
         bool initialized;
+        public bool Initialized { get { return initialized; } }
+        internal bool HasPoint { get { return initialized || !Point.IsEmpty; } }
         public static double HeadingDelta(double from,double to) { return ((to-from+540)%360+360)%360-180; }
         public void Sample(PointF point,double yaw,double now,bool snap) {
             Advance(now);
@@ -835,10 +856,11 @@ namespace ScumMiniMap {
         readonly System.Threading.Thread keyboardThread;
         readonly System.Windows.Forms.Control uiDispatch;
         int resyncQueued,cancelQueued;
-        DateTime nextHookRefresh=DateTime.MinValue;
+        long nextHookRefreshTicks=DateTime.MinValue.Ticks;
         volatile bool disposed;
         volatile bool wasFocused;
-        IntPtr sampledGameWindow;
+        internal Func<IntPtr> ForegroundWindowOverride { get; set; }
+        volatile IntPtr sampledGameWindow;
         readonly ChatKeyMonitor chatKeys=new ChatKeyMonitor();
         static long lastMouseTicks,lastUserTicks,lastFreshKeyTicks;
         static DateTime lastMouseAction { get { return new DateTime(System.Threading.Interlocked.Read(ref lastMouseTicks),DateTimeKind.Utc); }set { System.Threading.Interlocked.Exchange(ref lastMouseTicks,value.Ticks); } }
@@ -856,8 +878,9 @@ namespace ScumMiniMap {
         internal static void ClearInputCooldowns() {
             lastMouseAction=LastUserInputTime=LastFreshKeyDownTime=DateTime.MinValue;
         }
-        public GameKeys(Action<int,int> action,Func<int,int,bool> shouldDispatch,ChatState chatState=null,Func<int> getChatOpenKey=null,Func<int> getCopyModifier=null,Func<bool> inventoryOwnsInput=null,Func<int> getCopyKey=null,Func<int> getChatScanCode=null,Func<int,int,bool> sharedGameBinding=null) {
+        public GameKeys(Action<int,int> action,Func<int,int,bool> shouldDispatch,ChatState chatState=null,Func<int> getChatOpenKey=null,Func<int> getCopyModifier=null,Func<bool> inventoryOwnsInput=null,Func<int> getCopyKey=null,Func<int> getChatScanCode=null,Func<int,int,bool> sharedGameBinding=null,Func<int,int,bool> bypassInputGate=null) {
             this.sharedGameBinding=sharedGameBinding;
+            this.bypassInputGate=bypassInputGate;
             this.action=action; this.shouldDispatch=shouldDispatch; this.chatState=chatState; this.getChatOpenKey=getChatOpenKey; this.getCopyModifier=getCopyModifier; this.inventoryOwnsInput=inventoryOwnsInput; this.getCopyKey=getCopyKey; this.getChatScanCode=getChatScanCode; callback=OnKey;
             mouseCallback=OnMouse;
             uiDispatch=new System.Windows.Forms.Control();var uiHandle=uiDispatch.Handle;
@@ -894,7 +917,7 @@ namespace ScumMiniMap {
                         mouseContext=new System.Windows.Forms.ApplicationContext();
                         mouseDispatch=new System.Windows.Forms.Control();
                         var dispatchHandle=mouseDispatch.Handle;
-                        mouseHook=SetWindowsHookEx(14,mouseCallback,GetModuleHandle(null),0);
+                        InstallMouseHook();
                     } catch(Exception error) { startupError=error; }
                     finally { ready.Set(); }
                     if(startupError!=null) {
@@ -914,22 +937,44 @@ namespace ScumMiniMap {
             }
             RefreshHooks();
         }
+        readonly Func<int,int,bool> bypassInputGate;
         void RefreshHooks() {
             if(disposed) return;
             if(keyboardDispatch!=null&&!keyboardDispatch.IsDisposed) {
                 try { keyboardDispatch.BeginInvoke(new Action(InstallKeyboardHook)); }catch(InvalidOperationException) { }
             }
-            nextHookRefresh=DateTime.UtcNow.AddSeconds(30);
+            if(mouseDispatch!=null&&!mouseDispatch.IsDisposed) {
+                try { mouseDispatch.BeginInvoke(new Action(InstallMouseHook)); }catch(InvalidOperationException) { }
+            }
+            System.Threading.Interlocked.Exchange(ref nextHookRefreshTicks,DateTime.UtcNow.AddSeconds(15).Ticks);
+        }
+        static bool ReplaceHook(int hookType,HookProc proc,ref IntPtr handle,out int win32Error) {
+            IntPtr next=SetWindowsHookEx(hookType,proc,GetModuleHandle(null),0);
+            win32Error=next==IntPtr.Zero?Marshal.GetLastWin32Error():0;
+            if(next==IntPtr.Zero) return false;
+            // Install the replacement before unhooking the prior handle on the owning
+            // hook thread so key/mouse transitions cannot fall into an unhooked gap.
+            IntPtr previous=handle;
+            handle=next;
+            if(previous!=IntPtr.Zero) UnhookWindowsHookEx(previous);
+            return true;
         }
         void InstallKeyboardHook() {
             if(disposed)return;
             if(hook!=IntPtr.Zero&&(Native.CopyInProgress||Native.AdminInputInProgress))return;
-            if(hook!=IntPtr.Zero) UnhookWindowsHookEx(hook);
-            hook=SetWindowsHookEx(13,callback,GetModuleHandle(null),0);
-            int keyboardError=hook==IntPtr.Zero?Marshal.GetLastWin32Error():0;
+            int keyboardError;
+            bool installed=ReplaceHook(13,callback,ref hook,out keyboardError);
             if(Native.InputTraceActive) Native.TraceInput("hooks keyboard_installed="+(hook!=IntPtr.Zero)+" keyboard_error="+keyboardError+
                 " mouse_installed="+(mouseHook!=IntPtr.Zero));
-            nextHookRefresh=DateTime.UtcNow.AddSeconds(30);
+            System.Threading.Interlocked.Exchange(ref nextHookRefreshTicks,DateTime.UtcNow.AddSeconds(installed?15:1).Ticks);
+        }
+        void InstallMouseHook() {
+            if(disposed)return;
+            if(mouseHook!=IntPtr.Zero&&(Native.CopyInProgress||Native.AdminInputInProgress))return;
+            int mouseError;
+            if(!ReplaceHook(14,mouseCallback,ref mouseHook,out mouseError)) {
+                System.Threading.Interlocked.Exchange(ref nextHookRefreshTicks,DateTime.UtcNow.AddSeconds(1).Ticks);
+            }
         }
         public void Resync(bool focused) {
             if(disposed) return;
@@ -939,8 +984,10 @@ namespace ScumMiniMap {
             }
             // Windows may silently remove a hook after a long UI stall; a non-zero handle
             // alone is not proof it still receives input. Refresh without changing chat state.
-            if(!Native.CopyInProgress && !Native.AdminInputInProgress && (DateTime.UtcNow>=nextHookRefresh || (focused && !wasFocused))) RefreshHooks();
+            long refreshAt=System.Threading.Interlocked.Read(ref nextHookRefreshTicks);
+            if(!Native.CopyInProgress && !Native.AdminInputInProgress && (DateTime.UtcNow.Ticks>=refreshAt || (focused && !wasFocused))) RefreshHooks();
             sampledGameWindow=focused?Native.GetForegroundWindow():IntPtr.Zero;
+            System.Threading.Thread.MemoryBarrier();
             wasFocused=focused;
             if(System.Threading.Interlocked.Exchange(ref resyncQueued,1)!=0)return;
             try { keyboardDispatch.BeginInvoke(new Action(()=> {
@@ -1046,7 +1093,7 @@ namespace ScumMiniMap {
                 // foreground process for every key transition. Validate the cheap
                 // window handle too: desktop typing just after Alt-Tab must not
                 // open a phantom chat gate using the previous timer's focus sample.
-                IntPtr foreground=Native.GetForegroundWindow();
+                IntPtr foreground=ForegroundWindowOverride!=null?ForegroundWindowOverride():Native.GetForegroundWindow();
                 bool gameFocused=FocusStillMatches(wasFocused,sampledGameWindow,foreground);
                 int openKey=getChatOpenKey!=null?getChatOpenKey():0x54;
                 int copyKey=getCopyKey!=null?getCopyKey():0;
@@ -1083,7 +1130,8 @@ namespace ScumMiniMap {
                 bool chatControlKey=PhysicalKeyCapture.Matches(k,eventScan,openKey,chatScan) || k==0xBF || k==0x6F || k==0x09 || k==0x0D || k==0x1B;
                 bool appShortcut=gameFocused && fresh && isDown && !chatOwnsKey && !gameUiOwnsInput && !chatControlKey && ConsumesBinding(k,eventScan)
                     && !(transitions.ShortcutModifiersDown(true) || altDown || (Native.GetAsyncKeyState(0x5B)&0x8000)!=0 || (Native.GetAsyncKeyState(0x5C)&0x8000)!=0);
-                bool dispatched=fresh && isDown && !chatOwnsKey && !gameUiOwnsInput && !(k==0x09 && altDown) && watched;
+                bool bypassGate=bypassInputGate!=null && bypassInputGate(k,eventScan);
+                bool dispatched=fresh && isDown && (bypassGate || (!chatOwnsKey && !gameUiOwnsInput)) && !(k==0x09 && altDown) && watched;
                 if(traceKey) Native.TraceInput("hook vk="+k+" scan="+eventScan+" flags="+key.flags+" message="+message.ToInt32()+
                     " source="+(injected?"external-injected":"physical")+" fresh="+fresh+" down="+isDown+" focused="+gameFocused+" watched="+watched+
                     " chat_before="+chatWasPaused+" chat_after="+chatIsPaused+" chat_owns="+chatOwnsKey+
@@ -1120,6 +1168,8 @@ namespace ScumMiniMap {
                 try { mouseDispatch.BeginInvoke(new Action(()=>mouseContext.ExitThread())); }
                 catch(InvalidOperationException) { }
             }
+            if(keyboardThread!=null && keyboardThread.IsAlive && System.Threading.Thread.CurrentThread!=keyboardThread) keyboardThread.Join(150);
+            if(mouseThread!=null && mouseThread.IsAlive && System.Threading.Thread.CurrentThread!=mouseThread) mouseThread.Join(150);
         }
     }
     sealed class OverlayWindow:Form {
@@ -1137,28 +1187,6 @@ namespace ScumMiniMap {
         [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr window,IntPtr after,int x,int y,int width,int height,uint flags);
         public static readonly Color Route=Color.FromArgb(53,214,200);
         public static readonly Color Alert=Color.FromArgb(255,107,94);
-        // Fonts are registered once for GDI (TextRenderer) and GDI+ map drawing.
-        static readonly System.Drawing.Text.PrivateFontCollection fieldFonts=new System.Drawing.Text.PrivateFontCollection();
-        static readonly System.Collections.Generic.List<IntPtr> fontMemory=new System.Collections.Generic.List<IntPtr>();
-        static bool fontsLoaded;
-        [DllImport("gdi32.dll")] static extern IntPtr AddFontMemResourceEx(IntPtr data,uint length,IntPtr reserved,ref uint count);
-        internal static Font UiFont(float size,FontStyle style=FontStyle.Regular) {
-            if(!fontsLoaded) {
-                fontsLoaded=true;
-                foreach(string name in new[]{"BarlowSemiCondensed-Regular.ttf","BarlowSemiCondensed-SemiBold.ttf"}) {
-                    using(var stream=typeof(OverlayTheme).Assembly.GetManifestResourceStream(name)) {
-                        if(stream==null)continue;
-                        byte[] bytes=new byte[(int)stream.Length];int offset=0,read;
-                        while(offset<bytes.Length && (read=stream.Read(bytes,offset,bytes.Length-offset))>0)offset+=read;
-                        if(offset!=bytes.Length)continue;
-                        IntPtr memory=Marshal.AllocHGlobal(bytes.Length);Marshal.Copy(bytes,0,memory,bytes.Length);
-                        fontMemory.Add(memory);uint count=0;AddFontMemResourceEx(memory,(uint)bytes.Length,IntPtr.Zero,ref count);
-                        fieldFonts.AddMemoryFont(memory,bytes.Length);
-                    }
-                }
-            }
-            return fieldFonts.Families.Length>0?new Font(fieldFonts.Families[0],size,style):new Font("Segoe UI",size,style);
-        }
 
         [DllImport("user32.dll")] static extern bool ReleaseCapture();
         [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr window,int message,IntPtr w,IntPtr l);
@@ -1293,8 +1321,11 @@ namespace ScumMiniMap {
             Text="SCUM Minimap Overlay"; FormBorderStyle=FormBorderStyle.None;
             ShowInTaskbar=false; TopMost=true; Size=new Size(360,360);
             MinimumSize=new Size(240,240); MaximumSize=new Size(800,800);
-            StartPosition=FormStartPosition.Manual; Location=new Point(Screen.PrimaryScreen.WorkingArea.Right-390,70);
+            var screen=Screen.PrimaryScreen;
+            StartPosition=FormStartPosition.Manual; Location=screen!=null?new Point(screen.WorkingArea.Right-390,70):new Point(100,70);
             menu=new ContextMenuStrip();
+            var contextMenu=menu;
+            Disposed+=(s,e)=>contextMenu.Dispose();
             fullMapWaypointMenu=new ToolStripMenuItem(Localization.Get("AddCustomWaypointHere"),null,(s,e)=> {
                 if(!fullMapMode || OnFullMapAddWaypoint==null) return;
                 Point mapPoint=fullMapContextPoint;
@@ -1377,8 +1408,8 @@ namespace ScumMiniMap {
             MouseMove+=(s,e)=> {
                 if(fullMapClickThrough) return;
                 if(movingMinimap && !fullMapMode && !through) {
-                    Point screen=PointToScreen(e.Location);
-                    Location=new Point(screen.X-minimapDragOffset.X,screen.Y-minimapDragOffset.Y);
+                    Point screenPt=PointToScreen(e.Location);
+                    Location=new Point(screenPt.X-minimapDragOffset.X,screenPt.Y-minimapDragOffset.Y);
                     return;
                 }
                 if(fullMapMode) {
@@ -1884,7 +1915,7 @@ namespace ScumMiniMap {
             Cursor = Cursors.Hand;
             BackColor = OverlayTheme.Background;
             ForeColor = OverlayTheme.Ink;
-            Font = new Font("Segoe UI", 9f);
+            Font = OverlayTheme.CachedUiFont(9f);
         }
 
         public bool Checked {

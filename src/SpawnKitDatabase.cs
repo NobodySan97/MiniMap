@@ -78,8 +78,11 @@ namespace ScumMiniMap {
         static void WriteCart(Database database,SpawnCart cart) {
             database.Execute("DELETE FROM spawn_cart_entries");
             int position=0;
-            foreach(var entry in cart.Entries)database.Execute("INSERT INTO spawn_cart_entries(position,item_id,quantity,modifiers) VALUES(?,?,?,?)",
-                position++,entry.Item.Id,entry.Quantity,entry.ModifiersText);
+            if(cart.Entries.Count>0) {
+                using(var insert=database.Prepare("INSERT INTO spawn_cart_entries(position,item_id,quantity,modifiers) VALUES(?,?,?,?)")) {
+                    foreach(var entry in cart.Entries)insert.Execute(position++,entry.Item.Id,entry.Quantity,entry.ModifiersText);
+                }
+            }
             database.Execute("INSERT OR REPLACE INTO spawn_meta(key,value) VALUES('cart_initialized','1')");
         }
         SpawnCart ReadCart(Database database,string sql,long? id) {
@@ -126,8 +129,11 @@ namespace ScumMiniMap {
                     database.Execute("DELETE FROM spawn_kit_entries WHERE kit_id=?",id);
                 }
                 int position=0;
-                foreach(var entry in validated.Entries)database.Execute("INSERT INTO spawn_kit_entries(kit_id,position,item_id,quantity,modifiers) VALUES(?,?,?,?,?)",
-                    id,position++,entry.Item.Id,entry.Quantity,entry.ModifiersText);
+                if(validated.Entries.Count>0) {
+                    using(var insert=database.Prepare("INSERT INTO spawn_kit_entries(kit_id,position,item_id,quantity,modifiers) VALUES(?,?,?,?,?)")) {
+                        foreach(var entry in validated.Entries)insert.Execute(id,position++,entry.Item.Id,entry.Quantity,entry.ModifiersText);
+                    }
+                }
             });
             return id;
         }

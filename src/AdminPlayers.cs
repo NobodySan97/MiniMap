@@ -12,10 +12,11 @@ using System.Windows.Forms;
 
 namespace ScumMiniMap {
     internal static class PlayerDirectoryQuery {
-        internal static int Count(IDictionary<string,int> counts,string id) { int value;return counts.TryGetValue(id,out value)?value:0; }
+        internal static int Count(IDictionary<string,int> counts,string id) { int value;return counts!=null&&id!=null&&counts.TryGetValue(id,out value)?value:0; }
         internal static IEnumerable<AdminPlayer> Apply(IEnumerable<AdminPlayer> players,string search,int sort,
             IDictionary<string,int> squads,IDictionary<string,int> flags,IDictionary<string,int> vehicles) {
-            var filtered=players.Where(player=>(player.Name??"").IndexOf(search,StringComparison.CurrentCultureIgnoreCase)>=0 || (player.PlatformName??"").IndexOf(search,StringComparison.CurrentCultureIgnoreCase)>=0 || player.Id.Contains(search));
+            search=search??"";
+            var filtered=(players??Enumerable.Empty<AdminPlayer>()).Where(player=>player!=null && ((player.Name??"").IndexOf(search,StringComparison.CurrentCultureIgnoreCase)>=0 || (player.PlatformName??"").IndexOf(search,StringComparison.CurrentCultureIgnoreCase)>=0 || (player.Id??"").Contains(search)));
             if(sort<2)return (sort==1?filtered.OrderByDescending(player=>player.Name,StringComparer.CurrentCultureIgnoreCase):filtered.OrderBy(player=>player.Name,StringComparer.CurrentCultureIgnoreCase)).ThenBy(player=>player.Id,StringComparer.Ordinal);
             var sortCounts=sort<4?squads:sort<6?flags:vehicles;
             return (sort%2==0?filtered.OrderByDescending(player=>Count(sortCounts,player.Id)):filtered.OrderBy(player=>Count(sortCounts,player.Id))).ThenBy(player=>player.Name,StringComparer.CurrentCultureIgnoreCase).ThenBy(player=>player.Id,StringComparer.Ordinal);
@@ -132,9 +133,12 @@ namespace ScumMiniMap {
             using(var db=Open())db.Transaction(()=> {
                 db.Execute("INSERT OR IGNORE INTO player_servers(name_key,name) VALUES(?,?)",key,server);
                 db.Execute("UPDATE players SET in_snapshot=0 WHERE server_key=?",key);
-                foreach(var player in parsed)db.Execute("INSERT OR REPLACE INTO players(server_key,platform_id,name,platform_name,x,y,z,fame,balance,gold,seen_utc,in_snapshot) VALUES(?,?,?,?,?,?,?,?,?,?,?,1)",
-                    key,player.Id,player.Name,player.PlatformName,player.Location.X.ToString("R",CultureInfo.InvariantCulture),player.Location.Y.ToString("R",CultureInfo.InvariantCulture),player.Location.Z.ToString("R",CultureInfo.InvariantCulture),
-                    player.Fame,player.Balance,player.Gold,player.SeenUtc.ToString("o",CultureInfo.InvariantCulture));
+                if(parsed.Count>0) {
+                    using(var insert=db.Prepare("INSERT OR REPLACE INTO players(server_key,platform_id,name,platform_name,x,y,z,fame,balance,gold,seen_utc,in_snapshot) VALUES(?,?,?,?,?,?,?,?,?,?,?,1)")) {
+                        foreach(var player in parsed)insert.Execute(key,player.Id,player.Name,player.PlatformName,player.Location.X.ToString("R",CultureInfo.InvariantCulture),player.Location.Y.ToString("R",CultureInfo.InvariantCulture),player.Location.Z.ToString("R",CultureInfo.InvariantCulture),
+                            player.Fame,player.Balance,player.Gold,player.SeenUtc.ToString("o",CultureInfo.InvariantCulture));
+                    }
+                }
             });
         }
         internal IList<AdminPlayer> Load(string server) {
@@ -249,7 +253,8 @@ namespace ScumMiniMap {
             try {
                 graphics.SetClip(bounds,CombineMode.Intersect);
                 DrawAdminProfileAssets(graphics,bounds,left,top,side);
-                using(var font=new Font("Segoe UI",8f,FontStyle.Bold))foreach(var player in AdminPlayerMarkers(DateTime.UtcNow)) {
+                var font=OverlayTheme.CachedUiFont(8f,FontStyle.Bold);
+                foreach(var player in AdminPlayerMarkers(DateTime.UtcNow)) {
                     PointF point=ToMap(player.Location);float x=left+point.X*side,y=top+point.Y*side;
                     if(!bounds.Contains((int)x,(int)y))continue;
                     bool stale=(DateTime.UtcNow-player.SeenUtc).TotalSeconds>60;
@@ -292,8 +297,11 @@ namespace ScumMiniMap {
             var uiContext=new WindowsFormsSynchronizationContext();
             PrepareUiInput();
             if(adminPlayersPanel!=null && !adminPlayersPanel.IsDisposed) { adminPlayersPanel.Show();if(!diagnosticMode) { adminPlayersPanel.Activate();Native.ForceForeground(adminPlayersPanel.Handle); }return; }
-            var form=new AdminPlayersWindow { SuppressActivation=diagnosticMode,Text=Localization.Get("PlayersTitle"),ClientSize=new Size(970,590),MinimumSize=new Size(800,500),StartPosition=FormStartPosition.CenterScreen,ShowInTaskbar=false,Font=new Font("Segoe UI",9f) };
-            adminPlayersPanel=form;Disposed+=(s,e)=>form.Dispose();
+            var form=new AdminPlayersWindow { SuppressActivation=diagnosticMode,Text=Localization.Get("PlayersTitle"),ClientSize=new Size(970,590),MinimumSize=new Size(800,500),StartPosition=FormStartPosition.CenterScreen,ShowInTaskbar=false,Font=OverlayTheme.CachedUiFont(9f) };
+            adminPlayersPanel=form;
+            EventHandler onParentDisposed=(s,e)=> { if(!form.IsDisposed)form.Dispose(); };
+            Disposed+=onParentDisposed;
+            form.Disposed+=(s,e)=>Disposed-=onParentDisposed;
             ProtectToolWindow(form);
             var toolbar=new FlowLayoutPanel { Dock=DockStyle.Top,AutoSize=true,AutoSizeMode=AutoSizeMode.GrowAndShrink,Padding=new Padding(10,4,10,4),WrapContents=true };
             var server=new ComboBox { Name="PlayerServer",Width=205,MaxLength=80,DropDownStyle=ComboBoxStyle.DropDown };
@@ -302,7 +310,7 @@ namespace ScumMiniMap {
             var refresh=new Button { Name="RefreshPlayers",Width=155,Text=Localization.Get("PlayersRefresh") };
             var show=new CheckBox { Name="ShowPlayerMarkers",Width=230,Text=Localization.Get("PlayersShow"),Checked=showAdminPlayers };
             toolbar.Controls.AddRange(new Control[]{server,choose,import,refresh,show});
-            var search=new TextBox { Name="SearchPlayers",Dock=DockStyle.Fill,MaxLength=256,BorderStyle=BorderStyle.None,Font=new Font("Segoe UI",11f) };
+            var search=new TextBox { Name="SearchPlayers",Dock=DockStyle.Fill,MaxLength=256,BorderStyle=BorderStyle.None,Font=OverlayTheme.CachedUiFont(11f) };
             var searchBox=new Panel { Dock=DockStyle.Top,Height=34,Padding=new Padding(14,6,14,4),BackColor=OverlayTheme.SurfaceCard };searchBox.Controls.Add(search);
             var searchLabel=new Label { Dock=DockStyle.Top,Height=24,Padding=new Padding(10,2,0,0),Text=Localization.Get("PlayersSearch") };
             var ordering=new FlowLayoutPanel { Name="PlayerOrdering",Dock=DockStyle.Top,AutoSize=true,AutoSizeMode=AutoSizeMode.GrowAndShrink,Padding=new Padding(10,2,10,2),WrapContents=true };
@@ -507,6 +515,7 @@ namespace ScumMiniMap {
             };
             refresh.Click+=async(s,e)=> {
                 SynchronizationContext.SetSynchronizationContext(uiContext);
+                if(busy)return;
                 string scope=adminPlayerServer;busy=true;updateActions();status.Text=Localization.Get("PlayersRefreshing");
                 try {
                     SpawnBatchResult response=await RunAdminCommands(new List<string> { "#ListPlayers true" },form,null,false,true);
@@ -533,6 +542,7 @@ namespace ScumMiniMap {
             profile.Click+=(s,e)=> { if(busy || list.SelectedItems.Count!=1)return;try { ShowAdminProfile((AdminPlayer)list.SelectedItems[0].Tag); }catch(Exception error) { status.Text=error.Message; } };
             vehicles.Click+=async(s,e)=> {
                 SynchronizationContext.SetSynchronizationContext(uiContext);
+                if(busy)return;
                 string scope=adminPlayerServer;busy=true;updateActions();status.Text=Localization.Get("ProfileRefreshingVehicles");
                 try {
                     SpawnBatchResult response=await RunAdminCommands(new List<string> { "#ListSpawnedVehicles true" },form,null,false,false,true);

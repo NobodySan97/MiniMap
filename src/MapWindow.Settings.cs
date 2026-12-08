@@ -77,7 +77,7 @@ namespace ScumMiniMap {
 
         void AddShortcutButton(FlowLayoutPanel panel,string title,Func<int> read,Func<int> readScan,Action<int,int> write,Func<int,int,string> bindingValidator=null) {
             Panel row=new Panel { Width=365,Height=48,BackColor=OverlayTheme.Background,Margin=new Padding(0,0,0,4) };
-            Label name=new Label { Text=title,Location=new Point(0,0),Size=new Size(220,46),TextAlign=ContentAlignment.MiddleLeft,Font=OverlayTheme.UiFont(12),ForeColor=OverlayTheme.Ink };
+            Label name=new Label { Text=title,Location=new Point(0,0),Size=new Size(220,46),TextAlign=ContentAlignment.MiddleLeft,Font=OverlayTheme.CachedUiFont(12),ForeColor=OverlayTheme.Ink };
             Button button=new FieldConsoleButton { Text=PhysicalKeyCapture.KeyName(read()),Location=new Point(240,6),Size=new Size(118,36),AccessibleName=title };
             row.Controls.Add(name);row.Controls.Add(button);
             button.Click+=(s,e)=> {
@@ -546,18 +546,15 @@ namespace ScumMiniMap {
 
 
 
-                settingsLines.Add("ScumCopyScanCode="+scumCopyScanCode+Environment.NewLine+"ScumMapScanCode="+scumMapScanCode+Environment.NewLine+"ScumChatScanCode="+scumChatScanCode+Environment.NewLine);
-                settingsLines.Add("AutomaticDeathMarkers="+automaticDeathMarkers+Environment.NewLine);
-                settingsLines.Add("RouteMode="+wpfRouteMode);
-                settingsLines.Add("ManualMapPlacement="+WpfManualMap);
-                settingsLines.Add("MapPlacementBounds="+string.Join(",",new[]{WpfMapBounds.X,WpfMapBounds.Y,WpfMapBounds.Width,WpfMapBounds.Height}));
-                settingsLines.Add("RotateMinimap="+wpfRotateMap+Environment.NewLine);
-                settingsLines.Add("OnboardingVersion="+wpfOnboardingVersion);
-                settingsLines.Add("HideOnboardingGuide="+hideOnboardingGuide);
-                settingsLines.Add("PoiClustering="+wpfPoiClustering+Environment.NewLine);
-                settingsLines.Add("AdminToolsEnabled="+adminToolsEnabled+Environment.NewLine+"AdminPanelDismissed="+adminPanelDismissedForFullMap+Environment.NewLine);
-                settingsLines.AddRange(new[]{"WpfDefaultsRevision="+wpfDefaultsRevision,"FullMapOpacity="+fullMapOpacity,"RouteHistoryColor="+ColorTranslator.ToHtml(routeHistoryColor),"SettingsShortcutKey="+settingsShortcutKey,"PinShortcutKey="+pinShortcutKey,"SearchShortcutKey="+searchShortcutKey,"SettingsShortcutScanCode="+settingsShortcutScanCode,"PinShortcutScanCode="+pinShortcutScanCode,"SearchShortcutScanCode="+searchShortcutScanCode});
-                settingsLines.AddRange(new[]{"DisabledWpfZones="+string.Join(";",disabledWpfZones)});
+                settingsLines.AddRange(new[]{"ScumCopyScanCode="+scumCopyScanCode,"ScumMapScanCode="+scumMapScanCode,"ScumChatScanCode="+scumChatScanCode,
+                    "AutomaticDeathMarkers="+automaticDeathMarkers,"RouteMode="+wpfRouteMode,"ManualMapPlacement="+WpfManualMap,
+                    "MapPlacementBounds="+string.Join(",",new[]{WpfMapBounds.X,WpfMapBounds.Y,WpfMapBounds.Width,WpfMapBounds.Height}),
+                    "RotateMinimap="+wpfRotateMap,"OnboardingVersion="+wpfOnboardingVersion,"HideOnboardingGuide="+hideOnboardingGuide,
+                    "PoiClustering="+wpfPoiClustering,"AdminToolsEnabled="+adminToolsEnabled,"AdminPanelDismissed="+adminPanelDismissedForFullMap,
+                    "WpfDefaultsRevision="+wpfDefaultsRevision,"RouteHistoryColor="+ColorTranslator.ToHtml(routeHistoryColor),
+                    "SettingsShortcutKey="+settingsShortcutKey,"PinShortcutKey="+pinShortcutKey,"SearchShortcutKey="+searchShortcutKey,
+                    "SettingsShortcutScanCode="+settingsShortcutScanCode,"PinShortcutScanCode="+pinShortcutScanCode,"SearchShortcutScanCode="+searchShortcutScanCode,
+                    "DisabledWpfZones="+string.Join(";",disabledWpfZones)});
                 foreach(var action in AppControlBindings.AllActions) {
                     // Preserve legacy keys for the first three actions; new actions have stable names.
                     if(action==AppControlAction.Settings || action==AppControlAction.AddWaypoint || action==AppControlAction.Search) continue;
@@ -585,7 +582,7 @@ namespace ScumMiniMap {
 
 
 
-        bool panelOpening;
+        volatile bool panelOpening;
         bool layoutSettingsRequested;
 
         void FocusLayoutSettings() {

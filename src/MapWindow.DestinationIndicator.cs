@@ -22,7 +22,7 @@ namespace ScumMiniMap {
             if(fullMapActive || position==null || searchTarget==null) return;
             bool circular=overlayShape=="Circle";
             RectangleF ring=circular?OverlayWindow.CircleBounds(overlayFrame.Size,boundedCircle,mapBounds):mapBounds;
-            PointF player=motion!=null && motion.Point.X>0?motion.Point:ToMap(position);
+            PointF player=motion!=null && motion.HasPoint?motion.Point:ToMap(position);
             PointF tip,direction;
             if(!TryDestinationEdge(ring,circular,player,searchTarget.Centroid,out tip,out direction)) return;
             GraphicsState state=g.Save();

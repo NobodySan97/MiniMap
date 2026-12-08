@@ -1,164 +1,150 @@
 # Offline localized catalogue; model IDs and technical identifiers retained.
+Weapon_DT11B_Sawed_Off	“The Mule”DT11B 短
 Cal_22	彈藥 — .22
 Cal_22_Ammobox	.22彈藥箱
 Cal_22_Crafted	自製彈藥 — .22
 Cal_22_TR	曳光彈 — .22
 Cal_22_Ammobox_TR	.22曳光彈盒
-Cal_30-06	彈藥 — .30-06
-Cal_30-06_Ammobox	.30-06彈藥箱
 Cal_30-06_AP	穿甲彈 — .30-06 (AP)
 Cal_30-06_AP_CR	自製穿甲彈 — .30-06 (AP)
+Cal_30-06	彈藥 — .30-06
+Cal_30-06_Ammobox	.30-06彈藥箱
 Cal_30-06_Ammobox_AP	.30-06穿甲彈藥箱
 Cal_30-06_Crafted	自製彈藥 — .30-06
 Cal_30-06_TR	曳光彈 — .30-06
 Cal_30-06_Ammobox_TR	.30-06曳光彈盒
-Cal_308	彈藥 — .308
-Cal_308_Ammobox	.308彈藥箱
 Cal_308_AP	穿甲彈 — .308 (AP)
 Cal_308_Ammobox_AP	.308 AP 彈藥箱
 Cal_308_AP_CR	自製穿甲彈 — .308 (AP)
+Cal_308	彈藥 — .308
+Cal_308_Ammobox	.308彈藥箱
 Cal_308_Crafted	自製彈藥 — .308
 WeaponSuppressor_308_Black	消音器 — .308
 Cal_308_TR	曳光彈 — .308 (TR)
 Cal_308_Ammobox_TR	.308 TR 彈藥箱
-Cal_338	彈藥 — .338
-Cal_338_Ammobox	.338彈藥箱
 Cal_338_AP	穿甲彈 — .338 (AP)
 Cal_338_Ammobox_AP	.338 AP 彈藥箱
 Cal_338_AP_CR	自製穿甲彈 — .338 (AP)
+Cal_338	彈藥 — .338
+Cal_338_Ammobox	.338彈藥箱
 Cal_338_Crafted	自製彈藥 — .338
 WeaponSuppressor_338_Black	消音器 — .338
 WeaponSuppressor_338_Green	.338 抑制器 綠色
 WeaponSuppressor_338_Tan	.338 抑制器棕褐色
 Cal_338_TR	曳光彈 — .338 (TR)
 Cal_338_Ammobox_TR	.338曳光彈盒
-Cal_357_Viper	彈藥 — .357
-Cal_357_Ammobox	.357彈藥箱
 Cal_357_Viper_AP	穿甲彈 — .357 (AP)
 Cal_357_Viper_AP_CR	自製穿甲彈 — .357 (AP)
+Cal_357_Viper	彈藥 — .357
+Cal_357_Ammobox	.357彈藥箱
 Cal_357_Ammobox_AP	.357穿甲彈藥箱
 Cal_357_Viper_Crafted	自製彈藥 — .357
 Cal_357_Viper_TR	曳光彈 — .357
 Cal_357_Ammobox_TR	.357曳光彈盒
+Cal_38_AP	穿甲彈 — .38 (AP)
+Cal_38_AP_CR	自製穿甲彈 — .38 (AP)
 Cal_38	彈藥 — .38
 Cal_38_Ammobox	.38彈藥箱
 Cal_38_Ammobox_AP	.38 彈藥箱穿甲彈
 Cal_38_Ammobox_TR	.38 彈藥箱曳光彈
-Cal_38_AP	穿甲彈 — .38 (AP)
-Cal_38_AP_CR	自製穿甲彈 — .38 (AP)
 Cal_38_Crafted	自製彈藥 — .38
 Cal_38_TR	曳光彈 — .38 (TR)
+Cal_44_Viper_AP_CR	自製穿甲彈 — .44 (AP)
 Cal_44_Viper	彈藥 — .44
 Cal_44_Viper_Ammobox	.44彈藥箱
-Cal_44_Viper_AP_CR	自製穿甲彈 — .44 (AP)
 Cal_44_Viper_Ammobox_AP	.44穿甲彈藥箱
 Cal_44_Viper_AP	穿甲彈 — .44
 Cal_44_Viper_Crafted	自製彈藥 — .44
 Cal_44_Viper_TR	曳光彈 — .44
 Cal_44_Viper_Ammobox_TR	.44曳光彈盒
+Cal_45_AP_CR	自製穿甲彈 — .45 ACP (AP)
 Cal_45	彈藥 — .45 ACP
 Cal_45_Ammobox	.45 ACP 彈藥箱
-Cal_45_AP_CR	自製穿甲彈 — .45 ACP (AP)
 Cal_45_AP	穿甲彈 — .45 ACP
 Cal_45_AP_Ammobox	.45 ACP 穿甲彈藥箱
 Cal_45_Crafted	自製彈藥 — .45 ACP
 WeaponSuppressor_45ACP	消音器 — .45 ACP
 Cal_45_TR	曳光彈 — .45 ACP
 Cal_45_Ammobox_TR	.45 ACP 曳光彈箱
-Cal_50_AE	彈藥 — .50 AE
-Cal_50_AE_Ammobox	.50 AE 彈藥箱
 Cal_50_AE_AP	穿甲彈 — .50 AE (AP)
 Cal_50_AE_AP_CR	自製穿甲彈 — .50 AE (AP)
+Cal_50_AE	彈藥 — .50 AE
+Cal_50_AE_Ammobox	.50 AE 彈藥箱
 Cal_50_AE_AP_Ammobox	.50 AE 穿甲彈藥箱
 Cal_50_AE_Crafted	自製彈藥 — .50 AE
 Cal_50_AE_TR	曳光彈 — .50 AE
 Cal_50_AE_Ammobox_TR	.50 AE 曳光彈箱
+Cal_50BMG_AP	穿甲彈 — .50 BMG (AP)
 Cal_50BMG	彈藥 — .50 BMG
 Cal_50BMG_Ammobox	.50 BMG 彈藥箱
-Cal_50BMG_AP	穿甲彈 — .50 BMG (AP)
 Cal_50BMG_AP_Ammobox	.50 BMG 穿甲彈藥箱
 Cal_50BMG_Crafted	自製彈藥 — .50 BMG
 Cal_50BMG_TR	曳光彈 — .50 BMG
 Cal_50BMG_Ammobox_TR	.50 BMG 曳光彈箱
-Weapon_DT11B_Sawed_Off	“The Mule”DT11B 短
-12_Gauge_Birdshot	12 量規鳥彈彈
+12_Gauge_BirdShot	12 量規鳥彈彈
 12_Gauge_Buckshot	12 規格鉛彈彈藥筒
 12_Gauge_Buckshot_Crafted	12 規格鉛彈簡易彈藥筒
 12_Gauge_Slug	12 量規子彈彈
 WeaponSuppressor_12_Gauge	12 壓力抑制器
 Cal_40x46	40x46 手榴彈
-Cal_5_45x39mm	彈藥 — 5.45x39mm
-Cal_5_45x39mm_Ammobox	5.45x39mm彈藥箱
 Cal_5_45x39mm_AP	穿甲彈 — 5.45x39mm (AP)
 Cal_5_45x39mm_AP_CR	自製穿甲彈 — 5.45x39mm (AP)
+Cal_5_45x39mm	彈藥 — 5.45x39mm
+Cal_5_45x39mm_Ammobox	5.45x39mm彈藥箱
 Cal_5_45x39mm_AP_Ammobox	5.45x39mm 穿甲彈藥箱
 Cal_5_45x39mm_Crafted	自製彈藥 — 5.45x39mm
 WeaponSuppressor_5_45x39	消音器 — 5.45x39mm
 Cal_5_45x39mm_TR	曳光彈 — 5.45x39mm
 Cal_5_45x39mm_Ammobox_TR	5.45x39mm曳光彈盒
-Cal_5_56x45mm	彈藥 — 5.56x45mm
-Cal_5_56x45mm_Ammobox	5.56x45mm彈藥箱
 Cal_5_56x45mm_AP	穿甲彈 — 5.56x45mm (AP)
 Cal_5_56x45mm_AP_CR	自製穿甲彈 — 5.56x45mm (AP)
+Cal_5_56x45mm	彈藥 — 5.56x45mm
+Cal_5_56x45mm_Ammobox	5.56x45mm彈藥箱
 Cal_5_56x45mm_AP_Ammobox	5.56x45mm 穿甲彈藥箱
 Cal_5_56x45mm_Crafted	自製彈藥 — 5.56x45mm
 Cal_5_56x45mm_TR	曳光彈 — 5.56x45mm
 Cal_5_56x45mm_Ammobox_TR	5.56x45mm曳光彈盒
-Cal_7_62x39mm	彈藥 — 7.62x39mm
-Cal_7_62x39mm_Ammobox	7.62x39mm彈藥箱
 Cal_7_62x39mm_AP	穿甲彈 — 7.62x39mm (AP)
 Cal_7_62x39mm_AP_CR	自製穿甲彈 — 7.62x39mm (AP)
+Cal_7_62x39mm	彈藥 — 7.62x39mm
+Cal_7_62x39mm_Ammobox	7.62x39mm彈藥箱
 Cal_7_62x39mm_AP_Ammobox	7.62x39mm 穿甲彈藥箱
 Cal_7_62x39mm_Crafted	自製彈藥 — 7.62x39mm
 Cal_7_62x39mm_TR	曳光彈 — 7.62x39mm
 Cal_7_62x39mm_Ammobox_TR	7.62x39mm曳光彈盒
-Cal_7_62x54mmR	彈藥 — 7.62x54mmR
-Cal_7_62x54mmR_Ammobox	7.62x54mmR彈藥箱
 Cal_7_62x54mmR_AP	穿甲彈 — 7.62x54mmR (AP)
 Cal_7_62x54mmR_AP_CR	自製穿甲彈 — 7.62x54mmR (AP)
+Cal_7_62x54mmR	彈藥 — 7.62x54mmR
+Cal_7_62x54mmR_Ammobox	7.62x54mmR彈藥箱
 Cal_7_62x54mmR_AP_Ammobox	7.62x54mmR 穿甲彈藥箱
 Cal_7_62x54mmR_Crafted	自製彈藥 — 7.62x54mmR
 Cal_7_62x54mmR_TR	曳光彈 — 7.62x54mmR
 Cal_7_62x54mmR_Ammobox_TR	7.62x54mmR曳光彈盒
-Cal_7_92x57mm	彈藥 — 7.92x57mm
-Cal_7_92x57mm_Ammobox	7.92x57mm彈藥箱
 Cal_7_92x57mm_AP	穿甲彈 — 7.92x57mm (AP)
 Cal_7_92x57mm_AP_CR	自製穿甲彈 — 7.92x57mm (AP)
+Cal_7_92x57mm	彈藥 — 7.92x57mm
+Cal_7_92x57mm_Ammobox	7.92x57mm彈藥箱
 Cal_7_92x57mm_AP_Ammobox	7.92x57mm 穿甲彈藥箱
 Cal_7_92x57mm_Crafted	自製彈藥 — 7.92x57mm
 Cal_7_92x57mm_TR	曳光彈 — 7.92x57mm
 Cal_7_92x57mm_Ammobox_TR	7.92x57mm曳光彈盒
-Cal_9mm	彈藥 — 9mm
-Cal_9mm_Ammobox	9mm彈藥箱
 Cal_9mm_AP	穿甲彈 — 9mm (AP)
 Cal_9mm_AP_CR	自製穿甲彈 — 9mm (AP)
+Cal_9mm	彈藥 — 9mm
+Cal_9mm_Ammobox	9mm彈藥箱
 Cal_9mm_AP_Ammobox	9mm 穿甲彈藥箱
 Cal_9mm_Crafted	自製彈藥 — 9mm
 Cal_9mm_TR	曳光彈 — 9mm
 Cal_9mm_Ammobox_TR	9mm曳光彈盒
-Cal_9x39mm	彈藥 — 9x39mm
-Cal_9x39mm_Ammobox	9x39mm彈藥箱
 Cal_9x39mm_AP	穿甲彈 — 9x39mm (AP)
 Cal_9x39mm_AP_CR	自製穿甲彈 — 9x39mm (AP)
+Cal_9x39mm	彈藥 — 9x39mm
+Cal_9x39mm_Ammobox	9x39mm彈藥箱
 Cal_9x39mm_AP_Ammobox	9x39mm 穿甲彈藥箱
 Cal_9x39mm_Crafted	自製彈藥 — 9x39mm
 Cal_9x39mm_TR	曳光彈 — 9x39mm
 Cal_9x39mm_Ammobox_TR	9x39mm曳光彈盒
-Absinthe	Absinthe Father
 WeaponScope_ACOG_01	ACOG
-ActivatedCharcoal_01	活性碳 - 吸塑
-ActivatedCharcoal_02	活性碳 - 盒
-ActivatedCharcoal_03	活性碳 - 罐
-Compass_Advanced	高級指南針
-Lock_Security_Lvl3	高級鎖保護
-Lockpick_Advanced_Item	高級開鎖器
-Aeroplane_Repair_Kit	飛機修理包
-African_Biltong	非洲比爾通
-Agaricus_Augustus	Agaricus Augustus
-Agaricus_Campestris	Agaricus Campestris
-Aloe_Vera	龍舌蘭葉
-WeaponSights_AimPRO	紅點瞄準鏡 — AimPRO
-Air_Pump	氣泵
 Weapon_AK15	AK-15
 Weapon_AK47	AK-47
 Magazine_AK15	彈匣 — AK15
@@ -172,6 +158,37 @@ Weapon_Parts_AKM	AKM武器零件
 Weapon_Parts_AKS_74U	AKS 74U 武器零件
 Weapon_AKS_74U	AKS-74U
 Magazine_AKS_74U	彈匣 — AKS-74U
+Weapon_AS_Val	AS 值
+Weapon_Parts_AS_Val	AS 瓦爾武器零件
+WeaponFlashlight_AS_Val	AS Val/VSS 手電筒
+Magazine_AS_Val	AS Val/VSS 雜誌
+Weapon_AT4_HEAT	AT4 HEAT
+Weapon_AWM	AWM
+Weapon_AWM_Desert	AWM 沙漠
+Weapon_AWM_Green	AWM 綠色
+Magazine_AWM	彈匣 — AWM
+Weapon_AWM_Snake	AWM 蛇
+Weapon_Parts_AWM	AWM武器零件
+Weapon_AWP	AWP
+Weapon_AWP_Desert	AWP 沙漠
+Weapon_AWP_Green	AWP 綠色
+Magazine_AWP	彈匣 — AWP
+Weapon_AWP_Snake	AWP 蛇
+Weapon_Parts_AWP	AWP武器零件
+Absinthe	Absinthe Father
+ActivatedCharcoal_01	活性碳 - 吸塑
+ActivatedCharcoal_02	活性碳 - 盒
+ActivatedCharcoal_03	活性碳 - 罐
+Compass_Advanced	高級指南針
+Lock_Security_Lvl3	高級鎖保護
+Lockpick_Advanced_Item	高級開鎖器
+Aeroplane_Repair_Kit	飛機修理包
+African_Biltong	非洲比爾通
+Agaricus_Augustus	Agaricus Augustus
+Agaricus_Campestris	Agaricus Campestris
+Aloe_Vera	龍舌蘭葉
+WeaponSights_AimPRO	紅點瞄準鏡 — AimPRO
+Air_Pump	氣泵
 Bag_of_Almonds	杏仁
 Amanita_Muscaria	Amanita Muscaria
 Amanita_Pantherina	Amanita Pantherina
@@ -199,6 +216,13 @@ Antibiotic_Pill_Single	抗生素 - 1000mg
 Antibiotics_01	抗生素 - 吸塑 - 1000mg
 Antibiotics_02	抗生素 - 盒子 - 1000mg
 Antibiotics_03	抗生素 - 罐子 - 1000mg
+Apex_Gauntlers_01_02	頂級掠食者骨護手
+Bone_Spear	頂級掠食者骨矛
+ApexBoots_01	頂級掠食者靴子
+Weapon_Hunter85_Ivory	頂級掠食者象牙 Hunter 85
+Apex_Jacket_01	頂級掠食者夾克
+1H_Apex_Knife	頂級掠食者小刀
+Apex_Trousers_01	頂級掠食者長褲
 Apple	蘋果
 Apple_2	蘋果
 Crab_Apple	蘋果
@@ -212,10 +236,6 @@ Armor_Tactical_Vest_01_02	裝甲戰術背心
 Armor_Tactical_Vest_01_03	裝甲戰術背心
 Armor_Tactical_Vest_01_04	裝甲戰術背心
 Armor_Tactical_Vest_01_05	裝甲戰術背心
-Weapon_AS_Val	AS 值
-Weapon_Parts_AS_Val	AS 瓦爾武器零件
-WeaponFlashlight_AS_Val	AS Val/VSS 手電筒
-Magazine_AS_Val	AS Val/VSS 雜誌
 Aspirin	阿斯匹林
 Military_Backpack_01_01	突擊背包
 Military_Backpack_01_02	突擊背包
@@ -226,22 +246,13 @@ Military_Backpack_01_06	突擊背包
 Military_Backpack_01_07	突擊背包
 Military_Backpack_01_08	突擊背包
 Military_Backpack_01_09	突擊背包
-Weapon_AT4_HEAT	AT4 HEAT
 AtropineInjection	阿托品注射液
-Weapon_AWM	AWM
-Weapon_AWM_Desert	AWM 沙漠
-Weapon_AWM_Green	AWM 綠色
-Magazine_AWM	彈匣 — AWM
-Weapon_AWM_Snake	AWM 蛇
-Weapon_Parts_AWM	AWM武器零件
-Weapon_AWP	AWP
-Weapon_AWP_Desert	AWP 沙漠
-Weapon_AWP_Green	AWP 綠色
-Magazine_AWP	彈匣 — AWP
-Weapon_AWP_Snake	AWP 蛇
-Weapon_Parts_AWP	AWP武器零件
 2H_Axe	斧頭
 WeaponCharm_Axe	斧頭武器符咒
+Book_Cooking_BBQ	BBQ食譜
+BCU_Chip	BCU晶片
+BCULock_Item	BCU鎖
+WeaponCharm_BCU	BCU 武器吊飾
 BabyFood	嬰兒食品
 Backpack_02_01	背包
 Backpack_02_02	背包
@@ -297,10 +308,6 @@ Bass_Fillet	鱸魚魚片
 1H_Police_Baton	接力棒
 Batteries	電池
 Weapon_BayRifferBlock21	Bay Riffer Block21
-Book_Cooking_BBQ	BBQ食譜
-BCU_Chip	BCU晶片
-BCULock_Item	BCU鎖
-WeaponCharm_BCU	BCU 武器吊飾
 1H_Beam_Dildo	Beamasaurus 假陽具
 Dish_Sandwich_Beans	豆三明治
 Beenie_01	毛線帽
@@ -332,6 +339,7 @@ Bear_Steak	熊排
 Bear_Torso	熊軀幹
 Bear_Left_Torso_Half	熊半軀幹
 Bear_Right_Torso_Half	熊半軀幹
+WeaponCharm_BearTrap	捕熊夾吊飾
 Bedroll	鋪蓋卷
 BeefRavioli	牛肉餛飩
 BeefStew	燉牛肉
@@ -370,12 +378,12 @@ Christmas_Present_Kar98_01	大聖誕禮物
 Christmas_Present_Kar98_02	大聖誕禮物
 Christmas_Present_Laika_Alternator	大聖誕禮物
 Christmas_Present_M1	大聖誕禮物
-Christmas_Present_M1_01	大聖誕禮物
-Christmas_Present_M1_02	大聖誕禮物
 Christmas_Present_M16A4	大聖誕禮物
 Christmas_Present_M16A4_01	大聖誕禮物
 Christmas_Present_M16A4_02	大聖誕禮物
 Christmas_Present_M1887	大聖誕禮物
+Christmas_Present_M1_01	大聖誕禮物
+Christmas_Present_M1_02	大聖誕禮物
 Christmas_Present_M249	大聖誕禮物
 Christmas_Present_M82A1	大聖誕禮物
 Christmas_Present_M82A1_01	大聖誕禮物
@@ -389,10 +397,10 @@ Christmas_Present_MK18_02	大聖誕禮物
 Christmas_Present_MP5	大聖誕禮物
 Christmas_Present_MP5_01	大聖誕禮物
 Christmas_Present_MP5_02	大聖誕禮物
-Christmas_Present_Rager_Alternator	大聖誕禮物
 Christmas_Present_RPK	大聖誕禮物
 Christmas_Present_RPK_01	大聖誕禮物
 Christmas_Present_RPK_02	大聖誕禮物
+Christmas_Present_Rager_Alternator	大聖誕禮物
 Christmas_Present_SCAR_DMR	大聖誕禮物
 Christmas_Present_SCAR_L	大聖誕禮物
 Christmas_Present_SCAR_L_01	大聖誕禮物
@@ -417,8 +425,8 @@ Ghillie_Suit_Jacket_02	黑色吉利服上衣
 BlackOlives	黑橄欖
 ColorCan_Black	黑色油漆罐
 BlackPepper	黑胡椒
-Blackberry	黑莓
 Recurve_Bow_90	黑鷹90#
+Blackberry	黑莓
 Weapon_BlackHawk_Crossbow	Blackhawk 弩
 BlankSign	空白符號
 Blast_Cap	防爆帽
@@ -452,6 +460,9 @@ Bow_MicroStabilizer	弓穩定器
 Bolts_Package_Box	螺栓盒
 Nails_Package_Box	一盒釘子
 Boxer_Briefs_01	平角內褲
+BP_Base_Cauldron	藍圖：基地大鍋
+BP_Base_Hanging_JackOLantern	藍圖：懸掛南瓜燈
+BP_Bed_Coffin	藍圖：棺材床
 F_Undershirt_Bra_01	胸罩
 F_Undershirt_Bra_02	胸罩
 F_Undershirt_Bra_03	胸罩
@@ -469,6 +480,7 @@ Broccoli	綠色花椰菜
 Broccoli_Seed_Bag	青花菜種子袋 - 青花菜種子袋
 Broccoli_Seeds	綠色花椰菜
 Kilt_Brogue_Shoe_01	布洛克鞋
+WeaponCharm_Compass_Charm	破損指南針吊飾
 Can03	Bubbles
 Buck_Head	巴克頭
 Buck_Left_Back_Leg	巴克腿
@@ -483,11 +495,11 @@ Bulletproof_Vest_01_02	防彈背心
 Bulletproof_Vest_01_03	防彈背心
 Bulletproof_Vest_01_04	防彈背心
 Bulletproof_Vest_01_05	防彈背心
-Bundle_Of_Bobby_Pins	髮夾束
 Bundle_Of_Bricks	捆磚
+Bundle_Rag_Stripes	一捆抹布條
+Bundle_Of_Bobby_Pins	髮夾束
 Bundle_Of_Improvised_Lockpicks	一捆簡易開鎖器
 Bundle_Of_Lockpicks	一捆開鎖器
-Bundle_Rag_Stripes	一捆抹布條
 Bundle_Of_Rags	一捆破布
 Bundle_Of_Safety_Pins	安全別針束
 Bundle_Wooden_Plank	一捆木板
@@ -502,6 +514,7 @@ C4	C4 炸彈
 C4_Detonator	C4雷管
 C4_Keypad	C4鍵盤電路板
 C4_CircuitBoard	C4定時器電路板
+CD_Player	CD 玩家
 Cabbage	高麗菜
 Cabbage_Seed_Bag	高麗菜種子袋 - 高麗菜種子袋
 Cabbage_Seeds	高麗菜種子
@@ -521,6 +534,8 @@ Camouflage_Jacket_02	迷彩夾克
 Camouflage_Jacket_03	迷彩夾克
 CanOpener	開罐器
 Candle_01	蠟燭
+Candleholder_Multiple	多頭燭台
+Candleholder_Single	單頭燭台
 Candy_Bob	Candy Bob
 WeaponCharm_Candy_Cane	拐杖糖武器飾物
 CandyCorn_01	玉米糖
@@ -544,10 +559,11 @@ PETBottle01	焦糖汽水
 PETBottle02	焦糖汽水
 Carbon_Arrow	碳箭
 Ammo_Crossbow_Bolt_Carbon	碳纖維弩箭
-Weapon_CarbonHunter	碳獵人
 Weapon_CarbonBear	碳獵人Ironpaw
+Weapon_CarbonHunter	碳獵人
 Magazine_CarbonHunter	碳獵人雜誌
 Weapon_Parts_Carbon_Hunter	碳獵人武器零件
+Aromatic_Bait_Paste_Lure	食肉動物誘餌塊
 Fish_Carp	鯉魚
 Carp_Fillet	鯉魚片
 Carp_Head	鯉魚頭
@@ -562,8 +578,8 @@ CannedCatfood	貓糧
 Fish_Catfish	鯰魚
 Catfish_Fillet	鯰魚片
 Catfish_Head	鯰魚頭
+Cauldron	大鍋
 Cauliflower	花椰菜
-CD_Player	CD 玩家
 Celery	芹菜
 CementBag	水泥袋
 Chainsaw	電鋸
@@ -622,14 +638,19 @@ Cocoa_Powder	可可粉
 Coconut	椰子
 Coffee	咖啡
 Coffee_Cup	咖啡杯
+Coffin_Bed	棺材床
 Can04	可樂
 ColorCan_ColdCyan	冷青色油漆罐
 ColorCan_ColdGrey	冷灰色油漆罐
 CombatBoots	作戰靴
 Combat_Helmet_01	戰鬥頭盔
+Combat_Helmet_01_Event	戰鬥頭盔
 Combat_Helmet_02	戰鬥頭盔
+Combat_Helmet_02_Event	戰鬥頭盔
 Combat_Helmet_03	戰鬥頭盔
+Combat_Helmet_03_Event	戰鬥頭盔
 Combat_Helmet_04	戰鬥頭盔
+Combat_Helmet_04_Event	戰鬥頭盔
 M1_Vietnam_Helmet	戰鬥頭盔
 RH_Jacket	組合夾克
 Compound_Bow	複合弓
@@ -655,10 +676,11 @@ Pot1	煮鍋
 Copper_Coins	銅幣
 Coprinus_Comatus	Coprinus Comatus
 Corn	玉米
-Corn_flakes	玉米片
 FishingBait_Corn	玉米魚餌
+Corn_flakes	玉米片
 Corn_Seed_Bag	玉米種子袋 - 玉米種子袋
 Corn_Seeds	玉米種子
+Dish_Soup_CrowStew	腐肉湯
 ColorCan_CottonCandy	棉花糖油漆罐
 Hoodie_01	棉質連帽衫
 Hoodie_02	棉質連帽衫
@@ -677,6 +699,8 @@ Crackers	餅乾
 Cream	奶油
 Cricket	板球
 FishingBait_Cricket	蟋蟀魚餌
+CrowCorpse	烏鴉屍體
+Crow_Meat	烏鴉肉
 1H_Crowbar	撬棍
 Fish_CrucianCarp	鯽魚
 Cruiser_Brakelight_Item	巡洋艦煞車燈
@@ -695,12 +719,6 @@ Currant	醋栗
 Zombie_Impersonator_Suit	被詛咒的傀儡套裝
 WeaponCharm_Ear	斷耳武器吊飾
 WeaponCharm_Finger	斷指武器吊飾
-Dentex_Fillet	丹泰克斯魚片
-ColorCan_DarkBrown	深棕色油漆罐
-ColorCan_DarkGreen	深綠色油漆罐
-ColorCan_DarkGrey	深灰色油漆罐
-ColorCan_DarkUrban	深色城市油漆罐
-Date	日期
 Weapon_Deagle_357	DEagle .357
 Magazine_DEagle_357	彈匣 — DEagle .357
 Magazine_DEagle_50	彈匣 — DEagle .50
@@ -708,6 +726,14 @@ Weapon_Parts_Deagle_357	DEagle 357 武器零件
 Weapon_DEagle_50	DEagle 50
 Weapon_DEagle_50Gold	DEagle 50
 Weapon_Parts_DEagle_50	DEagle 50 武器零件
+Weapon_DT11B	DT11B
+Weapon_Parts_DT11b	DT11B武器零件
+Dentex_Fillet	丹泰克斯魚片
+ColorCan_DarkBrown	深棕色油漆罐
+ColorCan_DarkGreen	深綠色油漆罐
+ColorCan_DarkGrey	深灰色油漆罐
+ColorCan_DarkUrban	深色城市油漆罐
+Date	日期
 Christmas_Paper_01	裝飾紙
 Christmas_Paper_02	裝飾紙
 Christmas_Paper_03	裝飾紙
@@ -755,6 +781,7 @@ Donkey_Steak	驢排
 Donkey_Torso	驢軀幹
 FishingHook2	雙魚鉤
 FishingHookPack3	雙魚鉤包
+FishingHookPack3_SpecialistAngler	雙鉤魚鉤包
 Double_Bang_Firecracker	雙響鞭炮
 Christmas_tree	花旗松
 Baseball_Cap_11	Dreamreaper 帽
@@ -764,9 +791,10 @@ Driving_Gloves_01_01	駕駛手套
 Driving_Gloves_01_02	駕駛手套
 Driving_Gloves_01_03	駕駛手套
 Driving_Gloves_01_04	駕駛手套
-Weapon_DT11B	DT11B
-Weapon_Parts_DT11B	DT11B武器零件
+WeaponCharm_Duck	鴨子靶吊飾
 Duct_Tape	布基膠帶
+EMP_Grenade	EMP 手榴彈
+1H_EMpossible_Knife	EMpossible刀
 2_pieces_Ear_Necklace	耳朵項鍊
 4_pieces_Ear_Necklace	耳朵項鍊
 6_pieces_Ear_Necklace	耳朵項鍊
@@ -788,8 +816,6 @@ Emergency_bandage	急救繃帶
 Emergency_bandage_Deluxe	急救繃帶
 Emergency_bandage_Big	急救繃帶包
 Emergency_bandage_Big_Deluxe	急救繃帶包
-EMP_Grenade	EMP 手榴彈
-1H_EMpossible_Knife	EMpossible刀
 EmptyBag	空袋
 Christmas_Box	空盒子
 Lock_Item_Advanced	強制鎖定
@@ -824,8 +850,8 @@ Work_Jacket_03	消防員夾克
 Working_pants_01_01	消防褲
 Working_pants_01_02	消防褲
 Working_pants_01_03	消防褲
-Fireworks_Small	小煙火
 Fireworks_Big	小煙火 - 大煙火
+Fireworks_Small	小煙火
 Fish	魚
 FishingHook	魚鉤
 FishItem	魚品
@@ -834,7 +860,9 @@ WeaponCharm_Fish_Bowl	魚缸武器吊飾
 FishingFloater	釣魚浮標
 FishingFloater1	釣魚浮標
 FishingFloaterPack1	釣魚漂浮包
+FishingFloaterPack1_SpecialistAngler	浮標包
 FishingFloaterPack2	釣魚漂浮包
+FishingFloaterPack2_SpecialistAngler	浮標包 2
 Boonie_Hat_01	釣魚帽
 Boonie_Hat_02	釣魚帽
 Boonie_Hat_03	釣魚帽
@@ -926,6 +954,12 @@ Guitar	吉他
 Gun_Powder	火藥
 Zombie_guts	膽量
 Halloween_Anonymous_Mask_01	Guy Fawkes 面膜
+Weapon_SF19	HS SF19
+Magazine_SF19	彈匣 — HS SF19
+Weapon_Parts_SF19	HS SF19 武器零件
+Weapon_HS9	HS-9
+Weapon_Parts_HS9	HS-9武器零件
+Magazine_HS9	彈匣 — HS9
 Halloween_Mask_BabyDoll_02	萬聖節面具
 Halloween_Mask_Clown_03	萬聖節面具
 Halloween_Mask_Greek	萬聖節面具
@@ -939,12 +973,14 @@ Halloween_Mask_Wooden_09	萬聖節面具
 Hand_Drill	手鑽
 Hand_Fan_01	手扇
 WeaponSuppressor_Handgun	手槍消音器
+Hanging_JackOLantern	懸掛南瓜燈
 WeaponCharm_Happy_Emoji	快樂表情符號武器吊飾
 Harmonica	口琴
 Hazelnuts	榛樹
 ColorCan_HazyPurple	朦朧的紫色油漆罐
 Head_Bags_01	頭袋
 Hemostatic_Dressing	止血敷料
+Animal_Lure	食草動物誘餌混合物
 HH_Shoes_03_01	高跟及踝靴
 HH_Shoes_03_02	高跟及踝靴
 HH_Shoes_03_03	高跟及踝靴
@@ -995,16 +1031,9 @@ WeaponCharm_Horseshoe	馬蹄武器吊飾
 Hose	軟管
 Hospital_Pants	醫院褲
 Hospital_Shirt_01	醫院襯衫
-Weapon_SF19	HS SF19
-Magazine_SF19	彈匣 — HS SF19
-Weapon_Parts_SF19	HS SF19 武器零件
-Weapon_HS9	HS-9
-Weapon_Parts_HS9	HS-9武器零件
-Magazine_HS9	彈匣 — HS9
 Prisoner_Left_Arm	人臂
 Prisoner_Right_Arm	人臂
 Human_Ears	人耳
-Prisoner_Left_Foot	人腳
 Prisoner_Right_Foot	人腳
 Human_guts	人類的膽量
 Prisoner_Head	人體頭部
@@ -1015,11 +1044,13 @@ Human_Skin	人體皮膚
 Human_Steak	人肉牛排
 Human_Teeth	人類的牙齒
 Prisoner_Torso	人體軀幹
+Prisoner_Left_Foot	人腳
 1H_Hunter	獵人
 Weapon_Hunter85_V2	Hunter 85
 Magazine_Hunter85_V2	彈匣 — Hunter 85
 Weapon_Parts_Hunter85	Hunter 85武器零件
 WeaponSuppressor_Hunter	消音器 — 獵人
+HuntersBlind_WoodlandHunter	獵人掩體
 WeaponScope_HuntingScope	瞄準鏡 — 狩獵
 Icing_Sugar	糖粉
 ImprovisedCal50Turret	簡易 .50 Cal 砲塔
@@ -1074,6 +1105,7 @@ WeaponSuppressor_ImprovisedOilCan_01	簡易油罐抑制器
 PaintSprayer	簡易噴漆機
 Dish_Pasta_Improvised	簡易麵食盤
 Weapon_Parts_Impro_Pistol	簡易手槍武器零件
+Improvised_Quiver_02_Event	簡易箭袋
 Improvised_Quiver_02_Rags	簡易箭袋
 Raincoat_Improvised	簡易雨衣
 Dish_Rice_Improvised	簡易飯菜
@@ -1111,6 +1143,7 @@ IntEA_Level2	智力增強安瓶等級2
 IntEA_Level3	智力增強安瓶等級3
 Lock_Item_Basic	鐵鎖
 Isopropyl_alcohol	異丙醇
+Baseball_Cap_12	JW 帽
 Jack_o_Lantern_01	南瓜燈
 Jack_o_Lantern_02	南瓜燈
 Jack_o_Lantern_03	南瓜燈
@@ -1143,7 +1176,6 @@ Jock_Jacket_04	運動夾克
 Joint01	聯合
 Weapon_Judge44	法官44
 Weapon_Parts_Judge44	法官44武器零件
-Baseball_Cap_12	JW 帽
 K6-3_Helmet	K6-3頭盔
 Weapon_98k_Karabiner	Kar98
 Kar98_Bayonet	Kar98刺刀
@@ -1185,6 +1217,7 @@ Weapon_Krueger	Krueger
 Magazine_Krueger	彈匣 — Krueger
 Weapon_Parts_Krueger	Krueger武器零件
 1H_Kunai	苦無
+WeaponCharm_Emoji	LMAO 表情符號武器吊飾
 Laika_Engine_Alternator_Item	Laika交流發電機
 Laika_Body_ArmorHeavy_Left	Laika 防彈衣重左
 Laika_Body_ArmorHeavy_Right	Laika 防彈衣重右
@@ -1246,12 +1279,11 @@ GlassBottle03	酸橙汁
 PETBottle03	青檸汽水
 PETBottle04	青檸汽水
 Ganoderma_Lucidum	靈芝蘑菇
-WeaponCharm_Emoji	LMAO 表情符號武器吊飾
 Lockpick_Item	開鎖器
 LockpickingBoard	撬鎖板
 ImprovisedRail_Long	自製長導軌
-Long_Paddle	長槳
 Long_wooden_stick	長木棍
+Long_Paddle	長槳
 Vest_01	長袖襯衫
 Vest_02	長袖襯衫
 Vest_03	長袖襯衫
@@ -1313,6 +1345,20 @@ Weapon_MAC10	MAC-10
 Magazine_MAC10	彈匣 — MAC-10
 WeaponSuppressor_MAC10	消音器 — MAC-10
 Weapon_Parts_MAC10	MAC-10武器零件
+Weapon_MK18	MK18
+WeaponSuppressor_MK18	消音器 — MK18
+Weapon_Parts_MK18	MK18武器零件
+1H_MK5000_Black	MK5000
+1H_MK5000_Metal	MK5000
+MMA_Glove_01	MMA 手套
+Weapon_MP5	MP5
+Weapon_MP5_K	MP5 K
+Magazine_MP5	彈匣 — MP5
+Weapon_MP5_SD	MP5 SD
+WeaponSuppressor_MP5	消音器 — MP5
+Weapon_Parts_MP5	MP5武器零件
+MP5_Rail_Short	MP5导轨
+WeaponSights_MRO_Red_Dot	紅點瞄準鏡 — MRO
 Magnifying_Glass1	放大鏡
 Vodka	Majestic Bear伏特加
 Manchu_Bow_50	Manchu 弓
@@ -1325,6 +1371,7 @@ Marine_Cap_05	海軍帽
 Marine_Cap_06	海軍帽
 Marine_Cap_07	海軍帽
 Marine_Cap_08	海軍帽
+Ultimate_QuestReward_Boots	獵人大師靴子
 Matches	火柴
 Mayonnaise	美乃滋
 FishingBait_Meat	肉魚餌
@@ -1334,6 +1381,7 @@ Medical_Glove_01	醫用手套
 1H_Medieval_Sword	中世紀劍
 Battery_Charger_Medium	中型電池充電器
 FishingHookPack2	中型掛鉤包
+FishingHookPack2_SpecialistAngler	中號魚鉤包
 Lock_Security_Lvl2	中等鎖定保護
 Medium_Vehicle_StorageRack	中型車輛存放架
 FishingHook1	中型魚鉤
@@ -1358,6 +1406,10 @@ Bundle_Of_Metal_Tips	金屬頭
 HH_Shoes_05_01	中跟涼鞋
 HH_Shoes_05_02	中跟涼鞋
 HH_Shoes_05_03	中跟涼鞋
+Bulletproof_Vest_01_Event	軍用防彈背心（活動）
+Bulletproof_Vest_02_Event	軍用防彈背心（活動）
+Bulletproof_Vest_03_Event	軍用防彈背心（活動）
+Bulletproof_Vest_04_Event	軍用防彈背心（活動）
 MilitaryBoots_JNA	軍靴
 MilitaryBoots_Peace	軍靴
 Military_Cap_01	軍帽
@@ -1402,20 +1454,11 @@ Military_Shirt_08	軍裝襯衫
 1H_Military_Tomahawk	軍用戰斧
 Milk	牛奶
 Leather_Shoes	Mirdas 鞋
-Weapon_MK18	MK18
-WeaponSuppressor_MK18	消音器 — MK18
-Weapon_Parts_MK18	MK18武器零件
-1H_MK5000_Black	MK5000
-1H_MK5000_Metal	MK5000
-MMA_Glove_01	MMA 手套
 Mobile_Phone	智慧型手機
 Hazmat_Suit_Modern	現代危險品套裝
 Recurve_Bow_80	莫霍克 80#
 Sensor_Detonator	運動感應器雷管
 Motorbike_Battery	摩托車電池
-Motorcycle_Boots_01	摩托車靴
-Motorcycle_Boots_02	摩托車靴
-Motorcycle_Boots_03	摩托車靴
 Motorcycle_Glasses_01	摩托車眼鏡
 Motorcycle_Glasses_02	摩托車眼鏡
 Motorcycle_Jacket_01	機車夾克
@@ -1426,22 +1469,24 @@ Motorcycle_Mask_02	摩托车面罩
 Motorcycle_Pants_01	摩托車褲
 Motorcycle_Pants_02	摩托車褲
 Motorcycle_Pants_03	摩托車褲
-Weapon_MP5	MP5
-Weapon_MP5_K	MP5 K
-Magazine_MP5	彈匣 — MP5
-MP5_Rail_Short	MP5导轨
-Weapon_MP5_SD	MP5 SD
-WeaponSuppressor_MP5	消音器 — MP5
-Weapon_Parts_MP5	MP5武器零件
-WeaponSights_MRO_Red_Dot	紅點瞄準鏡 — MRO
+Motorcycle_Boots_01	摩托車靴
+Motorcycle_Boots_02	摩托車靴
+Motorcycle_Boots_03	摩托車靴
 Mulberry	桑葚
 Mustard	芥末
 Mutant_Animal_Skin	變異動物皮 - 變異動物皮
+Mutant_Bear_Hat_01	變異熊帽
 Bear_Head_Mutant	变异熊头
 Mutant_Bear_Steak	突變熊排 - 突變熊排
+Mutant_Boar_Hat_01	變異野豬帽
 Boar_Head_Mutant	变异野猪头
 Buck_Head_Mutant	突变的巴克头
+Mutant_Deer_Hat_01	變異鹿帽
 Mutant_Buck_Steak	变异鹿排
+Mutant_Pork_Steak	豬排 - 突變豬排
+Mutant_Jacket	變異獸皮夾克
+Mutant_Pants	變異獸皮長褲
+Mutant_Wolf_Hat_01	變異狼帽
 Wolf_Head_Mutant	变异狼头
 Mutant_Wolf_Steak	變種狼牛排 - 變種狼牛排
 1H_N9_Black	N9刺刀
@@ -1451,19 +1496,23 @@ ColorCan_NavyBlue	海军蓝色油漆罐
 ColorCan_NavyGrey	海军灰色油漆罐
 Needle	針
 Night_Vision_Goggles_01	夜視鏡
-FishingLine_2	尼龍線，中號，0.18 mm
 FishingLinePiece_2	尼龍線，中號，0.18 mm
-FishingLine_3	尼龍線，粗，0.25 mm
+FishingLine_2	尼龍線，中號，0.18 mm
+FishingLine_2_SpecialistAngler	中號尼龍魚線，0.18 毫米
 FishingLinePiece_3	尼龍線，粗，0.25 mm
-FishingLine_4	尼龍線，粗，0.5 mm
+FishingLine_3	尼龍線，粗，0.25 mm
+FishingLine_3_SpecialistAngler	粗尼龍魚線，0.25 毫米
 FishingLinePiece_4	尼龍線，粗，0.5 mm
-FishingLine_1	尼龍線，細，0.12 mm
+FishingLine_4	尼龍線，粗，0.5 mm
+FishingLine_4_SpecialistAngler	粗尼龍魚線，0.5 毫米
 FishingLinePiece_1	尼龍線，細，0.12 mm
-Oak_Nuts	橡木坚果
+FishingLine_1	尼龍線，細，0.12 mm
+FishingLine_1_SpecialistAngler	細尼龍魚線，0.12 毫米
 Cal_40_OG-7V	OG-7V
+WeaponSights_OKP-7_Holographic	全息瞄準鏡 — OKP
+Oak_Nuts	橡木坚果
 WeaponCharm_Ogre	食人魔武器符咒
 Oil_Filter	油过滤器
-WeaponSights_OKP-7_Holographic	全息瞄準鏡 — OKP
 Olives	橄欖
 Onion	洋蔥
 Chips3	洋蔥圈
@@ -1475,16 +1524,20 @@ Open_Finger_Gloves_05	開口手指手套
 Open_Finger_Gloves_06	開口手指手套
 Opuntia_Fig	仙人掌無花果
 Orange	橘色
-Can02	柳橙汁
 GlassBottle04	柳橙汁
 Orange_Seed_Bag	橘色種子袋 - 橘色種子袋
 Orange_Seeds	橘子
+Can02	柳橙汁
 Fish_Orata	奧拉塔
 Orata_Fillet	奧拉塔魚片
 Organic_Fertilizer	有機肥
 HH_Boots_01	過膝靴
 WeaponScope_Dragunov	瞄準鏡 — P-223
 P17_Bayonet	P17刺刀
+Cal_40_PG-7M	PG-7M
+WeaponScope_POSP	POSP 4x24V
+PromTrap	PROM-1礦井
+WeaponScope_PU	瞄準鏡 — PU
 C4_Pack	包裝好的C4
 Padlock	掛鎖
 Painkillers_01	止痛藥 - 泡罩
@@ -1493,10 +1546,10 @@ PainKillers_03	止痛藥 - 罐
 Pajama_Pants	睡褲
 Pajama_Shirt_01	睡衣襯衫
 Pan	潘
-Inmate_pants	褲子
 Inmate_Pants_01_Forest_DigitalDeluxe	褲子
 Inmate_Pants_01_Snow_DigitalDeluxe	褲子
 Inmate_Pants_01_South_DigitalDeluxe	褲子
+Inmate_pants	褲子
 Pantyhose_01	連褲襪
 Paper	紙
 Parachute	降落傘
@@ -1507,7 +1560,7 @@ Party_Glasses_02	派對眼鏡
 Pasta	義大利麵
 Book_Cooking_Pasta	義大利麵食譜
 Weapon_PeaceKeeper38	和平衛士38
-Weapon_Parts_PeaceKeeper38	和平衛士38零件
+Weapon_Parts_Peacekeeper38	和平衛士38零件
 Peach	桃子
 CannedPeach	桃子蜜餞
 Peach_Seed_Bag	桃子袋 - 桃子袋
@@ -1521,7 +1574,6 @@ Penicillin01	青黴素
 Peppers_Seeds	辣椒種子
 Peppers_Seed_Bag	辣椒種子袋 - 辣椒種子袋
 Pesticide	農藥
-Cal_40_PG-7M	PG-7M
 2H_Pickaxe	鎬
 Rubber_sheet	一塊橡膠
 Pike_Fillet	派克魚片
@@ -1563,8 +1615,6 @@ Police_Shirt_01	警察襯衫
 pOLICE_Sweater_01	警察毛衣
 Armor_Police_Vest_01	警用戰術背心
 Pork_Steak	豬排
-Mutant_Pork_Steak	豬排 - 突變豬排
-WeaponScope_POSP	POSP 4x24V
 PotassiumIodide_Pills_01	碘化鉀丸 - 泡罩
 PotassiumIodide_Pills_02	碘化鉀丸 - 盒
 PotassiumIodide_Pills_03	碘化鉀丸 - 罐
@@ -1580,10 +1630,8 @@ Car_Lamp_Ceiling	優質電燈
 PressureCookerBomb	壓力鍋炸彈
 Pressure_Dressing	壓力敷料
 Compass_Primitive	原始指南針
-PromTrap	PROM-1礦井
 Fish_PrussianCarp	普魯士鯉魚
 Psilocybe_Cyanescens	Psilocybe Cyanescens
-WeaponScope_PU	瞄準鏡 — PU
 Pumpkin	南瓜
 Pumpkin_Seed_Bag	南瓜籽袋 - 南瓜籽袋
 Pumpkin_Seeds	南瓜子
@@ -1611,6 +1659,22 @@ HH_Wedge_Heels_01_03	旗袍鞋
 HH_Wedge_Heels_01_04	旗袍鞋
 HH_Wedge_Heels_01_05	旗袍鞋
 HH_Wedge_Heels_01_06	旗袍鞋
+ScopeRail_AK47	RIS 轉接器
+RIS_Armor_Military_Front_Item	RIS裝甲軍戰線
+RIS_Body_Military_Item	RIS 身體軍用
+RIS_BrakeLight_Center_Item	RIS 煞車燈中心
+RIS_BrakeLight_Left_Item	RIS 左煞車燈
+RIS_BrakeLight_Right_Item	RIS 右煞車燈
+RIS_Headlight_Left_Item	RIS 左頭燈
+RIS_Headlight_Right_Item	RIS 頭燈右
+RIS_Plow_Civilian	RIS 民用犁
+RIS_Spikes_Military	RIS 軍釘
+RIS_Wheel_Armor_Item	RIS輪甲
+Weapon_Parts_RPG	RPG武器零件
+Weapon_RPG7	RPG7
+Weapon_RPK-74	RPK
+Magazine_RPK	彈匣 — RPK
+Weapon_Parts_RPK-74	RPK武器零件
 Rabbit_Left_Front	兔子左前軀
 Rabbit_Left_Back	兔子左後軀
 RabbitLeg	兔腿
@@ -1696,26 +1760,10 @@ Rider_Helmet_01	騎士頭盔
 Rider_Helmet_02	騎士頭盔
 Rider_Helmet_03	騎士頭盔
 Riot_Helmet_02	防暴頭盔
-ScopeRail_AK47	RIS 轉接器
-RIS_Armor_Military_Front_Item	RIS裝甲軍戰線
-RIS_Body_Military_Item	RIS 身體軍用
-RIS_BrakeLight_Center_Item	RIS 煞車燈中心
-RIS_BrakeLight_Left_Item	RIS 左煞車燈
-RIS_BrakeLight_Right_Item	RIS 右煞車燈
-RIS_Headlight_Left_Item	RIS 左頭燈
-RIS_Headlight_Right_Item	RIS 頭燈右
-RIS_Plow_Civilian	RIS 民用犁
-RIS_Spikes_Military	RIS 軍釘
-RIS_Wheel_Armor_Item	RIS輪甲
 Tobacco_Rolled	捲菸
 WeaponCharm_Roller_Skate	輪滑武器吊飾
 Rope1	繩索5m
 Dog_Rose	玫瑰果
-Weapon_Parts_RPG	RPG武器零件
-Weapon_RPG7	RPG7
-Weapon_RPK-74	RPK
-Magazine_RPK	彈匣 — RPK
-Weapon_Parts_RPK-74	RPK武器零件
 Rubber_band	橡皮筋
 Fish_Ruffe	魯夫
 Ruffe_Fillet	皺褶魚片
@@ -1726,6 +1774,24 @@ Skirt_02_04	荷葉邊半身裙
 Skirt_02_05	荷葉邊半身裙
 Skirt_02_06	荷葉邊半身裙
 Skirt_02_07	荷葉邊半身裙
+Weapon_Parts_SCAR_L	SCAR L 武器零件
+Weapon_SCAR_DMR	SCAR-DMR
+Magazine_SCAR_DMR	彈匣 — SCAR-DMR
+Weapon_Parts_SCAR_DMR	SCAR-DMR武器零件
+Weapon_SCAR_L	SCAR-L
+Scum_Sunrise	SCUM Sunrise
+SCUMkin_Spice_Latte	SCUMkin Spice Latter
+Weapon_SDASS	SDASS 12M
+Weapon_Parts_SDASS	SDASS武器零件
+Weapon_SKS	SKS
+SKS_Bayonet	SKS刺刀
+Magazine_Clip_SKS	彈夾 — SKS
+Weapon_Parts_SKS	SKS武器零件
+Spon	SPON
+Weapon_SVD_Dragunov	SVD
+Magazine_SVD_Dragunov	彈匣 — SVD
+WeaponSuppressor_SVD	消音器 — SVD
+Weapon_Parts_SVD	SVD武器零件
 Safety_Goggles	安全護目鏡
 Safety_pin	安全別針
 Salsify_roots	婆羅門參 - 根
@@ -1740,11 +1806,6 @@ CannedSardine_Deluxe	沙丁魚
 Sardine_Fillet	沙丁魚片
 FishingBait_Sardine	沙丁魚魚餌
 1H_Scalpel	手術刀
-Weapon_Parts_SCAR_L	SCAR L 武器零件
-Weapon_SCAR_DMR	SCAR-DMR
-Magazine_SCAR_DMR	彈匣 — SCAR-DMR
-Weapon_Parts_SCAR_DMR	SCAR-DMR武器零件
-Weapon_SCAR_L	SCAR-L
 Rabbit_Mask_01	可怕的兔子麵具
 School_Backpack_01	學校背包
 School_Backpack_Boy_02	學校背包
@@ -1757,12 +1818,11 @@ Recurve_Bow	蝎子40#
 1H_Scout_Black	Scout
 1H_Scout_White	Scout
 Screwdriver	螺絲起子
-Scum_Sunrise	SCUM Sunrise
-SCUMkin_Spice_Latte	SCUMkin Spice Latter
-Weapon_SDASS	SDASS 12M
-Weapon_Parts_SDASS	SDASS武器零件
 SeaSalt_01	海鹽
 SeaSalt_02	海鹽
+SeagullCorpse	海鷗屍體
+Seagull_Meat	海鷗肉
+1H_Hunters_Skinning_Knife_01	老練獵人剝皮刀
 WeaponSights_Sentry_RDRS	哨兵RDRS
 WeaponCharm_Sentry	哨兵武器吊飾
 Weapon_Serpent357	蛇357
@@ -1784,13 +1844,12 @@ Shemagh_Scarf_05	謝瑪圍巾
 Shemagh_Scarf_06	謝瑪圍巾
 Shemagh_Scarf_07	謝瑪圍巾
 Shemagh_Scarf_08	謝瑪圍巾
+Shimoro_Pants	運動褲 - Shimoro 褲子
 Shimoro_Vest	Shimoro 背心
-Inmate_shirt_01	襯衫
 Inmate_Shirt_01_Forest_DigitalDeluxe	襯衫
 Inmate_Shirt_01_South_DigitalDeluxe	襯衫
+Inmate_shirt_01	襯衫
 ImprovisedRail_Short	自製短導軌
-Short_Paddle_A	短槳
-Short_Paddle_B	短槳
 Shorts_Pants_01_01	短褲
 Shorts_Pants_01_02	短褲
 Shorts_Pants_01_03	短褲
@@ -1806,6 +1865,8 @@ Short_Trousers_01_02	短褲
 Short_Trousers_01_03	短褲
 Short_Trousers_01_04	短褲
 Short_Trousers_01_05	短褲
+Short_Paddle_A	短槳
+Short_Paddle_B	短槳
 2H_Shovel_02	鏟子
 1H_Shuriken	手裡劍
 SidecarBike_Brakelight_Item	邊車自行車煞車燈
@@ -1827,7 +1888,7 @@ Bear_Skinned	剝皮熊
 Boar_Skinned	剝皮野豬
 Buck_Skinned	剝皮雄鹿
 Doe_Skinned	剝皮母鹿
-Donkey_skinned	剝皮驢
+Donkey_Skinned	剝皮驢
 Goat_Skinned	去皮山羊
 Horse_Skinned	剝皮馬
 Rabbit_Skinned	剝皮兔
@@ -1836,10 +1897,6 @@ Skirt_01_01	裙子
 Skirt_01_02	裙子
 Skirt_01_03	裙子
 Skirt_02_08	裙子
-Weapon_SKS	SKS
-SKS_Bayonet	SKS刺刀
-Magazine_Clip_SKS	彈夾 — SKS
-Weapon_Parts_SKS	SKS武器零件
 Halloween_Mask_Scream	骷髏面具
 WeaponCharm_Skull	骷髏武器符咒
 Slav_Reviver	Slav Reviver
@@ -1865,12 +1922,12 @@ Slouch_Hat_01	寬邊軟帽
 Slouch_Hat_02	寬邊軟帽
 12_Gauge_Slug_Ammobox	子彈霰彈槍彈藥箱
 Small_Animal_guts	小動物內臟
-Mine_02	小型殺傷人員地雷
 1H_Small_Axe	小斧頭
 Battery_Charger_Small	小型電池充電器
 WeaponCharm_SmallBullet	小子彈武器吊飾
 Christmas_Present_01	聖誕小禮物
 FishingHookPack1	小魚鉤包
+FishingHookPack1_SpecialistAngler	小號魚鉤包
 Gasoline_Canister_Small	小型汽油罐
 Improvised_Bag_Small_02	小簡易背包
 LogShed_2	小木棚
@@ -1885,6 +1942,7 @@ Wooden_Log_Small_01	小木原木
 Wooden_Log_Small_02	小木原木
 Wooden_Log_Small_03	小木原木
 Wooden_Stick	小木棍
+Mine_02	小型殺傷人員地雷
 Smartphone_Battery	智慧型手機電池
 Smoke_Grenade	煙霧彈
 Smoke_Grenade_Green	煙霧彈
@@ -1912,7 +1970,14 @@ Book_Cooking_Soup	湯食譜
 SoySauce	醬油
 2H_Shovel_01	鏟子
 CannedSpaghetti	肉丸義大利麵
+Specialist_Angler_Backpack_01_01	專業釣魚者背包
+Specialist_Angler_Boots	專業釣魚者靴子
+Specialist_Angler_Waders	專業釣魚者涉水褲
+StoneTippedArrow	專業弓箭手箭矢
 Snake_Skin_Bow	Specialist Archer 弓
+Animal_Skin_Quiver_01	專業弓箭手箭袋
+Utility_Belt_Hunter	專業偵察兵腰帶
+Monocular	專業偵察兵單筒望遠鏡
 WeaponScope_Spektral_DR	SpektralDR
 SpicesMix_01	混合香料
 SpicesMix_02	混合香料
@@ -1933,7 +1998,6 @@ MA1_Spitfire_02	噴火戰鬥機夾克
 MA1_Spitfire_03	噴火戰鬥機夾克
 MA1_Spitfire_04	噴火戰鬥機夾克
 Spliff	斯普利夫
-Spon	SPON
 Dish_Sandwich_Spon	海綿三明治
 Spoon	湯匙
 Scottish_Sporran_Bag_01	斯波蘭包
@@ -1958,6 +2022,7 @@ Stabproof_Vest_01_06	防刺背心
 Stabproof_Vest_01_07	防刺背心
 Stabproof_Vest_01_08	防刺背心
 Stabproof_Vest_01_09	防刺背心
+SpecialistStalker_Tomahawk	潛行者戰斧
 Credit_Card_Starter	入門銀行卡
 Book_Cooking_Stew	燉菜食譜
 Stinging_Nettle	蕁麻
@@ -1970,6 +2035,7 @@ Stockings_06	絲襪
 Stockings_07	絲襪
 Stockings_08	絲襪
 Stone	石頭
+WeaponCharm_StoneArrowhead	石箭頭吊飾
 1H_Stone_Axe	石斧
 1H_ImprovisedKnife	石刀
 Ammo_Crossbow_Bolt_WoodenStoneTip	石尖弩箭
@@ -1982,10 +2048,6 @@ SugarBeet	甜菜
 Round_Sunglasses	墨鏡
 WeaponCharm_Sunglasses_Emoji	太陽眼鏡表情符號武器吊飾
 Super_Glue	強力膠
-Weapon_SVD_Dragunov	SVD
-Magazine_SVD_Dragunov	彈匣 — SVD
-WeaponSuppressor_SVD	消音器 — SVD
-Weapon_Parts_SVD	SVD武器零件
 Sweater_01	毛衣
 Sweater_02	毛衣
 Sweater_03	毛衣
@@ -2001,13 +2063,18 @@ Tracksuit_Pants_02_02	運動褲
 Tracksuit_Pants_02_03	運動褲
 Tracksuit_Pants_02_04	運動褲
 Tracksuit_Pants_02_05	運動褲
-Shimoro_Pants	運動褲 - Shimoro 褲子
 Canned_Corn	甜玉米
 CantaloupeMelon_Seed_Bag	甜瓜子袋
 WeaponCharm_Sword	劍武器魅力
 Syringe	注射器
 TC_Backpack	T0pCL4SS 背包
 Baseball_Cap_13	T0pCL4SS 帽
+Weapon_590A11	TEC01 490
+Weapon_Parts_590A11	TEC01 490 武器零件
+Weapon_M9	TEC01 M9
+Weapon_M9_Silver	TEC01 M9
+WeaponCharm_TEC1	TEC1 武器吊飾
+TNT	TNT
 Tactical_Gloves_01_01	戰術手套
 Tactical_Gloves_01_02	戰術手套
 Tactical_Gloves_01_03	戰術手套
@@ -2017,13 +2084,6 @@ Tactical_Gloves_01_06	戰術手套
 Tactical_Gloves_01_07	戰術手套
 Tactical_Gloves_01_08	戰術手套
 Police_Handgun_Holster	戰術手槍皮套
-Tactical_Handgun_Holster_01	戰術手槍皮套
-Tactical_Handgun_Holster_02	戰術手槍皮套
-Tactical_Handgun_Holster_03	戰術手槍皮套
-Tactical_Handgun_Holster_04	戰術手槍皮套
-Tactical_Handgun_Holster_05	戰術手槍皮套
-Tactical_Handgun_Holster_06	戰術手槍皮套
-Tactical_Handgun_Holster_07	戰術手槍皮套
 Tactical_Jacket_01_01	戰術夾克
 Tactical_Jacket_01_02	戰術夾克
 Tactical_Jacket_01_03	戰術夾克
@@ -2050,6 +2110,13 @@ Tactical_Sweater_05	戰術毛衣
 Tactical_Sweater_06	戰術毛衣
 Tactical_Sweater_07	戰術毛衣
 Tactical_Vest_01	戰術背心
+Tactical_Handgun_Holster_01	戰術手槍皮套
+Tactical_Handgun_Holster_02	戰術手槍皮套
+Tactical_Handgun_Holster_03	戰術手槍皮套
+Tactical_Handgun_Holster_04	戰術手槍皮套
+Tactical_Handgun_Holster_05	戰術手槍皮套
+Tactical_Handgun_Holster_06	戰術手槍皮套
+Tactical_Handgun_Holster_07	戰術手槍皮套
 Takedown_Bow	擊倒弓
 2H_Tang_Dao	Tang Dao
 2H_Tang_Dao_Black_Dragon	Tang Dao 黑龍
@@ -2069,11 +2136,6 @@ Tangerine_Seed_Bag	橘子袋 - 橘子袋
 Tangerine_Seeds	柑橘種子
 Tea_Pack	茶包
 TearGasGrenade	催淚瓦斯手榴彈
-Weapon_590A11	TEC01 490
-Weapon_Parts_590A11	TEC01 490 武器零件
-Weapon_M9	TEC01 M9
-Weapon_M9_Silver	TEC01 M9
-WeaponCharm_TEC1	TEC1 武器吊飾
 Tequila	龍舌蘭酒
 The_Island_Special	島嶼特色
 Thermometer	溫度計
@@ -2082,7 +2144,6 @@ WeaponCharm_Tiger	老虎武器吊飾
 RH_Tights	緊身褲
 Tinder	火種
 Tire_Repair_Kit	輪胎修復套件
-TNT	TNT
 Toaster_Pastries	烤麵包機糕點
 Toaster_Pastries2	烤麵包機糕點
 Tobacco	菸草
@@ -2131,6 +2192,7 @@ Tractor_WheelArmorHeavy_Front_Item	拖拉機車輪裝甲重型前部
 HighTop_Shoes	訓練鞋
 1H_Traynors_Axe	特雷諾的斧頭
 FishingHookPack4	高音魚鉤包
+FishingHookPack4_SpecialistAngler	三爪魚鉤包
 FishingHook3	高音魚鉤
 Tree_Bark	樹皮
 Tree_Branches	樹枝
@@ -2164,21 +2226,26 @@ Underpants_03	內褲
 Underpants_04	內褲
 Underpants_05	內褲
 F_Bra_Supporter_01	汗衫
+Scum_Shirt_Event_Black	汗衫
+Scum_Shirt_Event_Orange	汗衫
+Scum_Shirt_Event_White	汗衫
 Scum_Shirt_Supporter_Pack_Black_01	汗衫
 Undershirt_01	汗衫
 Cereal_UpNGo	UpNGo 穀物
 Utility_Belt_01	實用腰帶
 WeaponSights_V3_Holographic	全息瞄準鏡 — V3
-WeaponScope_Vampyr	瞄準鏡 — Vampyr
-VegetableOil	植物油
-ColorCan_VelvetBrown	絲絨棕色油漆罐
-2H_Katana1	文迪亞的武士刀
 Weapon_VHS2_Rail	VHS 2
 Weapon_VHS2	VHS 2 CT
 Weapon_VHS_BG	VHS BG
 Weapon_Parts_VHSBG	VHS BG 武器零件
 Magazine_VHS2	彈匣 — VHS
 Weapon_Parts_VHS	VHS2武器零件
+Weapon_VSS_VZ	VSS VZ
+Weapon_Parts_VSS_VZ	VSS VZ 武器零件
+WeaponScope_Vampyr	瞄準鏡 — Vampyr
+VegetableOil	植物油
+ColorCan_VelvetBrown	絲絨棕色油漆罐
+2H_Katana1	文迪亞的武士刀
 Vinegar	醋
 Hazmat_Suit_Vintage	復古危險品套裝
 Vintage_Jail_Cap_01	復古監獄帽
@@ -2191,8 +2258,43 @@ Geek_Goggels	視力眼鏡
 Vitamins_01	維生素丸 - 泡罩
 Vitamins_02	維生素丸 - 盒
 Vitamins_03	維生素丸 - 罐
-Weapon_VSS_VZ	VSS VZ
-Weapon_Parts_VSS_VZ	VSS VZ 武器零件
+WW_Engine_Alternator_Item	WW交流發電機
+WW_Bumper_Back_Item	WW 後保險槓
+WW_Body_Back	WW 身體背部
+WW_Body_Front	WW 車身前部
+WW_Body_Left	WW 車身左
+WW_Body_Right	WW 身體右
+WW_Body_Top	WW 身體上衣
+WW_Bumper_Armor_Back_Item	WW保險桿裝甲背面
+WW_Door_ArmorHeavy_BackLeft_Item	WW 門裝甲重型左後
+WW_Door_ArmorHeavy_BackRight_Item	WW 門裝甲重型右後
+WW_Door_ArmorHeavy_FrontLeft_Item	WW 門裝甲重型前左
+WW_Door_ArmorHeavy_FrontRight_Item	WW 門裝甲重型前右
+WW_Door_ArmorLight_BackLeft_Item	WW 門裝甲燈左後
+WW_Door_ArmorLight_BackRight_Item	WW 門裝甲燈右後
+WW_Door_ArmorLight_FrontLeft_Item	WW 門裝甲燈左前
+WW_Door_ArmorLight_FrontRight_Item	WW 門裝甲燈右前
+WW_Door_BackLeft_Item	WW 門後左
+WW_Door_BackRight_Item	WW 門後右
+WW_Door_FrontLeft_Item	WW 門左前
+WW_Door_FrontRight_Item	WW 右前門
+WW_Bumper_Front_Item	WW前保險槓
+WW_Body_ArmorHeavy_Top_Item	WW 重甲上衣
+WW_DoorHood_Item	WW 罩
+WW_Lights_FrontLeft	WW 左前燈
+WW_Lights_FrontRight	WW 右前燈
+WW_Lights_RearLeft	WW 左後燈
+WW_Lights_RearRight	WW 右後燈
+WW_Seat_BackLeft_Item	WW 座椅靠背左
+WW_Seat_BackRight_Item	WW 座椅靠背右
+WW_Seat_FrontLeft_Item	WW 座椅前左
+WW_Seat_FrontRight_Item	WW 座椅前右
+WW_DoorTrunk_Item	WW 後車廂
+WW_DoorTrunk_ArmorHeavy_Item	WW 軀幹裝甲重型
+WW_DoorTrunk_ArmorLight_Item	WW 後行李箱裝甲燈
+WW_Wheel_ArmorLight_FrontLeft_Item	WW 車輪裝甲前左
+WW_Wheel_ArmorLight_FrontRight_Item	WW 車輪裝甲前右
+WW2_German_Helmet_01	WW2 德國頭盔
 Waist_Bag_Small_01	腰包
 Waist_Bag_Small_02	腰包
 Waist_Bag_Small_03	腰包
@@ -2260,7 +2362,17 @@ Wooden_Log_02	木原木
 Wooden_Plank	木板
 Wooden_Spoon	木湯匙
 2H_Wooden_Sword	木劍
+T_Banner_WFP	林地旗幟
+Hunt_Hearth	林地爐灶
+WoodlandHunter_AntlerBackpack_01	林地獵人背包
 Penobscot_Bow_40	Woodland Hunter 弓
+WoodlandHunter_Hat_01	林地獵人帽
+WoodlandHunter_Facemask	林地獵人面罩
+WoodlandHunter_Poncho_01	林地獵人斗篷
+WoodlandHunter_Quiver_01	林地獵人箭袋
+1H_SkinningKnife	林地獵人剝皮刀
+Bench_WFP_01	林地毛皮長凳
+Chair_WFP_01	林地軟墊椅
 Wool_Gloves_01_01	羊毛手套
 Wool_Gloves_01_02	羊毛手套
 Wool_Gloves_01_03	羊毛手套
@@ -2275,43 +2387,6 @@ Working_Helmet_04	工作頭盔
 FishingBait_Worm	蟲魚餌
 Wushu_Spear_Metal	武術槍金屬
 Wushu_Spear_Wooden	武術矛金屬 - 武術矛木
-WW_Engine_Alternator_Item	WW交流發電機
-WW_Bumper_Back_Item	WW 後保險槓
-WW_Body_Back	WW 身體背部
-WW_Body_Front	WW 車身前部
-WW_Body_Left	WW 車身左
-WW_Body_Right	WW 身體右
-WW_Body_Top	WW 身體上衣
-WW_Bumper_Armor_Back_Item	WW保險桿裝甲背面
-WW_Door_ArmorHeavy_BackLeft_Item	WW 門裝甲重型左後
-WW_Door_ArmorHeavy_BackRight_Item	WW 門裝甲重型右後
-WW_Door_ArmorHeavy_FrontLeft_Item	WW 門裝甲重型前左
-WW_Door_ArmorHeavy_FrontRight_Item	WW 門裝甲重型前右
-WW_Door_ArmorLight_BackLeft_Item	WW 門裝甲燈左後
-WW_Door_ArmorLight_BackRight_Item	WW 門裝甲燈右後
-WW_Door_ArmorLight_FrontLeft_Item	WW 門裝甲燈左前
-WW_Door_ArmorLight_FrontRight_Item	WW 門裝甲燈右前
-WW_Door_BackLeft_Item	WW 門後左
-WW_Door_BackRight_Item	WW 門後右
-WW_Door_FrontLeft_Item	WW 門左前
-WW_Door_FrontRight_Item	WW 右前門
-WW_Bumper_Front_Item	WW前保險槓
-WW_Body_ArmorHeavy_Top_Item	WW 重甲上衣
-WW_DoorHood_Item	WW 罩
-WW_Lights_FrontLeft	WW 左前燈
-WW_Lights_FrontRight	WW 右前燈
-WW_Lights_RearLeft	WW 左後燈
-WW_Lights_RearRight	WW 右後燈
-WW_Seat_BackLeft_Item	WW 座椅靠背左
-WW_Seat_BackRight_Item	WW 座椅靠背右
-WW_Seat_FrontLeft_Item	WW 座椅前左
-WW_Seat_FrontRight_Item	WW 座椅前右
-WW_DoorTrunk_Item	WW 後車廂
-WW_DoorTrunk_ArmorHeavy_Item	WW 軀幹裝甲重型
-WW_DoorTrunk_ArmorLight_Item	WW 後行李箱裝甲燈
-WW_Wheel_ArmorLight_FrontLeft_Item	WW 車輪裝甲前左
-WW_Wheel_ArmorLight_FrontRight_Item	WW 車輪裝甲前右
-WW2_German_Helmet_01	WW2 德國頭盔
 WeaponSights_XPS300_Holographic	全息瞄準鏡 — XPS
 Yeast	酵母菌
 Snowballs_02	黃色雪球

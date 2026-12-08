@@ -1,164 +1,150 @@
 # Offline translation draft; native terminology review pending. Canonical identities retained.
+Weapon_DT11B_Sawed_Off	«The Mule» DT11B короткий
 Cal_22	Патроны — .22
 Cal_22_Ammobox	.22 Ящик с боеприпасами
 Cal_22_Crafted	Самодельные патроны — .22
 Cal_22_TR	Трассирующие патроны — .22
 Cal_22_Ammobox_TR	.22 Ящик с трассирующими боеприпасами
-Cal_30-06	Патроны — .30-06
-Cal_30-06_Ammobox	.30-06 Ящик с боеприпасами
 Cal_30-06_AP	Бронебойные патроны — .30-06 (AP)
 Cal_30-06_AP_CR	Самодельные бронебойные патроны — .30-06 (AP)
+Cal_30-06	Патроны — .30-06
+Cal_30-06_Ammobox	.30-06 Ящик с боеприпасами
 Cal_30-06_Ammobox_AP	.30-06 Ящик с бронебойными боеприпасами
 Cal_30-06_Crafted	Самодельные патроны — .30-06
 Cal_30-06_TR	Трассирующие патроны — .30-06
 Cal_30-06_Ammobox_TR	.30-06 Ящик с трассирующими боеприпасами
-Cal_308	Патроны — .308
-Cal_308_Ammobox	.308 Ящик с боеприпасами
 Cal_308_AP	Бронебойные патроны — .308 (AP)
 Cal_308_Ammobox_AP	.308 AP Ящик с боеприпасами
 Cal_308_AP_CR	Самодельные бронебойные патроны — .308 (AP)
+Cal_308	Патроны — .308
+Cal_308_Ammobox	.308 Ящик с боеприпасами
 Cal_308_Crafted	Самодельные патроны — .308
 WeaponSuppressor_308_Black	Глушитель — .308
 Cal_308_TR	Трассирующие патроны — .308 (TR)
 Cal_308_Ammobox_TR	.308 TR Ящик с боеприпасами
-Cal_338	Патроны — .338
-Cal_338_Ammobox	.338 Ящик с боеприпасами
 Cal_338_AP	Бронебойные патроны — .338 (AP)
 Cal_338_Ammobox_AP	.338 AP Ящик с боеприпасами
 Cal_338_AP_CR	Самодельные бронебойные патроны — .338 (AP)
+Cal_338	Патроны — .338
+Cal_338_Ammobox	.338 Ящик с боеприпасами
 Cal_338_Crafted	Самодельные патроны — .338
 WeaponSuppressor_338_Black	Глушитель — .338
 WeaponSuppressor_338_Green	.338 Подавитель Зеленый
 WeaponSuppressor_338_Tan	.338 Подавитель Тан
 Cal_338_TR	Трассирующие патроны — .338 (TR)
 Cal_338_Ammobox_TR	.338 Ящик с трассирующими боеприпасами
-Cal_357_Viper	Патроны — .357
-Cal_357_Ammobox	.357 Ящик с боеприпасами
 Cal_357_Viper_AP	Бронебойные патроны — .357 (AP)
 Cal_357_Viper_AP_CR	Самодельные бронебойные патроны — .357 (AP)
+Cal_357_Viper	Патроны — .357
+Cal_357_Ammobox	.357 Ящик с боеприпасами
 Cal_357_Ammobox_AP	.357 Ящик с бронебойными боеприпасами
 Cal_357_Viper_Crafted	Самодельные патроны — .357
 Cal_357_Viper_TR	Трассирующие патроны — .357
 Cal_357_Ammobox_TR	.357 Ящик с трассирующими боеприпасами
+Cal_38_AP	Бронебойные патроны — .38 (AP)
+Cal_38_AP_CR	Самодельные бронебойные патроны — .38 (AP)
 Cal_38	Патроны — .38
 Cal_38_Ammobox	.38 Ящик с боеприпасами
 Cal_38_Ammobox_AP	.38 Бронебойные патроны из ящика с боеприпасами
 Cal_38_Ammobox_TR	.38  Трассирующие патроны для коробок с боеприпасами
-Cal_38_AP	Бронебойные патроны — .38 (AP)
-Cal_38_AP_CR	Самодельные бронебойные патроны — .38 (AP)
 Cal_38_Crafted	Самодельные патроны — .38
 Cal_38_TR	Трассирующие патроны — .38 (TR)
+Cal_44_Viper_AP_CR	Самодельные бронебойные патроны — .44 (AP)
 Cal_44_Viper	Патроны — .44
 Cal_44_Viper_Ammobox	.44 Ящик с боеприпасами
-Cal_44_Viper_AP_CR	Самодельные бронебойные патроны — .44 (AP)
 Cal_44_Viper_Ammobox_AP	.44 Ящик с бронебойными боеприпасами
 Cal_44_Viper_AP	Бронебойные патроны — .44
 Cal_44_Viper_Crafted	Самодельные патроны — .44
 Cal_44_Viper_TR	Трассирующие патроны — .44
 Cal_44_Viper_Ammobox_TR	.44 Ящик с трассирующими боеприпасами
+Cal_45_AP_CR	Самодельные бронебойные патроны — .45 ACP (AP)
 Cal_45	Патроны — .45 ACP
 Cal_45_Ammobox	.45 ACP Ящик с боеприпасами
-Cal_45_AP_CR	Самодельные бронебойные патроны — .45 ACP (AP)
 Cal_45_AP	Бронебойные патроны — .45 ACP
 Cal_45_AP_Ammobox	.45 ACP Ящик с бронебойными боеприпасами
 Cal_45_Crafted	Самодельные патроны — .45 ACP
 WeaponSuppressor_45ACP	Глушитель — .45 ACP
 Cal_45_TR	Трассирующие патроны — .45 ACP
 Cal_45_Ammobox_TR	.45 ACP Ящик с трассирующими боеприпасами
-Cal_50_AE	Патроны — .50 AE
-Cal_50_AE_Ammobox	.50 AE Ящик с боеприпасами
 Cal_50_AE_AP	Бронебойные патроны — .50 AE (AP)
 Cal_50_AE_AP_CR	Самодельные бронебойные патроны — .50 AE (AP)
+Cal_50_AE	Патроны — .50 AE
+Cal_50_AE_Ammobox	.50 AE Ящик с боеприпасами
 Cal_50_AE_AP_Ammobox	.50 AE Ящик с бронебойными боеприпасами
 Cal_50_AE_Crafted	Самодельные патроны — .50 AE
 Cal_50_AE_TR	Трассирующие патроны — .50 AE
 Cal_50_AE_Ammobox_TR	.50 AE Ящик с трассирующими боеприпасами
+Cal_50BMG_AP	Бронебойные патроны — .50 BMG (AP)
 Cal_50BMG	Патроны — .50 BMG
 Cal_50BMG_Ammobox	.50 BMG Ящик с боеприпасами
-Cal_50BMG_AP	Бронебойные патроны — .50 BMG (AP)
 Cal_50BMG_AP_Ammobox	.50 BMG Ящик с бронебойными боеприпасами
 Cal_50BMG_Crafted	Самодельные патроны — .50 BMG
 Cal_50BMG_TR	Трассирующие патроны — .50 BMG
 Cal_50BMG_Ammobox_TR	.50 BMG Ящик с трассирующими боеприпасами
-Weapon_DT11B_Sawed_Off	«The Mule» DT11B короткий
-12_Gauge_Birdshot	12 Патрон для птичьего выстрела калибра
+12_Gauge_BirdShot	12 Патрон для птичьего выстрела калибра
 12_Gauge_Buckshot	12 Карточный патрон калибра
 12_Gauge_Buckshot_Crafted	12 Импровизированный патрон для картечи калибра
 12_Gauge_Slug	12 Патрон для пули калибра
 WeaponSuppressor_12_Gauge	12 Подавитель манометра
 Cal_40x46	40x46 Граната
-Cal_5_45x39mm	Патроны — 5.45x39mm
-Cal_5_45x39mm_Ammobox	5.45x39mm Ящик с боеприпасами
 Cal_5_45x39mm_AP	Бронебойные патроны — 5.45x39mm (AP)
 Cal_5_45x39mm_AP_CR	Самодельные бронебойные патроны — 5.45x39mm (AP)
+Cal_5_45x39mm	Патроны — 5.45x39mm
+Cal_5_45x39mm_Ammobox	5.45x39mm Ящик с боеприпасами
 Cal_5_45x39mm_AP_Ammobox	5.45x39mm Ящик с бронебойными боеприпасами
 Cal_5_45x39mm_Crafted	Самодельные патроны — 5.45x39mm
 WeaponSuppressor_5_45x39	Глушитель — 5.45x39mm
 Cal_5_45x39mm_TR	Трассирующие патроны — 5.45x39mm
 Cal_5_45x39mm_Ammobox_TR	5.45x39mm Ящик с трассирующими боеприпасами
-Cal_5_56x45mm	Патроны — 5.56x45mm
-Cal_5_56x45mm_Ammobox	5.56x45mm Ящик с боеприпасами
 Cal_5_56x45mm_AP	Бронебойные патроны — 5.56x45mm (AP)
 Cal_5_56x45mm_AP_CR	Самодельные бронебойные патроны — 5.56x45mm (AP)
+Cal_5_56x45mm	Патроны — 5.56x45mm
+Cal_5_56x45mm_Ammobox	5.56x45mm Ящик с боеприпасами
 Cal_5_56x45mm_AP_Ammobox	5.56x45mm Ящик с бронебойными боеприпасами
 Cal_5_56x45mm_Crafted	Самодельные патроны — 5.56x45mm
 Cal_5_56x45mm_TR	Трассирующие патроны — 5.56x45mm
 Cal_5_56x45mm_Ammobox_TR	5.56x45mm Ящик с трассирующими боеприпасами
-Cal_7_62x39mm	Патроны — 7.62x39mm
-Cal_7_62x39mm_Ammobox	7.62x39mm Ящик с боеприпасами
 Cal_7_62x39mm_AP	Бронебойные патроны — 7.62x39mm (AP)
 Cal_7_62x39mm_AP_CR	Самодельные бронебойные патроны — 7.62x39mm (AP)
+Cal_7_62x39mm	Патроны — 7.62x39mm
+Cal_7_62x39mm_Ammobox	7.62x39mm Ящик с боеприпасами
 Cal_7_62x39mm_AP_Ammobox	7.62x39mm Ящик с бронебойными боеприпасами
 Cal_7_62x39mm_Crafted	Самодельные патроны — 7.62x39mm
 Cal_7_62x39mm_TR	Трассирующие патроны — 7.62x39mm
 Cal_7_62x39mm_Ammobox_TR	7.62x39mm Ящик с трассирующими боеприпасами
-Cal_7_62x54mmR	Патроны — 7.62x54mmR
-Cal_7_62x54mmR_Ammobox	7.62x54mmR Ящик с боеприпасами
 Cal_7_62x54mmR_AP	Бронебойные патроны — 7.62x54mmR (AP)
 Cal_7_62x54mmR_AP_CR	Самодельные бронебойные патроны — 7.62x54mmR (AP)
+Cal_7_62x54mmR	Патроны — 7.62x54mmR
+Cal_7_62x54mmR_Ammobox	7.62x54mmR Ящик с боеприпасами
 Cal_7_62x54mmR_AP_Ammobox	7.62x54mmR Ящик для бронебойных боеприпасов
 Cal_7_62x54mmR_Crafted	Самодельные патроны — 7.62x54mmR
 Cal_7_62x54mmR_TR	Трассирующие патроны — 7.62x54mmR
 Cal_7_62x54mmR_Ammobox_TR	7.62x54mmR Ящик с трассирующими боеприпасами
-Cal_7_92x57mm	Патроны — 7.92x57mm
-Cal_7_92x57mm_Ammobox	7.92x57mm Ящик с боеприпасами
 Cal_7_92x57mm_AP	Бронебойные патроны — 7.92x57mm (AP)
 Cal_7_92x57mm_AP_CR	Самодельные бронебойные патроны — 7.92x57mm (AP)
+Cal_7_92x57mm	Патроны — 7.92x57mm
+Cal_7_92x57mm_Ammobox	7.92x57mm Ящик с боеприпасами
 Cal_7_92x57mm_AP_Ammobox	7.92x57mm Ящик с бронебойными боеприпасами
 Cal_7_92x57mm_Crafted	Самодельные патроны — 7.92x57mm
 Cal_7_92x57mm_TR	Трассирующие патроны — 7.92x57mm
 Cal_7_92x57mm_Ammobox_TR	7.92x57mm Ящик с трассирующими боеприпасами
-Cal_9mm	Патроны — 9mm
-Cal_9mm_Ammobox	9mm Ящик с боеприпасами
 Cal_9mm_AP	Бронебойные патроны — 9mm (AP)
 Cal_9mm_AP_CR	Самодельные бронебойные патроны — 9mm (AP)
+Cal_9mm	Патроны — 9mm
+Cal_9mm_Ammobox	9mm Ящик с боеприпасами
 Cal_9mm_AP_Ammobox	9mm Ящик с бронебойными боеприпасами
 Cal_9mm_Crafted	Самодельные патроны — 9mm
 Cal_9mm_TR	Трассирующие патроны — 9mm
 Cal_9mm_Ammobox_TR	9mm Ящик с трассирующими боеприпасами
-Cal_9x39mm	Патроны — 9x39mm
-Cal_9x39mm_Ammobox	9x39mm Ящик с боеприпасами
 Cal_9x39mm_AP	Бронебойные патроны — 9x39mm (AP)
 Cal_9x39mm_AP_CR	Самодельные бронебойные патроны — 9x39mm (AP)
+Cal_9x39mm	Патроны — 9x39mm
+Cal_9x39mm_Ammobox	9x39mm Ящик с боеприпасами
 Cal_9x39mm_AP_Ammobox	9x39mm Ящик с бронебойными боеприпасами
 Cal_9x39mm_Crafted	Самодельные патроны — 9x39mm
 Cal_9x39mm_TR	Трассирующие патроны — 9x39mm
 Cal_9x39mm_Ammobox_TR	9x39mm Ящик с трассирующими боеприпасами
-Absinthe	Absinthe Father
 WeaponScope_ACOG_01	ACOG
-ActivatedCharcoal_01	Активированный уголь - блистер
-ActivatedCharcoal_02	Активированный уголь - Коробка
-ActivatedCharcoal_03	Активированный уголь - банка
-Compass_Advanced	Расширенный компас
-Lock_Security_Lvl3	Расширенная защита блокировки
-Lockpick_Advanced_Item	Расширенный взлом
-Aeroplane_Repair_Kit	Ремонтный комплект для самолета
-African_Biltong	Африканский Билтонг
-Agaricus_Augustus	Agaricus Augustus
-Agaricus_Campestris	Agaricus Campestris
-Aloe_Vera	Лист агавы
-WeaponSights_AimPRO	Коллиматорный прицел — AimPRO
-Air_Pump	Воздушный насос
 Weapon_AK15	AK-15
 Weapon_AK47	AK-47
 Magazine_AK15	Магазин — AK15
@@ -172,6 +158,37 @@ Weapon_Parts_AKM	AKM Части оружия
 Weapon_Parts_AKS_74U	AKS Части оружия 74U
 Weapon_AKS_74U	AKS-74U
 Magazine_AKS_74U	Магазин — AKS-74U
+Weapon_AS_Val	AS Вал
+Weapon_Parts_AS_Val	AS Детали оружия Вал
+WeaponFlashlight_AS_Val	AS Вал/VSS Фонарик
+Magazine_AS_Val	AS Вал/VSS Журнал
+Weapon_AT4_HEAT	AT4 HEAT
+Weapon_AWM	AWM
+Weapon_AWM_Desert	AWM Пустыня
+Weapon_AWM_Green	AWM Зеленый
+Magazine_AWM	Магазин — AWM
+Weapon_AWM_Snake	AWM Змея
+Weapon_Parts_AWM	AWM Части оружия
+Weapon_AWP	AWP
+Weapon_AWP_Desert	AWP Пустыня
+Weapon_AWP_Green	AWP Зеленый
+Magazine_AWP	Магазин — AWP
+Weapon_AWP_Snake	AWP Змея
+Weapon_Parts_AWP	AWP Части оружия
+Absinthe	Absinthe Father
+ActivatedCharcoal_01	Активированный уголь - блистер
+ActivatedCharcoal_02	Активированный уголь - Коробка
+ActivatedCharcoal_03	Активированный уголь - банка
+Compass_Advanced	Расширенный компас
+Lock_Security_Lvl3	Расширенная защита блокировки
+Lockpick_Advanced_Item	Расширенный взлом
+Aeroplane_Repair_Kit	Ремонтный комплект для самолета
+African_Biltong	Африканский Билтонг
+Agaricus_Augustus	Agaricus Augustus
+Agaricus_Campestris	Agaricus Campestris
+Aloe_Vera	Лист агавы
+WeaponSights_AimPRO	Коллиматорный прицел — AimPRO
+Air_Pump	Воздушный насос
 Bag_of_Almonds	Миндаль
 Amanita_Muscaria	Amanita Muscaria
 Amanita_Pantherina	Amanita Pantherina
@@ -199,6 +216,13 @@ Antibiotic_Pill_Single	Антибиотики - 1000mg
 Antibiotics_01	Антибиотики - Блистер - 1000mg
 Antibiotics_02	Антибиотики - Коробка - 1000mg
 Antibiotics_03	Антибиотики - Баночка - 1000mg
+Apex_Gauntlers_01_02	Костяные рукавицы высшего хищника
+Bone_Spear	Костяное копьё высшего хищника
+ApexBoots_01	Ботинки высшего хищника
+Weapon_Hunter85_Ivory	Охотничья винтовка Hunter 85 из слоновой кости высшего хищника
+Apex_Jacket_01	Куртка высшего хищника
+1H_Apex_Knife	Нож высшего хищника
+Apex_Trousers_01	Штаны высшего хищника
 Apple	Яблоко
 Apple_2	Яблоко
 Crab_Apple	Яблоко
@@ -212,10 +236,6 @@ Armor_Tactical_Vest_01_02	Бронированный тактический жи
 Armor_Tactical_Vest_01_03	Бронированный тактический жилет
 Armor_Tactical_Vest_01_04	Бронированный тактический жилет
 Armor_Tactical_Vest_01_05	Бронированный тактический жилет
-Weapon_AS_Val	AS Вал
-Weapon_Parts_AS_Val	AS Детали оружия Вал
-WeaponFlashlight_AS_Val	AS Вал/VSS Фонарик
-Magazine_AS_Val	AS Вал/VSS Журнал
 Aspirin	Аспирин
 Military_Backpack_01_01	Штурмовой рюкзак
 Military_Backpack_01_02	Штурмовой рюкзак
@@ -226,22 +246,13 @@ Military_Backpack_01_06	Штурмовой рюкзак
 Military_Backpack_01_07	Штурмовой рюкзак
 Military_Backpack_01_08	Штурмовой рюкзак
 Military_Backpack_01_09	Штурмовой рюкзак
-Weapon_AT4_HEAT	AT4 HEAT
 AtropineInjection	Атропин для инъекций
-Weapon_AWM	AWM
-Weapon_AWM_Desert	AWM Пустыня
-Weapon_AWM_Green	AWM Зеленый
-Magazine_AWM	Магазин — AWM
-Weapon_AWM_Snake	AWM Змея
-Weapon_Parts_AWM	AWM Части оружия
-Weapon_AWP	AWP
-Weapon_AWP_Desert	AWP Пустыня
-Weapon_AWP_Green	AWP Зеленый
-Magazine_AWP	Магазин — AWP
-Weapon_AWP_Snake	AWP Змея
-Weapon_Parts_AWP	AWP Части оружия
 2H_Axe	Топор
 WeaponCharm_Axe	Амулет для оружия с топором
+Book_Cooking_BBQ	BBQ Поваренная книга
+BCU_Chip	BCU Чип
+BCULock_Item	BCU Блокировка
+WeaponCharm_BCU	BCU Оружейный оберег
 BabyFood	Детское питание
 Backpack_02_01	Рюкзак
 Backpack_02_02	Рюкзак
@@ -297,10 +308,6 @@ Bass_Fillet	Басовое Филе
 1H_Police_Baton	дубинка
 Batteries	Батареи
 Weapon_BayRifferBlock21	Bay Riffer Block21
-Book_Cooking_BBQ	BBQ Поваренная книга
-BCU_Chip	BCU Чип
-BCULock_Item	BCU Блокировка
-WeaponCharm_BCU	BCU Оружейный оберег
 1H_Beam_Dildo	Beamasaurus Дилдо
 Dish_Sandwich_Beans	Сэндвич с фасолью
 Beenie_01	шапочка
@@ -332,6 +339,7 @@ Bear_Steak	Медвежий стейк
 Bear_Torso	Медвежий торс
 Bear_Left_Torso_Half	Половина туловища медведя
 Bear_Right_Torso_Half	Половина туловища медведя
+WeaponCharm_BearTrap	Брелок «Капкан»
 Bedroll	Спальное место
 BeefRavioli	Равиоли с говядиной
 BeefStew	Тушеная говядина
@@ -370,12 +378,12 @@ Christmas_Present_Kar98_01	Большой рождественский пода�
 Christmas_Present_Kar98_02	Большой рождественский подарок
 Christmas_Present_Laika_Alternator	Большой рождественский подарок
 Christmas_Present_M1	Большой рождественский подарок
-Christmas_Present_M1_01	Большой рождественский подарок
-Christmas_Present_M1_02	Большой рождественский подарок
 Christmas_Present_M16A4	Большой рождественский подарок
 Christmas_Present_M16A4_01	Большой рождественский подарок
 Christmas_Present_M16A4_02	Большой рождественский подарок
 Christmas_Present_M1887	Большой рождественский подарок
+Christmas_Present_M1_01	Большой рождественский подарок
+Christmas_Present_M1_02	Большой рождественский подарок
 Christmas_Present_M249	Большой рождественский подарок
 Christmas_Present_M82A1	Большой рождественский подарок
 Christmas_Present_M82A1_01	Большой рождественский подарок
@@ -389,10 +397,10 @@ Christmas_Present_MK18_02	Большой рождественский подар
 Christmas_Present_MP5	Большой рождественский подарок
 Christmas_Present_MP5_01	Большой рождественский подарок
 Christmas_Present_MP5_02	Большой рождественский подарок
-Christmas_Present_Rager_Alternator	Большой рождественский подарок
 Christmas_Present_RPK	Большой рождественский подарок
 Christmas_Present_RPK_01	Большой рождественский подарок
 Christmas_Present_RPK_02	Большой рождественский подарок
+Christmas_Present_Rager_Alternator	Большой рождественский подарок
 Christmas_Present_SCAR_DMR	Большой рождественский подарок
 Christmas_Present_SCAR_L	Большой рождественский подарок
 Christmas_Present_SCAR_L_01	Большой рождественский подарок
@@ -417,8 +425,8 @@ Ghillie_Suit_Jacket_02	Черный топ костюма Ghillie
 BlackOlives	Черные оливки
 ColorCan_Black	Черная краска может
 BlackPepper	Черный перец
-Blackberry	Ежевика
 Recurve_Bow_90	БлэкХок 90#
+Blackberry	Ежевика
 Weapon_BlackHawk_Crossbow	Blackhawk Арбалет
 BlankSign	Пустой знак
 Blast_Cap	Взрывной колпачок
@@ -452,6 +460,9 @@ Bow_MicroStabilizer	Носовой стабилизатор
 Bolts_Package_Box	Коробка с болтами
 Nails_Package_Box	Коробка с гвоздями
 Boxer_Briefs_01	Боксеры
+BP_Base_Cauldron	Чертёж: котёл для базы
+BP_Base_Hanging_JackOLantern	Чертёж: подвесной фонарь Джека
+BP_Bed_Coffin	Чертёж: кровать-гроб
 F_Undershirt_Bra_01	Бюстгальтер
 F_Undershirt_Bra_02	Бюстгальтер
 F_Undershirt_Bra_03	Бюстгальтер
@@ -469,6 +480,7 @@ Broccoli	Брокколи
 Broccoli_Seed_Bag	Мешок с семенами брокколи - Мешок с семенами брокколи
 Broccoli_Seeds	Семена брокколи
 Kilt_Brogue_Shoe_01	Броги
+WeaponCharm_Compass_Charm	Брелок «Сломанный компас»
 Can03	Bubbles
 Buck_Head	Бак Хед
 Buck_Left_Back_Leg	Бак Нога
@@ -483,11 +495,11 @@ Bulletproof_Vest_01_02	Бронежилет
 Bulletproof_Vest_01_03	Бронежилет
 Bulletproof_Vest_01_04	Бронежилет
 Bulletproof_Vest_01_05	Бронежилет
-Bundle_Of_Bobby_Pins	Набор заколок для волос
 Bundle_Of_Bricks	связка кирпичей
+Bundle_Rag_Stripes	Связка тряпичных полосок
+Bundle_Of_Bobby_Pins	Набор заколок для волос
 Bundle_Of_Improvised_Lockpicks	Связка импровизированных отмычек
 Bundle_Of_Lockpicks	Набор отмычек
-Bundle_Rag_Stripes	Связка тряпичных полосок
 Bundle_Of_Rags	Связка тряпок
 Bundle_Of_Safety_Pins	Связка булавок
 Bundle_Wooden_Plank	Связка деревянных досок
@@ -502,6 +514,7 @@ C4	C4 Бомба
 C4_Detonator	Детонатор C4
 C4_Keypad	Печатная плата клавиатуры C4
 C4_CircuitBoard	Печатная плата таймера C4
+CD_Player	CD Игрок
 Cabbage	Капуста
 Cabbage_Seed_Bag	Мешок для семян капусты - Мешок для семян капусты
 Cabbage_Seeds	Семена капусты
@@ -521,6 +534,8 @@ Camouflage_Jacket_02	Камуфляжная куртка
 Camouflage_Jacket_03	Камуфляжная куртка
 CanOpener	Консервный нож
 Candle_01	Свеча
+Candleholder_Multiple	Подсвечник (несколько свечей)
+Candleholder_Single	Одинарный подсвечник
 Candy_Bob	Candy Bob
 WeaponCharm_Candy_Cane	Оружейный оберег «Конфетная трость»
 CandyCorn_01	Конфеты Кукуруза
@@ -544,10 +559,11 @@ PETBottle01	Карамельная сода
 PETBottle02	Карамельная сода
 Carbon_Arrow	Карбоновая стрела
 Ammo_Crossbow_Bolt_Carbon	Углеродный арбалетный болт
-Weapon_CarbonHunter	Углеродный охотник
 Weapon_CarbonBear	Углеродный охотник Ironpaw
+Weapon_CarbonHunter	Углеродный охотник
 Magazine_CarbonHunter	Журнал Carbon Hunter
 Weapon_Parts_Carbon_Hunter	Детали оружия Carbon Hunter
+Aromatic_Bait_Paste_Lure	Блок приманки для хищников
 Fish_Carp	Карп
 Carp_Fillet	Карп Филе
 Carp_Head	Карповая голова
@@ -562,8 +578,8 @@ CannedCatfood	Корм для кошек
 Fish_Catfish	Сом
 Catfish_Fillet	Филе сома
 Catfish_Head	Голова сома
+Cauldron	Котёл
 Cauliflower	Цветная капуста
-CD_Player	CD Игрок
 Celery	Сельдерей
 CementBag	Цементный мешок
 Chainsaw	Бензопила
@@ -622,14 +638,19 @@ Cocoa_Powder	Какао-порошок
 Coconut	Кокос
 Coffee	Кофе
 Coffee_Cup	Кофейная чашка
+Coffin_Bed	Кровать-гроб
 Can04	Кола
 ColorCan_ColdCyan	Банка с холодной голубой краской
 ColorCan_ColdGrey	Холодная серая краска
 CombatBoots	Боевые ботинки
 Combat_Helmet_01	Боевой шлем
+Combat_Helmet_01_Event	Боевой шлем
 Combat_Helmet_02	Боевой шлем
+Combat_Helmet_02_Event	Боевой шлем
 Combat_Helmet_03	Боевой шлем
+Combat_Helmet_03_Event	Боевой шлем
 Combat_Helmet_04	Боевой шлем
+Combat_Helmet_04_Event	Боевой шлем
 M1_Vietnam_Helmet	Боевой шлем
 RH_Jacket	Комбинированная куртка
 Compound_Bow	Составной лук
@@ -655,10 +676,11 @@ Pot1	Кулинарный котел
 Copper_Coins	Медные монеты
 Coprinus_Comatus	Coprinus Comatus
 Corn	Кукуруза
-Corn_flakes	Кукурузные хлопья
 FishingBait_Corn	Кукурузная наживка для рыбы
+Corn_flakes	Кукурузные хлопья
 Corn_Seed_Bag	Мешок для семян кукурузы - Мешок для семян кукурузы
 Corn_Seeds	Семена кукурузы
+Dish_Soup_CrowStew	Похлёбка из вороны
 ColorCan_CottonCandy	Банка с краской из сладкой ваты
 Hoodie_01	Хлопковая толстовка с капюшоном
 Hoodie_02	Хлопковая толстовка с капюшоном
@@ -677,6 +699,8 @@ Crackers	Крекеры
 Cream	Крем
 Cricket	Крикет
 FishingBait_Cricket	Наживка для сверчка
+CrowCorpse	Тушка вороны
+Crow_Meat	Воронье мясо
 1H_Crowbar	лом
 Fish_CrucianCarp	Золотой карась
 Cruiser_Brakelight_Item	Крейсерский стоп-сигнал
@@ -695,12 +719,6 @@ Currant	Смородина
 Zombie_Impersonator_Suit	Проклятый кукольный костюм
 WeaponCharm_Ear	Оружейный оберег с отрезанным ухом
 WeaponCharm_Finger	Амулет для оружия с отрезанным пальцем
-Dentex_Fillet	Дантекс Филе
-ColorCan_DarkBrown	Банка с темно-коричневой краской
-ColorCan_DarkGreen	Банка с темно-зеленой краской
-ColorCan_DarkGrey	Банка с темно-серой краской
-ColorCan_DarkUrban	Темная городская банка с краской
-Date	Дата
 Weapon_Deagle_357	DEagle .357
 Magazine_DEagle_357	Магазин — DEagle .357
 Magazine_DEagle_50	Магазин — DEagle .50
@@ -708,6 +726,14 @@ Weapon_Parts_Deagle_357	DEagle 357 Части оружия
 Weapon_DEagle_50	DEagle 50
 Weapon_DEagle_50Gold	DEagle 50
 Weapon_Parts_DEagle_50	DEagle 50 Части оружия
+Weapon_DT11B	DT11B
+Weapon_Parts_DT11b	DT11B Части оружия
+Dentex_Fillet	Дантекс Филе
+ColorCan_DarkBrown	Банка с темно-коричневой краской
+ColorCan_DarkGreen	Банка с темно-зеленой краской
+ColorCan_DarkGrey	Банка с темно-серой краской
+ColorCan_DarkUrban	Темная городская банка с краской
+Date	Дата
 Christmas_Paper_01	Декоративная бумага
 Christmas_Paper_02	Декоративная бумага
 Christmas_Paper_03	Декоративная бумага
@@ -755,6 +781,7 @@ Donkey_Steak	Ослиный стейк
 Donkey_Torso	Осел Торс
 FishingHook2	Двойной рыболовный крючок
 FishingHookPack3	Двойной набор рыболовных крючков
+FishingHookPack3_SpecialistAngler	Набор двойных крючков
 Double_Bang_Firecracker	Двойной фейерверк
 Christmas_tree	Дуглас Фир
 Baseball_Cap_11	Dreamreaper Кепка
@@ -764,9 +791,10 @@ Driving_Gloves_01_01	Водительские перчатки
 Driving_Gloves_01_02	Водительские перчатки
 Driving_Gloves_01_03	Водительские перчатки
 Driving_Gloves_01_04	Водительские перчатки
-Weapon_DT11B	DT11B
-Weapon_Parts_DT11B	DT11B Части оружия
+WeaponCharm_Duck	Брелок «Утка-мишень»
 Duct_Tape	Клейкая лента
+EMP_Grenade	EMP Граната
+1H_EMpossible_Knife	EMpossible Нож
 2_pieces_Ear_Necklace	Ухо Ожерелье
 4_pieces_Ear_Necklace	Ухо Ожерелье
 6_pieces_Ear_Necklace	Ухо Ожерелье
@@ -788,8 +816,6 @@ Emergency_bandage	Аварийная повязка
 Emergency_bandage_Deluxe	Аварийная повязка
 Emergency_bandage_Big	Аварийный бандаж
 Emergency_bandage_Big_Deluxe	Аварийный бандаж
-EMP_Grenade	EMP Граната
-1H_EMpossible_Knife	EMpossible Нож
 EmptyBag	Пустой мешок
 Christmas_Box	Пустая коробка
 Lock_Item_Advanced	Принудительная блокировка
@@ -824,8 +850,8 @@ Work_Jacket_03	Куртка пожарного
 Working_pants_01_01	Брюки пожарного
 Working_pants_01_02	Брюки пожарного
 Working_pants_01_03	Брюки пожарного
-Fireworks_Small	Фейерверк Маленький
 Fireworks_Big	Маленький фейерверк - Большой фейерверк
+Fireworks_Small	Фейерверк Маленький
 Fish	Рыба
 FishingHook	Рыболовный крючок
 FishItem	Рыбный предмет
@@ -834,7 +860,9 @@ WeaponCharm_Fish_Bowl	Оружейный оберег «Аквариум»
 FishingFloater	Рыболовный поплавок
 FishingFloater1	Рыболовный поплавок
 FishingFloaterPack1	Набор поплавков для рыбалки
+FishingFloaterPack1_SpecialistAngler	Набор рыболовных поплавков
 FishingFloaterPack2	Набор поплавков для рыбалки
+FishingFloaterPack2_SpecialistAngler	Набор рыболовных поплавков 2
 Boonie_Hat_01	Рыболовная шляпа
 Boonie_Hat_02	Рыболовная шляпа
 Boonie_Hat_03	Рыболовная шляпа
@@ -926,6 +954,12 @@ Guitar	Гитара
 Gun_Powder	Порох
 Zombie_guts	Мужество
 Halloween_Anonymous_Mask_01	Guy Fawkes Маска
+Weapon_SF19	HS SF19
+Magazine_SF19	Магазин — HS SF19
+Weapon_Parts_SF19	HS SF19 Части оружия
+Weapon_HS9	HS-9
+Weapon_Parts_HS9	HS-9 Части оружия
+Magazine_HS9	Магазин — HS9
 Halloween_Mask_BabyDoll_02	Хэллоуинская маска
 Halloween_Mask_Clown_03	Хэллоуинская маска
 Halloween_Mask_Greek	Хэллоуинская маска
@@ -939,12 +973,14 @@ Halloween_Mask_Wooden_09	Хэллоуинская маска
 Hand_Drill	Ручная дрель
 Hand_Fan_01	Ручной веер
 WeaponSuppressor_Handgun	Глушитель для пистолета
+Hanging_JackOLantern	Подвесной фонарь Джека
 WeaponCharm_Happy_Emoji	Оружейный брелок «Счастливый эмодзи»
 Harmonica	Гармоника
 Hazelnuts	Хейзел
 ColorCan_HazyPurple	Банка с туманной фиолетовой краской
 Head_Bags_01	Головной мешок
 Hemostatic_Dressing	Гемостатическая повязка
+Animal_Lure	Смесь приманки для травоядных
 HH_Shoes_03_01	Ботильоны на высоком каблуке
 HH_Shoes_03_02	Ботильоны на высоком каблуке
 HH_Shoes_03_03	Ботильоны на высоком каблуке
@@ -995,16 +1031,9 @@ WeaponCharm_Horseshoe	Оружейный оберег «Подкова»
 Hose	Шланг
 Hospital_Pants	Больничные брюки
 Hospital_Shirt_01	Больничная рубашка
-Weapon_SF19	HS SF19
-Magazine_SF19	Магазин — HS SF19
-Weapon_Parts_SF19	HS SF19 Части оружия
-Weapon_HS9	HS-9
-Weapon_Parts_HS9	HS-9 Части оружия
-Magazine_HS9	Магазин — HS9
 Prisoner_Left_Arm	Человеческая рука
 Prisoner_Right_Arm	Человеческая рука
 Human_Ears	Человеческие уши
-Prisoner_Left_Foot	Человеческая нога
 Prisoner_Right_Foot	Человеческая нога
 Human_guts	Человеческие кишки
 Prisoner_Head	Человеческая голова
@@ -1015,11 +1044,13 @@ Human_Skin	Кожа человека
 Human_Steak	Человеческий стейк
 Human_Teeth	Человеческие зубы
 Prisoner_Torso	Человеческий торс
+Prisoner_Left_Foot	Человеческая нога
 1H_Hunter	Охотник
 Weapon_Hunter85_V2	Hunter 85
 Magazine_Hunter85_V2	Магазин — Hunter 85
 Weapon_Parts_Hunter85	Hunter 85 Детали оружия
 WeaponSuppressor_Hunter	Глушитель — Hunter
+HuntersBlind_WoodlandHunter	Засидка охотника
 WeaponScope_HuntingScope	Оптический прицел — охота
 Icing_Sugar	Сахарная пудра
 ImprovisedCal50Turret	Импровизированная турель .50 Cal
@@ -1074,6 +1105,7 @@ WeaponSuppressor_ImprovisedOilCan_01	Импровизированный глуш
 PaintSprayer	Импровизированный распылитель краски
 Dish_Pasta_Improvised	Импровизированное блюдо из макарон
 Weapon_Parts_Impro_Pistol	Части импровизированного пистолета
+Improvised_Quiver_02_Event	Импровизированный колчан
 Improvised_Quiver_02_Rags	Импровизированный колчан
 Raincoat_Improvised	Импровизированный плащ
 Dish_Rice_Improvised	Импровизированное блюдо из риса
@@ -1111,6 +1143,7 @@ IntEA_Level2	Уровень ампулы повышения интеллекта
 IntEA_Level3	Уровень ампулы повышения интеллекта 3
 Lock_Item_Basic	Железный Замок
 Isopropyl_alcohol	Изопропиловый спирт
+Baseball_Cap_12	JW Кепка
 Jack_o_Lantern_01	Джек-о-фонарь
 Jack_o_Lantern_02	Джек-о-фонарь
 Jack_o_Lantern_03	Джек-о-фонарь
@@ -1143,7 +1176,6 @@ Jock_Jacket_04	Спортивная куртка
 Joint01	Совместное
 Weapon_Judge44	Судья 44
 Weapon_Parts_Judge44	Судья 44 Части оружия
-Baseball_Cap_12	JW Кепка
 K6-3_Helmet	K6-3 Шлем
 Weapon_98k_Karabiner	Kar98
 Kar98_Bayonet	Kar98 Штык
@@ -1185,6 +1217,7 @@ Weapon_Krueger	Krueger
 Magazine_Krueger	Магазин — Krueger
 Weapon_Parts_Krueger	Krueger Части оружия
 1H_Kunai	Кунай
+WeaponCharm_Emoji	LMAO Оружейный амулет-эмодзи
 Laika_Engine_Alternator_Item	Laika Генератор
 Laika_Body_ArmorHeavy_Left	Laika Бронежилет тяжелый левый
 Laika_Body_ArmorHeavy_Right	Laika Тяжелый бронежилет справа
@@ -1246,12 +1279,11 @@ GlassBottle03	сок лайма
 PETBottle03	Лаймовая сода
 PETBottle04	Лаймовая сода
 Ganoderma_Lucidum	Гриб Линчжи
-WeaponCharm_Emoji	LMAO Оружейный амулет-эмодзи
 Lockpick_Item	Взлом
 LockpickingBoard	Доска для взлома
 ImprovisedRail_Long	Длинный импровизированный рельс
-Long_Paddle	Длинное весло
 Long_wooden_stick	Длинная деревянная палка
+Long_Paddle	Длинное весло
 Vest_01	Рубашка с длинными рукавами
 Vest_02	Рубашка с длинными рукавами
 Vest_03	Рубашка с длинными рукавами
@@ -1313,6 +1345,20 @@ Weapon_MAC10	MAC-10
 Magazine_MAC10	Магазин — MAC-10
 WeaponSuppressor_MAC10	Глушитель — MAC-10
 Weapon_Parts_MAC10	MAC-10 Части оружия
+Weapon_MK18	MK18
+WeaponSuppressor_MK18	Глушитель — MK18
+Weapon_Parts_MK18	MK18 Части оружия
+1H_MK5000_Black	MK5000
+1H_MK5000_Metal	MK5000
+MMA_Glove_01	MMA Перчатки
+Weapon_MP5	MP5
+Weapon_MP5_K	MP5 K
+Magazine_MP5	Магазин — MP5
+Weapon_MP5_SD	MP5 SD
+WeaponSuppressor_MP5	Глушитель — MP5
+Weapon_Parts_MP5	MP5 Части оружия
+MP5_Rail_Short	MP5 рельс
+WeaponSights_MRO_Red_Dot	Коллиматорный прицел — MRO
 Magnifying_Glass1	увеличительное стекло
 Vodka	Водка Majestic Bear
 Manchu_Bow_50	Manchu Лук
@@ -1325,6 +1371,7 @@ Marine_Cap_05	Морская кепка
 Marine_Cap_06	Морская кепка
 Marine_Cap_07	Морская кепка
 Marine_Cap_08	Морская кепка
+Ultimate_QuestReward_Boots	Ботинки мастера-охотника
 Matches	Матчи
 Mayonnaise	Майонез
 FishingBait_Meat	Мясная Рыбная Наживка
@@ -1334,6 +1381,7 @@ Medical_Glove_01	Медицинские перчатки
 1H_Medieval_Sword	Средневековый меч
 Battery_Charger_Medium	Среднее зарядное устройство
 FishingHookPack2	Средний набор крючков
+FishingHookPack2_SpecialistAngler	Набор средних крючков
 Lock_Security_Lvl2	Средняя защита замка
 Medium_Vehicle_StorageRack	Средняя стойка для хранения автомобилей
 FishingHook1	Рыболовный крючок среднего размера
@@ -1358,6 +1406,10 @@ Bundle_Of_Metal_Tips	Металлические наконечники
 HH_Shoes_05_01	Сандалии на среднем каблуке
 HH_Shoes_05_02	Сандалии на среднем каблуке
 HH_Shoes_05_03	Сандалии на среднем каблуке
+Bulletproof_Vest_01_Event	Военный бронежилет (событие)
+Bulletproof_Vest_02_Event	Военный бронежилет (событие)
+Bulletproof_Vest_03_Event	Военный бронежилет (событие)
+Bulletproof_Vest_04_Event	Военный бронежилет (событие)
 MilitaryBoots_JNA	Военные ботинки
 MilitaryBoots_Peace	Военные ботинки
 Military_Cap_01	Военная кепка
@@ -1402,20 +1454,11 @@ Military_Shirt_08	Военная рубашка
 1H_Military_Tomahawk	Военный Томагавк
 Milk	Молоко
 Leather_Shoes	Mirdas Обувь
-Weapon_MK18	MK18
-WeaponSuppressor_MK18	Глушитель — MK18
-Weapon_Parts_MK18	MK18 Части оружия
-1H_MK5000_Black	MK5000
-1H_MK5000_Metal	MK5000
-MMA_Glove_01	MMA Перчатки
 Mobile_Phone	Мобильный телефон
 Hazmat_Suit_Modern	Современный защитный костюм
 Recurve_Bow_80	Ирокез 80#
 Sensor_Detonator	Детонатор датчика движения
 Motorbike_Battery	Мотоциклетный аккумулятор
-Motorcycle_Boots_01	Мотоциклетные ботинки
-Motorcycle_Boots_02	Мотоциклетные ботинки
-Motorcycle_Boots_03	Мотоциклетные ботинки
 Motorcycle_Glasses_01	Мотоциклетные очки
 Motorcycle_Glasses_02	Мотоциклетные очки
 Motorcycle_Jacket_01	Мотоциклетная куртка
@@ -1426,22 +1469,24 @@ Motorcycle_Mask_02	Мотоциклетная маска
 Motorcycle_Pants_01	Мотоциклетные штаны
 Motorcycle_Pants_02	Мотоциклетные штаны
 Motorcycle_Pants_03	Мотоциклетные штаны
-Weapon_MP5	MP5
-Weapon_MP5_K	MP5 K
-Magazine_MP5	Магазин — MP5
-MP5_Rail_Short	MP5 рельс
-Weapon_MP5_SD	MP5 SD
-WeaponSuppressor_MP5	Глушитель — MP5
-Weapon_Parts_MP5	MP5 Части оружия
-WeaponSights_MRO_Red_Dot	Коллиматорный прицел — MRO
+Motorcycle_Boots_01	Мотоциклетные ботинки
+Motorcycle_Boots_02	Мотоциклетные ботинки
+Motorcycle_Boots_03	Мотоциклетные ботинки
 Mulberry	Шелковица
 Mustard	Горчица
 Mutant_Animal_Skin	Шкура мутантного животного - Шкура мутантного животного
+Mutant_Bear_Hat_01	Шапка из медведя-мутанта
 Bear_Head_Mutant	Голова медведя-мутанта
 Mutant_Bear_Steak	Стейк из медведя-мутанта - Стейк из медведя-мутанта
+Mutant_Boar_Hat_01	Шапка из кабана-мутанта
 Boar_Head_Mutant	Голова кабана-мутанта
 Buck_Head_Mutant	Бак-голова мутанта
+Mutant_Deer_Hat_01	Шапка из оленя-мутанта
 Mutant_Buck_Steak	Стейк из мутантного оленя
+Mutant_Pork_Steak	Стейк из свинины - Стейк из свинины-мутанта
+Mutant_Jacket	Куртка из кожи мутанта
+Mutant_Pants	Штаны из кожи мутанта
+Mutant_Wolf_Hat_01	Шапка из волка-мутанта
 Wolf_Head_Mutant	Голова волка-мутанта
 Mutant_Wolf_Steak	Стейк из волка-мутанта - Стейк из волка-мутанта
 1H_N9_Black	Штык-нож N9
@@ -1451,19 +1496,23 @@ ColorCan_NavyBlue	Банка с темно-синей краской
 ColorCan_NavyGrey	Банка с темно-серой краской
 Needle	Игла
 Night_Vision_Goggles_01	Очки ночного видения
-FishingLine_2	Нейлоновая леска, средняя, 0.18 mm
 FishingLinePiece_2	Нейлоновая леска, средняя, 0.18 mm
-FishingLine_3	Нейлоновая леска, толстая, 0.25 mm
+FishingLine_2	Нейлоновая леска, средняя, 0.18 mm
+FishingLine_2_SpecialistAngler	Нейлоновая леска средняя, 0,18 мм
 FishingLinePiece_3	Нейлоновая леска, толстая, 0.25 mm
-FishingLine_4	Нейлоновая леска, толстая, 0.5 mm
+FishingLine_3	Нейлоновая леска, толстая, 0.25 mm
+FishingLine_3_SpecialistAngler	Нейлоновая леска толстая, 0,25 мм
 FishingLinePiece_4	Нейлоновая леска, толстая, 0.5 mm
-FishingLine_1	Нейлоновая леска, тонкая, 0.12 mm
+FishingLine_4	Нейлоновая леска, толстая, 0.5 mm
+FishingLine_4_SpecialistAngler	Нейлоновая леска толстая, 0,5 мм
 FishingLinePiece_1	Нейлоновая леска, тонкая, 0.12 mm
-Oak_Nuts	Дубовые орехи
+FishingLine_1	Нейлоновая леска, тонкая, 0.12 mm
+FishingLine_1_SpecialistAngler	Нейлоновая леска тонкая, 0,12 мм
 Cal_40_OG-7V	OG-7V
+WeaponSights_OKP-7_Holographic	Голографический прицел — OKP
+Oak_Nuts	Дубовые орехи
 WeaponCharm_Ogre	Амулет для оружия огра
 Oil_Filter	Масляный фильтр
-WeaponSights_OKP-7_Holographic	Голографический прицел — OKP
 Olives	Оливковое
 Onion	Лук
 Chips3	Луковые кольца
@@ -1475,16 +1524,20 @@ Open_Finger_Gloves_05	Перчатки с открытыми пальцами
 Open_Finger_Gloves_06	Перчатки с открытыми пальцами
 Opuntia_Fig	Опунция инжир
 Orange	Оранжевый
-Can02	Апельсиновый сок
 GlassBottle04	Апельсиновый сок
 Orange_Seed_Bag	Мешочек с оранжевыми семечками - Мешочек с оранжевыми семечками
 Orange_Seeds	Семена апельсина
+Can02	Апельсиновый сок
 Fish_Orata	Дорада
 Orata_Fillet	Филе Ората
 Organic_Fertilizer	Органические удобрения
 HH_Boots_01	Сапоги выше колена
 WeaponScope_Dragunov	Оптический прицел — P-223
 P17_Bayonet	Штык P17
+Cal_40_PG-7M	PG-7M
+WeaponScope_POSP	POSP 4x24V
+PromTrap	PROM-1 Мой
+WeaponScope_PU	Оптический прицел — PU
 C4_Pack	Упакованный C4
 Padlock	Замок
 Painkillers_01	Обезболивающие - Блистер
@@ -1493,10 +1546,10 @@ PainKillers_03	Обезболивающие - Баночка
 Pajama_Pants	Пижамные штаны
 Pajama_Shirt_01	Пижамная рубашка
 Pan	Пан
-Inmate_pants	Брюки
 Inmate_Pants_01_Forest_DigitalDeluxe	Брюки
 Inmate_Pants_01_Snow_DigitalDeluxe	Брюки
 Inmate_Pants_01_South_DigitalDeluxe	Брюки
+Inmate_pants	Брюки
 Pantyhose_01	Колготки
 Paper	Бумага
 Parachute	Парашют
@@ -1507,7 +1560,7 @@ Party_Glasses_02	очки для вечеринок
 Pasta	макароны
 Book_Cooking_Pasta	Поваренная книга макарон
 Weapon_PeaceKeeper38	Миротворец 38
-Weapon_Parts_PeaceKeeper38	Миротворец 38 Детали
+Weapon_Parts_Peacekeeper38	Миротворец 38 Детали
 Peach	Персик
 CannedPeach	Персиковый компот
 Peach_Seed_Bag	Мешочек с персиковыми семечками - Мешочек с персиковыми семечками
@@ -1521,7 +1574,6 @@ Penicillin01	Пенициллин
 Peppers_Seeds	Семена перца
 Peppers_Seed_Bag	Мешочек с семенами перца - Мешочек с семенами перца
 Pesticide	Пестицид
-Cal_40_PG-7M	PG-7M
 2H_Pickaxe	Кирка
 Rubber_sheet	Кусок резины
 Pike_Fillet	Филе щуки
@@ -1563,8 +1615,6 @@ Police_Shirt_01	Полицейская рубашка
 pOLICE_Sweater_01	Полицейский свитер
 Armor_Police_Vest_01	Полицейский тактический жилет
 Pork_Steak	Стейк из свинины
-Mutant_Pork_Steak	Стейк из свинины - Стейк из свинины-мутанта
-WeaponScope_POSP	POSP 4x24V
 PotassiumIodide_Pills_01	Таблетки йодида калия - блистер
 PotassiumIodide_Pills_02	Таблетки йодида калия - коробка
 PotassiumIodide_Pills_03	Таблетки йодида калия - банка
@@ -1580,10 +1630,8 @@ Car_Lamp_Ceiling	Премиум электрическая лампа
 PressureCookerBomb	Бомба из скороварки
 Pressure_Dressing	Давящая повязка
 Compass_Primitive	Примитивный компас
-PromTrap	PROM-1 Мой
 Fish_PrussianCarp	Серебряный карась
 Psilocybe_Cyanescens	Psilocybe Cyanescens
-WeaponScope_PU	Оптический прицел — PU
 Pumpkin	Тыква
 Pumpkin_Seed_Bag	Мешочек с тыквенными семечками - Мешочек с тыквенными семечками
 Pumpkin_Seeds	Семена тыквы
@@ -1611,6 +1659,22 @@ HH_Wedge_Heels_01_03	Ципао обувь
 HH_Wedge_Heels_01_04	Ципао обувь
 HH_Wedge_Heels_01_05	Ципао обувь
 HH_Wedge_Heels_01_06	Ципао обувь
+ScopeRail_AK47	RIS Адаптер
+RIS_Armor_Military_Front_Item	RIS Броневой военный фронт
+RIS_Body_Military_Item	RIS Тело Военное
+RIS_BrakeLight_Center_Item	RIS Центр стоп-сигнала
+RIS_BrakeLight_Left_Item	RIS Стоп-сигнал левый
+RIS_BrakeLight_Right_Item	RIS Стоп-сигнал правый
+RIS_Headlight_Left_Item	RIS Фара левая
+RIS_Headlight_Right_Item	RIS Фара правая
+RIS_Plow_Civilian	RIS Гражданский плуг
+RIS_Spikes_Military	RIS Шипы Военные
+RIS_Wheel_Armor_Item	RIS Колесная броня
+Weapon_Parts_RPG	RPG Части оружия
+Weapon_RPG7	RPG7
+Weapon_RPK-74	RPK
+Magazine_RPK	Магазин — RPK
+Weapon_Parts_RPK-74	RPK Части оружия
 Rabbit_Left_Front	Левая передняя часть кролика
 Rabbit_Left_Back	Левая задняя часть кролика
 RabbitLeg	Ножка кролика
@@ -1696,26 +1760,10 @@ Rider_Helmet_01	Шлем Райдера
 Rider_Helmet_02	Шлем Райдера
 Rider_Helmet_03	Шлем Райдера
 Riot_Helmet_02	Бунт Шлем
-ScopeRail_AK47	RIS Адаптер
-RIS_Armor_Military_Front_Item	RIS Броневой военный фронт
-RIS_Body_Military_Item	RIS Тело Военное
-RIS_BrakeLight_Center_Item	RIS Центр стоп-сигнала
-RIS_BrakeLight_Left_Item	RIS Стоп-сигнал левый
-RIS_BrakeLight_Right_Item	RIS Стоп-сигнал правый
-RIS_Headlight_Left_Item	RIS Фара левая
-RIS_Headlight_Right_Item	RIS Фара правая
-RIS_Plow_Civilian	RIS Гражданский плуг
-RIS_Spikes_Military	RIS Шипы Военные
-RIS_Wheel_Armor_Item	RIS Колесная броня
 Tobacco_Rolled	Свернутый табак
 WeaponCharm_Roller_Skate	Оружейный оберег для роликовых коньков
 Rope1	Веревка 5м
 Dog_Rose	Шиповник
-Weapon_Parts_RPG	RPG Части оружия
-Weapon_RPG7	RPG7
-Weapon_RPK-74	RPK
-Magazine_RPK	Магазин — RPK
-Weapon_Parts_RPK-74	RPK Части оружия
 Rubber_band	Резинка
 Fish_Ruffe	Ёрш
 Ruffe_Fillet	Филе ерша
@@ -1726,6 +1774,24 @@ Skirt_02_04	Юбка с рюшами
 Skirt_02_05	Юбка с рюшами
 Skirt_02_06	Юбка с рюшами
 Skirt_02_07	Юбка с рюшами
+Weapon_Parts_SCAR_L	SCAR L Детали оружия
+Weapon_SCAR_DMR	SCAR-DMR
+Magazine_SCAR_DMR	Магазин — SCAR-DMR
+Weapon_Parts_SCAR_DMR	SCAR-DMR Части оружия
+Weapon_SCAR_L	SCAR-L
+Scum_Sunrise	SCUM Sunrise
+SCUMkin_Spice_Latte	SCUMkin Spice Latter
+Weapon_SDASS	SDASS 12M
+Weapon_Parts_SDASS	SDASS Части оружия
+Weapon_SKS	SKS
+SKS_Bayonet	SKS Штык
+Magazine_Clip_SKS	Обойма — SKS
+Weapon_Parts_SKS	SKS Части оружия
+Spon	SPON
+Weapon_SVD_Dragunov	SVD
+Magazine_SVD_Dragunov	Магазин — SVD
+WeaponSuppressor_SVD	Глушитель — SVD
+Weapon_Parts_SVD	SVD Части оружия
 Safety_Goggles	Защитные очки
 Safety_pin	Английская булавка
 Salsify_roots	Сальсифа - корни
@@ -1740,11 +1806,6 @@ CannedSardine_Deluxe	Сардина
 Sardine_Fillet	Филе сардины
 FishingBait_Sardine	Наживка для сардины
 1H_Scalpel	Скальпель
-Weapon_Parts_SCAR_L	SCAR L Детали оружия
-Weapon_SCAR_DMR	SCAR-DMR
-Magazine_SCAR_DMR	Магазин — SCAR-DMR
-Weapon_Parts_SCAR_DMR	SCAR-DMR Части оружия
-Weapon_SCAR_L	SCAR-L
 Rabbit_Mask_01	Маска страшного кролика
 School_Backpack_01	Школьный рюкзак
 School_Backpack_Boy_02	Школьный рюкзак
@@ -1757,12 +1818,11 @@ Recurve_Bow	Скорпион 40#
 1H_Scout_Black	Scout
 1H_Scout_White	Scout
 Screwdriver	Отвертка
-Scum_Sunrise	SCUM Sunrise
-SCUMkin_Spice_Latte	SCUMkin Spice Latter
-Weapon_SDASS	SDASS 12M
-Weapon_Parts_SDASS	SDASS Части оружия
 SeaSalt_01	Морская соль
 SeaSalt_02	Морская соль
+SeagullCorpse	Тушка чайки
+Seagull_Meat	Мясо чайки
+1H_Hunters_Skinning_Knife_01	Свежевательный нож бывалого охотника
 WeaponSights_Sentry_RDRS	Часовой RDRS
 WeaponCharm_Sentry	Очарование сторожевого оружия
 Weapon_Serpent357	Змей 357
@@ -1784,13 +1844,12 @@ Shemagh_Scarf_05	Шемахский шарф
 Shemagh_Scarf_06	Шемахский шарф
 Shemagh_Scarf_07	Шемахский шарф
 Shemagh_Scarf_08	Шемахский шарф
+Shimoro_Pants	Спортивные штаны - Shimoro Брюки
 Shimoro_Vest	Shimoro Жилет
-Inmate_shirt_01	Рубашка
 Inmate_Shirt_01_Forest_DigitalDeluxe	Рубашка
 Inmate_Shirt_01_South_DigitalDeluxe	Рубашка
+Inmate_shirt_01	Рубашка
 ImprovisedRail_Short	Короткий импровизированный рельс
-Short_Paddle_A	Короткое весло
-Short_Paddle_B	Короткое весло
 Shorts_Pants_01_01	Короткие брюки
 Shorts_Pants_01_02	Короткие брюки
 Shorts_Pants_01_03	Короткие брюки
@@ -1806,6 +1865,8 @@ Short_Trousers_01_02	Короткие брюки
 Short_Trousers_01_03	Короткие брюки
 Short_Trousers_01_04	Короткие брюки
 Short_Trousers_01_05	Короткие брюки
+Short_Paddle_A	Короткое весло
+Short_Paddle_B	Короткое весло
 2H_Shovel_02	Лопата
 1H_Shuriken	Сюрикен
 SidecarBike_Brakelight_Item	Стоп-сигнал для велосипеда с коляской
@@ -1827,7 +1888,7 @@ Bear_Skinned	Ободранный медведь
 Boar_Skinned	Освежеванный кабан
 Buck_Skinned	Освежёванный олень
 Doe_Skinned	Ободранная лань
-Donkey_skinned	Освежёванный осел
+Donkey_Skinned	Освежёванный осел
 Goat_Skinned	Коза со шкурой
 Horse_Skinned	Лошадь со шкурой
 Rabbit_Skinned	Кролик со шкурой
@@ -1836,10 +1897,6 @@ Skirt_01_01	Юбка
 Skirt_01_02	Юбка
 Skirt_01_03	Юбка
 Skirt_02_08	Юбка
-Weapon_SKS	SKS
-SKS_Bayonet	SKS Штык
-Magazine_Clip_SKS	Обойма — SKS
-Weapon_Parts_SKS	SKS Части оружия
 Halloween_Mask_Scream	Череп Маска
 WeaponCharm_Skull	Оружие-оберег Череп
 Slav_Reviver	Slav Reviver
@@ -1865,12 +1922,12 @@ Slouch_Hat_01	Шляпа с напуском
 Slouch_Hat_02	Шляпа с напуском
 12_Gauge_Slug_Ammobox	Ящик для боеприпасов для дробовика Slugs
 Small_Animal_guts	Кишки мелких животных
-Mine_02	Малая противопехотная мина
 1H_Small_Axe	Маленький Топор
 Battery_Charger_Small	Маленькое зарядное устройство
 WeaponCharm_SmallBullet	Маленький оберег-пуля
 Christmas_Present_01	Маленький рождественский подарок
 FishingHookPack1	Маленький набор рыболовных крючков
+FishingHookPack1_SpecialistAngler	Набор маленьких крючков
 Gasoline_Canister_Small	Маленькая канистра с бензином
 Improvised_Bag_Small_02	Маленький импровизированный рюкзак
 LogShed_2	Небольшой бревенчатый сарай
@@ -1885,6 +1942,7 @@ Wooden_Log_Small_01	Маленькое деревянное бревно
 Wooden_Log_Small_02	Маленькое деревянное бревно
 Wooden_Log_Small_03	Маленькое деревянное бревно
 Wooden_Stick	Маленькая деревянная палочка
+Mine_02	Малая противопехотная мина
 Smartphone_Battery	Батарея смартфона
 Smoke_Grenade	Дымовая граната
 Smoke_Grenade_Green	Дымовая граната
@@ -1912,7 +1970,14 @@ Book_Cooking_Soup	Поваренная книга супа
 SoySauce	Соевый соус
 2H_Shovel_01	Лопата-лопата
 CannedSpaghetti	Спагетти с фрикадельками
+Specialist_Angler_Backpack_01_01	Рюкзак рыболова-специалиста
+Specialist_Angler_Boots	Сапоги рыболова-специалиста
+Specialist_Angler_Waders	Вейдерсы рыболова-специалиста
+StoneTippedArrow	Стрела лучника-специалиста
 Snake_Skin_Bow	Specialist Archer Лук
+Animal_Skin_Quiver_01	Колчан лучника-специалиста
+Utility_Belt_Hunter	Пояс разведчика-специалиста
+Monocular	Монокуляр разведчика-специалиста
 WeaponScope_Spektral_DR	SpektralDR
 SpicesMix_01	Смесь специй
 SpicesMix_02	Смесь специй
@@ -1933,7 +1998,6 @@ MA1_Spitfire_02	Куртка Спитфайр
 MA1_Spitfire_03	Куртка Спитфайр
 MA1_Spitfire_04	Куртка Спитфайр
 Spliff	Сплифф
-Spon	SPON
 Dish_Sandwich_Spon	Спон Сэндвич
 Spoon	Ложка
 Scottish_Sporran_Bag_01	Спорранская сумка
@@ -1958,6 +2022,7 @@ Stabproof_Vest_01_06	Противоударный жилет
 Stabproof_Vest_01_07	Противоударный жилет
 Stabproof_Vest_01_08	Противоударный жилет
 Stabproof_Vest_01_09	Противоударный жилет
+SpecialistStalker_Tomahawk	Томагавк сталкера
 Credit_Card_Starter	Стартовая банковская карта
 Book_Cooking_Stew	Поваренная книга тушеного мяса
 Stinging_Nettle	Крапива жгучая
@@ -1970,6 +2035,7 @@ Stockings_06	чулки
 Stockings_07	чулки
 Stockings_08	чулки
 Stone	Камень
+WeaponCharm_StoneArrowhead	Брелок «Каменный наконечник»
 1H_Stone_Axe	Каменный топор
 1H_ImprovisedKnife	Каменный нож
 Ammo_Crossbow_Bolt_WoodenStoneTip	Арбалетный болт с каменным наконечником
@@ -1982,10 +2048,6 @@ SugarBeet	Сахарная свекла
 Round_Sunglasses	Солнцезащитные очки
 WeaponCharm_Sunglasses_Emoji	Оружие-подвеска-эмодзи с солнцезащитными очками
 Super_Glue	Супер клей
-Weapon_SVD_Dragunov	SVD
-Magazine_SVD_Dragunov	Магазин — SVD
-WeaponSuppressor_SVD	Глушитель — SVD
-Weapon_Parts_SVD	SVD Части оружия
 Sweater_01	Свитер
 Sweater_02	Свитер
 Sweater_03	Свитер
@@ -2001,13 +2063,18 @@ Tracksuit_Pants_02_02	Спортивные штаны
 Tracksuit_Pants_02_03	Спортивные штаны
 Tracksuit_Pants_02_04	Спортивные штаны
 Tracksuit_Pants_02_05	Спортивные штаны
-Shimoro_Pants	Спортивные штаны - Shimoro Брюки
 Canned_Corn	Сладкая кукуруза
 CantaloupeMelon_Seed_Bag	Мешок с семенами сладкой дыни
 WeaponCharm_Sword	Очарование Меча Оружия
 Syringe	Шприц
 TC_Backpack	T0pCL4SS Рюкзак
 Baseball_Cap_13	T0pCL4SS Кепка
+Weapon_590A11	TEC01 490
+Weapon_Parts_590A11	TEC01 490 Части оружия
+Weapon_M9	TEC01 M9
+Weapon_M9_Silver	TEC01 M9
+WeaponCharm_TEC1	TEC1 Оружейный оберег
+TNT	TNT
 Tactical_Gloves_01_01	Тактические перчатки
 Tactical_Gloves_01_02	Тактические перчатки
 Tactical_Gloves_01_03	Тактические перчатки
@@ -2017,13 +2084,6 @@ Tactical_Gloves_01_06	Тактические перчатки
 Tactical_Gloves_01_07	Тактические перчатки
 Tactical_Gloves_01_08	Тактические перчатки
 Police_Handgun_Holster	Тактическая кобура для пистолета
-Tactical_Handgun_Holster_01	Тактическая кобура для пистолета.
-Tactical_Handgun_Holster_02	Тактическая кобура для пистолета.
-Tactical_Handgun_Holster_03	Тактическая кобура для пистолета.
-Tactical_Handgun_Holster_04	Тактическая кобура для пистолета.
-Tactical_Handgun_Holster_05	Тактическая кобура для пистолета.
-Tactical_Handgun_Holster_06	Тактическая кобура для пистолета.
-Tactical_Handgun_Holster_07	Тактическая кобура для пистолета.
 Tactical_Jacket_01_01	Тактическая куртка
 Tactical_Jacket_01_02	Тактическая куртка
 Tactical_Jacket_01_03	Тактическая куртка
@@ -2050,6 +2110,13 @@ Tactical_Sweater_05	Тактический свитер
 Tactical_Sweater_06	Тактический свитер
 Tactical_Sweater_07	Тактический свитер
 Tactical_Vest_01	Тактический жилет
+Tactical_Handgun_Holster_01	Тактическая кобура для пистолета.
+Tactical_Handgun_Holster_02	Тактическая кобура для пистолета.
+Tactical_Handgun_Holster_03	Тактическая кобура для пистолета.
+Tactical_Handgun_Holster_04	Тактическая кобура для пистолета.
+Tactical_Handgun_Holster_05	Тактическая кобура для пистолета.
+Tactical_Handgun_Holster_06	Тактическая кобура для пистолета.
+Tactical_Handgun_Holster_07	Тактическая кобура для пистолета.
 Takedown_Bow	Разборный лук
 2H_Tang_Dao	Tang Dao
 2H_Tang_Dao_Black_Dragon	Tang Dao Черный Дракон
@@ -2069,11 +2136,6 @@ Tangerine_Seed_Bag	Мешочек с семенами мандарина - Ме�
 Tangerine_Seeds	Семена мандарина
 Tea_Pack	Чайный пакетик
 TearGasGrenade	Граната со слезоточивым газом
-Weapon_590A11	TEC01 490
-Weapon_Parts_590A11	TEC01 490 Части оружия
-Weapon_M9	TEC01 M9
-Weapon_M9_Silver	TEC01 M9
-WeaponCharm_TEC1	TEC1 Оружейный оберег
 Tequila	Текила
 The_Island_Special	Остров Специальный
 Thermometer	Термометр
@@ -2082,7 +2144,6 @@ WeaponCharm_Tiger	Амулет для оружия «Тигр»
 RH_Tights	Колготки
 Tinder	Тиндер
 Tire_Repair_Kit	Комплект для ремонта шин
-TNT	TNT
 Toaster_Pastries	Тостер Выпечка
 Toaster_Pastries2	Тостер Выпечка
 Tobacco	Табак
@@ -2131,6 +2192,7 @@ Tractor_WheelArmorHeavy_Front_Item	Броня колес трактора Heavy 
 HighTop_Shoes	Кроссовки
 1H_Traynors_Axe	Топор Трейнора
 FishingHookPack4	Набор тройных рыболовных крючков
+FishingHookPack4_SpecialistAngler	Набор тройных крючков
 FishingHook3	Тройной рыболовный крючок
 Tree_Bark	Кора дерева
 Tree_Branches	Ветка дерева
@@ -2164,21 +2226,26 @@ Underpants_03	Трусы
 Underpants_04	Трусы
 Underpants_05	Трусы
 F_Bra_Supporter_01	Майка
+Scum_Shirt_Event_Black	Майка
+Scum_Shirt_Event_Orange	Майка
+Scum_Shirt_Event_White	Майка
 Scum_Shirt_Supporter_Pack_Black_01	Майка
 Undershirt_01	Майка
 Cereal_UpNGo	UpNGo Зерновые
 Utility_Belt_01	Универсальный пояс
 WeaponSights_V3_Holographic	Голографический прицел — V3
-WeaponScope_Vampyr	Оптический прицел — Vampyr
-VegetableOil	Растительное масло
-ColorCan_VelvetBrown	Банка с бархатно-коричневой краской
-2H_Katana1	Катана Вендии
 Weapon_VHS2_Rail	VHS 2
 Weapon_VHS2	VHS 2 CT
 Weapon_VHS_BG	VHS BG
 Weapon_Parts_VHSBG	VHS BG Части оружия
 Magazine_VHS2	Магазин — VHS
 Weapon_Parts_VHS	VHS2 Части оружия
+Weapon_VSS_VZ	VSS VZ
+Weapon_Parts_VSS_VZ	VSS VZ Части оружия
+WeaponScope_Vampyr	Оптический прицел — Vampyr
+VegetableOil	Растительное масло
+ColorCan_VelvetBrown	Банка с бархатно-коричневой краской
+2H_Katana1	Катана Вендии
 Vinegar	уксус
 Hazmat_Suit_Vintage	Винтажный защитный костюм
 Vintage_Jail_Cap_01	Винтажная тюремная кепка
@@ -2191,8 +2258,43 @@ Geek_Goggels	очки для зрения
 Vitamins_01	Витаминные таблетки - блистер
 Vitamins_02	Витаминные таблетки - коробка
 Vitamins_03	Витаминные таблетки - банка
-Weapon_VSS_VZ	VSS VZ
-Weapon_Parts_VSS_VZ	VSS VZ Части оружия
+WW_Engine_Alternator_Item	WW Генератор
+WW_Bumper_Back_Item	WW Задний бампер
+WW_Body_Back	WW Тело Спина
+WW_Body_Front	WW Передняя часть корпуса
+WW_Body_Left	WW Тело слева
+WW_Body_Right	WW Тело справа
+WW_Body_Top	WW Верх боди
+WW_Bumper_Armor_Back_Item	WW Задняя броня бампера
+WW_Door_ArmorHeavy_BackLeft_Item	WW Тяжелая дверная броня сзади слева
+WW_Door_ArmorHeavy_BackRight_Item	WW Дверная броня Тяжелая задняя правая
+WW_Door_ArmorHeavy_FrontLeft_Item	WW Дверная броня Тяжелая передняя левая
+WW_Door_ArmorHeavy_FrontRight_Item	WW Дверная броня Тяжелая передняя правая
+WW_Door_ArmorLight_BackLeft_Item	WW Подсветка дверной брони сзади слева
+WW_Door_ArmorLight_BackRight_Item	WW Подсветка брони двери сзади справа
+WW_Door_ArmorLight_FrontLeft_Item	WW Подсветка брони двери спереди слева
+WW_Door_ArmorLight_FrontRight_Item	WW Подсветка брони двери передняя правая
+WW_Door_BackLeft_Item	WW Дверь сзади слева
+WW_Door_BackRight_Item	WW Дверь задняя правая
+WW_Door_FrontLeft_Item	WW Дверь передняя левая
+WW_Door_FrontRight_Item	WW Дверь передняя правая
+WW_Bumper_Front_Item	WW Передний бампер
+WW_Body_ArmorHeavy_Top_Item	WW Верх из тяжелой брони
+WW_DoorHood_Item	WW Капюшон
+WW_Lights_FrontLeft	WW Фары спереди слева
+WW_Lights_FrontRight	WW Фары передние правые
+WW_Lights_RearLeft	WW Фары сзади слева
+WW_Lights_RearRight	WW Фонарь задний правый
+WW_Seat_BackLeft_Item	WW Спинка сиденья слева
+WW_Seat_BackRight_Item	WW Спинка сиденья справа
+WW_Seat_FrontLeft_Item	WW Сиденье переднее левое
+WW_Seat_FrontRight_Item	WW Сиденье переднее правое
+WW_DoorTrunk_Item	WW Багажник
+WW_DoorTrunk_ArmorHeavy_Item	WW Тяжелая броня ствола
+WW_DoorTrunk_ArmorLight_Item	WW Свет брони багажника
+WW_Wheel_ArmorLight_FrontLeft_Item	WW Броня переднего левого колеса
+WW_Wheel_ArmorLight_FrontRight_Item	WW Броня переднего правого колеса
+WW2_German_Helmet_01	WW2 Немецкий шлем
 Waist_Bag_Small_01	Поясная сумка
 Waist_Bag_Small_02	Поясная сумка
 Waist_Bag_Small_03	Поясная сумка
@@ -2260,7 +2362,17 @@ Wooden_Log_02	Деревянное бревно
 Wooden_Plank	Деревянная доска
 Wooden_Spoon	Деревянная ложка
 2H_Wooden_Sword	Деревянный меч
+T_Banner_WFP	Лесное знамя
+Hunt_Hearth	Лесной очаг
+WoodlandHunter_AntlerBackpack_01	Рюкзак лесного охотника
 Penobscot_Bow_40	Woodland Hunter Лук
+WoodlandHunter_Hat_01	Шляпа лесного охотника
+WoodlandHunter_Facemask	Маска лесного охотника
+WoodlandHunter_Poncho_01	Пончо лесного охотника
+WoodlandHunter_Quiver_01	Колчан лесного охотника
+1H_SkinningKnife	Свежевательный нож лесного охотника
+Bench_WFP_01	Меховая лесная скамья
+Chair_WFP_01	Лесной стул с подушкой
 Wool_Gloves_01_01	Шерстяные перчатки
 Wool_Gloves_01_02	Шерстяные перчатки
 Wool_Gloves_01_03	Шерстяные перчатки
@@ -2275,43 +2387,6 @@ Working_Helmet_04	Рабочий шлем
 FishingBait_Worm	Наживка для червячной рыбы
 Wushu_Spear_Metal	Ушу Копье Металл
 Wushu_Spear_Wooden	Копье ушу металлическое - копье ушу деревянное
-WW_Engine_Alternator_Item	WW Генератор
-WW_Bumper_Back_Item	WW Задний бампер
-WW_Body_Back	WW Тело Спина
-WW_Body_Front	WW Передняя часть корпуса
-WW_Body_Left	WW Тело слева
-WW_Body_Right	WW Тело справа
-WW_Body_Top	WW Верх боди
-WW_Bumper_Armor_Back_Item	WW Задняя броня бампера
-WW_Door_ArmorHeavy_BackLeft_Item	WW Тяжелая дверная броня сзади слева
-WW_Door_ArmorHeavy_BackRight_Item	WW Дверная броня Тяжелая задняя правая
-WW_Door_ArmorHeavy_FrontLeft_Item	WW Дверная броня Тяжелая передняя левая
-WW_Door_ArmorHeavy_FrontRight_Item	WW Дверная броня Тяжелая передняя правая
-WW_Door_ArmorLight_BackLeft_Item	WW Подсветка дверной брони сзади слева
-WW_Door_ArmorLight_BackRight_Item	WW Подсветка брони двери сзади справа
-WW_Door_ArmorLight_FrontLeft_Item	WW Подсветка брони двери спереди слева
-WW_Door_ArmorLight_FrontRight_Item	WW Подсветка брони двери передняя правая
-WW_Door_BackLeft_Item	WW Дверь сзади слева
-WW_Door_BackRight_Item	WW Дверь задняя правая
-WW_Door_FrontLeft_Item	WW Дверь передняя левая
-WW_Door_FrontRight_Item	WW Дверь передняя правая
-WW_Bumper_Front_Item	WW Передний бампер
-WW_Body_ArmorHeavy_Top_Item	WW Верх из тяжелой брони
-WW_DoorHood_Item	WW Капюшон
-WW_Lights_FrontLeft	WW Фары спереди слева
-WW_Lights_FrontRight	WW Фары передние правые
-WW_Lights_RearLeft	WW Фары сзади слева
-WW_Lights_RearRight	WW Фонарь задний правый
-WW_Seat_BackLeft_Item	WW Спинка сиденья слева
-WW_Seat_BackRight_Item	WW Спинка сиденья справа
-WW_Seat_FrontLeft_Item	WW Сиденье переднее левое
-WW_Seat_FrontRight_Item	WW Сиденье переднее правое
-WW_DoorTrunk_Item	WW Багажник
-WW_DoorTrunk_ArmorHeavy_Item	WW Тяжелая броня ствола
-WW_DoorTrunk_ArmorLight_Item	WW Свет брони багажника
-WW_Wheel_ArmorLight_FrontLeft_Item	WW Броня переднего левого колеса
-WW_Wheel_ArmorLight_FrontRight_Item	WW Броня переднего правого колеса
-WW2_German_Helmet_01	WW2 Немецкий шлем
 WeaponSights_XPS300_Holographic	Голографический прицел — XPS
 Yeast	Дрожжи
 Snowballs_02	Желтый снежок

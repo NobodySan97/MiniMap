@@ -21,13 +21,30 @@ namespace ScumMiniMap {
                 return valid.ToString();
             }
         }
+        static readonly Regex MultiSpaceRegex = new Regex(@"\s+", RegexOptions.Compiled);
+        static readonly Regex NearestRegex = new Regex(@"\b(nearest|near|cerca|cercano|cercana)\b", RegexOptions.Compiled);
+        static readonly Regex FactionOnlyRegex = new Regex(@"\b(factions?|faccion(es)?)\b", RegexOptions.Compiled);
+        static readonly Regex GridRegex = new Regex(@"\b[dcbaz]\s*[0-4]\b", RegexOptions.Compiled);
+        static readonly Regex FillerWordsRegex = new Regex(@"\b(grid|sector|square|in|near|nearest|cuadricula|en|cerca|cercano|cercana)\b", RegexOptions.Compiled);
+        [ThreadStatic] static int[] edPrev2, edPrev1, edCurr;
+
         internal static string Normalize(string value) {
-            StringBuilder text=new StringBuilder();
-            foreach(char c in Decompose(value??"")) {
+            if(string.IsNullOrEmpty(value)) return string.Empty;
+            string decomposed=Decompose(value);
+            StringBuilder text=new StringBuilder(decomposed.Length);
+            bool lastSpace=true;
+            foreach(char c in decomposed) {
                 if(CharUnicodeInfo.GetUnicodeCategory(c)==UnicodeCategory.NonSpacingMark) continue;
-                text.Append(char.IsLetterOrDigit(c)?char.ToLowerInvariant(c):' ');
+                if(char.IsLetterOrDigit(c)) {
+                    text.Append(char.ToLowerInvariant(c));
+                    lastSpace=false;
+                } else if(!lastSpace) {
+                    text.Append(' ');
+                    lastSpace=true;
+                }
             }
-            return Regex.Replace(text.ToString(),@"\s+"," ").Trim();
+            if(text.Length>0 && text[text.Length-1]==' ') text.Length--;
+            return text.ToString();
         }
         static string Alias(string word) {
             switch(word) {
@@ -61,23 +78,36 @@ namespace ScumMiniMap {
             return "DCBAZ"[row].ToString()+(4-col);
         }
         static int EditDistance(string a,string b) {
-            int[,] d=new int[a.Length+1,b.Length+1];
-            for(int i=0;i<=a.Length;i++) d[i,0]=i;
-            for(int j=0;j<=b.Length;j++) d[0,j]=j;
-            for(int i=1;i<=a.Length;i++) for(int j=1;j<=b.Length;j++) {
-                d[i,j]=Math.Min(Math.Min(d[i-1,j]+1,d[i,j-1]+1),d[i-1,j-1]+(a[i-1]==b[j-1]?0:1));
-                if(i>1 && j>1 && a[i-1]==b[j-2] && a[i-2]==b[j-1]) d[i,j]=Math.Min(d[i,j],d[i-2,j-2]+1);
+            int cols=b.Length+1;
+            if(edPrev2==null || edPrev2.Length<cols) {
+                int cap=Math.Max(cols, 128);
+                edPrev2=new int[cap]; edPrev1=new int[cap]; edCurr=new int[cap];
             }
-            return d[a.Length,b.Length];
+            int[] prev2=edPrev2, prev1=edPrev1, curr=edCurr;
+            for(int j=0;j<=b.Length;j++) prev1[j]=j;
+            for(int i=1;i<=a.Length;i++) {
+                curr[0]=i;
+                char ai=a[i-1];
+                for(int j=1;j<=b.Length;j++) {
+                    char bj=b[j-1];
+                    int cost=Math.Min(Math.Min(prev1[j]+1, curr[j-1]+1), prev1[j-1]+(ai==bj?0:1));
+                    if(i>1 && j>1 && ai==b[j-2] && a[i-2]==bj) cost=Math.Min(cost, prev2[j-2]+1);
+                    curr[j]=cost;
+                }
+                int[] tmp=prev2; prev2=prev1; prev1=curr; curr=tmp;
+            }
+            edPrev2=prev2; edPrev1=prev1; edCurr=curr;
+            return prev1[b.Length];
         }
-        static int Rank(string name,string query) {
+        static int Rank(string name,string query,string[] queryTokens=null) {
             if(query.Length==0)return 0;
             if(name==query)return 0;
             if(name.StartsWith(query,StringComparison.Ordinal))return 10;
             if(name.IndexOf(query,StringComparison.Ordinal)>=0)return 20;
             string[] words=name.Split(' '); int total=30;
             bool isOutpostZone = name.IndexOf("outpost", StringComparison.OrdinalIgnoreCase) >= 0 || name.IndexOf("puesto", StringComparison.OrdinalIgnoreCase) >= 0;
-            foreach(string token in query.Split(' ')) {
+            string[] tokens=queryTokens ?? query.Split(' ');
+            foreach(string token in tokens) {
                 int best=1000;
                 int traderDist;
                 if(isOutpostZone && IsTraderToken(token, out traderDist)) {
@@ -103,26 +133,27 @@ namespace ScumMiniMap {
         public static string Distance(double metres) { return metres>=1000?(metres/1000).ToString("F1",CultureInfo.InvariantCulture)+" km":Math.Round(metres).ToString(CultureInfo.InvariantCulture)+" m"; }
         sealed class Match { internal MapZone Zone; internal int Score,Index; internal double Distance; }
         public static List<MapZone> Find(List<MapZone> places,string query,PointF? origin) {
-            string filter=Normalize(query); bool nearest=Regex.IsMatch(filter,@"\b(nearest|near|cerca|cercano|cercana)\b") && origin.HasValue; List<MapZone> result=new List<MapZone>();
+            string filter=Normalize(query); bool nearest=NearestRegex.IsMatch(filter) && origin.HasValue; List<MapZone> result=new List<MapZone>();
             if(filter.Length>120)return result;
-            bool factionOnly=Regex.IsMatch(filter,@"\b(factions?|faccion(es)?)\b");
+            bool factionOnly=FactionOnlyRegex.IsMatch(filter);
             if(factionOnly) {
-                filter=Regex.Replace(filter,@"\b(factions?|faccion(es)?)\b","");
-                filter=Regex.Replace(filter,@"\s+"," ").Trim();
+                filter=FactionOnlyRegex.Replace(filter,"");
+                filter=MultiSpaceRegex.Replace(filter," ").Trim();
             }
-            MatchCollection grids=Regex.Matches(filter,@"\b[dcbaz]\s*[0-4]\b");
+            MatchCollection grids=GridRegex.Matches(filter);
             string sector=null;
             if(grids.Count==1) { sector=grids[0].Value.Replace(" ","").ToUpperInvariant(); filter=filter.Remove(grids[0].Index,grids[0].Length).Trim(); }
-            filter=Regex.Replace(filter,@"\b(grid|sector|square|in|near|nearest|cuadricula|en|cerca|cercano|cercana)\b",""); filter=Regex.Replace(filter,@"\s+"," ").Trim();
+            filter=FillerWordsRegex.Replace(filter,""); filter=MultiSpaceRegex.Replace(filter," ").Trim();
+            string[] queryTokens=filter.Split(' ');
             List<Match> matches=new List<Match>(); int index=0;
             foreach(MapZone zone in places??new List<MapZone>()) {
                 if(zone==null || string.IsNullOrWhiteSpace(zone.Name) || zone.Points==null || zone.Points.Length==0)continue;
                 if(factionOnly && !zone.IsFaction) continue;
                 if(sector!=null && Sector(zone.Centroid)!=sector)continue;
-                int score=Rank(Normalize(zone.Name),filter);
+                int score=Rank(Normalize(zone.Name),filter,queryTokens);
                 string locName=zone.DisplayName;
                 if(!string.IsNullOrEmpty(locName) && locName!=zone.Name) {
-                    int locScore=Rank(Normalize(locName),filter);
+                    int locScore=Rank(Normalize(locName),filter,queryTokens);
                     if(locScore>=0 && (score<0 || locScore<score)) score=locScore;
                 }
                 if(score>=0) matches.Add(new Match { Zone=zone,Score=score,Index=index,Distance=origin.HasValue?Metres(zone.Centroid,origin.Value):0 });
@@ -139,15 +170,19 @@ namespace ScumMiniMap {
             if (scumMap == null) return result;
             string filter = Normalize(query ?? "");
             if (filter.Length > 120) return result;
-            bool nearest = (Regex.IsMatch(filter, @"\b(nearest|near|cerca|cercano|cercana)\b") || filter.Length == 0) && origin.HasValue;
-            MatchCollection grids = Regex.Matches(filter, @"\b[dcbaz]\s*[0-4]\b");
+            bool nearest = (NearestRegex.IsMatch(filter) || filter.Length == 0) && origin.HasValue;
+            MatchCollection grids = GridRegex.Matches(filter);
             string sector = null;
             if (grids.Count == 1) {
                 sector = grids[0].Value.Replace(" ", "").ToUpperInvariant();
                 filter = filter.Remove(grids[0].Index, grids[0].Length).Trim();
             }
-            filter = Regex.Replace(filter, @"\b(grid|sector|square|in|near|nearest|cuadricula|en|cerca|cercano|cercana)\b", "");
-            filter = Regex.Replace(filter, @"\s+", " ").Trim();
+            filter = FillerWordsRegex.Replace(filter, "");
+            filter = MultiSpaceRegex.Replace(filter, " ").Trim();
+            string[] queryTokens = filter.Split(' ');
+
+            Dictionary<string, int> catScoreCache = filter.Length > 0 ? new Dictionary<string, int>(StringComparer.Ordinal) : null;
+            Dictionary<string, string> translatedNameCache = filter.Length > 0 ? new Dictionary<string, string>(StringComparer.Ordinal) : null;
 
             List<Match> matches = new List<Match>();
             int index = 0;
@@ -164,24 +199,39 @@ namespace ScumMiniMap {
                 if (filter.Length == 0) {
                     score = 0;
                 } else {
-                    score = Rank(Normalize(name), filter);
-                    int translatedScore = Rank(Normalize(Localization.GetMapObjectName(name)), filter);
-                    if (translatedScore >= 0 && (score < 0 || translatedScore < score)) score = translatedScore;
+                    score = Rank(Normalize(name), filter, queryTokens);
+                    string locObj;
+                    if (!translatedNameCache.TryGetValue(name, out locObj)) {
+                        locObj = Localization.GetMapObjectName(name);
+                        translatedNameCache[name] = locObj;
+                    }
+                    if (!string.Equals(locObj, name, StringComparison.Ordinal)) {
+                        int translatedScore = Rank(Normalize(locObj), filter, queryTokens);
+                        if (translatedScore >= 0 && (score < 0 || translatedScore < score)) score = translatedScore;
+                    }
                     if (!string.IsNullOrEmpty(m.Title) && !string.Equals(m.Title, name, StringComparison.OrdinalIgnoreCase)) {
-                        int tScore = Rank(Normalize(m.Title), filter);
+                        int tScore = Rank(Normalize(m.Title), filter, queryTokens);
                         if (tScore >= 0 && (score < 0 || tScore < score)) score = tScore;
                     }
                     if (!string.IsNullOrEmpty(catName)) {
-                        int cScore = Rank(Normalize(catName), filter);
-                        if (cScore >= 0 && (score < 0 || cScore < score)) score = cScore;
-                        string locCat = Localization.GetCategoryName(catName);
-                        if (!string.IsNullOrEmpty(locCat) && locCat != catName) {
-                            int locScore = Rank(Normalize(locCat), filter);
-                            if (locScore >= 0 && (score < 0 || locScore < score)) score = locScore;
+                        int catBest;
+                        if (!catScoreCache.TryGetValue("C:" + catName, out catBest)) {
+                            catBest = Rank(Normalize(catName), filter, queryTokens);
+                            string locCat = Localization.GetCategoryName(catName);
+                            if (!string.IsNullOrEmpty(locCat) && locCat != catName) {
+                                int locScore = Rank(Normalize(locCat), filter, queryTokens);
+                                if (locScore >= 0 && (catBest < 0 || locScore < catBest)) catBest = locScore;
+                            }
+                            catScoreCache["C:" + catName] = catBest;
                         }
+                        if (catBest >= 0 && (score < 0 || catBest < score)) score = catBest;
                     }
                     if (!string.IsNullOrEmpty(secName)) {
-                        int sScore = Rank(Normalize(secName), filter);
+                        int sScore;
+                        if (!catScoreCache.TryGetValue("S:" + secName, out sScore)) {
+                            sScore = Rank(Normalize(secName), filter, queryTokens);
+                            catScoreCache["S:" + secName] = sScore;
+                        }
                         if (sScore >= 0 && (score < 0 || sScore < score)) score = sScore;
                     }
                 }

@@ -1,164 +1,150 @@
 # Offline localized catalogue; model IDs and technical identifiers retained.
+Weapon_DT11B_Sawed_Off	"The Mule" DT11B สั้น
 Cal_22	กระสุน — .22
 Cal_22_Ammobox	กล่องกระสุน .22
 Cal_22_Crafted	กระสุนทำเอง — .22
 Cal_22_TR	กระสุนส่องวิถี — .22
 Cal_22_Ammobox_TR	กล่องกระสุน .22 Tracer
-Cal_30-06	กระสุน — .30-06
-Cal_30-06_Ammobox	กล่องกระสุน .30-06
 Cal_30-06_AP	กระสุนเจาะเกราะ — .30-06 (AP)
 Cal_30-06_AP_CR	กระสุนเจาะเกราะทำเอง — .30-06 (AP)
+Cal_30-06	กระสุน — .30-06
+Cal_30-06_Ammobox	กล่องกระสุน .30-06
 Cal_30-06_Ammobox_AP	.30-06 กล่องกระสุนเจาะเกราะ
 Cal_30-06_Crafted	กระสุนทำเอง — .30-06
 Cal_30-06_TR	กระสุนส่องวิถี — .30-06
 Cal_30-06_Ammobox_TR	กล่องกระสุน Tracer .30-06
-Cal_308	กระสุน — .308
-Cal_308_Ammobox	กล่องกระสุน .308
 Cal_308_AP	กระสุนเจาะเกราะ — .308 (AP)
 Cal_308_Ammobox_AP	.308 AP กล่องกระสุน
 Cal_308_AP_CR	กระสุนเจาะเกราะทำเอง — .308 (AP)
+Cal_308	กระสุน — .308
+Cal_308_Ammobox	กล่องกระสุน .308
 Cal_308_Crafted	กระสุนทำเอง — .308
 WeaponSuppressor_308_Black	ท่อเก็บเสียง — .308
 Cal_308_TR	กระสุนส่องวิถี — .308 (TR)
 Cal_308_Ammobox_TR	.308 TR กล่องกระสุน
-Cal_338	กระสุน — .338
-Cal_338_Ammobox	กล่องกระสุน .338
 Cal_338_AP	กระสุนเจาะเกราะ — .338 (AP)
 Cal_338_Ammobox_AP	.338 AP กล่องกระสุน
 Cal_338_AP_CR	กระสุนเจาะเกราะทำเอง — .338 (AP)
+Cal_338	กระสุน — .338
+Cal_338_Ammobox	กล่องกระสุน .338
 Cal_338_Crafted	กระสุนทำเอง — .338
 WeaponSuppressor_338_Black	ท่อเก็บเสียง — .338
 WeaponSuppressor_338_Green	.338 ซับเพรสเซอร์สีเขียว
 WeaponSuppressor_338_Tan	.338 ซับเพรสเซอร์แทน
 Cal_338_TR	กระสุนส่องวิถี — .338 (TR)
 Cal_338_Ammobox_TR	กล่องกระสุน .338 Tracer
-Cal_357_Viper	กระสุน — .357
-Cal_357_Ammobox	กล่องกระสุน .357
 Cal_357_Viper_AP	กระสุนเจาะเกราะ — .357 (AP)
 Cal_357_Viper_AP_CR	กระสุนเจาะเกราะทำเอง — .357 (AP)
+Cal_357_Viper	กระสุน — .357
+Cal_357_Ammobox	กล่องกระสุน .357
 Cal_357_Ammobox_AP	.357 กล่องกระสุนเจาะเกราะ
 Cal_357_Viper_Crafted	กระสุนทำเอง — .357
 Cal_357_Viper_TR	กระสุนส่องวิถี — .357
 Cal_357_Ammobox_TR	กล่องกระสุน .357 Tracer
+Cal_38_AP	กระสุนเจาะเกราะ — .38 (AP)
+Cal_38_AP_CR	กระสุนเจาะเกราะทำเอง — .38 (AP)
 Cal_38	กระสุน — .38
 Cal_38_Ammobox	กล่องกระสุน .38
 Cal_38_Ammobox_AP	.38 กระสุนเจาะเกราะกล่องกระสุน
 Cal_38_Ammobox_TR	.38 กล่องกระสุน Tracer Rounds
-Cal_38_AP	กระสุนเจาะเกราะ — .38 (AP)
-Cal_38_AP_CR	กระสุนเจาะเกราะทำเอง — .38 (AP)
 Cal_38_Crafted	กระสุนทำเอง — .38
 Cal_38_TR	กระสุนส่องวิถี — .38 (TR)
+Cal_44_Viper_AP_CR	กระสุนเจาะเกราะทำเอง — .44 (AP)
 Cal_44_Viper	กระสุน — .44
 Cal_44_Viper_Ammobox	กล่องกระสุน .44
-Cal_44_Viper_AP_CR	กระสุนเจาะเกราะทำเอง — .44 (AP)
 Cal_44_Viper_Ammobox_AP	.44 กล่องกระสุนเจาะเกราะ
 Cal_44_Viper_AP	กระสุนเจาะเกราะ — .44
 Cal_44_Viper_Crafted	กระสุนทำเอง — .44
 Cal_44_Viper_TR	กระสุนส่องวิถี — .44
 Cal_44_Viper_Ammobox_TR	กล่องกระสุน .44 Tracer
+Cal_45_AP_CR	กระสุนเจาะเกราะทำเอง — .45 ACP (AP)
 Cal_45	กระสุน — .45 ACP
 Cal_45_Ammobox	.45 ACP กล่องกระสุน
-Cal_45_AP_CR	กระสุนเจาะเกราะทำเอง — .45 ACP (AP)
 Cal_45_AP	กระสุนเจาะเกราะ — .45 ACP
 Cal_45_AP_Ammobox	.45 ACP กล่องกระสุนเจาะเกราะ
 Cal_45_Crafted	กระสุนทำเอง — .45 ACP
 WeaponSuppressor_45ACP	ท่อเก็บเสียง — .45 ACP
 Cal_45_TR	กระสุนส่องวิถี — .45 ACP
 Cal_45_Ammobox_TR	.45 ACP Tracer กล่องกระสุน
-Cal_50_AE	กระสุน — .50 AE
-Cal_50_AE_Ammobox	.50 AE กล่องกระสุน
 Cal_50_AE_AP	กระสุนเจาะเกราะ — .50 AE (AP)
 Cal_50_AE_AP_CR	กระสุนเจาะเกราะทำเอง — .50 AE (AP)
+Cal_50_AE	กระสุน — .50 AE
+Cal_50_AE_Ammobox	.50 AE กล่องกระสุน
 Cal_50_AE_AP_Ammobox	.50 AE กล่องกระสุนเจาะเกราะ
 Cal_50_AE_Crafted	กระสุนทำเอง — .50 AE
 Cal_50_AE_TR	กระสุนส่องวิถี — .50 AE
 Cal_50_AE_Ammobox_TR	.50 AE Tracer กล่องกระสุน
+Cal_50BMG_AP	กระสุนเจาะเกราะ — .50 BMG (AP)
 Cal_50BMG	กระสุน — .50 BMG
 Cal_50BMG_Ammobox	.50 BMG กล่องกระสุน
-Cal_50BMG_AP	กระสุนเจาะเกราะ — .50 BMG (AP)
 Cal_50BMG_AP_Ammobox	.50 BMG กล่องกระสุนเจาะเกราะ
 Cal_50BMG_Crafted	กระสุนทำเอง — .50 BMG
 Cal_50BMG_TR	กระสุนส่องวิถี — .50 BMG
 Cal_50BMG_Ammobox_TR	.50 BMG Tracer กล่องกระสุน
-Weapon_DT11B_Sawed_Off	"The Mule" DT11B สั้น
-12_Gauge_Birdshot	ตลับ Birdshot เกจ 12
+12_Gauge_BirdShot	ตลับ Birdshot เกจ 12
 12_Gauge_Buckshot	ตลับเกจ Buckshot 12
 12_Gauge_Buckshot_Crafted	12 เกจ Buckshot คาร์ทริดจ์ชั่วคราว
 12_Gauge_Slug	คาร์ทริดจ์กระสุนเกจ 12
 WeaponSuppressor_12_Gauge	ตัวกันเกจ 12
 Cal_40x46	ระเบิดมือ 40x46
-Cal_5_45x39mm	กระสุน — 5.45x39mm
-Cal_5_45x39mm_Ammobox	กล่องกระสุน 5.45x39mm
 Cal_5_45x39mm_AP	กระสุนเจาะเกราะ — 5.45x39mm (AP)
 Cal_5_45x39mm_AP_CR	กระสุนเจาะเกราะทำเอง — 5.45x39mm (AP)
+Cal_5_45x39mm	กระสุน — 5.45x39mm
+Cal_5_45x39mm_Ammobox	กล่องกระสุน 5.45x39mm
 Cal_5_45x39mm_AP_Ammobox	กล่องกระสุนเจาะเกราะ 5.45x39mm
 Cal_5_45x39mm_Crafted	กระสุนทำเอง — 5.45x39mm
 WeaponSuppressor_5_45x39	ท่อเก็บเสียง — 5.45x39mm
 Cal_5_45x39mm_TR	กระสุนส่องวิถี — 5.45x39mm
 Cal_5_45x39mm_Ammobox_TR	กล่องกระสุน Tracer 5.45x39mm
-Cal_5_56x45mm	กระสุน — 5.56x45mm
-Cal_5_56x45mm_Ammobox	กล่องกระสุน 5.56x45mm
 Cal_5_56x45mm_AP	กระสุนเจาะเกราะ — 5.56x45mm (AP)
 Cal_5_56x45mm_AP_CR	กระสุนเจาะเกราะทำเอง — 5.56x45mm (AP)
+Cal_5_56x45mm	กระสุน — 5.56x45mm
+Cal_5_56x45mm_Ammobox	กล่องกระสุน 5.56x45mm
 Cal_5_56x45mm_AP_Ammobox	กล่องกระสุนเจาะเกราะ 5.56x45mm
 Cal_5_56x45mm_Crafted	กระสุนทำเอง — 5.56x45mm
 Cal_5_56x45mm_TR	กระสุนส่องวิถี — 5.56x45mm
 Cal_5_56x45mm_Ammobox_TR	กล่องกระสุน Tracer 5.56x45mm
-Cal_7_62x39mm	กระสุน — 7.62x39mm
-Cal_7_62x39mm_Ammobox	กล่องกระสุน 7.62x39mm
 Cal_7_62x39mm_AP	กระสุนเจาะเกราะ — 7.62x39mm (AP)
 Cal_7_62x39mm_AP_CR	กระสุนเจาะเกราะทำเอง — 7.62x39mm (AP)
+Cal_7_62x39mm	กระสุน — 7.62x39mm
+Cal_7_62x39mm_Ammobox	กล่องกระสุน 7.62x39mm
 Cal_7_62x39mm_AP_Ammobox	กล่องกระสุนเจาะเกราะ 7.62x39mm
 Cal_7_62x39mm_Crafted	กระสุนทำเอง — 7.62x39mm
 Cal_7_62x39mm_TR	กระสุนส่องวิถี — 7.62x39mm
 Cal_7_62x39mm_Ammobox_TR	กล่องกระสุน Tracer 7.62x39mm
-Cal_7_62x54mmR	กระสุน — 7.62x54mmR
-Cal_7_62x54mmR_Ammobox	กล่องกระสุน 7.62x54mmR
 Cal_7_62x54mmR_AP	กระสุนเจาะเกราะ — 7.62x54mmR (AP)
 Cal_7_62x54mmR_AP_CR	กระสุนเจาะเกราะทำเอง — 7.62x54mmR (AP)
+Cal_7_62x54mmR	กระสุน — 7.62x54mmR
+Cal_7_62x54mmR_Ammobox	กล่องกระสุน 7.62x54mmR
 Cal_7_62x54mmR_AP_Ammobox	กล่องกระสุนเจาะเกราะ 7.62x54mmR
 Cal_7_62x54mmR_Crafted	กระสุนทำเอง — 7.62x54mmR
 Cal_7_62x54mmR_TR	กระสุนส่องวิถี — 7.62x54mmR
 Cal_7_62x54mmR_Ammobox_TR	กล่องกระสุน Tracer 7.62x54mmR
-Cal_7_92x57mm	กระสุน — 7.92x57mm
-Cal_7_92x57mm_Ammobox	กล่องกระสุน 7.92x57mm
 Cal_7_92x57mm_AP	กระสุนเจาะเกราะ — 7.92x57mm (AP)
 Cal_7_92x57mm_AP_CR	กระสุนเจาะเกราะทำเอง — 7.92x57mm (AP)
+Cal_7_92x57mm	กระสุน — 7.92x57mm
+Cal_7_92x57mm_Ammobox	กล่องกระสุน 7.92x57mm
 Cal_7_92x57mm_AP_Ammobox	กล่องกระสุนเจาะเกราะ 7.92x57mm
 Cal_7_92x57mm_Crafted	กระสุนทำเอง — 7.92x57mm
 Cal_7_92x57mm_TR	กระสุนส่องวิถี — 7.92x57mm
 Cal_7_92x57mm_Ammobox_TR	กล่องกระสุน Tracer 7.92x57mm
-Cal_9mm	กระสุน — 9mm
-Cal_9mm_Ammobox	กล่องกระสุน 9mm
 Cal_9mm_AP	กระสุนเจาะเกราะ — 9mm (AP)
 Cal_9mm_AP_CR	กระสุนเจาะเกราะทำเอง — 9mm (AP)
+Cal_9mm	กระสุน — 9mm
+Cal_9mm_Ammobox	กล่องกระสุน 9mm
 Cal_9mm_AP_Ammobox	กล่องกระสุนเจาะเกราะ 9mm
 Cal_9mm_Crafted	กระสุนทำเอง — 9mm
 Cal_9mm_TR	กระสุนส่องวิถี — 9mm
 Cal_9mm_Ammobox_TR	กล่องกระสุน Tracer 9mm
-Cal_9x39mm	กระสุน — 9x39mm
-Cal_9x39mm_Ammobox	กล่องกระสุน 9x39mm
 Cal_9x39mm_AP	กระสุนเจาะเกราะ — 9x39mm (AP)
 Cal_9x39mm_AP_CR	กระสุนเจาะเกราะทำเอง — 9x39mm (AP)
+Cal_9x39mm	กระสุน — 9x39mm
+Cal_9x39mm_Ammobox	กล่องกระสุน 9x39mm
 Cal_9x39mm_AP_Ammobox	กล่องกระสุนเจาะเกราะ 9x39mm
 Cal_9x39mm_Crafted	กระสุนทำเอง — 9x39mm
 Cal_9x39mm_TR	กระสุนส่องวิถี — 9x39mm
 Cal_9x39mm_Ammobox_TR	กล่องกระสุน Tracer 9x39mm
-Absinthe	Absinthe Father
 WeaponScope_ACOG_01	ACOG
-ActivatedCharcoal_01	ถ่านกัมมันต์ - ตุ่ม
-ActivatedCharcoal_02	ถ่านกัมมันต์ - กล่อง
-ActivatedCharcoal_03	ถ่านกัมมันต์ - โถ
-Compass_Advanced	เข็มทิศขั้นสูง
-Lock_Security_Lvl3	การป้องกันการล็อคขั้นสูง
-Lockpick_Advanced_Item	Lockpick ขั้นสูง
-Aeroplane_Repair_Kit	ชุดซ่อมเครื่องบิน
-African_Biltong	แอฟริกันบิลตอง
-Agaricus_Augustus	Agaricus Augustus
-Agaricus_Campestris	Agaricus Campestris
-Aloe_Vera	ใบอากาเว่
-WeaponSights_AimPRO	กล้องเล็งจุดแดง — AimPRO
-Air_Pump	ปั๊มลม
 Weapon_AK15	AK-15
 Weapon_AK47	AK-47
 Magazine_AK15	ซองกระสุน — AK15
@@ -172,6 +158,37 @@ Weapon_Parts_AKM	ชิ้นส่วนอาวุธ AKM
 Weapon_Parts_AKS_74U	ชิ้นส่วนอาวุธ AKS 74U
 Weapon_AKS_74U	AKS-74U
 Magazine_AKS_74U	ซองกระสุน — AKS-74U
+Weapon_AS_Val	AS วาล
+Weapon_Parts_AS_Val	ชิ้นส่วนอาวุธ AS Val
+WeaponFlashlight_AS_Val	ไฟฉาย AS Val/VSS
+Magazine_AS_Val	นิตยสาร AS Val/VSS
+Weapon_AT4_HEAT	AT4 HEAT
+Weapon_AWM	AWM
+Weapon_AWM_Desert	ทะเลทราย AWM
+Weapon_AWM_Green	AWM สีเขียว
+Magazine_AWM	ซองกระสุน — AWM
+Weapon_AWM_Snake	งู AWM
+Weapon_Parts_AWM	ชิ้นส่วนอาวุธ AWM
+Weapon_AWP	AWP
+Weapon_AWP_Desert	ทะเลทราย AWP
+Weapon_AWP_Green	AWP สีเขียว
+Magazine_AWP	ซองกระสุน — AWP
+Weapon_AWP_Snake	งู AWP
+Weapon_Parts_AWP	ชิ้นส่วนอาวุธ AWP
+Absinthe	Absinthe Father
+ActivatedCharcoal_01	ถ่านกัมมันต์ - ตุ่ม
+ActivatedCharcoal_02	ถ่านกัมมันต์ - กล่อง
+ActivatedCharcoal_03	ถ่านกัมมันต์ - โถ
+Compass_Advanced	เข็มทิศขั้นสูง
+Lock_Security_Lvl3	การป้องกันการล็อคขั้นสูง
+Lockpick_Advanced_Item	Lockpick ขั้นสูง
+Aeroplane_Repair_Kit	ชุดซ่อมเครื่องบิน
+African_Biltong	แอฟริกันบิลตอง
+Agaricus_Augustus	Agaricus Augustus
+Agaricus_Campestris	Agaricus Campestris
+Aloe_Vera	ใบอากาเว่
+WeaponSights_AimPRO	กล้องเล็งจุดแดง — AimPRO
+Air_Pump	ปั๊มลม
 Bag_of_Almonds	อัลมอนด์
 Amanita_Muscaria	Amanita Muscaria
 Amanita_Pantherina	Amanita Pantherina
@@ -199,6 +216,13 @@ Antibiotic_Pill_Single	ยาปฏิชีวนะ - 1000mg
 Antibiotics_01	ยาปฏิชีวนะ - ตุ่ม - 1000mg
 Antibiotics_02	ยาปฏิชีวนะ - กล่อง - 1000mg
 Antibiotics_03	ยาปฏิชีวนะ - ขวด - 1000mg
+Apex_Gauntlers_01_02	ถุงมือกระดูกนักล่าสูงสุด
+Bone_Spear	หอกกระดูกนักล่าสูงสุด
+ApexBoots_01	รองเท้าบู๊ตนักล่าสูงสุด
+Weapon_Hunter85_Ivory	Hunter 85 งาช้างนักล่าสูงสุด
+Apex_Jacket_01	แจ็กเก็ตนักล่าสูงสุด
+1H_Apex_Knife	มีดนักล่าสูงสุด
+Apex_Trousers_01	กางเกงนักล่าสูงสุด
 Apple	แอปเปิ้ล
 Apple_2	แอปเปิ้ล
 Crab_Apple	แอปเปิ้ล
@@ -212,10 +236,6 @@ Armor_Tactical_Vest_01_02	เสื้อเกราะยุทธวิธี
 Armor_Tactical_Vest_01_03	เสื้อเกราะยุทธวิธี
 Armor_Tactical_Vest_01_04	เสื้อเกราะยุทธวิธี
 Armor_Tactical_Vest_01_05	เสื้อเกราะยุทธวิธี
-Weapon_AS_Val	AS วาล
-Weapon_Parts_AS_Val	ชิ้นส่วนอาวุธ AS Val
-WeaponFlashlight_AS_Val	ไฟฉาย AS Val/VSS
-Magazine_AS_Val	นิตยสาร AS Val/VSS
 Aspirin	แอสไพริน
 Military_Backpack_01_01	กระเป๋าเป้จู่โจม
 Military_Backpack_01_02	กระเป๋าเป้จู่โจม
@@ -226,22 +246,13 @@ Military_Backpack_01_06	กระเป๋าเป้จู่โจม
 Military_Backpack_01_07	กระเป๋าเป้จู่โจม
 Military_Backpack_01_08	กระเป๋าเป้จู่โจม
 Military_Backpack_01_09	กระเป๋าเป้จู่โจม
-Weapon_AT4_HEAT	AT4 HEAT
 AtropineInjection	การฉีดอะโทรปีน
-Weapon_AWM	AWM
-Weapon_AWM_Desert	ทะเลทราย AWM
-Weapon_AWM_Green	AWM สีเขียว
-Magazine_AWM	ซองกระสุน — AWM
-Weapon_AWM_Snake	งู AWM
-Weapon_Parts_AWM	ชิ้นส่วนอาวุธ AWM
-Weapon_AWP	AWP
-Weapon_AWP_Desert	ทะเลทราย AWP
-Weapon_AWP_Green	AWP สีเขียว
-Magazine_AWP	ซองกระสุน — AWP
-Weapon_AWP_Snake	งู AWP
-Weapon_Parts_AWP	ชิ้นส่วนอาวุธ AWP
 2H_Axe	ขวาน
 WeaponCharm_Axe	เครื่องรางอาวุธขวาน
+Book_Cooking_BBQ	ตำราอาหาร BBQ
+BCU_Chip	ชิป BCU
+BCULock_Item	ล็อค BCU
+WeaponCharm_BCU	เครื่องรางอาวุธ BCU
 BabyFood	อาหารเด็ก
 Backpack_02_01	กระเป๋าเป้สะพายหลัง
 Backpack_02_02	กระเป๋าเป้สะพายหลัง
@@ -297,10 +308,6 @@ Bass_Fillet	เนื้อเบส
 1H_Police_Baton	บาตัน
 Batteries	แบตเตอรี่
 Weapon_BayRifferBlock21	Bay Riffer Block21
-Book_Cooking_BBQ	ตำราอาหาร BBQ
-BCU_Chip	ชิป BCU
-BCULock_Item	ล็อค BCU
-WeaponCharm_BCU	เครื่องรางอาวุธ BCU
 1H_Beam_Dildo	Beamasaurus ดิลโด้
 Dish_Sandwich_Beans	แซนด์วิชถั่ว
 Beenie_01	หมวกบีนนี่
@@ -332,6 +339,7 @@ Bear_Steak	สเต็กหมี
 Bear_Torso	เนื้อตัวหมี
 Bear_Left_Torso_Half	หมีลำตัวครึ่งตัว
 Bear_Right_Torso_Half	หมีลำตัวครึ่งตัว
+WeaponCharm_BearTrap	เครื่องรางกับดักหมี
 Bedroll	เตียงนอน
 BeefRavioli	ราวีโอลี่เนื้อ
 BeefStew	สตูว์เนื้อ
@@ -370,12 +378,12 @@ Christmas_Present_Kar98_01	ของขวัญคริสต์มาสช�
 Christmas_Present_Kar98_02	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_Laika_Alternator	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_M1	ของขวัญคริสต์มาสชิ้นใหญ่
-Christmas_Present_M1_01	ของขวัญคริสต์มาสชิ้นใหญ่
-Christmas_Present_M1_02	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_M16A4	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_M16A4_01	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_M16A4_02	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_M1887	ของขวัญคริสต์มาสชิ้นใหญ่
+Christmas_Present_M1_01	ของขวัญคริสต์มาสชิ้นใหญ่
+Christmas_Present_M1_02	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_M249	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_M82A1	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_M82A1_01	ของขวัญคริสต์มาสชิ้นใหญ่
@@ -389,10 +397,10 @@ Christmas_Present_MK18_02	ของขวัญคริสต์มาสชิ
 Christmas_Present_MP5	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_MP5_01	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_MP5_02	ของขวัญคริสต์มาสชิ้นใหญ่
-Christmas_Present_Rager_Alternator	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_RPK	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_RPK_01	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_RPK_02	ของขวัญคริสต์มาสชิ้นใหญ่
+Christmas_Present_Rager_Alternator	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_SCAR_DMR	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_SCAR_L	ของขวัญคริสต์มาสชิ้นใหญ่
 Christmas_Present_SCAR_L_01	ของขวัญคริสต์มาสชิ้นใหญ่
@@ -417,8 +425,8 @@ Ghillie_Suit_Jacket_02	เสื้อสูท Ghillie สีดำ
 BlackOlives	มะกอกดำ
 ColorCan_Black	กระป๋องสีดำ
 BlackPepper	พริกไทยดำ
-Blackberry	แบล็คเบอร์รี่
 Recurve_Bow_90	แบล็คฮอว์ก 90#
+Blackberry	แบล็คเบอร์รี่
 Weapon_BlackHawk_Crossbow	หน้าไม้ Blackhawk
 BlankSign	สัญญาณว่างเปล่า
 Blast_Cap	หมวกระเบิด
@@ -452,6 +460,9 @@ Bow_MicroStabilizer	คันธนูกันโคลง
 Bolts_Package_Box	กล่องน๊อต
 Nails_Package_Box	กล่องใส่ตะปู
 Boxer_Briefs_01	กางเกงบ็อกเซอร์
+BP_Base_Cauldron	แบบแปลน: หม้อต้มฐาน
+BP_Base_Hanging_JackOLantern	แบบแปลน: โคมฟักทองแขวน
+BP_Bed_Coffin	แบบแปลน: เตียงโลงศพ
 F_Undershirt_Bra_01	บรา
 F_Undershirt_Bra_02	บรา
 F_Undershirt_Bra_03	บรา
@@ -469,6 +480,7 @@ Broccoli	บรอกโคลี
 Broccoli_Seed_Bag	ถุงเมล็ดบรอกโคลี - ถุงเมล็ดบรอกโคลี
 Broccoli_Seeds	เมล็ดบรอกโคลี
 Kilt_Brogue_Shoe_01	รองเท้าโบรก
+WeaponCharm_Compass_Charm	เครื่องรางเข็มทิศพัง
 Can03	Bubbles
 Buck_Head	บั๊กเฮด
 Buck_Left_Back_Leg	บั๊กขา
@@ -483,11 +495,11 @@ Bulletproof_Vest_01_02	เสื้อเกราะกันกระสุน
 Bulletproof_Vest_01_03	เสื้อเกราะกันกระสุน
 Bulletproof_Vest_01_04	เสื้อเกราะกันกระสุน
 Bulletproof_Vest_01_05	เสื้อเกราะกันกระสุน
-Bundle_Of_Bobby_Pins	มัดของ Bobby Pins
 Bundle_Of_Bricks	กองอิฐ
+Bundle_Rag_Stripes	มัดของ Rag Strips
+Bundle_Of_Bobby_Pins	มัดของ Bobby Pins
 Bundle_Of_Improvised_Lockpicks	ชุด Lockpicks แบบชั่วคราว
 Bundle_Of_Lockpicks	ชุด Lockpicks
-Bundle_Rag_Stripes	มัดของ Rag Strips
 Bundle_Of_Rags	มัดผ้าขี้ริ้ว
 Bundle_Of_Safety_Pins	ชุดพินความปลอดภัย
 Bundle_Wooden_Plank	มัดแผ่นไม้
@@ -502,6 +514,7 @@ C4	ระเบิด C4
 C4_Detonator	เครื่องจุดระเบิด C4
 C4_Keypad	แผงวงจรปุ่มกด C4
 C4_CircuitBoard	แผงวงจรจับเวลา C4
+CD_Player	ผู้เล่น CD
 Cabbage	กะหล่ำปลี
 Cabbage_Seed_Bag	ถุงเมล็ดกะหล่ำปลี - ถุงเมล็ดกะหล่ำปลี
 Cabbage_Seeds	เมล็ดกะหล่ำปลี
@@ -521,6 +534,8 @@ Camouflage_Jacket_02	เสื้อลายพราง
 Camouflage_Jacket_03	เสื้อลายพราง
 CanOpener	ที่เปิดกระป๋อง
 Candle_01	เทียน
+Candleholder_Multiple	เชิงเทียนหลายก้าน
+Candleholder_Single	เชิงเทียนเดี่ยว
 Candy_Bob	Candy Bob
 WeaponCharm_Candy_Cane	เครื่องรางอาวุธแคนดี้เคน
 CandyCorn_01	ข้าวโพดหวาน
@@ -544,10 +559,11 @@ PETBottle01	คาราเมลโซดา
 PETBottle02	คาราเมลโซดา
 Carbon_Arrow	ลูกศรคาร์บอน
 Ammo_Crossbow_Bolt_Carbon	น๊อตหน้าไม้คาร์บอน
-Weapon_CarbonHunter	นักล่าคาร์บอน
 Weapon_CarbonBear	คาร์บอนฮันเตอร์ Ironpaw
+Weapon_CarbonHunter	นักล่าคาร์บอน
 Magazine_CarbonHunter	นิตยสารคาร์บอนฮันเตอร์
 Weapon_Parts_Carbon_Hunter	ชิ้นส่วนอาวุธคาร์บอนฮันเตอร์
+Aromatic_Bait_Paste_Lure	ก้อนเหยื่อล่อสัตว์กินเนื้อ
 Fish_Carp	ปลาคาร์พ
 Carp_Fillet	เนื้อปลาคาร์พ
 Carp_Head	หัวปลาคาร์ป
@@ -562,8 +578,8 @@ CannedCatfood	อาหารแมว
 Fish_Catfish	ปลาดุก
 Catfish_Fillet	เนื้อปลาดุก
 Catfish_Head	หัวปลาดุก
+Cauldron	หม้อต้ม
 Cauliflower	กะหล่ำดอก
-CD_Player	ผู้เล่น CD
 Celery	คื่นฉ่าย
 CementBag	ถุงปูน
 Chainsaw	เลื่อยไฟฟ้า
@@ -622,14 +638,19 @@ Cocoa_Powder	ผงโกโก้
 Coconut	มะพร้าว
 Coffee	กาแฟ
 Coffee_Cup	ถ้วยกาแฟ
+Coffin_Bed	เตียงโลงศพ
 Can04	โคล่า
 ColorCan_ColdCyan	กระป๋องเพ้นท์สีฟ้าเย็น
 ColorCan_ColdGrey	กระป๋องเพ้นท์สีเทาเย็น
 CombatBoots	รองเท้าคอมแบท
 Combat_Helmet_01	หมวกรบ
+Combat_Helmet_01_Event	หมวกรบ
 Combat_Helmet_02	หมวกรบ
+Combat_Helmet_02_Event	หมวกรบ
 Combat_Helmet_03	หมวกรบ
+Combat_Helmet_03_Event	หมวกรบ
 Combat_Helmet_04	หมวกรบ
+Combat_Helmet_04_Event	หมวกรบ
 M1_Vietnam_Helmet	หมวกรบ
 RH_Jacket	แจ็คเก็ตรวม
 Compound_Bow	ธนูทดกำลัง
@@ -655,10 +676,11 @@ Pot1	หม้อปรุงอาหาร
 Copper_Coins	เหรียญทองแดง
 Coprinus_Comatus	Coprinus Comatus
 Corn	ข้าวโพด
-Corn_flakes	ข้าวโพดเกล็ด
 FishingBait_Corn	เหยื่อปลาข้าวโพด
+Corn_flakes	ข้าวโพดเกล็ด
 Corn_Seed_Bag	ถุงเมล็ดข้าวโพด - ถุงเมล็ดข้าวโพด
 Corn_Seeds	เมล็ดข้าวโพด
+Dish_Soup_CrowStew	ซุปซากศพ
 ColorCan_CottonCandy	กระป๋องสีขนมสายไหม
 Hoodie_01	เสื้อฮู้ดผ้าฝ้าย
 Hoodie_02	เสื้อฮู้ดผ้าฝ้าย
@@ -677,6 +699,8 @@ Crackers	แครกเกอร์
 Cream	ครีม
 Cricket	คริกเก็ต
 FishingBait_Cricket	เหยื่อปลาจิ้งหรีด
+CrowCorpse	ซากอีกา
+Crow_Meat	เนื้ออีกา
 1H_Crowbar	ชะแลง
 Fish_CrucianCarp	ปลาคาร์พ Crucian
 Cruiser_Brakelight_Item	ไฟเบรกครุยเซอร์
@@ -695,12 +719,6 @@ Currant	ลูกเกด
 Zombie_Impersonator_Suit	ชุดหุ่นต้องสาป
 WeaponCharm_Ear	เครื่องรางอาวุธหูตัด
 WeaponCharm_Finger	เครื่องรางอาวุธนิ้วตัดออก
-Dentex_Fillet	แดนเท็กซ์ ฟิเลต์
-ColorCan_DarkBrown	กระป๋องเพ้นท์สีน้ำตาลเข้ม
-ColorCan_DarkGreen	กระป๋องสีเขียวเข้ม
-ColorCan_DarkGrey	กระป๋องเพ้นท์สีเทาเข้ม
-ColorCan_DarkUrban	กระป๋องสีเมืองเข้ม
-Date	วันที่
 Weapon_Deagle_357	DEagle .357
 Magazine_DEagle_357	ซองกระสุน — DEagle .357
 Magazine_DEagle_50	ซองกระสุน — DEagle .50
@@ -708,6 +726,14 @@ Weapon_Parts_Deagle_357	ชิ้นส่วนอาวุธ DEagle 357
 Weapon_DEagle_50	DEagle 50
 Weapon_DEagle_50Gold	DEagle 50
 Weapon_Parts_DEagle_50	ชิ้นส่วนอาวุธ DEagle 50
+Weapon_DT11B	DT11B
+Weapon_Parts_DT11b	ชิ้นส่วนอาวุธ DT11B
+Dentex_Fillet	แดนเท็กซ์ ฟิเลต์
+ColorCan_DarkBrown	กระป๋องเพ้นท์สีน้ำตาลเข้ม
+ColorCan_DarkGreen	กระป๋องสีเขียวเข้ม
+ColorCan_DarkGrey	กระป๋องเพ้นท์สีเทาเข้ม
+ColorCan_DarkUrban	กระป๋องสีเมืองเข้ม
+Date	วันที่
 Christmas_Paper_01	กระดาษตกแต่ง
 Christmas_Paper_02	กระดาษตกแต่ง
 Christmas_Paper_03	กระดาษตกแต่ง
@@ -755,6 +781,7 @@ Donkey_Steak	สเต็กลา
 Donkey_Torso	เนื้อตัวลา
 FishingHook2	เบ็ดตกปลาคู่
 FishingHookPack3	แพ็คเบ็ดตกปลาคู่
+FishingHookPack3_SpecialistAngler	ชุดเบ็ดตกปลาแบบคู่
 Double_Bang_Firecracker	ประทัดดับเบิ้ลแบง
 Christmas_tree	ดักลาส เฟอร์
 Baseball_Cap_11	หมวก Dreamreaper
@@ -764,9 +791,10 @@ Driving_Gloves_01_01	ถุงมือขับรถ
 Driving_Gloves_01_02	ถุงมือขับรถ
 Driving_Gloves_01_03	ถุงมือขับรถ
 Driving_Gloves_01_04	ถุงมือขับรถ
-Weapon_DT11B	DT11B
-Weapon_Parts_DT11B	ชิ้นส่วนอาวุธ DT11B
+WeaponCharm_Duck	เครื่องรางเป้าเป็ด
 Duct_Tape	เทปพันท่อ
+EMP_Grenade	ระเบิดมือ EMP
+1H_EMpossible_Knife	มีด EMpossible
 2_pieces_Ear_Necklace	สร้อยคอหู
 4_pieces_Ear_Necklace	สร้อยคอหู
 6_pieces_Ear_Necklace	สร้อยคอหู
@@ -788,8 +816,6 @@ Emergency_bandage	ผ้าพันแผลฉุกเฉิน
 Emergency_bandage_Deluxe	ผ้าพันแผลฉุกเฉิน
 Emergency_bandage_Big	ชุดผ้าพันแผลฉุกเฉิน
 Emergency_bandage_Big_Deluxe	ชุดผ้าพันแผลฉุกเฉิน
-EMP_Grenade	ระเบิดมือ EMP
-1H_EMpossible_Knife	มีด EMpossible
 EmptyBag	ถุงเปล่า
 Christmas_Box	กล่องเปล่า
 Lock_Item_Advanced	ล็อคบังคับ
@@ -824,8 +850,8 @@ Work_Jacket_03	เสื้อนักผจญเพลิง
 Working_pants_01_01	กางเกงนักผจญเพลิง
 Working_pants_01_02	กางเกงนักผจญเพลิง
 Working_pants_01_03	กางเกงนักผจญเพลิง
-Fireworks_Small	ดอกไม้ไฟเล็ก
 Fireworks_Big	ดอกไม้ไฟเล็ก - ดอกไม้ไฟใหญ่
+Fireworks_Small	ดอกไม้ไฟเล็ก
 Fish	ปลา
 FishingHook	เบ็ดตกปลา
 FishItem	รายการปลา
@@ -834,7 +860,9 @@ WeaponCharm_Fish_Bowl	เครื่องรางอาวุธตู้ป�
 FishingFloater	รอกตกปลา
 FishingFloater1	รอกตกปลา
 FishingFloaterPack1	แพ็กทุ่นลอยน้ำตกปลา
+FishingFloaterPack1_SpecialistAngler	ชุดทุ่นตกปลา
 FishingFloaterPack2	แพ็กทุ่นลอยน้ำตกปลา
+FishingFloaterPack2_SpecialistAngler	ชุดทุ่นตกปลา 2
 Boonie_Hat_01	หมวกตกปลา
 Boonie_Hat_02	หมวกตกปลา
 Boonie_Hat_03	หมวกตกปลา
@@ -926,6 +954,12 @@ Guitar	กีตาร์
 Gun_Powder	ผงปืน
 Zombie_guts	ความกล้า
 Halloween_Anonymous_Mask_01	หน้ากาก Guy Fawkes
+Weapon_SF19	HS SF19
+Magazine_SF19	ซองกระสุน — HS SF19
+Weapon_Parts_SF19	ชิ้นส่วนอาวุธ HS SF19
+Weapon_HS9	HS-9
+Weapon_Parts_HS9	ชิ้นส่วนอาวุธ HS-9
+Magazine_HS9	ซองกระสุน — HS9
 Halloween_Mask_BabyDoll_02	หน้ากากฮาโลวีน
 Halloween_Mask_Clown_03	หน้ากากฮาโลวีน
 Halloween_Mask_Greek	หน้ากากฮาโลวีน
@@ -939,12 +973,14 @@ Halloween_Mask_Wooden_09	หน้ากากฮาโลวีน
 Hand_Drill	สว่านมือ
 Hand_Fan_01	พัดลมมือ
 WeaponSuppressor_Handgun	เครื่องปราบปรามปืนพก
+Hanging_JackOLantern	โคมฟักทองแขวน
 WeaponCharm_Happy_Emoji	เครื่องรางอาวุธอิโมจิแสนสุข
 Harmonica	ฮาร์โมนิก้า
 Hazelnuts	เฮเซล
 ColorCan_HazyPurple	กระป๋องสีม่วงหมอก
 Head_Bags_01	กระสอบหัว
 Hemostatic_Dressing	น้ำสลัดห้ามเลือด
+Animal_Lure	เหยื่อผสมล่อสัตว์กินพืช
 HH_Shoes_03_01	รองเท้าบูทหุ้มข้อส้นสูง
 HH_Shoes_03_02	รองเท้าบูทหุ้มข้อส้นสูง
 HH_Shoes_03_03	รองเท้าบูทหุ้มข้อส้นสูง
@@ -995,16 +1031,9 @@ WeaponCharm_Horseshoe	เครื่องรางอาวุธเกือ�
 Hose	สายยาง
 Hospital_Pants	กางเกงโรงพยาบาล
 Hospital_Shirt_01	เสื้อโรงพยาบาล
-Weapon_SF19	HS SF19
-Magazine_SF19	ซองกระสุน — HS SF19
-Weapon_Parts_SF19	ชิ้นส่วนอาวุธ HS SF19
-Weapon_HS9	HS-9
-Weapon_Parts_HS9	ชิ้นส่วนอาวุธ HS-9
-Magazine_HS9	ซองกระสุน — HS9
 Prisoner_Left_Arm	แขนมนุษย์
 Prisoner_Right_Arm	แขนมนุษย์
 Human_Ears	หูมนุษย์
-Prisoner_Left_Foot	เท้ามนุษย์
 Prisoner_Right_Foot	เท้ามนุษย์
 Human_guts	ความกล้าของมนุษย์
 Prisoner_Head	ศีรษะมนุษย์
@@ -1015,11 +1044,13 @@ Human_Skin	ผิวหนังมนุษย์
 Human_Steak	สเต็กเนื้อมนุษย์
 Human_Teeth	ฟันมนุษย์
 Prisoner_Torso	ลำตัวมนุษย์
+Prisoner_Left_Foot	เท้ามนุษย์
 1H_Hunter	ฮันเตอร์
 Weapon_Hunter85_V2	Hunter 85
 Magazine_Hunter85_V2	ซองกระสุน — Hunter 85
 Weapon_Parts_Hunter85	ชิ้นส่วนอาวุธ Hunter 85
 WeaponSuppressor_Hunter	ท่อเก็บเสียง — ฮันเตอร์
+HuntersBlind_WoodlandHunter	ซุ้มพรางตัวนักล่า
 WeaponScope_HuntingScope	กล้องเล็ง — การล่าสัตว์
 Icing_Sugar	น้ำตาลไอซิ่ง
 ImprovisedCal50Turret	ป้อมปืน Cal ชั่วคราว .50
@@ -1074,6 +1105,7 @@ WeaponSuppressor_ImprovisedOilCan_01	ตัวป้องกันกระป�
 PaintSprayer	เครื่องพ่นสีแบบชั่วคราว
 Dish_Pasta_Improvised	จานพาสต้าแบบด้นสด
 Weapon_Parts_Impro_Pistol	ชิ้นส่วนอาวุธปืนพกชั่วคราว
+Improvised_Quiver_02_Event	สั่นชั่วคราว
 Improvised_Quiver_02_Rags	สั่นชั่วคราว
 Raincoat_Improvised	เสื้อกันฝนชั่วคราว
 Dish_Rice_Improvised	จานข้าวแบบด้นสด
@@ -1111,6 +1143,7 @@ IntEA_Level2	ระดับแอมเพิลเสริมสติปั�
 IntEA_Level3	ระดับแอมเพิลเสริมสติปัญญา 3
 Lock_Item_Basic	ล็อคเหล็ก
 Isopropyl_alcohol	ไอโซโพรพิลแอลกอฮอล์
+Baseball_Cap_12	หมวก JW
 Jack_o_Lantern_01	แจ็ค-โอ-แลนเทิร์น
 Jack_o_Lantern_02	แจ็ค-โอ-แลนเทิร์น
 Jack_o_Lantern_03	แจ็ค-โอ-แลนเทิร์น
@@ -1143,7 +1176,6 @@ Jock_Jacket_04	จ๊อกแจ๊กเก็ต
 Joint01	ข้อต่อ
 Weapon_Judge44	ผู้ตัดสิน 44
 Weapon_Parts_Judge44	ผู้พิพากษาชิ้นส่วนอาวุธ 44
-Baseball_Cap_12	หมวก JW
 K6-3_Helmet	หมวกกันน็อค K6-3
 Weapon_98k_Karabiner	Kar98
 Kar98_Bayonet	ดาบปลายปืน Kar98
@@ -1185,6 +1217,7 @@ Weapon_Krueger	Krueger
 Magazine_Krueger	ซองกระสุน — Krueger
 Weapon_Parts_Krueger	ชิ้นส่วนอาวุธ Krueger
 1H_Kunai	คุไน
+WeaponCharm_Emoji	LMAO เครื่องรางอาวุธอิโมจิ
 Laika_Engine_Alternator_Item	เครื่องกำเนิดไฟฟ้ากระแสสลับ Laika
 Laika_Body_ArmorHeavy_Left	Laika ชุดเกราะหนักซ้าย
 Laika_Body_ArmorHeavy_Right	Laika ชุดเกราะหนักขวา
@@ -1246,12 +1279,11 @@ GlassBottle03	น้ำมะนาว
 PETBottle03	มะนาวโซดา
 PETBottle04	มะนาวโซดา
 Ganoderma_Lucidum	เห็ดหลินจือ
-WeaponCharm_Emoji	LMAO เครื่องรางอาวุธอิโมจิ
 Lockpick_Item	ล็อคปิ๊ก
 LockpickingBoard	คณะกรรมการล็อค
 ImprovisedRail_Long	รางติดอุปกรณ์ทำเองแบบยาว
-Long_Paddle	พายยาว
 Long_wooden_stick	แท่งไม้ยาว
+Long_Paddle	พายยาว
 Vest_01	เสื้อแขนยาว
 Vest_02	เสื้อแขนยาว
 Vest_03	เสื้อแขนยาว
@@ -1313,6 +1345,20 @@ Weapon_MAC10	MAC-10
 Magazine_MAC10	ซองกระสุน — MAC-10
 WeaponSuppressor_MAC10	ท่อเก็บเสียง — MAC-10
 Weapon_Parts_MAC10	ชิ้นส่วนอาวุธ MAC-10
+Weapon_MK18	MK18
+WeaponSuppressor_MK18	ท่อเก็บเสียง — MK18
+Weapon_Parts_MK18	ชิ้นส่วนอาวุธ MK18
+1H_MK5000_Black	MK5000
+1H_MK5000_Metal	MK5000
+MMA_Glove_01	ถุงมือ MMA
+Weapon_MP5	MP5
+Weapon_MP5_K	MP5 K
+Magazine_MP5	ซองกระสุน — MP5
+Weapon_MP5_SD	MP5 SD
+WeaponSuppressor_MP5	ท่อเก็บเสียง — MP5
+Weapon_Parts_MP5	ชิ้นส่วนอาวุธ MP5
+MP5_Rail_Short	ราง MP5
+WeaponSights_MRO_Red_Dot	กล้องเล็งจุดแดง — MRO
 Magnifying_Glass1	แว่นขยาย
 Vodka	วอดก้า Majestic Bear
 Manchu_Bow_50	Manchu โบว์
@@ -1325,6 +1371,7 @@ Marine_Cap_05	มารีนแคป
 Marine_Cap_06	มารีนแคป
 Marine_Cap_07	มารีนแคป
 Marine_Cap_08	มารีนแคป
+Ultimate_QuestReward_Boots	รองเท้าบู๊ตปรมาจารย์นักล่า
 Matches	ไม้ขีด
 Mayonnaise	มายองเนส
 FishingBait_Meat	เหยื่อปลาเนื้อ
@@ -1334,6 +1381,7 @@ Medical_Glove_01	ถุงมือแพทย์
 1H_Medieval_Sword	ดาบยุคกลาง
 Battery_Charger_Medium	เครื่องชาร์จแบตเตอรี่ขนาดกลาง
 FishingHookPack2	ตะขอเกี่ยวขนาดกลาง
+FishingHookPack2_SpecialistAngler	ชุดเบ็ดตกปลาขนาดกลาง
 Lock_Security_Lvl2	การป้องกันการล็อคระดับปานกลาง
 Medium_Vehicle_StorageRack	ที่วางของในรถขนาดกลาง
 FishingHook1	เบ็ดตกปลาขนาดกลาง
@@ -1358,6 +1406,10 @@ Bundle_Of_Metal_Tips	เคล็ดลับโลหะ
 HH_Shoes_05_01	รองเท้าแตะส้นกลาง
 HH_Shoes_05_02	รองเท้าแตะส้นกลาง
 HH_Shoes_05_03	รองเท้าแตะส้นกลาง
+Bulletproof_Vest_01_Event	เสื้อเกราะกันกระสุนทหาร (อีเวนต์)
+Bulletproof_Vest_02_Event	เสื้อเกราะกันกระสุนทหาร (อีเวนต์)
+Bulletproof_Vest_03_Event	เสื้อเกราะกันกระสุนทหาร (อีเวนต์)
+Bulletproof_Vest_04_Event	เสื้อเกราะกันกระสุนทหาร (อีเวนต์)
 MilitaryBoots_JNA	รองเท้าบูททหาร
 MilitaryBoots_Peace	รองเท้าบูททหาร
 Military_Cap_01	หมวกทหาร
@@ -1402,20 +1454,11 @@ Military_Shirt_08	เสื้อทหาร
 1H_Military_Tomahawk	โทมาฮอว์กทหาร
 Milk	นม
 Leather_Shoes	รองเท้า Mirdas
-Weapon_MK18	MK18
-WeaponSuppressor_MK18	ท่อเก็บเสียง — MK18
-Weapon_Parts_MK18	ชิ้นส่วนอาวุธ MK18
-1H_MK5000_Black	MK5000
-1H_MK5000_Metal	MK5000
-MMA_Glove_01	ถุงมือ MMA
 Mobile_Phone	โทรศัพท์มือถือ
 Hazmat_Suit_Modern	ชุด Hazmat สมัยใหม่
 Recurve_Bow_80	โมฮอก 80#
 Sensor_Detonator	เครื่องจุดระเบิดเซนเซอร์ตรวจจับความเคลื่อนไหว
 Motorbike_Battery	แบตเตอรี่รถมอเตอร์ไซค์
-Motorcycle_Boots_01	รองเท้าบู๊ทมอเตอร์ไซค์
-Motorcycle_Boots_02	รองเท้าบู๊ทมอเตอร์ไซค์
-Motorcycle_Boots_03	รองเท้าบู๊ทมอเตอร์ไซค์
 Motorcycle_Glasses_01	แว่นตามอเตอร์ไซค์
 Motorcycle_Glasses_02	แว่นตามอเตอร์ไซค์
 Motorcycle_Jacket_01	เสื้อแจ็คเก็ตขี่มอเตอร์ไซค์
@@ -1426,22 +1469,24 @@ Motorcycle_Mask_02	หน้ากากมอเตอร์ไซค์
 Motorcycle_Pants_01	กางเกงขี่มอเตอร์ไซค์
 Motorcycle_Pants_02	กางเกงขี่มอเตอร์ไซค์
 Motorcycle_Pants_03	กางเกงขี่มอเตอร์ไซค์
-Weapon_MP5	MP5
-Weapon_MP5_K	MP5 K
-Magazine_MP5	ซองกระสุน — MP5
-MP5_Rail_Short	ราง MP5
-Weapon_MP5_SD	MP5 SD
-WeaponSuppressor_MP5	ท่อเก็บเสียง — MP5
-Weapon_Parts_MP5	ชิ้นส่วนอาวุธ MP5
-WeaponSights_MRO_Red_Dot	กล้องเล็งจุดแดง — MRO
+Motorcycle_Boots_01	รองเท้าบู๊ทมอเตอร์ไซค์
+Motorcycle_Boots_02	รองเท้าบู๊ทมอเตอร์ไซค์
+Motorcycle_Boots_03	รองเท้าบู๊ทมอเตอร์ไซค์
 Mulberry	มัลเบอร์รี่
 Mustard	มัสตาร์ด
 Mutant_Animal_Skin	หนังสัตว์กลายพันธุ์ - หนังสัตว์กลายพันธุ์
+Mutant_Bear_Hat_01	หมวกหมีกลายพันธุ์
 Bear_Head_Mutant	หัวหมีกลายพันธุ์
 Mutant_Bear_Steak	สเต็กหมีกลายพันธุ์ - สเต็กหมีกลายพันธุ์
+Mutant_Boar_Hat_01	หมวกหมูป่ากลายพันธุ์
 Boar_Head_Mutant	หัวหมูป่ากลายพันธุ์
 Buck_Head_Mutant	หัวบัคกลายพันธุ์
+Mutant_Deer_Hat_01	หมวกกวางกลายพันธุ์
 Mutant_Buck_Steak	สเต็กกวางกลายพันธุ์
+Mutant_Pork_Steak	สเต็กหมู - สเต็กหมูกลายพันธุ์
+Mutant_Jacket	แจ็กเก็ตหนังสัตว์กลายพันธุ์
+Mutant_Pants	กางเกงหนังสัตว์กลายพันธุ์
+Mutant_Wolf_Hat_01	หมวกหมาป่ากลายพันธุ์
 Wolf_Head_Mutant	หัวหมาป่ากลายพันธุ์
 Mutant_Wolf_Steak	สเต็กหมาป่ากลายพันธุ์ - สเต็กหมาป่ากลายพันธุ์
 1H_N9_Black	ดาบปลายปืน N9
@@ -1451,19 +1496,23 @@ ColorCan_NavyBlue	กระป๋องสีกรมท่า
 ColorCan_NavyGrey	กระป๋องสีกรมท่าเทา
 Needle	เข็ม
 Night_Vision_Goggles_01	แว่นตามองกลางคืน
-FishingLine_2	สายไนลอนขนาดกลาง 0.18 mm
 FishingLinePiece_2	สายไนลอนขนาดกลาง 0.18 mm
-FishingLine_3	สายไนลอนหนา 0.25 mm
+FishingLine_2	สายไนลอนขนาดกลาง 0.18 mm
+FishingLine_2_SpecialistAngler	สายเอ็นไนลอนกลาง 0.18 มม.
 FishingLinePiece_3	สายไนลอนหนา 0.25 mm
-FishingLine_4	สายไนลอนหนา 0.5 mm
+FishingLine_3	สายไนลอนหนา 0.25 mm
+FishingLine_3_SpecialistAngler	สายเอ็นไนลอนหนา 0.25 มม.
 FishingLinePiece_4	สายไนลอนหนา 0.5 mm
-FishingLine_1	สายไนลอนแบบบาง 0.12 mm
+FishingLine_4	สายไนลอนหนา 0.5 mm
+FishingLine_4_SpecialistAngler	สายเอ็นไนลอนหนา 0.5 มม.
 FishingLinePiece_1	สายไนลอนแบบบาง 0.12 mm
-Oak_Nuts	โอ๊คนัท
+FishingLine_1	สายไนลอนแบบบาง 0.12 mm
+FishingLine_1_SpecialistAngler	สายเอ็นไนลอนบาง 0.12 มม.
 Cal_40_OG-7V	OG-7V
+WeaponSights_OKP-7_Holographic	กล้องเล็งโฮโลกราฟิก — OKP
+Oak_Nuts	โอ๊คนัท
 WeaponCharm_Ogre	เครื่องรางอาวุธโอเกอร์
 Oil_Filter	กรองน้ำมันเครื่อง
-WeaponSights_OKP-7_Holographic	กล้องเล็งโฮโลกราฟิก — OKP
 Olives	โอลีฟ
 Onion	หัวหอม
 Chips3	หัวหอม
@@ -1475,16 +1524,20 @@ Open_Finger_Gloves_05	เปิดถุงมือนิ้ว
 Open_Finger_Gloves_06	เปิดถุงมือนิ้ว
 Opuntia_Fig	Opuntia รูปที่
 Orange	ส้ม
-Can02	น้ำส้ม
 GlassBottle04	น้ำส้ม
 Orange_Seed_Bag	ถุงเมล็ดส้ม - ถุงเมล็ดส้ม
 Orange_Seeds	เมล็ดส้ม
+Can02	น้ำส้ม
 Fish_Orata	โอราตะ
 Orata_Fillet	เนื้อออราต้า
 Organic_Fertilizer	ปุ๋ยอินทรีย์
 HH_Boots_01	รองเท้าบูทยาวเหนือเข่า
 WeaponScope_Dragunov	กล้องเล็ง — P-223
 P17_Bayonet	ดาบปลายปืน P17
+Cal_40_PG-7M	PG-7M
+WeaponScope_POSP	POSP 4x24V
+PromTrap	เหมือง PROM-1
+WeaponScope_PU	กล้องเล็ง — PU
 C4_Pack	บรรจุ C4 แล้ว
 Padlock	กุญแจ
 Painkillers_01	ยาแก้ปวด - ตุ่ม
@@ -1493,10 +1546,10 @@ PainKillers_03	ยาแก้ปวด - โถ
 Pajama_Pants	กางเกงชุดนอน
 Pajama_Shirt_01	เสื้อชุดนอน
 Pan	แพน
-Inmate_pants	กางเกง
 Inmate_Pants_01_Forest_DigitalDeluxe	กางเกง
 Inmate_Pants_01_Snow_DigitalDeluxe	กางเกง
 Inmate_Pants_01_South_DigitalDeluxe	กางเกง
+Inmate_pants	กางเกง
 Pantyhose_01	ถุงน่อง
 Paper	กระดาษ
 Parachute	ร่มชูชีพ
@@ -1507,7 +1560,7 @@ Party_Glasses_02	แว่นตาปาร์ตี้
 Pasta	พาสต้า
 Book_Cooking_Pasta	ตำราพาสต้า
 Weapon_PeaceKeeper38	ผู้รักษาสันติภาพ 38
-Weapon_Parts_PeaceKeeper38	อะไหล่ผู้รักษาสันติภาพ 38
+Weapon_Parts_Peacekeeper38	อะไหล่ผู้รักษาสันติภาพ 38
 Peach	พีช
 CannedPeach	พีชผลไม้แช่อิ่ม
 Peach_Seed_Bag	ถุงเมล็ดพีช - ถุงเมล็ดพีช
@@ -1521,7 +1574,6 @@ Penicillin01	เพนิซิลลิน
 Peppers_Seeds	เมล็ดพริกไทย
 Peppers_Seed_Bag	ถุงเมล็ดพริก - ถุงเมล็ดพริก
 Pesticide	ยาฆ่าแมลง
-Cal_40_PG-7M	PG-7M
 2H_Pickaxe	เสียม
 Rubber_sheet	ชิ้นส่วนของยาง
 Pike_Fillet	ไพค์ ฟิเลต์
@@ -1563,8 +1615,6 @@ Police_Shirt_01	เสื้อตำรวจ
 pOLICE_Sweater_01	เสื้อตำรวจ
 Armor_Police_Vest_01	เสื้อกั๊กยุทธวิธีตำรวจ
 Pork_Steak	สเต็กหมู
-Mutant_Pork_Steak	สเต็กหมู - สเต็กหมูกลายพันธุ์
-WeaponScope_POSP	POSP 4x24V
 PotassiumIodide_Pills_01	ยาเม็ดโพแทสเซียมไอโอไดด์ - ตุ่ม
 PotassiumIodide_Pills_02	ยาเม็ดโพแทสเซียมไอโอไดด์ - กล่อง
 PotassiumIodide_Pills_03	ยาเม็ดโพแทสเซียมไอโอไดด์ - กระปุก
@@ -1580,10 +1630,8 @@ Car_Lamp_Ceiling	โคมไฟไฟฟ้าพรีเมี่ยม
 PressureCookerBomb	หม้ออัดแรงดันระเบิด
 Pressure_Dressing	น้ำสลัดความดัน
 Compass_Primitive	เข็มทิศดั้งเดิม
-PromTrap	เหมือง PROM-1
 Fish_PrussianCarp	ปลาคาร์ปปรัสเซียน
 Psilocybe_Cyanescens	Psilocybe Cyanescens
-WeaponScope_PU	กล้องเล็ง — PU
 Pumpkin	ฟักทอง
 Pumpkin_Seed_Bag	ถุงเมล็ดฟักทอง - ถุงเมล็ดฟักทอง
 Pumpkin_Seeds	เมล็ดฟักทอง
@@ -1611,6 +1659,22 @@ HH_Wedge_Heels_01_03	รองเท้ากี่เพ้า
 HH_Wedge_Heels_01_04	รองเท้ากี่เพ้า
 HH_Wedge_Heels_01_05	รองเท้ากี่เพ้า
 HH_Wedge_Heels_01_06	รองเท้ากี่เพ้า
+ScopeRail_AK47	อแดปเตอร์ RIS
+RIS_Armor_Military_Front_Item	แนวหน้าทหารเกราะ RIS
+RIS_Body_Military_Item	RIS ร่างกายทหาร
+RIS_BrakeLight_Center_Item	RIS ไฟเบรคกลาง
+RIS_BrakeLight_Left_Item	RIS ไฟเบรคซ้าย
+RIS_BrakeLight_Right_Item	RIS ไฟเบรค ขวา
+RIS_Headlight_Left_Item	ไฟหน้า RIS ซ้าย
+RIS_Headlight_Right_Item	RIS ไฟหน้า ขวา
+RIS_Plow_Civilian	RIS ไถพลเรือน
+RIS_Spikes_Military	RIS Spikes Military
+RIS_Wheel_Armor_Item	เกราะล้อ RIS
+Weapon_Parts_RPG	ชิ้นส่วนอาวุธ RPG
+Weapon_RPG7	RPG7
+Weapon_RPK-74	RPK
+Magazine_RPK	ซองกระสุน — RPK
+Weapon_Parts_RPK-74	ชิ้นส่วนอาวุธ RPK
 Rabbit_Left_Front	กระต่ายซ้ายส่วนหน้า
 Rabbit_Left_Back	กระต่ายซ้ายส่วนหลัง
 RabbitLeg	ขากระต่าย
@@ -1696,26 +1760,10 @@ Rider_Helmet_01	หมวกกันน็อคไรเดอร์
 Rider_Helmet_02	หมวกกันน็อคไรเดอร์
 Rider_Helmet_03	หมวกกันน็อคไรเดอร์
 Riot_Helmet_02	หมวกจลาจล
-ScopeRail_AK47	อแดปเตอร์ RIS
-RIS_Armor_Military_Front_Item	แนวหน้าทหารเกราะ RIS
-RIS_Body_Military_Item	RIS ร่างกายทหาร
-RIS_BrakeLight_Center_Item	RIS ไฟเบรคกลาง
-RIS_BrakeLight_Left_Item	RIS ไฟเบรคซ้าย
-RIS_BrakeLight_Right_Item	RIS ไฟเบรค ขวา
-RIS_Headlight_Left_Item	ไฟหน้า RIS ซ้าย
-RIS_Headlight_Right_Item	RIS ไฟหน้า ขวา
-RIS_Plow_Civilian	RIS ไถพลเรือน
-RIS_Spikes_Military	RIS Spikes Military
-RIS_Wheel_Armor_Item	เกราะล้อ RIS
 Tobacco_Rolled	ยาสูบม้วน
 WeaponCharm_Roller_Skate	เครื่องรางอาวุธโรลเลอร์สเก็ต
 Rope1	เชือก 5ม
 Dog_Rose	โรสฮิป
-Weapon_Parts_RPG	ชิ้นส่วนอาวุธ RPG
-Weapon_RPG7	RPG7
-Weapon_RPK-74	RPK
-Magazine_RPK	ซองกระสุน — RPK
-Weapon_Parts_RPK-74	ชิ้นส่วนอาวุธ RPK
 Rubber_band	ยางรัด
 Fish_Ruffe	รัฟเฟ่
 Ruffe_Fillet	รัฟฟ์ ฟิเลต์
@@ -1726,6 +1774,24 @@ Skirt_02_04	กระโปรงระบาย
 Skirt_02_05	กระโปรงระบาย
 Skirt_02_06	กระโปรงระบาย
 Skirt_02_07	กระโปรงระบาย
+Weapon_Parts_SCAR_L	ชิ้นส่วนอาวุธ SCAR L
+Weapon_SCAR_DMR	SCAR-DMR
+Magazine_SCAR_DMR	ซองกระสุน — SCAR-DMR
+Weapon_Parts_SCAR_DMR	ชิ้นส่วนอาวุธ SCAR-DMR
+Weapon_SCAR_L	SCAR-L
+Scum_Sunrise	SCUM Sunrise
+SCUMkin_Spice_Latte	SCUMkin Spice Latter
+Weapon_SDASS	SDASS 12M
+Weapon_Parts_SDASS	ชิ้นส่วนอาวุธ SDASS
+Weapon_SKS	SKS
+SKS_Bayonet	ดาบปลายปืน SKS
+Magazine_Clip_SKS	คลิปกระสุน — SKS
+Weapon_Parts_SKS	ชิ้นส่วนอาวุธ SKS
+Spon	SPON
+Weapon_SVD_Dragunov	SVD
+Magazine_SVD_Dragunov	ซองกระสุน — SVD
+WeaponSuppressor_SVD	ท่อเก็บเสียง — SVD
+Weapon_Parts_SVD	ชิ้นส่วนอาวุธ SVD
 Safety_Goggles	แว่นตานิรภัย
 Safety_pin	พินความปลอดภัย
 Salsify_roots	Salsify - ราก
@@ -1740,11 +1806,6 @@ CannedSardine_Deluxe	ปลาซาร์ดีน
 Sardine_Fillet	เนื้อปลาซาร์ดีน
 FishingBait_Sardine	ปลาซาร์ดีนเหยื่อ
 1H_Scalpel	มีดผ่าตัด
-Weapon_Parts_SCAR_L	ชิ้นส่วนอาวุธ SCAR L
-Weapon_SCAR_DMR	SCAR-DMR
-Magazine_SCAR_DMR	ซองกระสุน — SCAR-DMR
-Weapon_Parts_SCAR_DMR	ชิ้นส่วนอาวุธ SCAR-DMR
-Weapon_SCAR_L	SCAR-L
 Rabbit_Mask_01	หน้ากากกระต่ายน่ากลัว
 School_Backpack_01	กระเป๋าเป้โรงเรียน
 School_Backpack_Boy_02	กระเป๋าเป้โรงเรียน
@@ -1757,12 +1818,11 @@ Recurve_Bow	แมงป่อง 40#
 1H_Scout_Black	Scout
 1H_Scout_White	Scout
 Screwdriver	ไขควง
-Scum_Sunrise	SCUM Sunrise
-SCUMkin_Spice_Latte	SCUMkin Spice Latter
-Weapon_SDASS	SDASS 12M
-Weapon_Parts_SDASS	ชิ้นส่วนอาวุธ SDASS
 SeaSalt_01	เกลือทะเล
 SeaSalt_02	เกลือทะเล
+SeagullCorpse	ซากนกนางนวล
+Seagull_Meat	เนื้อนกนางนวล
+1H_Hunters_Skinning_Knife_01	มีดแล่หนังนักล่าช่ำชอง
 WeaponSights_Sentry_RDRS	เซนทรี่ RDRS
 WeaponCharm_Sentry	เสน่ห์อาวุธยาม
 Weapon_Serpent357	งู 357
@@ -1784,13 +1844,12 @@ Shemagh_Scarf_05	ผ้าพันคอชีมัค
 Shemagh_Scarf_06	ผ้าพันคอชีมัค
 Shemagh_Scarf_07	ผ้าพันคอชีมัค
 Shemagh_Scarf_08	ผ้าพันคอชีมัค
+Shimoro_Pants	กางเกงวอร์ม-กางเกงShimoro
 Shimoro_Vest	เสื้อกั๊ก Shimoro
-Inmate_shirt_01	เสื้อ
 Inmate_Shirt_01_Forest_DigitalDeluxe	เสื้อ
 Inmate_Shirt_01_South_DigitalDeluxe	เสื้อ
+Inmate_shirt_01	เสื้อ
 ImprovisedRail_Short	รางติดอุปกรณ์ทำเองแบบสั้น
-Short_Paddle_A	ไม้พายสั้น
-Short_Paddle_B	ไม้พายสั้น
 Shorts_Pants_01_01	กางเกงขาสั้น
 Shorts_Pants_01_02	กางเกงขาสั้น
 Shorts_Pants_01_03	กางเกงขาสั้น
@@ -1806,6 +1865,8 @@ Short_Trousers_01_02	กางเกงขาสั้น
 Short_Trousers_01_03	กางเกงขาสั้น
 Short_Trousers_01_04	กางเกงขาสั้น
 Short_Trousers_01_05	กางเกงขาสั้น
+Short_Paddle_A	ไม้พายสั้น
+Short_Paddle_B	ไม้พายสั้น
 2H_Shovel_02	พลั่ว
 1H_Shuriken	ชูริเคน
 SidecarBike_Brakelight_Item	ไฟเบรกจักรยานยนต์ไซด์คาร์
@@ -1827,7 +1888,7 @@ Bear_Skinned	หมีถลกหนัง
 Boar_Skinned	หมูป่าถลกหนัง
 Buck_Skinned	บั๊กถลกหนัง
 Doe_Skinned	โด้ถลกหนัง
-Donkey_skinned	ลาถลกหนัง
+Donkey_Skinned	ลาถลกหนัง
 Goat_Skinned	แพะถลกหนัง
 Horse_Skinned	ม้าถลกหนัง
 Rabbit_Skinned	กระต่ายถลกหนัง
@@ -1836,10 +1897,6 @@ Skirt_01_01	กระโปรง
 Skirt_01_02	กระโปรง
 Skirt_01_03	กระโปรง
 Skirt_02_08	กระโปรง
-Weapon_SKS	SKS
-SKS_Bayonet	ดาบปลายปืน SKS
-Magazine_Clip_SKS	คลิปกระสุน — SKS
-Weapon_Parts_SKS	ชิ้นส่วนอาวุธ SKS
 Halloween_Mask_Scream	หน้ากากกระโหลก
 WeaponCharm_Skull	เสน่ห์อาวุธกะโหลกศีรษะ
 Slav_Reviver	Slav Reviver
@@ -1865,12 +1922,12 @@ Slouch_Hat_01	หมวกสลาช
 Slouch_Hat_02	หมวกสลาช
 12_Gauge_Slug_Ammobox	กล่องกระสุนปืนลูกซองทาก
 Small_Animal_guts	ความกล้าของสัตว์เล็ก
-Mine_02	ทุ่นระเบิดต่อต้านบุคลากรขนาดเล็ก
 1H_Small_Axe	ขวานเล็ก
 Battery_Charger_Small	เครื่องชาร์จแบตเตอรี่ขนาดเล็ก
 WeaponCharm_SmallBullet	เครื่องรางอาวุธกระสุนเล็ก
 Christmas_Present_01	ของขวัญคริสต์มาสขนาดเล็ก
 FishingHookPack1	เบ็ดตกปลาแพ็คเล็ก
+FishingHookPack1_SpecialistAngler	ชุดเบ็ดตกปลาขนาดเล็ก
 Gasoline_Canister_Small	ถังน้ำมันเบนซินขนาดเล็ก
 Improvised_Bag_Small_02	กระเป๋าเป้กลอนสดขนาดเล็ก
 LogShed_2	โรงเก็บไม้ซุงขนาดเล็ก
@@ -1885,6 +1942,7 @@ Wooden_Log_Small_01	ท่อนไม้ขนาดเล็ก
 Wooden_Log_Small_02	ท่อนไม้ขนาดเล็ก
 Wooden_Log_Small_03	ท่อนไม้ขนาดเล็ก
 Wooden_Stick	แท่งไม้เล็ก
+Mine_02	ทุ่นระเบิดต่อต้านบุคลากรขนาดเล็ก
 Smartphone_Battery	แบตเตอรี่สมาร์ทโฟน
 Smoke_Grenade	ระเบิดควัน
 Smoke_Grenade_Green	ระเบิดควัน
@@ -1912,7 +1970,14 @@ Book_Cooking_Soup	ตำราซุป
 SoySauce	ซีอิ๊ว
 2H_Shovel_01	จอบพลั่ว
 CannedSpaghetti	สปาเก็ตตี้มีทบอล
+Specialist_Angler_Backpack_01_01	เป้นักตกปลามืออาชีพ
+Specialist_Angler_Boots	รองเท้าบู๊ตนักตกปลามืออาชีพ
+Specialist_Angler_Waders	กางเกงลุยน้ำนักตกปลามืออาชีพ
+StoneTippedArrow	ลูกธนูนักธนูมืออาชีพ
 Snake_Skin_Bow	Specialist Archer โบว์
+Animal_Skin_Quiver_01	ซองธนูนักธนูมืออาชีพ
+Utility_Belt_Hunter	เข็มขัดหน่วยสอดแนมมืออาชีพ
+Monocular	กล้องตาเดียวหน่วยสอดแนมมืออาชีพ
 WeaponScope_Spektral_DR	SpektralDR
 SpicesMix_01	เครื่องเทศผสม
 SpicesMix_02	เครื่องเทศผสม
@@ -1933,7 +1998,6 @@ MA1_Spitfire_02	แจ็คเก็ตสปิตไฟร์
 MA1_Spitfire_03	แจ็คเก็ตสปิตไฟร์
 MA1_Spitfire_04	แจ็คเก็ตสปิตไฟร์
 Spliff	สปลิฟ
-Spon	SPON
 Dish_Sandwich_Spon	สปอนแซนด์วิช
 Spoon	ช้อน
 Scottish_Sporran_Bag_01	กระเป๋าสปอร์รัน
@@ -1958,6 +2022,7 @@ Stabproof_Vest_01_06	เสื้อกั๊กป้องกันการ�
 Stabproof_Vest_01_07	เสื้อกั๊กป้องกันการแทง
 Stabproof_Vest_01_08	เสื้อกั๊กป้องกันการแทง
 Stabproof_Vest_01_09	เสื้อกั๊กป้องกันการแทง
+SpecialistStalker_Tomahawk	ขวานโทมาฮอว์กนักสะกดรอย
 Credit_Card_Starter	บัตรธนาคารเริ่มต้น
 Book_Cooking_Stew	ตำราสตูว์
 Stinging_Nettle	ตำแยที่กัด
@@ -1970,6 +2035,7 @@ Stockings_06	ถุงน่อง
 Stockings_07	ถุงน่อง
 Stockings_08	ถุงน่อง
 Stone	หิน
+WeaponCharm_StoneArrowhead	เครื่องรางหัวลูกศรหิน
 1H_Stone_Axe	ขวานหิน
 1H_ImprovisedKnife	มีดหิน
 Ammo_Crossbow_Bolt_WoodenStoneTip	สลักเกลียวหน้าไม้ปลายหิน
@@ -1982,10 +2048,6 @@ SugarBeet	ชูการ์บีท
 Round_Sunglasses	แว่นกันแดด
 WeaponCharm_Sunglasses_Emoji	แว่นกันแดด เครื่องรางอาวุธอิโมจิ
 Super_Glue	ซุปเปอร์กลู
-Weapon_SVD_Dragunov	SVD
-Magazine_SVD_Dragunov	ซองกระสุน — SVD
-WeaponSuppressor_SVD	ท่อเก็บเสียง — SVD
-Weapon_Parts_SVD	ชิ้นส่วนอาวุธ SVD
 Sweater_01	เสื้อกันหนาว
 Sweater_02	เสื้อกันหนาว
 Sweater_03	เสื้อกันหนาว
@@ -2001,13 +2063,18 @@ Tracksuit_Pants_02_02	กางเกงวอร์ม
 Tracksuit_Pants_02_03	กางเกงวอร์ม
 Tracksuit_Pants_02_04	กางเกงวอร์ม
 Tracksuit_Pants_02_05	กางเกงวอร์ม
-Shimoro_Pants	กางเกงวอร์ม-กางเกงShimoro
 Canned_Corn	ข้าวโพดหวาน
 CantaloupeMelon_Seed_Bag	ถุงเมล็ดแตงโมหวาน
 WeaponCharm_Sword	เสน่ห์อาวุธดาบ
 Syringe	เข็มฉีดยา
 TC_Backpack	กระเป๋าเป้สะพายหลัง T0pCL4SS
 Baseball_Cap_13	หมวก T0pCL4SS
+Weapon_590A11	TEC01 490
+Weapon_Parts_590A11	ชิ้นส่วนอาวุธ TEC01 490
+Weapon_M9	TEC01 M9
+Weapon_M9_Silver	TEC01 M9
+WeaponCharm_TEC1	เครื่องรางอาวุธ TEC1
+TNT	TNT
 Tactical_Gloves_01_01	ถุงมือยุทธวิธี
 Tactical_Gloves_01_02	ถุงมือยุทธวิธี
 Tactical_Gloves_01_03	ถุงมือยุทธวิธี
@@ -2017,13 +2084,6 @@ Tactical_Gloves_01_06	ถุงมือยุทธวิธี
 Tactical_Gloves_01_07	ถุงมือยุทธวิธี
 Tactical_Gloves_01_08	ถุงมือยุทธวิธี
 Police_Handgun_Holster	ซองปืนพกยุทธวิธี
-Tactical_Handgun_Holster_01	ซองปืนพกยุทธวิธี
-Tactical_Handgun_Holster_02	ซองปืนพกยุทธวิธี
-Tactical_Handgun_Holster_03	ซองปืนพกยุทธวิธี
-Tactical_Handgun_Holster_04	ซองปืนพกยุทธวิธี
-Tactical_Handgun_Holster_05	ซองปืนพกยุทธวิธี
-Tactical_Handgun_Holster_06	ซองปืนพกยุทธวิธี
-Tactical_Handgun_Holster_07	ซองปืนพกยุทธวิธี
 Tactical_Jacket_01_01	แจ็คเก็ตยุทธวิธี
 Tactical_Jacket_01_02	แจ็คเก็ตยุทธวิธี
 Tactical_Jacket_01_03	แจ็คเก็ตยุทธวิธี
@@ -2050,6 +2110,13 @@ Tactical_Sweater_05	เสื้อกันหนาวยุทธวิธี
 Tactical_Sweater_06	เสื้อกันหนาวยุทธวิธี
 Tactical_Sweater_07	เสื้อกันหนาวยุทธวิธี
 Tactical_Vest_01	เสื้อกั๊กยุทธวิธี
+Tactical_Handgun_Holster_01	ซองปืนพกยุทธวิธี
+Tactical_Handgun_Holster_02	ซองปืนพกยุทธวิธี
+Tactical_Handgun_Holster_03	ซองปืนพกยุทธวิธี
+Tactical_Handgun_Holster_04	ซองปืนพกยุทธวิธี
+Tactical_Handgun_Holster_05	ซองปืนพกยุทธวิธี
+Tactical_Handgun_Holster_06	ซองปืนพกยุทธวิธี
+Tactical_Handgun_Holster_07	ซองปืนพกยุทธวิธี
 Takedown_Bow	ธนูจับกุม
 2H_Tang_Dao	Tang Dao
 2H_Tang_Dao_Black_Dragon	Tang Dao มังกรดำ
@@ -2069,11 +2136,6 @@ Tangerine_Seed_Bag	ถุงเมล็ดส้มเขียวหวาน 
 Tangerine_Seeds	เมล็ดส้มเขียวหวาน
 Tea_Pack	ชาแพ็ค
 TearGasGrenade	ระเบิดแก๊สน้ำตา
-Weapon_590A11	TEC01 490
-Weapon_Parts_590A11	ชิ้นส่วนอาวุธ TEC01 490
-Weapon_M9	TEC01 M9
-Weapon_M9_Silver	TEC01 M9
-WeaponCharm_TEC1	เครื่องรางอาวุธ TEC1
 Tequila	เตกีล่า
 The_Island_Special	ตอนพิเศษของเกาะ
 Thermometer	เทอร์โมมิเตอร์
@@ -2082,7 +2144,6 @@ WeaponCharm_Tiger	เสน่ห์อาวุธเสือ
 RH_Tights	กางเกงรัดรูป
 Tinder	เชื้อจุดไฟ
 Tire_Repair_Kit	ชุดซ่อมยาง
-TNT	TNT
 Toaster_Pastries	ขนมอบเครื่องปิ้งขนมปัง
 Toaster_Pastries2	ขนมอบเครื่องปิ้งขนมปัง
 Tobacco	ยาสูบ
@@ -2131,6 +2192,7 @@ Tractor_WheelArmorHeavy_Front_Item	เกราะล้อรถแทรกเ
 HighTop_Shoes	รองเท้าเทรนเนอร์
 1H_Traynors_Axe	ขวานของ Traynor
 FishingHookPack4	แพ็คเบ็ดตกปลาแหลม
+FishingHookPack4_SpecialistAngler	ชุดเบ็ดสามง่าม
 FishingHook3	ตะขอตกปลาแหลม
 Tree_Bark	เปลือกไม้
 Tree_Branches	กิ่งไม้
@@ -2164,21 +2226,26 @@ Underpants_03	กางเกงใน
 Underpants_04	กางเกงใน
 Underpants_05	กางเกงใน
 F_Bra_Supporter_01	เสื้อชั้นใน
+Scum_Shirt_Event_Black	เสื้อชั้นใน
+Scum_Shirt_Event_Orange	เสื้อชั้นใน
+Scum_Shirt_Event_White	เสื้อชั้นใน
 Scum_Shirt_Supporter_Pack_Black_01	เสื้อชั้นใน
 Undershirt_01	เสื้อชั้นใน
 Cereal_UpNGo	ธัญพืช UpNGo
 Utility_Belt_01	เข็มขัดเอนกประสงค์
 WeaponSights_V3_Holographic	กล้องเล็งโฮโลกราฟิก — V3
-WeaponScope_Vampyr	กล้องเล็ง — Vampyr
-VegetableOil	น้ำมันพืช
-ColorCan_VelvetBrown	กระป๋องเพ้นท์สีน้ำตาลกำมะหยี่
-2H_Katana1	Katana ของ Vhendya
 Weapon_VHS2_Rail	VHS 2
 Weapon_VHS2	VHS 2 CT
 Weapon_VHS_BG	VHS BG
 Weapon_Parts_VHSBG	ชิ้นส่วนอาวุธ VHS BG
 Magazine_VHS2	ซองกระสุน — VHS
 Weapon_Parts_VHS	ชิ้นส่วนอาวุธ VHS2
+Weapon_VSS_VZ	VSS VZ
+Weapon_Parts_VSS_VZ	ชิ้นส่วนอาวุธ VSS VZ
+WeaponScope_Vampyr	กล้องเล็ง — Vampyr
+VegetableOil	น้ำมันพืช
+ColorCan_VelvetBrown	กระป๋องเพ้นท์สีน้ำตาลกำมะหยี่
+2H_Katana1	Katana ของ Vhendya
 Vinegar	น้ำส้มสายชู
 Hazmat_Suit_Vintage	ชุด Hazmat วินเทจ
 Vintage_Jail_Cap_01	วินเทจคุกแคป
@@ -2191,8 +2258,43 @@ Geek_Goggels	แว่นสายตา
 Vitamins_01	วิตามินเม็ด-ตุ่ม
 Vitamins_02	วิตามินเม็ด - กล่อง
 Vitamins_03	วิตามินเม็ด-กระปุก
-Weapon_VSS_VZ	VSS VZ
-Weapon_Parts_VSS_VZ	ชิ้นส่วนอาวุธ VSS VZ
+WW_Engine_Alternator_Item	เครื่องกำเนิดไฟฟ้ากระแสสลับ WW
+WW_Bumper_Back_Item	กันชนหลัง WW
+WW_Body_Back	บอดี้หลัง WW
+WW_Body_Front	ตัวถังหน้า WW
+WW_Body_Left	ตัวถัง WW ด้านซ้าย
+WW_Body_Right	ตัวถัง WW ด้านขวา
+WW_Body_Top	เสื้อตัวบน WW
+WW_Bumper_Armor_Back_Item	เกราะกันชนหลัง WW
+WW_Door_ArmorHeavy_BackLeft_Item	WW เกราะประตูหลังหนักซ้าย
+WW_Door_ArmorHeavy_BackRight_Item	WW เกราะประตูหลังหนาขวา
+WW_Door_ArmorHeavy_FrontLeft_Item	WW เกราะประตูหนาหน้าซ้าย
+WW_Door_ArmorHeavy_FrontRight_Item	WW เกราะประตูหนาหน้าขวา
+WW_Door_ArmorLight_BackLeft_Item	WW ไฟเกราะประตูหลังซ้าย
+WW_Door_ArmorLight_BackRight_Item	WW ไฟเกราะประตูหลังขวา
+WW_Door_ArmorLight_FrontLeft_Item	WW ไฟเกราะประตูหน้าซ้าย
+WW_Door_ArmorLight_FrontRight_Item	WW ไฟเกราะประตูหน้าขวา
+WW_Door_BackLeft_Item	WW ประตูหลังซ้าย
+WW_Door_BackRight_Item	ประตู WW ด้านหลังขวา
+WW_Door_FrontLeft_Item	WW ประตูหน้าซ้าย
+WW_Door_FrontRight_Item	WW ประตูหน้าขวา
+WW_Bumper_Front_Item	กันชนหน้า WW
+WW_Body_ArmorHeavy_Top_Item	เสื้อเกราะหนัก WW
+WW_DoorHood_Item	ฮู้ด WW
+WW_Lights_FrontLeft	WW ไฟหน้าซ้าย
+WW_Lights_FrontRight	WW ไฟหน้าขวา
+WW_Lights_RearLeft	WW ไฟหน้าหลังซ้าย
+WW_Lights_RearRight	WW ไฟหน้าหลังขวา
+WW_Seat_BackLeft_Item	WW เบาะหลังซ้าย
+WW_Seat_BackRight_Item	WW เบาะหลังขวา
+WW_Seat_FrontLeft_Item	WW เบาะนั่งหน้าซ้าย
+WW_Seat_FrontRight_Item	WW เบาะนั่งหน้าขวา
+WW_DoorTrunk_Item	ท้ายรถ WW
+WW_DoorTrunk_ArmorHeavy_Item	WW เกราะท้ายรถแบบหนัก
+WW_DoorTrunk_ArmorLight_Item	ไฟเกราะท้ายรถ WW
+WW_Wheel_ArmorLight_FrontLeft_Item	WW เกราะล้อหน้าซ้าย
+WW_Wheel_ArmorLight_FrontRight_Item	WW เกราะล้อหน้าขวา
+WW2_German_Helmet_01	หมวกกันน็อค WW2 เยอรมัน
 Waist_Bag_Small_01	กระเป๋าคาดเอว
 Waist_Bag_Small_02	กระเป๋าคาดเอว
 Waist_Bag_Small_03	กระเป๋าคาดเอว
@@ -2260,7 +2362,17 @@ Wooden_Log_02	ท่อนไม้
 Wooden_Plank	ไม้กระดาน
 Wooden_Spoon	ช้อนไม้
 2H_Wooden_Sword	ดาบไม้
+T_Banner_WFP	ธงนักล่าป่าไม้
+Hunt_Hearth	เตาไฟกลางป่า
+WoodlandHunter_AntlerBackpack_01	เป้นักล่าป่าไม้
 Penobscot_Bow_40	Woodland Hunter โบว์
+WoodlandHunter_Hat_01	หมวกนักล่าป่าไม้
+WoodlandHunter_Facemask	หน้ากากนักล่าป่าไม้
+WoodlandHunter_Poncho_01	เสื้อคลุมปอนโชนักล่าป่าไม้
+WoodlandHunter_Quiver_01	ซองธนูนักล่าป่าไม้
+1H_SkinningKnife	มีดแล่หนังนักล่าป่าไม้
+Bench_WFP_01	ม้านั่งหุ้มขนสัตว์ป่าไม้
+Chair_WFP_01	เก้าอี้เบาะป่าไม้
 Wool_Gloves_01_01	ถุงมือขนสัตว์
 Wool_Gloves_01_02	ถุงมือขนสัตว์
 Wool_Gloves_01_03	ถุงมือขนสัตว์
@@ -2275,43 +2387,6 @@ Working_Helmet_04	หมวกกันน็อคทำงาน
 FishingBait_Worm	เหยื่อปลาหนอน
 Wushu_Spear_Metal	โลหะหอกวูซู
 Wushu_Spear_Wooden	โลหะหอกวูซู - ไม้หอกวูซู
-WW_Engine_Alternator_Item	เครื่องกำเนิดไฟฟ้ากระแสสลับ WW
-WW_Bumper_Back_Item	กันชนหลัง WW
-WW_Body_Back	บอดี้หลัง WW
-WW_Body_Front	ตัวถังหน้า WW
-WW_Body_Left	ตัวถัง WW ด้านซ้าย
-WW_Body_Right	ตัวถัง WW ด้านขวา
-WW_Body_Top	เสื้อตัวบน WW
-WW_Bumper_Armor_Back_Item	เกราะกันชนหลัง WW
-WW_Door_ArmorHeavy_BackLeft_Item	WW เกราะประตูหลังหนักซ้าย
-WW_Door_ArmorHeavy_BackRight_Item	WW เกราะประตูหลังหนาขวา
-WW_Door_ArmorHeavy_FrontLeft_Item	WW เกราะประตูหนาหน้าซ้าย
-WW_Door_ArmorHeavy_FrontRight_Item	WW เกราะประตูหนาหน้าขวา
-WW_Door_ArmorLight_BackLeft_Item	WW ไฟเกราะประตูหลังซ้าย
-WW_Door_ArmorLight_BackRight_Item	WW ไฟเกราะประตูหลังขวา
-WW_Door_ArmorLight_FrontLeft_Item	WW ไฟเกราะประตูหน้าซ้าย
-WW_Door_ArmorLight_FrontRight_Item	WW ไฟเกราะประตูหน้าขวา
-WW_Door_BackLeft_Item	WW ประตูหลังซ้าย
-WW_Door_BackRight_Item	ประตู WW ด้านหลังขวา
-WW_Door_FrontLeft_Item	WW ประตูหน้าซ้าย
-WW_Door_FrontRight_Item	WW ประตูหน้าขวา
-WW_Bumper_Front_Item	กันชนหน้า WW
-WW_Body_ArmorHeavy_Top_Item	เสื้อเกราะหนัก WW
-WW_DoorHood_Item	ฮู้ด WW
-WW_Lights_FrontLeft	WW ไฟหน้าซ้าย
-WW_Lights_FrontRight	WW ไฟหน้าขวา
-WW_Lights_RearLeft	WW ไฟหน้าหลังซ้าย
-WW_Lights_RearRight	WW ไฟหน้าหลังขวา
-WW_Seat_BackLeft_Item	WW เบาะหลังซ้าย
-WW_Seat_BackRight_Item	WW เบาะหลังขวา
-WW_Seat_FrontLeft_Item	WW เบาะนั่งหน้าซ้าย
-WW_Seat_FrontRight_Item	WW เบาะนั่งหน้าขวา
-WW_DoorTrunk_Item	ท้ายรถ WW
-WW_DoorTrunk_ArmorHeavy_Item	WW เกราะท้ายรถแบบหนัก
-WW_DoorTrunk_ArmorLight_Item	ไฟเกราะท้ายรถ WW
-WW_Wheel_ArmorLight_FrontLeft_Item	WW เกราะล้อหน้าซ้าย
-WW_Wheel_ArmorLight_FrontRight_Item	WW เกราะล้อหน้าขวา
-WW2_German_Helmet_01	หมวกกันน็อค WW2 เยอรมัน
 WeaponSights_XPS300_Holographic	กล้องเล็งโฮโลกราฟิก — XPS
 Yeast	ยีสต์
 Snowballs_02	สโนว์บอลสีเหลือง

@@ -7,12 +7,17 @@ $resDir = Join-Path $repoRoot 'resources'
 $miniSources = & (Join-Path (Split-Path $PSScriptRoot -Parent) 'scripts\Get-MiniMapSources.ps1')
 Add-Type -Path $miniSources -ReferencedAssemblies WindowsBase,PresentationCore,PresentationFramework,System.Xaml,Accessibility,System.Windows.Forms,System.Drawing,System.Xml,System.IO.Compression
 [ScumMiniMap.MapWindow]::SelfTest()
-$miniForm = [ScumMiniMap.MapWindow]::new($resDir, $true)
-$miniFlags = [Reflection.BindingFlags]'NonPublic,Instance'
-$miniTargetField = $miniForm.GetType().GetField('searchTarget', $miniFlags)
-$miniPinField = $miniForm.GetType().GetField('pin', $miniFlags)
-$miniAccept = $miniForm.GetType().GetMethod('Accept', $miniFlags)
+$stabDataDir = Join-Path $env:TEMP ('MiniMap-stability-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $stabDataDir -Force | Out-Null
+$miniForm = $null
 try {
+    Copy-Item -LiteralPath (Join-Path $resDir 'map.png') -Destination $stabDataDir
+    if (Test-Path -LiteralPath (Join-Path $resDir 'zones.tsv')) { Copy-Item -LiteralPath (Join-Path $resDir 'zones.tsv') -Destination $stabDataDir }
+    $miniForm = [ScumMiniMap.MapWindow]::new($stabDataDir, $true)
+    $miniFlags = [Reflection.BindingFlags]'NonPublic,Instance'
+    $miniTargetField = $miniForm.GetType().GetField('searchTarget', $miniFlags)
+    $miniPinField = $miniForm.GetType().GetField('pin', $miniFlags)
+    $miniAccept = $miniForm.GetType().GetMethod('Accept', $miniFlags)
     $miniForm.GetType().GetField('locationHistory', $miniFlags).SetValue($miniForm, $true)
     $historyRecord = $miniForm.GetType().GetMethod('RecordLocationHistory', $miniFlags)
     $historyPoints = $miniForm.GetType().GetField('locationHistoryPoints', $miniFlags).GetValue($miniForm)
@@ -29,8 +34,10 @@ try {
     $hoverArgs[0] = [Drawing.Point]::new(13, 30)
     if ($hoverMethod.Invoke($miniForm, $hoverArgs) -ne -1) { throw 'Cursor away from the history line still found a timestamp.' }
     $historyAge = $miniForm.GetType().GetMethod('FormatHistoryAge', [Reflection.BindingFlags]'NonPublic,Static')
-    if ($historyAge.Invoke($null, @([TimeSpan]::FromSeconds(29))) -ne '0s ago' -or
-        $historyAge.Invoke($null, @([TimeSpan]::FromSeconds(30))) -ne '30s ago') {
+    $expected0 = [ScumMiniMap.Localization]::T('HistorySecondsAgo', @([object]0))
+    $expected30 = [ScumMiniMap.Localization]::T('HistorySecondsAgo', @([object]30))
+    if ($historyAge.Invoke($null, @([TimeSpan]::FromSeconds(29))) -ne $expected0 -or
+        $historyAge.Invoke($null, @([TimeSpan]::FromSeconds(30))) -ne $expected30) {
         throw 'History age labels did not advance in 30-second steps.'
     }
     $miniMapState = $miniForm.GetType().GetField('fullMapActive', $miniFlags)
@@ -92,6 +99,7 @@ try {
     if ($scrollKey1 -ne $scrollKey2) { throw 'Dynamic distance change modified ticker base scroll key.' }
     if ($scrollKey1 -eq $scrollKey3) { throw 'Target destination change did not update ticker base scroll key.' }
     Write-Output 'Input regression, arrival, invalid coordinates, departure, persistent pin, and ticker stability checks passed.'
-} finally { $miniForm.Dispose() }
-$miniForm.Dispose()
-Write-Output 'Repeated disposal passed.'
+} finally {
+    if ($null -ne $miniForm) { $miniForm.Dispose(); $miniForm.Dispose(); Write-Output 'Repeated disposal passed.' }
+    if (Test-Path -LiteralPath $stabDataDir) { Remove-Item -LiteralPath $stabDataDir -Recurse -Force -ErrorAction SilentlyContinue }
+}

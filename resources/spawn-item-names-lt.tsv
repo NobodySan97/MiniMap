@@ -1,164 +1,150 @@
 # Offline localized catalogue; native-speaker review pending.
+Weapon_DT11B_Sawed_Off	"The Mule" DT11B trumpas
 Cal_22	Šoviniai — .22
 Cal_22_Ammobox	.22 Šaudmenų dėžė
 Cal_22_Crafted	Savadarbiai šoviniai — .22
 Cal_22_TR	Trasavimo šoviniai — .22
 Cal_22_Ammobox_TR	.22 Tracer amunicijos dėžutė
-Cal_30-06	Šoviniai — .30-06
-Cal_30-06_Ammobox	.30-06 Šaudmenų dėžė
 Cal_30-06_AP	Šarvamušiai šoviniai — .30-06 (AP)
 Cal_30-06_AP_CR	Savadarbiai šarvamušiai šoviniai — .30-06 (AP)
+Cal_30-06	Šoviniai — .30-06
+Cal_30-06_Ammobox	.30-06 Šaudmenų dėžė
 Cal_30-06_Ammobox_AP	.30-06 Šarvų pradurtas šaudmenų dėžė
 Cal_30-06_Crafted	Savadarbiai šoviniai — .30-06
 Cal_30-06_TR	Trasavimo šoviniai — .30-06
 Cal_30-06_Ammobox_TR	.30-06 Tracer amunicijos dėžutė
-Cal_308	Šoviniai — .308
-Cal_308_Ammobox	.308 Šaudmenų dėžė
 Cal_308_AP	Šarvamušiai šoviniai — .308 (AP)
 Cal_308_Ammobox_AP	.308 AP Šaudmenų dėžė
 Cal_308_AP_CR	Savadarbiai šarvamušiai šoviniai — .308 (AP)
+Cal_308	Šoviniai — .308
+Cal_308_Ammobox	.308 Šaudmenų dėžė
 Cal_308_Crafted	Savadarbiai šoviniai — .308
 WeaponSuppressor_308_Black	Duslintuvas — .308
 Cal_308_TR	Trasavimo šoviniai — .308 (TR)
 Cal_308_Ammobox_TR	.308 TR Šaudmenų dėžė
-Cal_338	Šoviniai — .338
-Cal_338_Ammobox	.338 Šaudmenų dėžė
 Cal_338_AP	Šarvamušiai šoviniai — .338 (AP)
 Cal_338_Ammobox_AP	.338 AP Šaudmenų dėžė
 Cal_338_AP_CR	Savadarbiai šarvamušiai šoviniai — .338 (AP)
+Cal_338	Šoviniai — .338
+Cal_338_Ammobox	.338 Šaudmenų dėžė
 Cal_338_Crafted	Savadarbiai šoviniai — .338
 WeaponSuppressor_338_Black	Duslintuvas — .338
 WeaponSuppressor_338_Green	.338 Slopintuvas Žalias
 WeaponSuppressor_338_Tan	.338 Slopintuvas Tan
 Cal_338_TR	Trasavimo šoviniai — .338 (TR)
 Cal_338_Ammobox_TR	.338 Tracer amunicijos dėžutė
-Cal_357_Viper	Šoviniai — .357
-Cal_357_Ammobox	.357 Šaudmenų dėžė
 Cal_357_Viper_AP	Šarvamušiai šoviniai — .357 (AP)
 Cal_357_Viper_AP_CR	Savadarbiai šarvamušiai šoviniai — .357 (AP)
+Cal_357_Viper	Šoviniai — .357
+Cal_357_Ammobox	.357 Šaudmenų dėžė
 Cal_357_Ammobox_AP	.357 Armor Piercing Amunition Box
 Cal_357_Viper_Crafted	Savadarbiai šoviniai — .357
 Cal_357_Viper_TR	Trasavimo šoviniai — .357
 Cal_357_Ammobox_TR	.357 Tracer amunicijos dėžutė
+Cal_38_AP	Šarvamušiai šoviniai — .38 (AP)
+Cal_38_AP_CR	Savadarbiai šarvamušiai šoviniai — .38 (AP)
 Cal_38	Šoviniai — .38
 Cal_38_Ammobox	.38 Šaudmenų dėžė
 Cal_38_Ammobox_AP	.38 šaudmenų dėžutės šarvų auskarų vėrimo šoviniai
 Cal_38_Ammobox_TR	.38 šaudmenų dėžės sekimo šoviniai
-Cal_38_AP	Šarvamušiai šoviniai — .38 (AP)
-Cal_38_AP_CR	Savadarbiai šarvamušiai šoviniai — .38 (AP)
 Cal_38_Crafted	Savadarbiai šoviniai — .38
 Cal_38_TR	Trasavimo šoviniai — .38 (TR)
+Cal_44_Viper_AP_CR	Savadarbiai šarvamušiai šoviniai — .44 (AP)
 Cal_44_Viper	Šoviniai — .44
 Cal_44_Viper_Ammobox	.44 Šaudmenų dėžė
-Cal_44_Viper_AP_CR	Savadarbiai šarvamušiai šoviniai — .44 (AP)
 Cal_44_Viper_Ammobox_AP	.44 Armor Piercing Amunition Box
 Cal_44_Viper_AP	Šarvamušiai šoviniai — .44
 Cal_44_Viper_Crafted	Savadarbiai šoviniai — .44
 Cal_44_Viper_TR	Trasavimo šoviniai — .44
 Cal_44_Viper_Ammobox_TR	.44 Tracer amunicijos dėžutė
+Cal_45_AP_CR	Savadarbiai šarvamušiai šoviniai — .45 ACP (AP)
 Cal_45	Šoviniai — .45 ACP
 Cal_45_Ammobox	.45 ACP Šaudmenų dėžė
-Cal_45_AP_CR	Savadarbiai šarvamušiai šoviniai — .45 ACP (AP)
 Cal_45_AP	Šarvamušiai šoviniai — .45 ACP
 Cal_45_AP_Ammobox	.45 ACP Armor Piercing Amunition Box
 Cal_45_Crafted	Savadarbiai šoviniai — .45 ACP
 WeaponSuppressor_45ACP	Duslintuvas — .45 ACP
 Cal_45_TR	Trasavimo šoviniai — .45 ACP
 Cal_45_Ammobox_TR	.45 ACP Tracer amunicijos dėžutė
-Cal_50_AE	Šoviniai — .50 AE
-Cal_50_AE_Ammobox	.50 AE Šaudmenų dėžė
 Cal_50_AE_AP	Šarvamušiai šoviniai — .50 AE (AP)
 Cal_50_AE_AP_CR	Savadarbiai šarvamušiai šoviniai — .50 AE (AP)
+Cal_50_AE	Šoviniai — .50 AE
+Cal_50_AE_Ammobox	.50 AE Šaudmenų dėžė
 Cal_50_AE_AP_Ammobox	.50 AE Armor Piercing Amunition Box
 Cal_50_AE_Crafted	Savadarbiai šoviniai — .50 AE
 Cal_50_AE_TR	Trasavimo šoviniai — .50 AE
 Cal_50_AE_Ammobox_TR	.50 AE Tracer amunicijos dėžutė
+Cal_50BMG_AP	Šarvamušiai šoviniai — .50 BMG (AP)
 Cal_50BMG	Šoviniai — .50 BMG
 Cal_50BMG_Ammobox	.50 BMG Šaudmenų dėžė
-Cal_50BMG_AP	Šarvamušiai šoviniai — .50 BMG (AP)
 Cal_50BMG_AP_Ammobox	.50 BMG Armor Piercing Amunition Box
 Cal_50BMG_Crafted	Savadarbiai šoviniai — .50 BMG
 Cal_50BMG_TR	Trasavimo šoviniai — .50 BMG
 Cal_50BMG_Ammobox_TR	.50 BMG Tracer amunicijos dėžutė
-Weapon_DT11B_Sawed_Off	"The Mule" DT11B trumpas
-12_Gauge_Birdshot	12 matuoklio Birdshot kasetė
+12_Gauge_BirdShot	12 matuoklio Birdshot kasetė
 12_Gauge_Buckshot	„12“ matuoklio „Buckshot“ kasetė
 12_Gauge_Buckshot_Crafted	Improvizuota kasetė 12 Gauge Buckshot
 12_Gauge_Slug	12 matuoklio šliužo šovinio kasetė
 WeaponSuppressor_12_Gauge	Duslintuvas — 12 kalibro
 Cal_40x46	40x46 granata
-Cal_5_45x39mm	Šoviniai — 5.45x39mm
-Cal_5_45x39mm_Ammobox	5.45x39mm šaudmenų dėžutė
 Cal_5_45x39mm_AP	Šarvamušiai šoviniai — 5.45x39mm (AP)
 Cal_5_45x39mm_AP_CR	Savadarbiai šarvamušiai šoviniai — 5.45x39mm (AP)
+Cal_5_45x39mm	Šoviniai — 5.45x39mm
+Cal_5_45x39mm_Ammobox	5.45x39mm šaudmenų dėžutė
 Cal_5_45x39mm_AP_Ammobox	5.45x39mm Armor Piercing Amunition Box
 Cal_5_45x39mm_Crafted	Savadarbiai šoviniai — 5.45x39mm
 WeaponSuppressor_5_45x39	Duslintuvas — 5.45x39mm
 Cal_5_45x39mm_TR	Trasavimo šoviniai — 5.45x39mm
 Cal_5_45x39mm_Ammobox_TR	5.45x39mm Tracer amunicijos dėžutė
-Cal_5_56x45mm	Šoviniai — 5.56x45mm
-Cal_5_56x45mm_Ammobox	5.56x45mm šaudmenų dėžutė
 Cal_5_56x45mm_AP	Šarvamušiai šoviniai — 5.56x45mm (AP)
 Cal_5_56x45mm_AP_CR	Savadarbiai šarvamušiai šoviniai — 5.56x45mm (AP)
+Cal_5_56x45mm	Šoviniai — 5.56x45mm
+Cal_5_56x45mm_Ammobox	5.56x45mm šaudmenų dėžutė
 Cal_5_56x45mm_AP_Ammobox	5.56x45mm Armor Piercing Amunition Box
 Cal_5_56x45mm_Crafted	Savadarbiai šoviniai — 5.56x45mm
 Cal_5_56x45mm_TR	Trasavimo šoviniai — 5.56x45mm
 Cal_5_56x45mm_Ammobox_TR	5.56x45mm Tracer amunicijos dėžutė
-Cal_7_62x39mm	Šoviniai — 7.62x39mm
-Cal_7_62x39mm_Ammobox	7.62x39mm šaudmenų dėžutė
 Cal_7_62x39mm_AP	Šarvamušiai šoviniai — 7.62x39mm (AP)
 Cal_7_62x39mm_AP_CR	Savadarbiai šarvamušiai šoviniai — 7.62x39mm (AP)
+Cal_7_62x39mm	Šoviniai — 7.62x39mm
+Cal_7_62x39mm_Ammobox	7.62x39mm šaudmenų dėžutė
 Cal_7_62x39mm_AP_Ammobox	7.62x39mm Armor Piercing Amunition Box
 Cal_7_62x39mm_Crafted	Savadarbiai šoviniai — 7.62x39mm
 Cal_7_62x39mm_TR	Trasavimo šoviniai — 7.62x39mm
 Cal_7_62x39mm_Ammobox_TR	7.62x39mm Tracer amunicijos dėžutė
-Cal_7_62x54mmR	Šoviniai — 7.62x54mmR
-Cal_7_62x54mmR_Ammobox	7.62x54mmR šaudmenų dėžutė
 Cal_7_62x54mmR_AP	Šarvamušiai šoviniai — 7.62x54mmR (AP)
 Cal_7_62x54mmR_AP_CR	Savadarbiai šarvamušiai šoviniai — 7.62x54mmR (AP)
+Cal_7_62x54mmR	Šoviniai — 7.62x54mmR
+Cal_7_62x54mmR_Ammobox	7.62x54mmR šaudmenų dėžutė
 Cal_7_62x54mmR_AP_Ammobox	7.62x54mmR Armor Piercing Amunition Box
 Cal_7_62x54mmR_Crafted	Savadarbiai šoviniai — 7.62x54mmR
 Cal_7_62x54mmR_TR	Trasavimo šoviniai — 7.62x54mmR
 Cal_7_62x54mmR_Ammobox_TR	7.62x54mmR Tracer amunicijos dėžutė
-Cal_7_92x57mm	Šoviniai — 7.92x57mm
-Cal_7_92x57mm_Ammobox	7.92x57mm šaudmenų dėžutė
 Cal_7_92x57mm_AP	Šarvamušiai šoviniai — 7.92x57mm (AP)
 Cal_7_92x57mm_AP_CR	Savadarbiai šarvamušiai šoviniai — 7.92x57mm (AP)
+Cal_7_92x57mm	Šoviniai — 7.92x57mm
+Cal_7_92x57mm_Ammobox	7.92x57mm šaudmenų dėžutė
 Cal_7_92x57mm_AP_Ammobox	7.92x57mm Armor Piercing Amunition Box
 Cal_7_92x57mm_Crafted	Savadarbiai šoviniai — 7.92x57mm
 Cal_7_92x57mm_TR	Trasavimo šoviniai — 7.92x57mm
 Cal_7_92x57mm_Ammobox_TR	7.92x57mm Tracer amunicijos dėžutė
-Cal_9mm	Šoviniai — 9mm
-Cal_9mm_Ammobox	9mm šaudmenų dėžutė
 Cal_9mm_AP	Šarvamušiai šoviniai — 9mm (AP)
 Cal_9mm_AP_CR	Savadarbiai šarvamušiai šoviniai — 9mm (AP)
+Cal_9mm	Šoviniai — 9mm
+Cal_9mm_Ammobox	9mm šaudmenų dėžutė
 Cal_9mm_AP_Ammobox	9mm Armor Piercing Amunition Box
 Cal_9mm_Crafted	Savadarbiai šoviniai — 9mm
 Cal_9mm_TR	Trasavimo šoviniai — 9mm
 Cal_9mm_Ammobox_TR	9mm Tracer amunicijos dėžutė
-Cal_9x39mm	Šoviniai — 9x39mm
-Cal_9x39mm_Ammobox	9x39mm šaudmenų dėžutė
 Cal_9x39mm_AP	Šarvamušiai šoviniai — 9x39mm (AP)
 Cal_9x39mm_AP_CR	Savadarbiai šarvamušiai šoviniai — 9x39mm (AP)
+Cal_9x39mm	Šoviniai — 9x39mm
+Cal_9x39mm_Ammobox	9x39mm šaudmenų dėžutė
 Cal_9x39mm_AP_Ammobox	9x39mm Armor Piercing Amunition Box
 Cal_9x39mm_Crafted	Savadarbiai šoviniai — 9x39mm
 Cal_9x39mm_TR	Trasavimo šoviniai — 9x39mm
 Cal_9x39mm_Ammobox_TR	9x39mm Tracer amunicijos dėžutė
-Absinthe	Absinthe Father
 WeaponScope_ACOG_01	ACOG
-ActivatedCharcoal_01	Aktyvuota anglis - Lizdinė plokštelė
-ActivatedCharcoal_02	Aktyvuota anglis – Dėžutė
-ActivatedCharcoal_03	Aktyvuota anglis – stiklainis
-Compass_Advanced	Išplėstinis kompasas
-Lock_Security_Lvl3	Pažangi užrakto apsauga
-Lockpick_Advanced_Item	Išplėstinis užraktas
-Aeroplane_Repair_Kit	Lėktuvo remonto rinkinys
-African_Biltong	Afrikos Biltongas
-Agaricus_Augustus	Agaricus Augustus
-Agaricus_Campestris	Agaricus Campestris
-Aloe_Vera	Agavos lapas
-WeaponSights_AimPRO	Raudono taško taikiklis — AimPRO
-Air_Pump	Oro siurblys
 Weapon_AK15	AK-15
 Weapon_AK47	AK-47
 Magazine_AK15	Dėtuvė — AK15
@@ -172,6 +158,37 @@ Weapon_Parts_AKM	AKM ginklų dalys
 Weapon_Parts_AKS_74U	AKS 74U ginklo dalys
 Weapon_AKS_74U	AKS-74U
 Magazine_AKS_74U	Dėtuvė — AKS-74U
+Weapon_AS_Val	AS Val
+Weapon_Parts_AS_Val	AS Val ginklų dalys
+WeaponFlashlight_AS_Val	AS Val/VSS Žibintuvėlis
+Magazine_AS_Val	Dėtuvė — AS Val/VSS
+Weapon_AT4_HEAT	AT4 HEAT
+Weapon_AWM	AWM
+Weapon_AWM_Desert	AWM dykuma
+Weapon_AWM_Green	AWM Žalia
+Magazine_AWM	Dėtuvė — AWM
+Weapon_AWM_Snake	AWM Gyvatė
+Weapon_Parts_AWM	AWM ginklų dalys
+Weapon_AWP	AWP
+Weapon_AWP_Desert	AWP dykuma
+Weapon_AWP_Green	AWP Žalia
+Magazine_AWP	Dėtuvė — AWP
+Weapon_AWP_Snake	AWP Gyvatė
+Weapon_Parts_AWP	AWP ginklų dalys
+Absinthe	Absinthe Father
+ActivatedCharcoal_01	Aktyvuota anglis - Lizdinė plokštelė
+ActivatedCharcoal_02	Aktyvuota anglis – Dėžutė
+ActivatedCharcoal_03	Aktyvuota anglis – stiklainis
+Compass_Advanced	Išplėstinis kompasas
+Lock_Security_Lvl3	Pažangi užrakto apsauga
+Lockpick_Advanced_Item	Išplėstinis užraktas
+Aeroplane_Repair_Kit	Lėktuvo remonto rinkinys
+African_Biltong	Afrikos Biltongas
+Agaricus_Augustus	Agaricus Augustus
+Agaricus_Campestris	Agaricus Campestris
+Aloe_Vera	Agavos lapas
+WeaponSights_AimPRO	Raudono taško taikiklis — AimPRO
+Air_Pump	Oro siurblys
 Bag_of_Almonds	Migdolai
 Amanita_Muscaria	Amanita Muscaria
 Amanita_Pantherina	Amanita Pantherina
@@ -199,6 +216,13 @@ Antibiotic_Pill_Single	Antibiotikai - 1000mg
 Antibiotics_01	Antibiotikai – Lizdinė plokštelė – 1000mg
 Antibiotics_02	Antibiotikai – dėžutė – 1000mg
 Antibiotics_03	Antibiotikai – stiklainis – 1000mg
+Apex_Gauntlers_01_02	Viršūnės plėšrūno kaulinės pirštinės
+Bone_Spear	Viršūnės plėšrūno kaulinė ietis
+ApexBoots_01	Viršūnės plėšrūno batai
+Weapon_Hunter85_Ivory	Viršūnės plėšrūno dramblio kaulo Hunter 85
+Apex_Jacket_01	Viršūnės plėšrūno striukė
+1H_Apex_Knife	Viršūnės plėšrūno peilis
+Apex_Trousers_01	Viršūnės plėšrūno kelnės
 Apple	Apple
 Apple_2	Apple
 Crab_Apple	Apple
@@ -212,10 +236,6 @@ Armor_Tactical_Vest_01_02	Šarvų taktinė liemenė
 Armor_Tactical_Vest_01_03	Šarvų taktinė liemenė
 Armor_Tactical_Vest_01_04	Šarvų taktinė liemenė
 Armor_Tactical_Vest_01_05	Šarvų taktinė liemenė
-Weapon_AS_Val	AS Val
-Weapon_Parts_AS_Val	AS Val ginklų dalys
-WeaponFlashlight_AS_Val	AS Val/VSS Žibintuvėlis
-Magazine_AS_Val	Dėtuvė — AS Val/VSS
 Aspirin	Aspirinas
 Military_Backpack_01_01	Assault kuprinė
 Military_Backpack_01_02	Assault kuprinė
@@ -226,22 +246,13 @@ Military_Backpack_01_06	Assault kuprinė
 Military_Backpack_01_07	Assault kuprinė
 Military_Backpack_01_08	Assault kuprinė
 Military_Backpack_01_09	Assault kuprinė
-Weapon_AT4_HEAT	AT4 HEAT
 AtropineInjection	Atropino injekcija
-Weapon_AWM	AWM
-Weapon_AWM_Desert	AWM dykuma
-Weapon_AWM_Green	AWM Žalia
-Magazine_AWM	Dėtuvė — AWM
-Weapon_AWM_Snake	AWM Gyvatė
-Weapon_Parts_AWM	AWM ginklų dalys
-Weapon_AWP	AWP
-Weapon_AWP_Desert	AWP dykuma
-Weapon_AWP_Green	AWP Žalia
-Magazine_AWP	Dėtuvė — AWP
-Weapon_AWP_Snake	AWP Gyvatė
-Weapon_Parts_AWP	AWP ginklų dalys
 2H_Axe	Ax
 WeaponCharm_Axe	Kirvio ginklo žavesys
+Book_Cooking_BBQ	BBQ Kulinarijos knyga
+BCU_Chip	BCU lustas
+BCULock_Item	BCU užraktas
+WeaponCharm_BCU	BCU ginklo žavesys
 BabyFood	Kūdikių maistas
 Backpack_02_01	Kuprinė
 Backpack_02_02	Kuprinė
@@ -297,10 +308,6 @@ Bass_Fillet	Boso filė
 1H_Police_Baton	Batonas
 Batteries	Baterijos
 Weapon_BayRifferBlock21	Bay Riffer Block21
-Book_Cooking_BBQ	BBQ Kulinarijos knyga
-BCU_Chip	BCU lustas
-BCULock_Item	BCU užraktas
-WeaponCharm_BCU	BCU ginklo žavesys
 1H_Beam_Dildo	Dildo Beamasaurus
 Dish_Sandwich_Beans	Sumuštinis su pupelėmis
 Beenie_01	Beanie
@@ -332,6 +339,7 @@ Bear_Steak	Meškos kepsnys
 Bear_Torso	Meškos liemuo
 Bear_Left_Torso_Half	Meškos liemens pusė
 Bear_Right_Torso_Half	Meškos liemens pusė
+WeaponCharm_BearTrap	Lokio spąstų pakabutis
 Bedroll	Bedroll
 BeefRavioli	Jautienos Ravioli
 BeefStew	Jautienos troškinys
@@ -370,12 +378,12 @@ Christmas_Present_Kar98_01	Didelė Kalėdų dovana
 Christmas_Present_Kar98_02	Didelė Kalėdų dovana
 Christmas_Present_Laika_Alternator	Didelė Kalėdų dovana
 Christmas_Present_M1	Didelė Kalėdų dovana
-Christmas_Present_M1_01	Didelė Kalėdų dovana
-Christmas_Present_M1_02	Didelė Kalėdų dovana
 Christmas_Present_M16A4	Didelė Kalėdų dovana
 Christmas_Present_M16A4_01	Didelė Kalėdų dovana
 Christmas_Present_M16A4_02	Didelė Kalėdų dovana
 Christmas_Present_M1887	Didelė Kalėdų dovana
+Christmas_Present_M1_01	Didelė Kalėdų dovana
+Christmas_Present_M1_02	Didelė Kalėdų dovana
 Christmas_Present_M249	Didelė Kalėdų dovana
 Christmas_Present_M82A1	Didelė Kalėdų dovana
 Christmas_Present_M82A1_01	Didelė Kalėdų dovana
@@ -389,10 +397,10 @@ Christmas_Present_MK18_02	Didelė Kalėdų dovana
 Christmas_Present_MP5	Didelė Kalėdų dovana
 Christmas_Present_MP5_01	Didelė Kalėdų dovana
 Christmas_Present_MP5_02	Didelė Kalėdų dovana
-Christmas_Present_Rager_Alternator	Didelė Kalėdų dovana
 Christmas_Present_RPK	Didelė Kalėdų dovana
 Christmas_Present_RPK_01	Didelė Kalėdų dovana
 Christmas_Present_RPK_02	Didelė Kalėdų dovana
+Christmas_Present_Rager_Alternator	Didelė Kalėdų dovana
 Christmas_Present_SCAR_DMR	Didelė Kalėdų dovana
 Christmas_Present_SCAR_L	Didelė Kalėdų dovana
 Christmas_Present_SCAR_L_01	Didelė Kalėdų dovana
@@ -417,8 +425,8 @@ Ghillie_Suit_Jacket_02	Juodas Ghillie kostiumo viršus
 BlackOlives	Juodosios alyvuogės
 ColorCan_Black	Juodųjų dažų skardinė
 BlackPepper	Juodieji pipirai
-Blackberry	Gervuogė
 Recurve_Bow_90	BlackHawk 90#
+Blackberry	Gervuogė
 Weapon_BlackHawk_Crossbow	Arbaletas Blackhawk
 BlankSign	Tuščias ženklas
 Blast_Cap	Blast Cap
@@ -452,6 +460,9 @@ Bow_MicroStabilizer	Lanko stabilizatorius
 Bolts_Package_Box	Varžtų dėžutė
 Nails_Package_Box	Dėžutė vinių
 Boxer_Briefs_01	Bokso kelnaitės
+BP_Base_Cauldron	Brėžinys: Bazės katilas
+BP_Base_Hanging_JackOLantern	Brėžinys: Kabantis moliūgo žibintas
+BP_Bed_Coffin	Brėžinys: Karsto lova
 F_Undershirt_Bra_01	Liemenėlė
 F_Undershirt_Bra_02	Liemenėlė
 F_Undershirt_Bra_03	Liemenėlė
@@ -469,6 +480,7 @@ Broccoli	Brokoliai
 Broccoli_Seed_Bag	Brokolių sėklų maišelis - Brokolių sėklų maišelis
 Broccoli_Seeds	Brokolių sėklos
 Kilt_Brogue_Shoe_01	Brogue batai
+WeaponCharm_Compass_Charm	Sugedusio kompaso pakabutis
 Can03	Bubbles
 Buck_Head	Buck Head
 Buck_Left_Back_Leg	Buck koja
@@ -483,11 +495,11 @@ Bulletproof_Vest_01_02	Neperšaunama liemenė
 Bulletproof_Vest_01_03	Neperšaunama liemenė
 Bulletproof_Vest_01_04	Neperšaunama liemenė
 Bulletproof_Vest_01_05	Neperšaunama liemenė
-Bundle_Of_Bobby_Pins	Bobby Pins rinkinys
 Bundle_Of_Bricks	Plytų pluoštas
+Bundle_Rag_Stripes	Skuduro juostelių rinkinys
+Bundle_Of_Bobby_Pins	Bobby Pins rinkinys
 Bundle_Of_Improvised_Lockpicks	Rinkinys improvizuotų užraktų
 Bundle_Of_Lockpicks	„Lockpicks“ rinkinys
-Bundle_Rag_Stripes	Skuduro juostelių rinkinys
 Bundle_Of_Rags	Skudurų ryšulėlis
 Bundle_Of_Safety_Pins	Smeigtukų rinkinys
 Bundle_Wooden_Plank	Medinių lentų pluoštas
@@ -502,6 +514,7 @@ C4	C4 bomba
 C4_Detonator	Detonatorius C4
 C4_Keypad	C4 klaviatūros plokštė
 C4_CircuitBoard	C4 laikmačio plokštė
+CD_Player	CD grotuvas
 Cabbage	Kopūstas
 Cabbage_Seed_Bag	Kopūstų sėklų maišelis – kopūstų sėklų maišelis
 Cabbage_Seeds	Kopūstų sėklos
@@ -521,6 +534,8 @@ Camouflage_Jacket_02	Kamufliažinė striukė
 Camouflage_Jacket_03	Kamufliažinė striukė
 CanOpener	Skardinių atidarytuvas
 Candle_01	Žvakė
+Candleholder_Multiple	Daugiašakis žvakidė
+Candleholder_Single	Vienguba žvakidė
 Candy_Bob	Candy Bob
 WeaponCharm_Candy_Cane	Candy Cane ginklo žavesys
 CandyCorn_01	Saldainiai kukurūzai
@@ -544,10 +559,11 @@ PETBottle01	Karamelinė soda
 PETBottle02	Karamelinė soda
 Carbon_Arrow	Anglies rodyklė
 Ammo_Crossbow_Bolt_Carbon	Anglies pluošto arbaleto strėlė
-Weapon_CarbonHunter	Anglies medžiotojas
 Weapon_CarbonBear	Anglies medžiotojas Ironpaw
+Weapon_CarbonHunter	Anglies medžiotojas
 Magazine_CarbonHunter	Dėtuvė — Anglies medžiotojas
 Weapon_Parts_Carbon_Hunter	Anglies medžiotojų ginklų dalys
+Aromatic_Bait_Paste_Lure	Plėšrūnų masalo blokas
 Fish_Carp	Karpis
 Carp_Fillet	Karpio filė
 Carp_Head	Karpio galva
@@ -562,8 +578,8 @@ CannedCatfood	Kačių maistas
 Fish_Catfish	Šamas
 Catfish_Fillet	Šamo filė
 Catfish_Head	Šamo galva
+Cauldron	Katilas
 Cauliflower	Žiediniai kopūstai
-CD_Player	CD grotuvas
 Celery	Salierai
 CementBag	Cemento maišelis
 Chainsaw	Grandininis pjūklas
@@ -622,14 +638,19 @@ Cocoa_Powder	Kakavos milteliai
 Coconut	Kokoso
 Coffee	Kava
 Coffee_Cup	Kavos puodelis
+Coffin_Bed	Karsto lova
 Can04	Cola
 ColorCan_ColdCyan	Šaltų žalsvai mėlynų dažų skardinė
 ColorCan_ColdGrey	Šaltai pilki dažų skardinė
 CombatBoots	Koviniai batai
 Combat_Helmet_01	Kovos šalmas
+Combat_Helmet_01_Event	Kovos šalmas
 Combat_Helmet_02	Kovos šalmas
+Combat_Helmet_02_Event	Kovos šalmas
 Combat_Helmet_03	Kovos šalmas
+Combat_Helmet_03_Event	Kovos šalmas
 Combat_Helmet_04	Kovos šalmas
+Combat_Helmet_04_Event	Kovos šalmas
 M1_Vietnam_Helmet	Kovos šalmas
 RH_Jacket	Kombinuotas švarkas
 Compound_Bow	Sudėtinis lankas
@@ -655,10 +676,11 @@ Pot1	Virimo puodas
 Copper_Coins	Varinės monetos
 Coprinus_Comatus	Koprinas Komatas
 Corn	Kukurūzai
-Corn_flakes	Kukurūzai – dribsniai
 FishingBait_Corn	Kukurūzų žuvies masalas
+Corn_flakes	Kukurūzai – dribsniai
 Corn_Seed_Bag	Kukurūzų sėklų maišelis – kukurūzų sėklų maišelis
 Corn_Seeds	Kukurūzų sėklos
+Dish_Soup_CrowStew	Maitos sriuba
 ColorCan_CottonCandy	Cukrinės vatos dažai
 Hoodie_01	Medvilninis džemperis
 Hoodie_02	Medvilninis džemperis
@@ -677,6 +699,8 @@ Crackers	Krekeriai
 Cream	Kremas
 Cricket	Kriketas
 FishingBait_Cricket	Kriketo žuvies masalas
+CrowCorpse	Varnos dvėseliena
+Crow_Meat	Varnos mėsa
 1H_Crowbar	Ląstelė
 Fish_CrucianCarp	karosas
 Cruiser_Brakelight_Item	„Cruiser“ stabdžių lemputė
@@ -695,12 +719,6 @@ Currant	Serbentas
 Zombie_Impersonator_Suit	Prakeiktas lėlių kostiumas
 WeaponCharm_Ear	Nukirptas ausų ginklo žavesys
 WeaponCharm_Finger	Nukirptas piršto ginklo žavesys
-Dentex_Fillet	Dantex filė
-ColorCan_DarkBrown	Tamsiai rudos spalvos dažų skardinė
-ColorCan_DarkGreen	Tamsiai žalių dažų skardinė
-ColorCan_DarkGrey	Tamsiai pilkų dažų skardinė
-ColorCan_DarkUrban	Tamsių miesto dažų skardinė
-Date	Data
 Weapon_Deagle_357	DEagle .357
 Magazine_DEagle_357	Dėtuvė — DEagle .357
 Magazine_DEagle_50	Dėtuvė — DEagle .50
@@ -708,6 +726,14 @@ Weapon_Parts_Deagle_357	DEagle 357 ginklų dalys
 Weapon_DEagle_50	DEagle 50
 Weapon_DEagle_50Gold	DEagle 50
 Weapon_Parts_DEagle_50	DEagle 50 ginklų dalys
+Weapon_DT11B	DT11B
+Weapon_Parts_DT11b	DT11B ginklų dalys
+Dentex_Fillet	Dantex filė
+ColorCan_DarkBrown	Tamsiai rudos spalvos dažų skardinė
+ColorCan_DarkGreen	Tamsiai žalių dažų skardinė
+ColorCan_DarkGrey	Tamsiai pilkų dažų skardinė
+ColorCan_DarkUrban	Tamsių miesto dažų skardinė
+Date	Data
 Christmas_Paper_01	Papuošimo popierius
 Christmas_Paper_02	Papuošimo popierius
 Christmas_Paper_03	Papuošimo popierius
@@ -755,6 +781,7 @@ Donkey_Steak	Asilo kepsnys
 Donkey_Torso	Asilo liemuo
 FishingHook2	Dvigubas žuvies kabliukas
 FishingHookPack3	Dvigubo žuvies kabliuko pakuotė
+FishingHookPack3_SpecialistAngler	Dvigubų kabliukų rinkinys
 Double_Bang_Firecracker	Dvigubo sprogimo fejerverka
 Christmas_tree	Douglas Fir
 Baseball_Cap_11	Dreamreaper dangtelis
@@ -764,9 +791,10 @@ Driving_Gloves_01_01	Vairavimo pirštinės
 Driving_Gloves_01_02	Vairavimo pirštinės
 Driving_Gloves_01_03	Vairavimo pirštinės
 Driving_Gloves_01_04	Vairavimo pirštinės
-Weapon_DT11B	DT11B
-Weapon_Parts_DT11B	DT11B ginklų dalys
+WeaponCharm_Duck	Anties taikinio pakabutis
 Duct_Tape	Ortakio juosta
+EMP_Grenade	EMP granata
+1H_EMpossible_Knife	EMpossible peilis
 2_pieces_Ear_Necklace	Ausų karoliai
 4_pieces_Ear_Necklace	Ausų karoliai
 6_pieces_Ear_Necklace	Ausų karoliai
@@ -788,8 +816,6 @@ Emergency_bandage	Avarinis tvarstis
 Emergency_bandage_Deluxe	Avarinis tvarstis
 Emergency_bandage_Big	Avarinių tvarsčių paketas
 Emergency_bandage_Big_Deluxe	Avarinių tvarsčių paketas
-EMP_Grenade	EMP granata
-1H_EMpossible_Knife	EMpossible peilis
 EmptyBag	Tuščias krepšys
 Christmas_Box	Tuščia dėžė
 Lock_Item_Advanced	Priverstinis užraktas
@@ -824,8 +850,8 @@ Work_Jacket_03	Ugniagesio striukė
 Working_pants_01_01	Ugniagesio kelnės
 Working_pants_01_02	Ugniagesio kelnės
 Working_pants_01_03	Ugniagesio kelnės
-Fireworks_Small	Fejerverkai Maži
 Fireworks_Big	Fejerverkai maži – fejerverkai dideli
+Fireworks_Small	Fejerverkai Maži
 Fish	Žuvis
 FishingHook	Žuvies kabliukas
 FishItem	Žuvies prekė
@@ -834,7 +860,9 @@ WeaponCharm_Fish_Bowl	Fishbowl ginklo žavesys
 FishingFloater	Žvejybos plūduras
 FishingFloater1	Žvejybos plūduras
 FishingFloaterPack1	Žvejybos plūduriavimo paketas
+FishingFloaterPack1_SpecialistAngler	Plūdžių rinkinys
 FishingFloaterPack2	Žvejybos plūduriavimo paketas
+FishingFloaterPack2_SpecialistAngler	Plūdžių rinkinys 2
 Boonie_Hat_01	Žvejybos kepurė
 Boonie_Hat_02	Žvejybos kepurė
 Boonie_Hat_03	Žvejybos kepurė
@@ -926,6 +954,12 @@ Guitar	Gitara
 Gun_Powder	Ginklų parakas
 Zombie_guts	Žarnos
 Halloween_Anonymous_Mask_01	Guy Fawkes kaukė
+Weapon_SF19	HS SF19
+Magazine_SF19	Dėtuvė — HS SF19
+Weapon_Parts_SF19	HS SF19 ginklų dalys
+Weapon_HS9	HS-9
+Weapon_Parts_HS9	HS-9 ginklų dalys
+Magazine_HS9	Dėtuvė — HS9
 Halloween_Mask_BabyDoll_02	Helovino kaukė
 Halloween_Mask_Clown_03	Helovino kaukė
 Halloween_Mask_Greek	Helovino kaukė
@@ -939,12 +973,14 @@ Halloween_Mask_Wooden_09	Helovino kaukė
 Hand_Drill	Rankinis gręžtuvas
 Hand_Fan_01	Rankinis ventiliatorius
 WeaponSuppressor_Handgun	Duslintuvas — pistoletui
+Hanging_JackOLantern	Kabantis moliūgo žibintas
 WeaponCharm_Happy_Emoji	Laimingas jaustukų ginklo žavesys
 Harmonica	Armonika
 Hazelnuts	Lazdynas
 ColorCan_HazyPurple	Miglotos violetinės spalvos dažų skardinė
 Head_Bags_01	Galvos maišas
 Hemostatic_Dressing	Hemostatinis tvarstis
+Animal_Lure	Žolėdžių masalo mišinys
 HH_Shoes_03_01	Aukštakulniai kulkšnies batai
 HH_Shoes_03_02	Aukštakulniai kulkšnies batai
 HH_Shoes_03_03	Aukštakulniai kulkšnies batai
@@ -995,16 +1031,9 @@ WeaponCharm_Horseshoe	Pasagos ginklo žavesys
 Hose	Žarna
 Hospital_Pants	Ligoninės kelnės
 Hospital_Shirt_01	Ligoninės marškinėliai
-Weapon_SF19	HS SF19
-Magazine_SF19	Dėtuvė — HS SF19
-Weapon_Parts_SF19	HS SF19 ginklų dalys
-Weapon_HS9	HS-9
-Weapon_Parts_HS9	HS-9 ginklų dalys
-Magazine_HS9	Dėtuvė — HS9
 Prisoner_Left_Arm	Žmogaus ranka
 Prisoner_Right_Arm	Žmogaus ranka
 Human_Ears	Žmogaus ausys
-Prisoner_Left_Foot	Žmogaus pėda
 Prisoner_Right_Foot	Žmogaus pėda
 Human_guts	Žmogaus žarnos
 Prisoner_Head	Žmogaus galva
@@ -1015,11 +1044,13 @@ Human_Skin	Žmogaus oda
 Human_Steak	Žmogaus kepsnys
 Human_Teeth	Žmogaus dantys
 Prisoner_Torso	Žmogaus liemuo
+Prisoner_Left_Foot	Žmogaus pėda
 1H_Hunter	Medžiotojas
 Weapon_Hunter85_V2	Hunter 85
 Magazine_Hunter85_V2	Dėtuvė — Hunter 85
 Weapon_Parts_Hunter85	Hunter 85 ginklų dalys
 WeaponSuppressor_Hunter	Duslintuvas — Medžiotojas
+HuntersBlind_WoodlandHunter	Medžiotojo slėptuvė
 WeaponScope_HuntingScope	Optinis taikiklis — medžioklinis
 Icing_Sugar	Cukraus pudra
 ImprovisedCal50Turret	Improvizuotas .50 Cal bokštelis
@@ -1074,6 +1105,7 @@ WeaponSuppressor_ImprovisedOilCan_01	Duslintuvas — savadarbis iš alyvos skard
 PaintSprayer	Improvizuotas dažų purkštuvas
 Dish_Pasta_Improvised	Improvizuotas makaronų patiekalas
 Weapon_Parts_Impro_Pistol	Improvizuota pistoleto ginklo dalys
+Improvised_Quiver_02_Event	Savadarbė strėlinė
 Improvised_Quiver_02_Rags	Savadarbė strėlinė
 Raincoat_Improvised	Improvizuotas lietpaltis
 Dish_Rice_Improvised	Improvizuotas ryžių patiekalas
@@ -1111,6 +1143,7 @@ IntEA_Level2	Intelekto stiprinimo ampulės lygis 2
 IntEA_Level3	Intelekto stiprinimo ampulės lygis 3
 Lock_Item_Basic	Geležinis užraktas
 Isopropyl_alcohol	Izopropilo alkoholis
+Baseball_Cap_12	JW dangtelis
 Jack_o_Lantern_01	Žibintas
 Jack_o_Lantern_02	Žibintas
 Jack_o_Lantern_03	Žibintas
@@ -1143,7 +1176,6 @@ Jock_Jacket_04	Jock striukė
 Joint01	Jungtis
 Weapon_Judge44	Teisėjas 44
 Weapon_Parts_Judge44	Teisėjas 44 ginklų dalys
-Baseball_Cap_12	JW dangtelis
 K6-3_Helmet	K6-3 šalmas
 Weapon_98k_Karabiner	Kar98
 Kar98_Bayonet	Kar98 bajonetas
@@ -1185,6 +1217,7 @@ Weapon_Krueger	Krueger
 Magazine_Krueger	Dėtuvė — Krueger
 Weapon_Parts_Krueger	Krueger ginklų dalys
 1H_Kunai	Kunai
+WeaponCharm_Emoji	LMAO jaustukų ginklo žavesys
 Laika_Engine_Alternator_Item	Laika kintamosios srovės generatorius
 Laika_Body_ArmorHeavy_Left	Sunkūs Laika kūno šarvai, kairėje
 Laika_Body_ArmorHeavy_Right	Laika Sunkieji šarvai dešinėje
@@ -1246,12 +1279,11 @@ GlassBottle03	Laimo sultys
 PETBottle03	Kalkių soda
 PETBottle04	Kalkių soda
 Ganoderma_Lucidum	Lingzhi grybas
-WeaponCharm_Emoji	LMAO jaustukų ginklo žavesys
 Lockpick_Item	Užraktas
 LockpickingBoard	Užrakinimo lenta
 ImprovisedRail_Long	Tvirtinimo bėgelis — ilgas savadarbis
-Long_Paddle	Ilgas irklas
 Long_wooden_stick	Ilga medinė lazda
+Long_Paddle	Ilgas irklas
 Vest_01	Marškiniai ilgomis rankovėmis
 Vest_02	Marškiniai ilgomis rankovėmis
 Vest_03	Marškiniai ilgomis rankovėmis
@@ -1313,6 +1345,20 @@ Weapon_MAC10	MAC-10
 Magazine_MAC10	Dėtuvė — MAC-10
 WeaponSuppressor_MAC10	Duslintuvas — MAC-10
 Weapon_Parts_MAC10	MAC-10 ginklų dalys
+Weapon_MK18	MK18
+WeaponSuppressor_MK18	Duslintuvas — MK18
+Weapon_Parts_MK18	MK18 ginklų dalys
+1H_MK5000_Black	MK5000
+1H_MK5000_Metal	MK5000
+MMA_Glove_01	MMA pirštinės
+Weapon_MP5	MP5
+Weapon_MP5_K	MP5 K
+Magazine_MP5	Dėtuvė — MP5
+Weapon_MP5_SD	MP5 SD
+WeaponSuppressor_MP5	Duslintuvas — MP5
+Weapon_Parts_MP5	MP5 ginklų dalys
+MP5_Rail_Short	MP5 bėgis
+WeaponSights_MRO_Red_Dot	Raudono taško taikiklis — MRO
 Magnifying_Glass1	Didinamasis stiklas
 Vodka	Majestic Bear Degtinė
 Manchu_Bow_50	Manchu lankas
@@ -1325,6 +1371,7 @@ Marine_Cap_05	Jūrų kepuraitė
 Marine_Cap_06	Jūrų kepuraitė
 Marine_Cap_07	Jūrų kepuraitė
 Marine_Cap_08	Jūrų kepuraitė
+Ultimate_QuestReward_Boots	Meistro medžiotojo batai
 Matches	Degtukai
 Mayonnaise	Majonezas
 FishingBait_Meat	Mėsos žuvies masalas
@@ -1334,6 +1381,7 @@ Medical_Glove_01	Medicininės pirštinės
 1H_Medieval_Sword	Viduramžių kardas
 Battery_Charger_Medium	Vidutinis akumuliatoriaus įkroviklis
 FishingHookPack2	Vidutinis kabliukų paketas
+FishingHookPack2_SpecialistAngler	Vidutinių kabliukų rinkinys
 Lock_Security_Lvl2	Vidutinė užrakto apsauga
 Medium_Vehicle_StorageRack	Vidutinė transporto priemonių laikymo lentyna
 FishingHook1	Vidutinio dydžio žvejybos kabliukas
@@ -1358,6 +1406,10 @@ Bundle_Of_Metal_Tips	Metaliniai antgaliai
 HH_Shoes_05_01	Vidutinio kulno sandalai
 HH_Shoes_05_02	Vidutinio kulno sandalai
 HH_Shoes_05_03	Vidutinio kulno sandalai
+Bulletproof_Vest_01_Event	Karinė balistinė liemenė (Renginys)
+Bulletproof_Vest_02_Event	Karinė balistinė liemenė (Renginys)
+Bulletproof_Vest_03_Event	Karinė balistinė liemenė (Renginys)
+Bulletproof_Vest_04_Event	Karinė balistinė liemenė (Renginys)
 MilitaryBoots_JNA	Kariniai batai
 MilitaryBoots_Peace	Kariniai batai
 Military_Cap_01	Karinis kepuraitė
@@ -1402,20 +1454,11 @@ Military_Shirt_08	Kariniai marškinėliai
 1H_Military_Tomahawk	Karinis Tomahawk
 Milk	Pienas
 Leather_Shoes	Mirdas Batai
-Weapon_MK18	MK18
-WeaponSuppressor_MK18	Duslintuvas — MK18
-Weapon_Parts_MK18	MK18 ginklų dalys
-1H_MK5000_Black	MK5000
-1H_MK5000_Metal	MK5000
-MMA_Glove_01	MMA pirštinės
 Mobile_Phone	Mobilusis telefonas
 Hazmat_Suit_Modern	Modernus Hazmat kostiumas
 Recurve_Bow_80	Mohawk 80#
 Sensor_Detonator	Judesio jutiklio detonatorius
 Motorbike_Battery	Motociklo akumuliatorius
-Motorcycle_Boots_01	Motociklo batai
-Motorcycle_Boots_02	Motociklo batai
-Motorcycle_Boots_03	Motociklo batai
 Motorcycle_Glasses_01	Motociklo akiniai
 Motorcycle_Glasses_02	Motociklo akiniai
 Motorcycle_Jacket_01	Motociklininko striukė
@@ -1426,22 +1469,24 @@ Motorcycle_Mask_02	Motociklo kaukė
 Motorcycle_Pants_01	Motociklo kelnės
 Motorcycle_Pants_02	Motociklo kelnės
 Motorcycle_Pants_03	Motociklo kelnės
-Weapon_MP5	MP5
-Weapon_MP5_K	MP5 K
-Magazine_MP5	Dėtuvė — MP5
-MP5_Rail_Short	MP5 bėgis
-Weapon_MP5_SD	MP5 SD
-WeaponSuppressor_MP5	Duslintuvas — MP5
-Weapon_Parts_MP5	MP5 ginklų dalys
-WeaponSights_MRO_Red_Dot	Raudono taško taikiklis — MRO
+Motorcycle_Boots_01	Motociklo batai
+Motorcycle_Boots_02	Motociklo batai
+Motorcycle_Boots_03	Motociklo batai
 Mulberry	Šilkmedžio
 Mustard	Garstyčios
 Mutant_Animal_Skin	Mutant Animal Skin – Mutant Animal Skin
+Mutant_Bear_Hat_01	Mutanto lokio kepurė
 Bear_Head_Mutant	Mutantinė lokio galva
 Mutant_Bear_Steak	Mutant Bear Steak – Mutant Bear Steak
+Mutant_Boar_Hat_01	Mutanto šerno kepurė
 Boar_Head_Mutant	Šerno galva mutantas
 Buck_Head_Mutant	Mutant Buck Head
+Mutant_Deer_Hat_01	Mutanto elnio kepurė
 Mutant_Buck_Steak	Elnio kepsnys mutantas
+Mutant_Pork_Steak	Kiaulienos kepsnys – Mutant Pork Steak
+Mutant_Jacket	Mutanto odos striukė
+Mutant_Pants	Mutanto odos kelnės
+Mutant_Wolf_Hat_01	Mutanto vilko kepurė
 Wolf_Head_Mutant	Mutantas Vilko galva
 Mutant_Wolf_Steak	Mutant Wolf Steak - Mutant Wolf Steak
 1H_N9_Black	N9 bajonetas
@@ -1451,19 +1496,23 @@ ColorCan_NavyBlue	Tamsiai mėlynos spalvos dažų skardinė
 ColorCan_NavyGrey	Tamsiai pilkų dažų skardinė
 Needle	Adata
 Night_Vision_Goggles_01	Naktinio matymo akiniai
-FishingLine_2	Nailono linija, vidutinė, 0.18 mm
 FishingLinePiece_2	Nailono linija, vidutinė, 0.18 mm
-FishingLine_3	Nailono linija, stora, 0.25 mm
+FishingLine_2	Nailono linija, vidutinė, 0.18 mm
+FishingLine_2_SpecialistAngler	Vidutinis nailoninis valas, 0,18 mm
 FishingLinePiece_3	Nailono linija, stora, 0.25 mm
-FishingLine_4	Nailono linija, stora, 0.5 mm
+FishingLine_3	Nailono linija, stora, 0.25 mm
+FishingLine_3_SpecialistAngler	Storas nailoninis valas, 0,25 mm
 FishingLinePiece_4	Nailono linija, stora, 0.5 mm
-FishingLine_1	Nailono linija, plona, 0.12 mm
+FishingLine_4	Nailono linija, stora, 0.5 mm
+FishingLine_4_SpecialistAngler	Storas nailoninis valas, 0,5 mm
 FishingLinePiece_1	Nailono linija, plona, 0.12 mm
-Oak_Nuts	Ąžuolo riešutai
+FishingLine_1	Nailono linija, plona, 0.12 mm
+FishingLine_1_SpecialistAngler	Plonas nailoninis valas, 0,12 mm
 Cal_40_OG-7V	OG-7V
+WeaponSights_OKP-7_Holographic	Holografinis taikiklis — OKP
+Oak_Nuts	Ąžuolo riešutai
 WeaponCharm_Ogre	Ogre ginklo žavesys
 Oil_Filter	Alyvos filtras
-WeaponSights_OKP-7_Holographic	Holografinis taikiklis — OKP
 Olives	Alyvuogių
 Onion	Svogūnai
 Chips3	Svogūnų žiedai
@@ -1475,16 +1524,20 @@ Open_Finger_Gloves_05	Atviros pirštinės
 Open_Finger_Gloves_06	Atviros pirštinės
 Opuntia_Fig	Opuntia pav
 Orange	Oranžinė
-Can02	Apelsinų sultys
 GlassBottle04	Apelsinų sultys
 Orange_Seed_Bag	Apelsinų sėklų maišelis – apelsinų sėklų maišelis
 Orange_Seeds	Apelsinų sėklos
+Can02	Apelsinų sultys
 Fish_Orata	Auksaspalvis sparas
 Orata_Fillet	Oratos filė
 Organic_Fertilizer	Organinės trąšos
 HH_Boots_01	Batai virš kelių
 WeaponScope_Dragunov	Optinis taikiklis — P-223
 P17_Bayonet	P17 bajonetas
+Cal_40_PG-7M	PG-7M
+WeaponScope_POSP	POSP 4x24V
+PromTrap	PROM-1 kasykla
+WeaponScope_PU	Optinis taikiklis — PU
 C4_Pack	Supakuota C4
 Padlock	Pakabinama spyna
 Painkillers_01	Skausmą malšinantys vaistai - Pūslė
@@ -1493,10 +1546,10 @@ PainKillers_03	Vaistai nuo skausmo - Stiklainis
 Pajama_Pants	Pižamos kelnės
 Pajama_Shirt_01	Pižamos marškinėliai
 Pan	Pan
-Inmate_pants	Kelnės
 Inmate_Pants_01_Forest_DigitalDeluxe	Kelnės
 Inmate_Pants_01_Snow_DigitalDeluxe	Kelnės
 Inmate_Pants_01_South_DigitalDeluxe	Kelnės
+Inmate_pants	Kelnės
 Pantyhose_01	Pėdkelnės
 Paper	Popierius
 Parachute	Parašiutas
@@ -1507,7 +1560,7 @@ Party_Glasses_02	Akiniai vakarėliui
 Pasta	Makaronai
 Book_Cooking_Pasta	Makaronų kulinarijos knyga
 Weapon_PeaceKeeper38	Taikdarys 38
-Weapon_Parts_PeaceKeeper38	Taikos palaikymo 38 dalys
+Weapon_Parts_Peacekeeper38	Taikos palaikymo 38 dalys
 Peach	Persikas
 CannedPeach	Persikų kompotas
 Peach_Seed_Bag	Persikų sėklų maišelis – persikų sėklų maišelis
@@ -1521,7 +1574,6 @@ Penicillin01	Penicilinas
 Peppers_Seeds	Pipirų sėklos
 Peppers_Seed_Bag	Pipirų sėklų maišelis - Pipirų sėklų maišelis
 Pesticide	Pesticidas
-Cal_40_PG-7M	PG-7M
 2H_Pickaxe	Kirtiklis
 Rubber_sheet	Gumos gabalas
 Pike_Fillet	Lydekos filė
@@ -1563,8 +1615,6 @@ Police_Shirt_01	Policijos marškinėliai
 pOLICE_Sweater_01	Policijos megztinis
 Armor_Police_Vest_01	Policijos taktinė liemenė
 Pork_Steak	Kiaulienos kepsnys
-Mutant_Pork_Steak	Kiaulienos kepsnys – Mutant Pork Steak
-WeaponScope_POSP	POSP 4x24V
 PotassiumIodide_Pills_01	Kalio jodido tabletės – lizdinės plokštelės
 PotassiumIodide_Pills_02	Kalio jodido tabletės – dėžutė
 PotassiumIodide_Pills_03	Kalio jodido tabletės – stiklainis
@@ -1580,10 +1630,8 @@ Car_Lamp_Ceiling	Aukščiausios kokybės elektrinė lempa
 PressureCookerBomb	Slėginės viryklės bomba
 Pressure_Dressing	Slėgio padažas
 Compass_Primitive	Primityvus kompasas
-PromTrap	PROM-1 kasykla
 Fish_PrussianCarp	Prūsinis karpis
 Psilocybe_Cyanescens	Psilocybe Cyanescens
-WeaponScope_PU	Optinis taikiklis — PU
 Pumpkin	Moliūgas
 Pumpkin_Seed_Bag	Moliūgų sėklų maišelis – moliūgų sėklų maišelis
 Pumpkin_Seeds	Moliūgų sėklos
@@ -1611,6 +1659,22 @@ HH_Wedge_Heels_01_03	Qipao batai
 HH_Wedge_Heels_01_04	Qipao batai
 HH_Wedge_Heels_01_05	Qipao batai
 HH_Wedge_Heels_01_06	Qipao batai
+ScopeRail_AK47	RIS adapteris
+RIS_Armor_Military_Front_Item	RIS Šarvuotis karinis frontas
+RIS_Body_Military_Item	Karinis RIS kėbulas
+RIS_BrakeLight_Center_Item	RIS stabdžių žibintų centras
+RIS_BrakeLight_Left_Item	Kairysis RIS stabdžių žibintas
+RIS_BrakeLight_Right_Item	RIS stabdžių žibintas dešinėje
+RIS_Headlight_Left_Item	Kairysis RIS priekinis žibintas
+RIS_Headlight_Right_Item	RIS priekinis žibintas dešinėje
+RIS_Plow_Civilian	RIS Plūgas Civilinis
+RIS_Spikes_Military	Karinis RIS Spikes
+RIS_Wheel_Armor_Item	RIS ratų šarvai
+Weapon_Parts_RPG	RPG ginklų dalys
+Weapon_RPG7	RPG7
+Weapon_RPK-74	RPK
+Magazine_RPK	Dėtuvė — RPK
+Weapon_Parts_RPK-74	RPK ginklų dalys
 Rabbit_Left_Front	Triušis Kairysis priekinis ketvirtis
 Rabbit_Left_Back	Triušis Kairysis užpakalinis ketvirtis
 RabbitLeg	Triušio koja
@@ -1696,26 +1760,10 @@ Rider_Helmet_01	Raitelio šalmas
 Rider_Helmet_02	Raitelio šalmas
 Rider_Helmet_03	Raitelio šalmas
 Riot_Helmet_02	Riaušių šalmas
-ScopeRail_AK47	RIS adapteris
-RIS_Armor_Military_Front_Item	RIS Šarvuotis karinis frontas
-RIS_Body_Military_Item	Karinis RIS kėbulas
-RIS_BrakeLight_Center_Item	RIS stabdžių žibintų centras
-RIS_BrakeLight_Left_Item	Kairysis RIS stabdžių žibintas
-RIS_BrakeLight_Right_Item	RIS stabdžių žibintas dešinėje
-RIS_Headlight_Left_Item	Kairysis RIS priekinis žibintas
-RIS_Headlight_Right_Item	RIS priekinis žibintas dešinėje
-RIS_Plow_Civilian	RIS Plūgas Civilinis
-RIS_Spikes_Military	Karinis RIS Spikes
-RIS_Wheel_Armor_Item	RIS ratų šarvai
 Tobacco_Rolled	Susuktas tabakas
 WeaponCharm_Roller_Skate	Riedučių ginklo žavesys
 Rope1	Virvė 5m
 Dog_Rose	Rožės klubas
-Weapon_Parts_RPG	RPG ginklų dalys
-Weapon_RPG7	RPG7
-Weapon_RPK-74	RPK
-Magazine_RPK	Dėtuvė — RPK
-Weapon_Parts_RPK-74	RPK ginklų dalys
 Rubber_band	Guminė juosta
 Fish_Ruffe	Pūgžlys
 Ruffe_Fillet	Ruffe filė
@@ -1726,6 +1774,24 @@ Skirt_02_04	Sijonas su raukšlėmis
 Skirt_02_05	Sijonas su raukšlėmis
 Skirt_02_06	Sijonas su raukšlėmis
 Skirt_02_07	Sijonas su raukšlėmis
+Weapon_Parts_SCAR_L	SCAR L ginklo dalys
+Weapon_SCAR_DMR	SCAR-DMR
+Magazine_SCAR_DMR	Dėtuvė — SCAR-DMR
+Weapon_Parts_SCAR_DMR	SCAR-DMR ginklų dalys
+Weapon_SCAR_L	SCAR-L
+Scum_Sunrise	SCUM Sunrise
+SCUMkin_Spice_Latte	SCUMkin Spice Latter
+Weapon_SDASS	SDASS 12M
+Weapon_Parts_SDASS	SDASS ginklų dalys
+Weapon_SKS	SKS
+SKS_Bayonet	SKS bajonetas
+Magazine_Clip_SKS	Šovinių apkaba — SKS
+Weapon_Parts_SKS	SKS ginklų dalys
+Spon	SPON
+Weapon_SVD_Dragunov	SVD
+Magazine_SVD_Dragunov	Dėtuvė — SVD
+WeaponSuppressor_SVD	Duslintuvas — SVD
+Weapon_Parts_SVD	SVD ginklų dalys
 Safety_Goggles	Apsauginiai akiniai
 Safety_pin	Apsauginis kaištis
 Salsify_roots	Salsify – šaknys
@@ -1740,11 +1806,6 @@ CannedSardine_Deluxe	sardinės
 Sardine_Fillet	Sardinių filė
 FishingBait_Sardine	Sardinių žuvies masalas
 1H_Scalpel	Skalpelis
-Weapon_Parts_SCAR_L	SCAR L ginklo dalys
-Weapon_SCAR_DMR	SCAR-DMR
-Magazine_SCAR_DMR	Dėtuvė — SCAR-DMR
-Weapon_Parts_SCAR_DMR	SCAR-DMR ginklų dalys
-Weapon_SCAR_L	SCAR-L
 Rabbit_Mask_01	Baisi triušio kaukė
 School_Backpack_01	Mokyklinė kuprinė
 School_Backpack_Boy_02	Mokyklinė kuprinė
@@ -1757,12 +1818,11 @@ Recurve_Bow	Scorpion 40#
 1H_Scout_Black	Scout
 1H_Scout_White	Scout
 Screwdriver	Atsuktuvas
-Scum_Sunrise	SCUM Sunrise
-SCUMkin_Spice_Latte	SCUMkin Spice Latter
-Weapon_SDASS	SDASS 12M
-Weapon_Parts_SDASS	SDASS ginklų dalys
 SeaSalt_01	Jūros druska
 SeaSalt_02	Jūros druska
+SeagullCorpse	Žuvėdros dvėseliena
+Seagull_Meat	Žuvėdros mėsa
+1H_Hunters_Skinning_Knife_01	Patyrusio medžiotojo lupimo peilis
 WeaponSights_Sentry_RDRS	Sentry RDRS
 WeaponCharm_Sentry	Sentry Weapon Charm
 Weapon_Serpent357	Gyvatė 357
@@ -1784,13 +1844,12 @@ Shemagh_Scarf_05	Shemagh skara
 Shemagh_Scarf_06	Shemagh skara
 Shemagh_Scarf_07	Shemagh skara
 Shemagh_Scarf_08	Shemagh skara
+Shimoro_Pants	Sportinės kelnės - Shimoro kelnės
 Shimoro_Vest	Shimoro liemenė
-Inmate_shirt_01	Marškiniai
 Inmate_Shirt_01_Forest_DigitalDeluxe	Marškiniai
 Inmate_Shirt_01_South_DigitalDeluxe	Marškiniai
+Inmate_shirt_01	Marškiniai
 ImprovisedRail_Short	Tvirtinimo bėgelis — trumpas savadarbis
-Short_Paddle_A	Trumpas irklas
-Short_Paddle_B	Trumpas irklas
 Shorts_Pants_01_01	Trumpos kelnės
 Shorts_Pants_01_02	Trumpos kelnės
 Shorts_Pants_01_03	Trumpos kelnės
@@ -1806,6 +1865,8 @@ Short_Trousers_01_02	Trumpos kelnės
 Short_Trousers_01_03	Trumpos kelnės
 Short_Trousers_01_04	Trumpos kelnės
 Short_Trousers_01_05	Trumpos kelnės
+Short_Paddle_A	Trumpas irklas
+Short_Paddle_B	Trumpas irklas
 2H_Shovel_02	Kastuvas
 1H_Shuriken	Šurikenas
 SidecarBike_Brakelight_Item	Šoninės priekabos dviračio stabdžių lemputė
@@ -1827,7 +1888,7 @@ Bear_Skinned	Nuluptas lokys
 Boar_Skinned	Nuluptas šernas
 Buck_Skinned	Nuluptas bukas
 Doe_Skinned	Nuluptas stirniukas
-Donkey_skinned	Nuluptas asilas
+Donkey_Skinned	Nuluptas asilas
 Goat_Skinned	Nulupta ožka
 Horse_Skinned	Nuluptas arklys
 Rabbit_Skinned	Nuluptas triušis
@@ -1836,10 +1897,6 @@ Skirt_01_01	Sijonas
 Skirt_01_02	Sijonas
 Skirt_01_03	Sijonas
 Skirt_02_08	Sijonas
-Weapon_SKS	SKS
-SKS_Bayonet	SKS bajonetas
-Magazine_Clip_SKS	Šovinių apkaba — SKS
-Weapon_Parts_SKS	SKS ginklų dalys
 Halloween_Mask_Scream	Kaukolės kaukė
 WeaponCharm_Skull	Kaukolės ginklo žavesys
 Slav_Reviver	Slav Reviver
@@ -1865,12 +1922,12 @@ Slouch_Hat_01	Slouch Hat
 Slouch_Hat_02	Slouch Hat
 12_Gauge_Slug_Ammobox	Slugs Shotgun amunicijos dėžutė
 Small_Animal_guts	Smulkių gyvūnų žarnos
-Mine_02	Maža priešpėstinė mina
 1H_Small_Axe	Mažas Kirvis
 Battery_Charger_Small	Mažas akumuliatoriaus įkroviklis
 WeaponCharm_SmallBullet	Mažas kulkos ginklo žavesys
 Christmas_Present_01	Maža kalėdinė dovana
 FishingHookPack1	Mažas žuvies kabliukų komplektas
+FishingHookPack1_SpecialistAngler	Mažų kabliukų rinkinys
 Gasoline_Canister_Small	Mažas benzino balionėlis
 Improvised_Bag_Small_02	Maža improvizuota kuprinė
 LogShed_2	Maža rąstinė stoginė
@@ -1885,6 +1942,7 @@ Wooden_Log_Small_01	Mažas medinis rąstas
 Wooden_Log_Small_02	Mažas medinis rąstas
 Wooden_Log_Small_03	Mažas medinis rąstas
 Wooden_Stick	Mažas medinis pagaliukas
+Mine_02	Maža priešpėstinė mina
 Smartphone_Battery	Išmaniojo telefono baterija
 Smoke_Grenade	Dūminė granata
 Smoke_Grenade_Green	Dūminė granata
@@ -1912,7 +1970,14 @@ Book_Cooking_Soup	Sriubos kulinarijos knyga
 SoySauce	Sojų padažas
 2H_Shovel_01	Kastuvas kastuvas
 CannedSpaghetti	Spagečiai su mėsos kukuliais
+Specialist_Angler_Backpack_01_01	Specialisto žvejo kuprinė
+Specialist_Angler_Boots	Specialisto žvejo batai
+Specialist_Angler_Waders	Specialisto žvejo bridkelnės
+StoneTippedArrow	Specialisto lankininko strėlė
 Snake_Skin_Bow	Specialist Archer lankas
+Animal_Skin_Quiver_01	Specialisto lankininko strėlinė
+Utility_Belt_Hunter	Specialisto žvalgo diržas
+Monocular	Specialisto žvalgo monoklis
 WeaponScope_Spektral_DR	SpektralDR
 SpicesMix_01	Prieskonių mišinys
 SpicesMix_02	Prieskonių mišinys
@@ -1933,7 +1998,6 @@ MA1_Spitfire_02	Spitfire striukė
 MA1_Spitfire_03	Spitfire striukė
 MA1_Spitfire_04	Spitfire striukė
 Spliff	Spliffas
-Spon	SPON
 Dish_Sandwich_Spon	Spon Sumuštinis
 Spoon	Šaukštas
 Scottish_Sporran_Bag_01	Sporran krepšys
@@ -1958,6 +2022,7 @@ Stabproof_Vest_01_06	Neperšlampama liemenė
 Stabproof_Vest_01_07	Neperšlampama liemenė
 Stabproof_Vest_01_08	Neperšlampama liemenė
 Stabproof_Vest_01_09	Neperšlampama liemenė
+SpecialistStalker_Tomahawk	Seklio tomahaukas
 Credit_Card_Starter	Pradedančiojo banko kortelė
 Book_Cooking_Stew	Troškinio kulinarijos knyga
 Stinging_Nettle	Dilgėlė
@@ -1970,6 +2035,7 @@ Stockings_06	Kojinės
 Stockings_07	Kojinės
 Stockings_08	Kojinės
 Stone	Akmuo
+WeaponCharm_StoneArrowhead	Akmeninio strėlės antgalio pakabutis
 1H_Stone_Axe	Akmeninis kirvis
 1H_ImprovisedKnife	Akmeninis peilis
 Ammo_Crossbow_Bolt_WoodenStoneTip	Arbaleto strėlė akmeniniu antgaliu
@@ -1982,10 +2048,6 @@ SugarBeet	Cukriniai runkeliai
 Round_Sunglasses	Akiniai nuo saulės
 WeaponCharm_Sunglasses_Emoji	Akiniai nuo saulės Emoji Weapon Charm
 Super_Glue	Super klijai
-Weapon_SVD_Dragunov	SVD
-Magazine_SVD_Dragunov	Dėtuvė — SVD
-WeaponSuppressor_SVD	Duslintuvas — SVD
-Weapon_Parts_SVD	SVD ginklų dalys
 Sweater_01	Megztinis
 Sweater_02	Megztinis
 Sweater_03	Megztinis
@@ -2001,13 +2063,18 @@ Tracksuit_Pants_02_02	Sportinės kelnės
 Tracksuit_Pants_02_03	Sportinės kelnės
 Tracksuit_Pants_02_04	Sportinės kelnės
 Tracksuit_Pants_02_05	Sportinės kelnės
-Shimoro_Pants	Sportinės kelnės - Shimoro kelnės
 Canned_Corn	Saldieji kukurūzai
 CantaloupeMelon_Seed_Bag	Saldaus meliono sėklų maišelis
 WeaponCharm_Sword	Kardo ginklo žavesys
 Syringe	Švirkštas
 TC_Backpack	T0pCL4SS kuprinė
 Baseball_Cap_13	T0pCL4SS dangtelis
+Weapon_590A11	TEC01 490
+Weapon_Parts_590A11	TEC01 490 ginklų dalys
+Weapon_M9	TEC01 M9
+Weapon_M9_Silver	TEC01 M9
+WeaponCharm_TEC1	TEC1 ginklo žavesys
+TNT	TNT
 Tactical_Gloves_01_01	Taktinės pirštinės
 Tactical_Gloves_01_02	Taktinės pirštinės
 Tactical_Gloves_01_03	Taktinės pirštinės
@@ -2017,13 +2084,6 @@ Tactical_Gloves_01_06	Taktinės pirštinės
 Tactical_Gloves_01_07	Taktinės pirštinės
 Tactical_Gloves_01_08	Taktinės pirštinės
 Police_Handgun_Holster	Taktinis ginklo dėklas
-Tactical_Handgun_Holster_01	Taktinis ginklo dėklas
-Tactical_Handgun_Holster_02	Taktinis ginklo dėklas
-Tactical_Handgun_Holster_03	Taktinis ginklo dėklas
-Tactical_Handgun_Holster_04	Taktinis ginklo dėklas
-Tactical_Handgun_Holster_05	Taktinis ginklo dėklas
-Tactical_Handgun_Holster_06	Taktinis ginklo dėklas
-Tactical_Handgun_Holster_07	Taktinis ginklo dėklas
 Tactical_Jacket_01_01	Taktinė striukė
 Tactical_Jacket_01_02	Taktinė striukė
 Tactical_Jacket_01_03	Taktinė striukė
@@ -2050,6 +2110,13 @@ Tactical_Sweater_05	Taktinis megztinis
 Tactical_Sweater_06	Taktinis megztinis
 Tactical_Sweater_07	Taktinis megztinis
 Tactical_Vest_01	Taktinė liemenė
+Tactical_Handgun_Holster_01	Taktinis ginklo dėklas
+Tactical_Handgun_Holster_02	Taktinis ginklo dėklas
+Tactical_Handgun_Holster_03	Taktinis ginklo dėklas
+Tactical_Handgun_Holster_04	Taktinis ginklo dėklas
+Tactical_Handgun_Holster_05	Taktinis ginklo dėklas
+Tactical_Handgun_Holster_06	Taktinis ginklo dėklas
+Tactical_Handgun_Holster_07	Taktinis ginklo dėklas
 Takedown_Bow	Nuėmimo lankas
 2H_Tang_Dao	Tang Dao
 2H_Tang_Dao_Black_Dragon	Tang Dao Juodasis drakonas
@@ -2069,11 +2136,6 @@ Tangerine_Seed_Bag	Mandarinų sėklų maišelis – mandarinų sėklų maišelis
 Tangerine_Seeds	Mandarinų sėklos
 Tea_Pack	Arbatos pakelis
 TearGasGrenade	Ašarinių dujų granata
-Weapon_590A11	TEC01 490
-Weapon_Parts_590A11	TEC01 490 ginklų dalys
-Weapon_M9	TEC01 M9
-Weapon_M9_Silver	TEC01 M9
-WeaponCharm_TEC1	TEC1 ginklo žavesys
 Tequila	Tekila
 The_Island_Special	Specialusis sala
 Thermometer	Termometras
@@ -2082,7 +2144,6 @@ WeaponCharm_Tiger	Tigro ginklo žavesys
 RH_Tights	Pėdkelnės
 Tinder	Tinder
 Tire_Repair_Kit	Padangų remonto rinkinys
-TNT	TNT
 Toaster_Pastries	Skrudintuvai pyragaičiai
 Toaster_Pastries2	Skrudintuvai pyragaičiai
 Tobacco	Tabakas
@@ -2131,6 +2192,7 @@ Tractor_WheelArmorHeavy_Front_Item	Sunkieji priekiniai traktoriaus ratų šarvai
 HighTop_Shoes	Treniruoklio batai
 1H_Traynors_Axe	Traynor's Ax
 FishingHookPack4	Treble Fish Hook Pack
+FishingHookPack4_SpecialistAngler	Trišakių kabliukų rinkinys
 FishingHook3	Trečias žvejybos kabliukas
 Tree_Bark	Medžio žievė
 Tree_Branches	Medžio šaka
@@ -2164,21 +2226,26 @@ Underpants_03	Apatinės kelnės
 Underpants_04	Apatinės kelnės
 Underpants_05	Apatinės kelnės
 F_Bra_Supporter_01	Apatiniai marškinėliai
+Scum_Shirt_Event_Black	Apatiniai marškinėliai
+Scum_Shirt_Event_Orange	Apatiniai marškinėliai
+Scum_Shirt_Event_White	Apatiniai marškinėliai
 Scum_Shirt_Supporter_Pack_Black_01	Apatiniai marškinėliai
 Undershirt_01	Apatiniai marškinėliai
 Cereal_UpNGo	UpNGo Grūdai
 Utility_Belt_01	Komunalinis diržas
 WeaponSights_V3_Holographic	Holografinis taikiklis — V3
-WeaponScope_Vampyr	Optinis taikiklis — Vampyr
-VegetableOil	Augalinis aliejus
-ColorCan_VelvetBrown	Velvet Brown Dažai Can
-2H_Katana1	Vhendya Katana
 Weapon_VHS2_Rail	VHS 2
 Weapon_VHS2	VHS 2 CT
 Weapon_VHS_BG	VHS BG
 Weapon_Parts_VHSBG	VHS BG ginklų dalys
 Magazine_VHS2	Dėtuvė — VHS
 Weapon_Parts_VHS	VHS2 ginklo dalys
+Weapon_VSS_VZ	VSS VZ
+Weapon_Parts_VSS_VZ	VSS VZ ginklų dalys
+WeaponScope_Vampyr	Optinis taikiklis — Vampyr
+VegetableOil	Augalinis aliejus
+ColorCan_VelvetBrown	Velvet Brown Dažai Can
+2H_Katana1	Vhendya Katana
 Vinegar	Actas
 Hazmat_Suit_Vintage	Senovinis Hazmat kostiumas
 Vintage_Jail_Cap_01	Senovinis kalėjimo kepuraitė
@@ -2191,8 +2258,43 @@ Geek_Goggels	Regėjimo akiniai
 Vitamins_01	Vitaminų tabletės – lizdinės plokštelės
 Vitamins_02	Vitaminų tabletės – dėžutė
 Vitamins_03	Vitaminų tabletės – stiklainis
-Weapon_VSS_VZ	VSS VZ
-Weapon_Parts_VSS_VZ	VSS VZ ginklų dalys
+WW_Engine_Alternator_Item	WW kintamosios srovės generatorius
+WW_Bumper_Back_Item	WW galinis buferis
+WW_Body_Back	WW Kūno nugara
+WW_Body_Front	WW Kėbulo priekis
+WW_Body_Left	WW Kėbulas kairėje
+WW_Body_Right	WW Kėbulas dešinėje
+WW_Body_Top	WW kėbulo viršus
+WW_Bumper_Armor_Back_Item	WW buferio šarvai atgal
+WW_Door_ArmorHeavy_BackLeft_Item	Sunkūs WW durų šarvai, nugara kairėje
+WW_Door_ArmorHeavy_BackRight_Item	WW durų šarvai, sunkūs užpakalinė dešinė
+WW_Door_ArmorHeavy_FrontLeft_Item	Sunkūs WW durų šarvai priekyje, kairėje
+WW_Door_ArmorHeavy_FrontRight_Item	Sunkūs WW durų šarvai priekyje dešinėje
+WW_Door_ArmorLight_BackLeft_Item	WW durų šarvų lemputė galinė kairė
+WW_Door_ArmorLight_BackRight_Item	WW durų šarvų lemputė galinė dešinė
+WW_Door_ArmorLight_FrontLeft_Item	WW durų šarvai žibintas priekyje, kairėje
+WW_Door_ArmorLight_FrontRight_Item	WW durų šarvuotis žibintas priekyje, dešinėje
+WW_Door_BackLeft_Item	WW Durys Galinės Kairės
+WW_Door_BackRight_Item	WW durys Galinės dešinės
+WW_Door_FrontLeft_Item	WW priekinės kairės durys
+WW_Door_FrontRight_Item	WW priekinės dešinės durys
+WW_Bumper_Front_Item	WW priekinis bamperis
+WW_Body_ArmorHeavy_Top_Item	WW Heavy Armor Top
+WW_DoorHood_Item	WW gaubtas
+WW_Lights_FrontLeft	WW žibintai priekyje, kairėje
+WW_Lights_FrontRight	WW žibintai priekyje, dešinėje
+WW_Lights_RearLeft	WW žibintai galiniai kairieji
+WW_Lights_RearRight	WW Galiniai dešinieji žibintai
+WW_Seat_BackLeft_Item	WW Sėdynės nugarėlė Kairė
+WW_Seat_BackRight_Item	WW Sėdynės nugaros dešinė
+WW_Seat_FrontLeft_Item	WW sėdynė priekyje, kairėje
+WW_Seat_FrontRight_Item	WW Sėdynės priekinė dešinė
+WW_DoorTrunk_Item	WW bagažinė
+WW_DoorTrunk_ArmorHeavy_Item	Sunkūs WW bagažinės šarvai
+WW_DoorTrunk_ArmorLight_Item	WW bagažinės šarvų lemputė
+WW_Wheel_ArmorLight_FrontLeft_Item	WW ratų šarvai priekyje, kairėje
+WW_Wheel_ArmorLight_FrontRight_Item	WW ratų šarvai priekyje, dešinėje
+WW2_German_Helmet_01	WW2 vokiškas šalmas
 Waist_Bag_Small_01	Liemens krepšys
 Waist_Bag_Small_02	Liemens krepšys
 Waist_Bag_Small_03	Liemens krepšys
@@ -2260,7 +2362,17 @@ Wooden_Log_02	Medinis rąstas
 Wooden_Plank	Medinė lenta
 Wooden_Spoon	Medinis šaukštas
 2H_Wooden_Sword	Medinis kardas
+T_Banner_WFP	Miško vėliava
+Hunt_Hearth	Miško židinys
+WoodlandHunter_AntlerBackpack_01	Miško medžiotojo kuprinė
 Penobscot_Bow_40	Woodland Hunter lankas
+WoodlandHunter_Hat_01	Miško medžiotojo kepurė
+WoodlandHunter_Facemask	Miško medžiotojo kaukė
+WoodlandHunter_Poncho_01	Miško medžiotojo pončas
+WoodlandHunter_Quiver_01	Miško medžiotojo strėlinė
+1H_SkinningKnife	Miško medžiotojo lupimo peilis
+Bench_WFP_01	Miško kailinis suoliukas
+Chair_WFP_01	Miško kėdė su pagalve
 Wool_Gloves_01_01	Vilnonės pirštinės
 Wool_Gloves_01_02	Vilnonės pirštinės
 Wool_Gloves_01_03	Vilnonės pirštinės
@@ -2275,43 +2387,6 @@ Working_Helmet_04	Darbo šalmas
 FishingBait_Worm	Sliekų žuvies masalas
 Wushu_Spear_Metal	Wushu Spear Metal
 Wushu_Spear_Wooden	Wushu Spear Metal - Wushu Spear Wooden
-WW_Engine_Alternator_Item	WW kintamosios srovės generatorius
-WW_Bumper_Back_Item	WW galinis buferis
-WW_Body_Back	WW Kūno nugara
-WW_Body_Front	WW Kėbulo priekis
-WW_Body_Left	WW Kėbulas kairėje
-WW_Body_Right	WW Kėbulas dešinėje
-WW_Body_Top	WW kėbulo viršus
-WW_Bumper_Armor_Back_Item	WW buferio šarvai atgal
-WW_Door_ArmorHeavy_BackLeft_Item	Sunkūs WW durų šarvai, nugara kairėje
-WW_Door_ArmorHeavy_BackRight_Item	WW durų šarvai, sunkūs užpakalinė dešinė
-WW_Door_ArmorHeavy_FrontLeft_Item	Sunkūs WW durų šarvai priekyje, kairėje
-WW_Door_ArmorHeavy_FrontRight_Item	Sunkūs WW durų šarvai priekyje dešinėje
-WW_Door_ArmorLight_BackLeft_Item	WW durų šarvų lemputė galinė kairė
-WW_Door_ArmorLight_BackRight_Item	WW durų šarvų lemputė galinė dešinė
-WW_Door_ArmorLight_FrontLeft_Item	WW durų šarvai žibintas priekyje, kairėje
-WW_Door_ArmorLight_FrontRight_Item	WW durų šarvuotis žibintas priekyje, dešinėje
-WW_Door_BackLeft_Item	WW Durys Galinės Kairės
-WW_Door_BackRight_Item	WW durys Galinės dešinės
-WW_Door_FrontLeft_Item	WW priekinės kairės durys
-WW_Door_FrontRight_Item	WW priekinės dešinės durys
-WW_Bumper_Front_Item	WW priekinis bamperis
-WW_Body_ArmorHeavy_Top_Item	WW Heavy Armor Top
-WW_DoorHood_Item	WW gaubtas
-WW_Lights_FrontLeft	WW žibintai priekyje, kairėje
-WW_Lights_FrontRight	WW žibintai priekyje, dešinėje
-WW_Lights_RearLeft	WW žibintai galiniai kairieji
-WW_Lights_RearRight	WW Galiniai dešinieji žibintai
-WW_Seat_BackLeft_Item	WW Sėdynės nugarėlė Kairė
-WW_Seat_BackRight_Item	WW Sėdynės nugaros dešinė
-WW_Seat_FrontLeft_Item	WW sėdynė priekyje, kairėje
-WW_Seat_FrontRight_Item	WW Sėdynės priekinė dešinė
-WW_DoorTrunk_Item	WW bagažinė
-WW_DoorTrunk_ArmorHeavy_Item	Sunkūs WW bagažinės šarvai
-WW_DoorTrunk_ArmorLight_Item	WW bagažinės šarvų lemputė
-WW_Wheel_ArmorLight_FrontLeft_Item	WW ratų šarvai priekyje, kairėje
-WW_Wheel_ArmorLight_FrontRight_Item	WW ratų šarvai priekyje, dešinėje
-WW2_German_Helmet_01	WW2 vokiškas šalmas
 WeaponSights_XPS300_Holographic	Holografinis taikiklis — XPS
 Yeast	Mielės
 Snowballs_02	Geltona sniego gniūžtė

@@ -197,6 +197,13 @@ def compile_network(graph, allowed, water=None, bridges=(), map_links=(), dirt_m
                 intersections.append(dict(sourceSegments=[selected[ri],selected[rj]], points=[p1,p2]))
 
     bridge_report = []
+    selected_index = {sid: idx for idx, sid in enumerate(selected)}
+    def find_selected_index(sid):
+        ri = selected_index.get(sid)
+        if ri is None:
+            raise ValueError(f'{sid} is not in list')
+        return ri
+
     for bridge in bridges:
         # Static highway decks are absent from landscape splines. Keep their
         # existing surveyed curves, attached to classified source identities.
@@ -204,7 +211,7 @@ def compile_network(graph, allowed, water=None, bridges=(), map_links=(), dirt_m
         attached = []
         for anchor in (curve[0], curve[-1]):
             p = [617718-anchor[0]*1521618, 618618-anchor[1]*1523618, 0]
-            ri = selected.index(bridge['sourceSegments'][len(attached)])
+            ri = find_selected_index(bridge['sourceSegments'][len(attached)])
             road = roads[ri]
             choices = [(project(p, a, b)[0], pi, project(p, a, b))
                        for pi, (a, b) in enumerate(zip(road['points'], road['points'][1:]))]
@@ -234,7 +241,7 @@ def compile_network(graph, allowed, water=None, bridges=(), map_links=(), dirt_m
         attached = []
         for endpoint, sid in zip((curve[0], curve[-1]), survey['sourceSegments']):
             p = [617718-endpoint[0]*1521618, 618618-endpoint[1]*1523618, 0]
-            ri = selected.index(sid)
+            ri = find_selected_index(sid)
             road = roads[ri]
             distance, pi, t, point = min((distance, pi, t, point)
                 for pi, (a,b) in enumerate(zip(road['points'],road['points'][1:]))
@@ -258,7 +265,7 @@ def compile_network(graph, allowed, water=None, bridges=(), map_links=(), dirt_m
             kind = {'paved':0,'dirt':2,'unknown':4}[survey['surface']]
         else:
             kind = 0
-            for sid in survey['sourceSegments']: kind |= roads[selected.index(sid)]['surface']
+            for sid in survey['sourceSegments']: kind |= roads[find_selected_index(sid)]['surface']
         add_edge((u,v,length,points), kind); parent[root(u)] = root(v)
         map_report.append(dict(name=survey['name'],sourceSegments=survey['sourceSegments'],
                                imageSha256=survey['imageSha256'],lengthMeters=length))
@@ -277,21 +284,29 @@ def compile_network(graph, allowed, water=None, bridges=(), map_links=(), dirt_m
     grid_res = 128
     grid = defaultdict(list)
     for index, (_, _, _, points) in enumerate(edges):
-        x0, y0 = (max(0, min(127, int(min(p[d] for p in points)*128))) for d in (0, 1))
-        x1, y1 = (max(0, min(127, int(max(p[d] for p in points)*128))) for d in (0, 1))
-        for y in range(y0, y1+1):
-            for x in range(x0, x1+1):
-                grid[y*128+x].append(index)
+        cells = set()
+        for p0, p1 in zip(points, points[1:]):
+            x0, x1 = sorted((max(0, min(127, int(p0[0]*128))), max(0, min(127, int(p1[0]*128)))))
+            y0, y1 = sorted((max(0, min(127, int(p0[1]*128))), max(0, min(127, int(p1[1]*128)))))
+            for y in range(y0, y1+1):
+                for x in range(x0, x1+1):
+                    cells.add(y*128+x)
+        for cell_id in cells:
+            grid[cell_id].append(index)
     # Version 4 retains bridge flags and adds dirt (2) / unknown (4) surface bits.
     data = bytearray(b'ROAD'+struct.pack('<IIII', 4, len(nodes), len(edges), grid_res))
     for point in nodes:
         data.extend(struct.pack('<ff', *point))
     for index, (u, v, length, points) in enumerate(edges):
+        if len(points) > 65535:
+            raise ValueError('Road edge point count exceeds uint16')
         data.extend(struct.pack('<iifBH', u, v, length, (int(index in bridge_edges) | surfaces[index]), len(points)))
         for point in points:
             data.extend(struct.pack('<ff', *point))
     for cell in range(grid_res*grid_res):
         refs = grid[cell]
+        if len(refs) > 65535:
+            raise ValueError('Road grid cell count exceeds uint16')
         data.extend(struct.pack('<H', len(refs)))
         for index in refs:
             data.extend(struct.pack('<H', index))

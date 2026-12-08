@@ -31,8 +31,9 @@ namespace ScumMiniMap {
         }
         internal bool IsWaterForPresentation(float x,float y) { return Water(x,y); }
         bool Water(float x,float y) {
-            if(float.IsNaN(x)||float.IsNaN(y)||x<0||y<0||x>=1||y>=1) return true;
-            int index=(int)(y*height)*width+(int)(x*width);
+            if(!IsLoaded||float.IsNaN(x)||float.IsNaN(y)||x<0||y<0||x>1||y>1) return true;
+            int ix=Math.Min(width-1,(int)(x*width)),iy=Math.Min(height-1,(int)(y*height));
+            int index=iy*width+ix;
             return (bits[index>>3]&(1<<(index&7)))!=0;
         }
         internal bool AllowsConnector(PointF a,PointF b) {
@@ -107,7 +108,6 @@ namespace ScumMiniMap {
         private List<HalfEdge>[] adj;
         private int gridRes;
         private double heuristicDistanceFactor=1;
-        private List<ushort>[] spatialGridList;
 
         // Fast lookup arrays
         private RoadNode[] nodes;
@@ -193,6 +193,7 @@ namespace ScumMiniMap {
             return value;
         }
         public void LoadBinary(BinaryReader br) {
+            lock(loadLock) {
             byte[] magic = br.ReadBytes(4);
             IsLoaded=false;
             if (magic.Length!=4) throw new InvalidDataException("Truncated road header.");
@@ -208,13 +209,13 @@ namespace ScumMiniMap {
             long totalPoints=0, totalReferences=0;
             heuristicDistanceFactor=1;
 
-            nodesList = new List<RoadNode>(nodeCount + 64);
+            nodesList = new List<RoadNode>(nodeCount);
             for (int i = 0; i < nodeCount; i++) {
                 nodesList.Add(new RoadNode { U = ReadCoordinate(br), V = ReadCoordinate(br) });
             }
 
-            edgesList = new List<RoadEdge>(edgeCount + 2048);
-            adj = new List<HalfEdge>[nodeCount + 2048];
+            edgesList = new List<RoadEdge>(edgeCount);
+            adj = new List<HalfEdge>[nodeCount];
             for (int i = 0; i < adj.Length; i++) adj[i] = new List<HalfEdge>(4);
 
             for (int i = 0; i < edgeCount; i++) {
@@ -241,14 +242,14 @@ namespace ScumMiniMap {
             }
 
             int totalCells = gridRes * gridRes;
-            spatialGridList = new List<ushort>[totalCells];
+            ushort[][] grid = new ushort[totalCells][];
             for (int i = 0; i < totalCells; i++) {
                 ushort count = br.ReadUInt16();
                 totalReferences+=count;
                 if(totalReferences>4000000) throw new InvalidDataException("Road index exceeds supported limits.");
-                List<ushort> list = new List<ushort>(count + 8);
-                for (int c = 0; c < count; c++) { ushort edge=br.ReadUInt16(); if(edge>=edgeCount) throw new InvalidDataException("Invalid road index."); list.Add(edge); }
-                spatialGridList[i] = list;
+                ushort[] cell = count == 0 ? new ushort[0] : new ushort[count];
+                for (int c = 0; c < count; c++) { ushort edge=br.ReadUInt16(); if(edge>=edgeCount) throw new InvalidDataException("Invalid road index."); cell[c]=edge; }
+                grid[i] = cell;
             }
 
             // Topology is compiled from classified roads, audited dry/3D seams and
@@ -258,10 +259,7 @@ namespace ScumMiniMap {
             // Commit final arrays for high-performance direct indexing
             nodes = nodesList.ToArray();
             edges = edgesList.ToArray();
-            spatialGrid = new ushort[totalCells][];
-            for (int i = 0; i < totalCells; i++) {
-                spatialGrid[i] = spatialGridList[i].ToArray();
-            }
+            spatialGrid = grid;
 
             // Analyze and index connected components
             ComputeConnectedComponents();
@@ -275,6 +273,7 @@ namespace ScumMiniMap {
             pq = new MinHeap(1024);
 
             IsLoaded = true;
+            }
         }
 
         private void ComputeConnectedComponents() {
@@ -335,8 +334,25 @@ namespace ScumMiniMap {
                 (edges[edgeIndex].IsBridge && distance <= 8.0));
         }
 
+        [ThreadStatic] static uint[] snapVisitedEpoch;
+        [ThreadStatic] static uint snapCurrentEpoch;
+        static uint[] AcquireSnapEpoch(int edgeCount, out uint epoch) {
+            uint[] buf = snapVisitedEpoch;
+            if (buf == null || buf.Length < edgeCount) {
+                buf = new uint[edgeCount];
+                snapVisitedEpoch = buf;
+                snapCurrentEpoch = 0;
+            }
+            if (++snapCurrentEpoch == 0) {
+                Array.Clear(buf, 0, buf.Length);
+                snapCurrentEpoch = 1;
+            }
+            epoch = snapCurrentEpoch;
+            return buf;
+        }
+
         public SnapResult SnapToComponent(PointF pt, int targetComponent, double maxSearchMeters = 3500.0, RoadRouteMode mode = RoadRouteMode.Shortest) {
-            if (!IsLoaded || edges == null || edges.Length == 0)
+            if (!IsLoaded || edges == null || edges.Length == 0 || targetComponent < 0)
                 return new SnapResult { EdgeIndex = -1, DistanceMeters = double.MaxValue };
 
             int gu = (int)Math.Floor(pt.X * gridRes);
@@ -344,27 +360,32 @@ namespace ScumMiniMap {
             gu = Math.Max(0, Math.Min(gridRes - 1, gu));
             gv = Math.Max(0, Math.Min(gridRes - 1, gv));
 
-            HashSet<int> inspected = new HashSet<int>();
-            int maxRadius = Math.Max(1, (int)Math.Ceiling(maxSearchMeters / (15220.0 / gridRes)));
+            uint epoch;
+            uint[] edgeEpoch = AcquireSnapEpoch(edges.Length, out epoch);
+            double minCellMeters = Math.Min(MapScaleX, MapScaleY) / gridRes;
+            int maxRadius = Math.Max(1, (int)Math.Ceiling(maxSearchMeters / minCellMeters));
 
             double bestDist = double.MaxValue;
             SnapResult bestSnap = new SnapResult { EdgeIndex = -1, DistanceMeters = double.MaxValue };
 
             for (int r = 0; r <= maxRadius; r++) {
-                for (int dx = -r; dx <= r; dx++) {
-                    for (int dy = -r; dy <= r; dy++) {
-                        if (Math.Abs(dx) != r && Math.Abs(dy) != r) continue;
+                int minDy = r == 0 ? 0 : -r, maxDy = r == 0 ? 0 : r;
+                for (int dy = minDy; dy <= maxDy; dy++) {
+                    int cy = gv + dy;
+                    if (cy < 0 || cy >= gridRes) continue;
+                    bool edgeRow = dy == -r || dy == r;
+                    int xStep = edgeRow ? 1 : (r == 0 ? 1 : 2 * r);
+                    for (int dx = -r; dx <= r; dx += xStep) {
                         int cx = gu + dx;
-                        int cy = gv + dy;
-                        if (cx < 0 || cx >= gridRes || cy < 0 || cy >= gridRes) continue;
+                        if (cx < 0 || cx >= gridRes) continue;
 
                         ushort[] cellEdges = spatialGrid[cy * gridRes + cx];
                         if (cellEdges == null) continue;
 
                         for (int e = 0; e < cellEdges.Length; e++) {
                             int eid = cellEdges[e];
-                            if (inspected.Contains(eid)) continue;
-                            inspected.Add(eid);
+                            if (edgeEpoch[eid] == epoch) continue;
+                            edgeEpoch[eid] = epoch;
 
                             if (nodeComponent[edges[eid].U] != targetComponent || !AllowsSurface(edges[eid],mode)) continue;
 
@@ -395,7 +416,7 @@ namespace ScumMiniMap {
                         }
                     }
                 }
-                double ringMinMeters = Math.Max(0, (r - 1) * (15220.0 / gridRes));
+                double ringMinMeters = Math.Max(0, (r - 1) * minCellMeters);
                 if (bestDist < ringMinMeters) break;
             }
 
@@ -411,25 +432,30 @@ namespace ScumMiniMap {
             gu = Math.Max(0, Math.Min(gridRes - 1, gu));
             gv = Math.Max(0, Math.Min(gridRes - 1, gv));
 
-            HashSet<int> inspected = new HashSet<int>();
-            int maxRadius = Math.Max(1, (int)Math.Ceiling(maxSearchMeters / (15220.0 / gridRes)));
+            uint epoch;
+            uint[] edgeEpoch = AcquireSnapEpoch(edges.Length, out epoch);
+            double minCellMeters = Math.Min(MapScaleX, MapScaleY) / gridRes;
+            int maxRadius = Math.Max(1, (int)Math.Ceiling(maxSearchMeters / minCellMeters));
+            bool hasMainComponent = false;
 
             for (int r = 0; r <= maxRadius; r++) {
-                bool foundInRing = false;
-                for (int dx = -r; dx <= r; dx++) {
-                    for (int dy = -r; dy <= r; dy++) {
-                        if (Math.Abs(dx) != r && Math.Abs(dy) != r) continue;
+                int minDy = r == 0 ? 0 : -r, maxDy = r == 0 ? 0 : r;
+                for (int dy = minDy; dy <= maxDy; dy++) {
+                    int cy = gv + dy;
+                    if (cy < 0 || cy >= gridRes) continue;
+                    bool edgeRow = dy == -r || dy == r;
+                    int xStep = edgeRow ? 1 : (r == 0 ? 1 : 2 * r);
+                    for (int dx = -r; dx <= r; dx += xStep) {
                         int cx = gu + dx;
-                        int cy = gv + dy;
-                        if (cx < 0 || cx >= gridRes || cy < 0 || cy >= gridRes) continue;
+                        if (cx < 0 || cx >= gridRes) continue;
 
                         ushort[] cellEdges = spatialGrid[cy * gridRes + cx];
                         if (cellEdges == null) continue;
 
                         for (int e = 0; e < cellEdges.Length; e++) {
                             int eid = cellEdges[e];
-                            if (inspected.Contains(eid)) continue;
-                            inspected.Add(eid);
+                            if (edgeEpoch[eid] == epoch) continue;
+                            edgeEpoch[eid] = epoch;
 
                             if(!AllowsSurface(edges[eid],mode)) continue;
                             PointF[] pts = edges[eid].Points;
@@ -461,7 +487,7 @@ namespace ScumMiniMap {
                             }
 
                             if (bestEdgeDist <= maxSearchMeters) {
-                                foundInRing = true;
+                                if (nodeComponent[edges[eid].U] == mainComponentId) hasMainComponent = true;
                                 int ins = 0;
                                 while (ins < results.Count && results[ins].DistanceMeters <= bestEdgeDist) ins++;
                                 if (ins < maxCandidates) {
@@ -472,8 +498,17 @@ namespace ScumMiniMap {
                         }
                     }
                 }
-                if (foundInRing && results.Count >= maxCandidates && r >= 2 &&
-                    results[results.Count-1].DistanceMeters <= (r-1)*(15216.18/gridRes)) break;
+                if (results.Count > 0 && r >= 2) {
+                    double ringMinMeters = (r - 1) * minCellMeters;
+                    double nearestSoFar = results[0].DistanceMeters;
+                    double tol = nearestSoFar <= 5.0 ? 2.0 : nearestSoFar <= 50.0 ? 5.0 : 100.0;
+                    double cutoff = nearestSoFar + tol;
+                    if (results.Count >= maxCandidates) {
+                        if (Math.Min(results[results.Count - 1].DistanceMeters, cutoff) <= ringMinMeters) break;
+                    } else if ((nearestSoFar <= 15.0 || hasMainComponent) && cutoff <= ringMinMeters) {
+                        break;
+                    }
+                }
             }
 
             // Stay on the nearest road when already on it. From open ground,
@@ -502,6 +537,7 @@ namespace ScumMiniMap {
         private class MinHeap {
             private struct Entry {
                 public double Priority;
+                public double G;
                 public int Node;
             }
             private Entry[] heap;
@@ -515,12 +551,12 @@ namespace ScumMiniMap {
                 Count = 0;
             }
 
-            public void Push(double priority, int node) {
+            public void Push(double priority, double g, int node) {
                 if (Count == heap.Length) {
                     Array.Resize(ref heap, heap.Length * 2);
                 }
                 int i = Count++;
-                heap[i] = new Entry { Priority = priority, Node = node };
+                heap[i] = new Entry { Priority = priority, G = g, Node = node };
                 while (i > 0) {
                     int p = (i - 1) >> 1;
                     if (heap[p].Priority <= heap[i].Priority) break;
@@ -530,8 +566,9 @@ namespace ScumMiniMap {
             }
 
             public double Minimum { get { return Count==0?double.PositiveInfinity:heap[0].Priority; } }
-            public int Pop() {
+            public int Pop(out double g) {
                 int res = heap[0].Node;
+                g = heap[0].G;
                 Count--;
                 if (Count > 0) {
                     heap[0] = heap[Count];
@@ -569,27 +606,36 @@ namespace ScumMiniMap {
                 return result;
             }
 
-            // 1. Try all candidate combinations where compStart == compEnd (pure land/bridge route)
+            // 1. Try candidate combinations where compStart == compEnd sorted by lower-bound cost
             RoadRoute bestConnectedRoute = null;
             double bestTotalDist = double.MaxValue;
-
+            double walkSpeed = 5.0 / 3.6;
+            double roadMaxSpeed = 60.0 / 3.6;
+            var pairs = new List<Tuple<double, int, int>>(startCands.Count * endCands.Count);
             for (int s = 0; s < startCands.Count; s++) {
                 SnapResult snapStart = startCands[s];
                 int compStart = nodeComponent[edges[snapStart.EdgeIndex].U];
-
                 for (int e = 0; e < endCands.Count; e++) {
                     SnapResult snapEnd = endCands[e];
-                    int compEnd = nodeComponent[edges[snapEnd.EdgeIndex].U];
-
-                    if (compStart == compEnd) {
-                        RoadRoute candidateRoute = ComputeConnectedRoute(playerPt, targetPt, snapStart, snapEnd, mode);
-                        if (candidateRoute != null && candidateRoute.Success) {
-                            double cost=mode==RoadRouteMode.Quickest?candidateRoute.EstimatedSeconds:candidateRoute.TotalDistanceMeters;
-                            if (cost < bestTotalDist) {
-                                bestTotalDist = cost;
-                                bestConnectedRoute = candidateRoute;
-                            }
-                        }
+                    if (nodeComponent[edges[snapEnd.EdgeIndex].U] != compStart) continue;
+                    double approachDist = snapStart.DistanceMeters + snapEnd.DistanceMeters;
+                    double approachCost = mode == RoadRouteMode.Quickest ? approachDist / walkSpeed : approachDist;
+                    double directDist = DistanceMeters(snapStart.Projected, snapEnd.Projected) * heuristicDistanceFactor;
+                    double roadBound = mode == RoadRouteMode.Quickest ? directDist / roadMaxSpeed : directDist;
+                    pairs.Add(Tuple.Create(approachCost + roadBound, s, e));
+                }
+            }
+            pairs.Sort((a, b) => a.Item1.CompareTo(b.Item1));
+            for (int p = 0; p < pairs.Count; p++) {
+                if (pairs[p].Item1 >= bestTotalDist) break;
+                SnapResult snapStart = startCands[pairs[p].Item2];
+                SnapResult snapEnd = endCands[pairs[p].Item3];
+                RoadRoute candidateRoute = ComputeConnectedRoute(playerPt, targetPt, snapStart, snapEnd, mode);
+                if (candidateRoute != null && candidateRoute.Success) {
+                    double cost = mode == RoadRouteMode.Quickest ? candidateRoute.EstimatedSeconds : candidateRoute.TotalDistanceMeters;
+                    if (cost < bestTotalDist) {
+                        bestTotalDist = cost;
+                        bestConnectedRoute = candidateRoute;
                     }
                 }
             }
@@ -653,12 +699,15 @@ namespace ScumMiniMap {
                     int n=roots[i];double cost=Cost(first,rootLengths[i],mode);
                     if(visitedEpoch[n]==currentEpoch&&gScores[n]<=cost)continue;
                     visitedEpoch[n]=currentEpoch;gScores[n]=cost;cameFrom[n]=new HalfEdge { EdgeIndex=-1,Forward=i==0 };
-                    pq.Push(cost+Heuristic(n,snapEnd.Projected,mode),n);
+                    pq.Push(cost+Heuristic(n,snapEnd.Projected,mode),cost,n);
                 }
                 // The destination is a virtual point inside its edge. Include its
                 // remaining edge cost before choosing which endpoint wins.
                 while(pq.Count>0&&pq.Minimum<best) {
-                    int current=pq.Pop();double currentCost=gScores[current];
+                    double poppedG;
+                    int current=pq.Pop(out poppedG);
+                    if(visitedEpoch[current]==currentEpoch&&poppedG>gScores[current])continue;
+                    double currentCost=gScores[current];
                     if(current==last.U||current==last.V) {
                         bool atU=current==last.U&&(last.U!=last.V||endU<=endV);
                         double cost=currentCost+Cost(last,atU?endU:endV,mode);
@@ -669,7 +718,7 @@ namespace ScumMiniMap {
                         int next=half.TargetNode;double cost=currentCost+Cost(edge,edge.LengthMeters,mode);
                         if(visitedEpoch[next]==currentEpoch&&gScores[next]<=cost)continue;
                         visitedEpoch[next]=currentEpoch;gScores[next]=cost;cameFrom[next]=half;
-                        pq.Push(cost+Heuristic(next,snapEnd.Projected,mode),next);
+                        pq.Push(cost+Heuristic(next,snapEnd.Projected,mode),cost,next);
                     }
                 }
                 if(direct) {

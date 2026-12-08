@@ -240,15 +240,28 @@ namespace ScumMiniMap {
         string chatBinding;
         readonly List<Action> refreshLabels=new List<Action>();
 
+        Dictionary<string,string> reverseLabelMap;
+        string LookupLabelKey(string value) {
+            if(string.IsNullOrEmpty(value))return null;
+            if(reverseLabelMap==null) {
+                reverseLabelMap=new Dictionary<string,string>(StringComparer.Ordinal);
+                foreach(string candidate in Localization.StringsEn.Keys) {
+                    string resolved=Localization.Get(candidate);
+                    if(resolved!=null && !reverseLabelMap.ContainsKey(resolved))reverseLabelMap.Add(resolved,candidate);
+                }
+            }
+            string key;
+            return reverseLabelMap.TryGetValue(value,out key)?key:null;
+        }
         void BindLabels(Control control) {
-            string accessibleKey=Localization.StringsEn.Keys.FirstOrDefault(candidate=>Localization.Get(candidate)==control.AccessibleName);
+            string accessibleKey=LookupLabelKey(control.AccessibleName);
             if(accessibleKey!=null)refreshLabels.Add(()=>control.AccessibleName=Localization.Get(accessibleKey));
             if(!(control is TextBox) && !(control is NumericUpDown)) {
-                string key=Localization.StringsEn.Keys.FirstOrDefault(candidate=>Localization.Get(candidate)==control.Text);
+                string key=LookupLabelKey(control.Text);
                 if(key!=null)refreshLabels.Add(()=>control.Text=Localization.Get(key));
             }
             if(control.ContextMenuStrip!=null)foreach(ToolStripItem item in control.ContextMenuStrip.Items) {
-                string key=Localization.StringsEn.Keys.FirstOrDefault(candidate=>Localization.Get(candidate)==item.Text);
+                string key=LookupLabelKey(item.Text);
                 if(key!=null)refreshLabels.Add(()=>item.Text=Localization.Get(key));
             }
             foreach(Control child in control.Controls)BindLabels(child);
@@ -379,7 +392,7 @@ namespace ScumMiniMap {
             footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,180));
             footer.RowStyles.Add(new RowStyle(SizeType.Absolute,25));footer.RowStyles.Add(new RowStyle(SizeType.Percent,100));
             var source=new LinkLabel { Text=Localization.Get("SpawnCartSource"),AutoSize=true,LinkColor=Color.SkyBlue,ActiveLinkColor=OverlayTheme.Accent };
-            source.LinkClicked+=(s,e)=>Process.Start(new ProcessStartInfo("https://scum-db.com/") { UseShellExecute=true });
+            source.LinkClicked+=(s,e)=> { try { Process.Start(new ProcessStartInfo("https://scum-db.com/") { UseShellExecute=true }); }catch(Exception) {} };
             status=new Label { Name="SpawnCartStatus",Dock=DockStyle.Fill,Text=Localization.Get("SpawnCartSelect"),Padding=new Padding(0,5,8,0) };
             submit=new Button { Text=Localization.Get("SpawnCartSend"),Width=170,Height=42,Name="SendSpawnCart",Dock=DockStyle.Bottom,AutoEllipsis=true,CausesValidation=false,Font=new Font("Segoe UI",10,FontStyle.Bold) };
             submit.Click+=(s,e)=>QueueSendCart();
@@ -690,7 +703,10 @@ namespace ScumMiniMap {
             if(spawnCartDialog==null || spawnCartDialog.IsDisposed) {
                 try { spawnCartDialog=new SpawnCartDialog(SpawnItemCatalog.LoadBundled(),Path.Combine(dataFolder,"spawn-cart.tsv"),RunAdminSpawnCart); }
                 catch(Exception ex) { RunUiModal(() => MessageBox.Show(this,Localization.T("SpawnCartCatalogError",ex.Message)));return; }
-                var dialog=spawnCartDialog;Disposed+=(s,e)=>dialog.Dispose();
+                var dialog=spawnCartDialog;
+                EventHandler onParentDisposed=(s,e)=> { if(!dialog.IsDisposed)dialog.Dispose(); };
+                Disposed+=onParentDisposed;
+                dialog.Disposed+=(s,e)=>Disposed-=onParentDisposed;
                 ProtectToolWindow(dialog);
             }
             spawnCartDialog.SetChatBinding(PhysicalKeyCapture.KeyName(scumChatKey));

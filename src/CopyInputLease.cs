@@ -11,6 +11,7 @@ namespace ScumMiniMap {
         static long sequence=DateTime.UtcNow.Ticks&(long)SequenceMask;
         readonly Func<bool> allowed;
         volatile bool cancelled;
+        internal bool Cancelled { get { return cancelled; } }
         internal static UIntPtr TagFamily {get{return new UIntPtr(Family);}}
         internal UIntPtr Tag {get;private set;}
         internal CopyInputDeliveryGate(Func<bool> allowed) {
@@ -26,23 +27,30 @@ namespace ScumMiniMap {
     }
     // Own only the keys injected for one copy, so interruption never releases unrelated keys.
     internal sealed class CopyInputLease {
+        readonly object sync=new object();
         readonly Func<uint,bool,bool> send;
         readonly List<uint> held=new List<uint>();
-        internal bool Cancelled { get; private set; }
+        volatile bool cancelled;
+        internal bool Cancelled { get { return cancelled; } }
         internal CopyInputLease(Func<uint,bool,bool> send) { this.send=send; }
         internal bool Send(uint key,bool up) {
-            if(!up && Cancelled) return false;
-            if(up && !held.Contains(key)) return true;
-            bool ok=send(key,up);
-            if(ok) { if(up) held.Remove(key); else if(!held.Contains(key)) held.Add(key); }
-            return ok;
+            if(!up && cancelled) return false;
+            lock(sync) {
+                if(!up && cancelled) return false;
+                if(up && !held.Contains(key)) return true;
+                bool ok=send(key,up);
+                if(ok) { if(up) held.Remove(key); else if(!held.Contains(key)) held.Add(key); }
+                return ok;
+            }
         }
         internal void Cancel() {
-            Cancelled=true;
-            // Copy key first, then its modifier. Do not replay an already released key-up.
-            for(int i=held.Count-1;i>=0;i--) {
-                uint key=held[i];
-                if(send(key,true) || send(key,true)) held.RemoveAt(i);
+            cancelled=true;
+            lock(sync) {
+                // Copy key first, then its modifier. Do not replay an already released key-up.
+                for(int i=held.Count-1;i>=0;i--) {
+                    uint key=held[i];
+                    if(send(key,true) || send(key,true)) held.RemoveAt(i);
+                }
             }
         }
     }

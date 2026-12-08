@@ -1,164 +1,150 @@
 # Finnish labels; game model names and scientific species names intentionally retained.
+Weapon_DT11B_Sawed_Off	"The Mule" DT11B (lyhyt)
 Cal_22	.22 patruunat
 Cal_22_Ammobox	.22 patruunalaatikko
 Cal_22_Crafted	.22 omatekoiset patruunat
 Cal_22_TR	.22 valojuovapatruunat
 Cal_22_Ammobox_TR	.22 valojuovapatruunalaatikko
-Cal_30-06	.30-06 patruunat
-Cal_30-06_Ammobox	.30-06 patruunalaatikko
 Cal_30-06_AP	.30-06 panssarinläpäisevät patruunat
 Cal_30-06_AP_CR	.30-06 omatekoiset panssarinläpäisevät patruunat
+Cal_30-06	.30-06 patruunat
+Cal_30-06_Ammobox	.30-06 patruunalaatikko
 Cal_30-06_Ammobox_AP	.30-06 panssarinläpäisevien patruunoiden laatikko
 Cal_30-06_Crafted	.30-06 omatekoiset patruunat
 Cal_30-06_TR	.30-06 valojuovapatruunat
 Cal_30-06_Ammobox_TR	.30-06 valojuovapatruunalaatikko
-Cal_308	.308 patruunat
-Cal_308_Ammobox	.308 patruunalaatikko
 Cal_308_AP	.308 panssarinläpäisevät patruunat
 Cal_308_Ammobox_AP	.308 panssarinläpäisevien patruunoiden laatikko
 Cal_308_AP_CR	.308 omatekoiset panssarinläpäisevät patruunat
+Cal_308	.308 patruunat
+Cal_308_Ammobox	.308 patruunalaatikko
 Cal_308_Crafted	.308 omatekoiset patruunat
 WeaponSuppressor_308_Black	.308: äänenvaimennin
 Cal_308_TR	.308 valojuovapatruunat
 Cal_308_Ammobox_TR	.308 valojuovapatruunalaatikko
-Cal_338	.338 patruunat
-Cal_338_Ammobox	.338 patruunalaatikko
 Cal_338_AP	.338 panssarinläpäisevät patruunat
 Cal_338_Ammobox_AP	.338 panssarinläpäisevien patruunoiden laatikko
 Cal_338_AP_CR	.338 omatekoiset panssarinläpäisevät patruunat
+Cal_338	.338 patruunat
+Cal_338_Ammobox	.338 patruunalaatikko
 Cal_338_Crafted	.338 omatekoiset patruunat
 WeaponSuppressor_338_Black	.338: äänenvaimennin
 WeaponSuppressor_338_Green	.338: äänenvaimennin (vihreä)
 WeaponSuppressor_338_Tan	.338: äänenvaimennin (hiekanruskea)
 Cal_338_TR	.338 valojuovapatruunat
 Cal_338_Ammobox_TR	.338 valojuovapatruunalaatikko
-Cal_357_Viper	.357 patruunat
-Cal_357_Ammobox	.357 patruunalaatikko
 Cal_357_Viper_AP	.357 panssarinläpäisevät patruunat
 Cal_357_Viper_AP_CR	.357 omatekoiset panssarinläpäisevät patruunat
+Cal_357_Viper	.357 patruunat
+Cal_357_Ammobox	.357 patruunalaatikko
 Cal_357_Ammobox_AP	.357 panssarinläpäisevien patruunoiden laatikko
 Cal_357_Viper_Crafted	.357 omatekoiset patruunat
 Cal_357_Viper_TR	.357 valojuovapatruunat
 Cal_357_Ammobox_TR	.357 valojuovapatruunalaatikko
+Cal_38_AP	.38 panssarinläpäisevät patruunat
+Cal_38_AP_CR	.38 omatekoiset panssarinläpäisevät patruunat
 Cal_38	.38 patruunat
 Cal_38_Ammobox	.38 patruunalaatikko
 Cal_38_Ammobox_AP	.38 panssarinläpäisevien patruunoiden laatikko
 Cal_38_Ammobox_TR	.38 valojuovapatruunalaatikko
-Cal_38_AP	.38 panssarinläpäisevät patruunat
-Cal_38_AP_CR	.38 omatekoiset panssarinläpäisevät patruunat
 Cal_38_Crafted	.38 omatekoiset patruunat
 Cal_38_TR	.38 valojuovapatruunat
+Cal_44_Viper_AP_CR	.44 omatekoiset panssarinläpäisevät patruunat
 Cal_44_Viper	.44 patruunat
 Cal_44_Viper_Ammobox	.44 patruunalaatikko
-Cal_44_Viper_AP_CR	.44 omatekoiset panssarinläpäisevät patruunat
 Cal_44_Viper_Ammobox_AP	.44 panssarinläpäisevien patruunoiden laatikko
 Cal_44_Viper_AP	.44 panssarinläpäisevät patruunat
 Cal_44_Viper_Crafted	.44 omatekoiset patruunat
 Cal_44_Viper_TR	.44 valojuovapatruunat
 Cal_44_Viper_Ammobox_TR	.44 valojuovapatruunalaatikko
+Cal_45_AP_CR	.45 ACP omatekoiset panssarinläpäisevät patruunat
 Cal_45	.45 ACP patruunat
 Cal_45_Ammobox	.45 ACP patruunalaatikko
-Cal_45_AP_CR	.45 ACP omatekoiset panssarinläpäisevät patruunat
 Cal_45_AP	.45 ACP panssarinläpäisevät patruunat
 Cal_45_AP_Ammobox	.45 ACP panssarinläpäisevien patruunoiden laatikko
 Cal_45_Crafted	.45 ACP omatekoiset patruunat
 WeaponSuppressor_45ACP	.45 ACP: äänenvaimennin
 Cal_45_TR	.45 ACP valojuovapatruunat
 Cal_45_Ammobox_TR	.45 ACP valojuovapatruunalaatikko
-Cal_50_AE	.50 AE patruunat
-Cal_50_AE_Ammobox	.50 AE patruunalaatikko
 Cal_50_AE_AP	.50 AE panssarinläpäisevät patruunat
 Cal_50_AE_AP_CR	.50 AE omatekoiset panssarinläpäisevät patruunat
+Cal_50_AE	.50 AE patruunat
+Cal_50_AE_Ammobox	.50 AE patruunalaatikko
 Cal_50_AE_AP_Ammobox	.50 AE panssarinläpäisevien patruunoiden laatikko
 Cal_50_AE_Crafted	.50 AE omatekoiset patruunat
 Cal_50_AE_TR	.50 AE valojuovapatruunat
 Cal_50_AE_Ammobox_TR	.50 AE valojuovapatruunalaatikko
+Cal_50BMG_AP	.50 BMG panssarinläpäisevät patruunat
 Cal_50BMG	.50 BMG patruunat
 Cal_50BMG_Ammobox	.50 BMG patruunalaatikko
-Cal_50BMG_AP	.50 BMG panssarinläpäisevät patruunat
 Cal_50BMG_AP_Ammobox	.50 BMG panssarinläpäisevien patruunoiden laatikko
 Cal_50BMG_Crafted	.50 BMG omatekoiset patruunat
 Cal_50BMG_TR	.50 BMG valojuovapatruunat
 Cal_50BMG_Ammobox_TR	.50 BMG valojuovapatruunalaatikko
-Weapon_DT11B_Sawed_Off	"The Mule" DT11B (lyhyt)
-12_Gauge_Birdshot	Kaliiperi 12, pienihaulinen patruuna
+12_Gauge_BirdShot	Kaliiperi 12, pienihaulinen patruuna
 12_Gauge_Buckshot	Kaliiperi 12, karkeahaulinen patruuna
 12_Gauge_Buckshot_Crafted	Kaliiperi 12, omatekoinen karkeahaulinen patruuna
 12_Gauge_Slug	Kaliiperi 12, täyteispatruuna
 WeaponSuppressor_12_Gauge	Kaliiperi 12: äänenvaimennin
 Cal_40x46	40x46-kranaatti
-Cal_5_45x39mm	5.45x39mm patruunat
-Cal_5_45x39mm_Ammobox	5.45x39mm patruunalaatikko
 Cal_5_45x39mm_AP	5.45x39mm panssarinläpäisevät patruunat
 Cal_5_45x39mm_AP_CR	5.45x39mm omatekoiset panssarinläpäisevät patruunat
+Cal_5_45x39mm	5.45x39mm patruunat
+Cal_5_45x39mm_Ammobox	5.45x39mm patruunalaatikko
 Cal_5_45x39mm_AP_Ammobox	5.45x39mm panssarinläpäisevien patruunoiden laatikko
 Cal_5_45x39mm_Crafted	5.45x39mm omatekoiset patruunat
 WeaponSuppressor_5_45x39	5.45x39mm: äänenvaimennin
 Cal_5_45x39mm_TR	5.45x39mm valojuovapatruunat
 Cal_5_45x39mm_Ammobox_TR	5.45x39mm valojuovapatruunalaatikko
-Cal_5_56x45mm	5.56x45mm patruunat
-Cal_5_56x45mm_Ammobox	5.56x45mm patruunalaatikko
 Cal_5_56x45mm_AP	5.56x45mm panssarinläpäisevät patruunat
 Cal_5_56x45mm_AP_CR	5.56x45mm omatekoiset panssarinläpäisevät patruunat
+Cal_5_56x45mm	5.56x45mm patruunat
+Cal_5_56x45mm_Ammobox	5.56x45mm patruunalaatikko
 Cal_5_56x45mm_AP_Ammobox	5.56x45mm panssarinläpäisevien patruunoiden laatikko
 Cal_5_56x45mm_Crafted	5.56x45mm omatekoiset patruunat
 Cal_5_56x45mm_TR	5.56x45mm valojuovapatruunat
 Cal_5_56x45mm_Ammobox_TR	5.56x45mm valojuovapatruunalaatikko
-Cal_7_62x39mm	7.62x39mm patruunat
-Cal_7_62x39mm_Ammobox	7.62x39mm patruunalaatikko
 Cal_7_62x39mm_AP	7.62x39mm panssarinläpäisevät patruunat
 Cal_7_62x39mm_AP_CR	7.62x39mm omatekoiset panssarinläpäisevät patruunat
+Cal_7_62x39mm	7.62x39mm patruunat
+Cal_7_62x39mm_Ammobox	7.62x39mm patruunalaatikko
 Cal_7_62x39mm_AP_Ammobox	7.62x39mm panssarinläpäisevien patruunoiden laatikko
 Cal_7_62x39mm_Crafted	7.62x39mm omatekoiset patruunat
 Cal_7_62x39mm_TR	7.62x39mm valojuovapatruunat
 Cal_7_62x39mm_Ammobox_TR	7.62x39mm valojuovapatruunalaatikko
-Cal_7_62x54mmR	7.62x54mmR patruunat
-Cal_7_62x54mmR_Ammobox	7.62x54mmR patruunalaatikko
 Cal_7_62x54mmR_AP	7.62x54mmR panssarinläpäisevät patruunat
 Cal_7_62x54mmR_AP_CR	7.62x54mmR omatekoiset panssarinläpäisevät patruunat
+Cal_7_62x54mmR	7.62x54mmR patruunat
+Cal_7_62x54mmR_Ammobox	7.62x54mmR patruunalaatikko
 Cal_7_62x54mmR_AP_Ammobox	7.62x54mmR panssarinläpäisevien patruunoiden laatikko
 Cal_7_62x54mmR_Crafted	7.62x54mmR omatekoiset patruunat
 Cal_7_62x54mmR_TR	7.62x54mmR valojuovapatruunat
 Cal_7_62x54mmR_Ammobox_TR	7.62x54mmR valojuovapatruunalaatikko
-Cal_7_92x57mm	7.92x57mm patruunat
-Cal_7_92x57mm_Ammobox	7.92x57mm patruunalaatikko
 Cal_7_92x57mm_AP	7.92x57mm panssarinläpäisevät patruunat
 Cal_7_92x57mm_AP_CR	7.92x57mm omatekoiset panssarinläpäisevät patruunat
+Cal_7_92x57mm	7.92x57mm patruunat
+Cal_7_92x57mm_Ammobox	7.92x57mm patruunalaatikko
 Cal_7_92x57mm_AP_Ammobox	7.92x57mm panssarinläpäisevien patruunoiden laatikko
 Cal_7_92x57mm_Crafted	7.92x57mm omatekoiset patruunat
 Cal_7_92x57mm_TR	7.92x57mm valojuovapatruunat
 Cal_7_92x57mm_Ammobox_TR	7.92x57mm valojuovapatruunalaatikko
-Cal_9mm	9mm patruunat
-Cal_9mm_Ammobox	9mm patruunalaatikko
 Cal_9mm_AP	9mm panssarinläpäisevät patruunat
 Cal_9mm_AP_CR	9mm omatekoiset panssarinläpäisevät patruunat
+Cal_9mm	9mm patruunat
+Cal_9mm_Ammobox	9mm patruunalaatikko
 Cal_9mm_AP_Ammobox	9mm panssarinläpäisevien patruunoiden laatikko
 Cal_9mm_Crafted	9mm omatekoiset patruunat
 Cal_9mm_TR	9mm valojuovapatruunat
 Cal_9mm_Ammobox_TR	9mm valojuovapatruunalaatikko
-Cal_9x39mm	9x39mm patruunat
-Cal_9x39mm_Ammobox	9x39mm patruunalaatikko
 Cal_9x39mm_AP	9x39mm panssarinläpäisevät patruunat
 Cal_9x39mm_AP_CR	9x39mm omatekoiset panssarinläpäisevät patruunat
+Cal_9x39mm	9x39mm patruunat
+Cal_9x39mm_Ammobox	9x39mm patruunalaatikko
 Cal_9x39mm_AP_Ammobox	9x39mm panssarinläpäisevien patruunoiden laatikko
 Cal_9x39mm_Crafted	9x39mm omatekoiset patruunat
 Cal_9x39mm_TR	9x39mm valojuovapatruunat
 Cal_9x39mm_Ammobox_TR	9x39mm valojuovapatruunalaatikko
-Absinthe	Absinthe Father
 WeaponScope_ACOG_01	ACOG
-ActivatedCharcoal_01	Lääkehiili (läpipainopakkaus)
-ActivatedCharcoal_02	Lääkehiili (laatikko)
-ActivatedCharcoal_03	Lääkehiili (purkki)
-Compass_Advanced	Tarkkuuskompassi
-Lock_Security_Lvl3	Edistynyt lukkosuoja
-Lockpick_Advanced_Item	Tarkkuustiirikka
-Aeroplane_Repair_Kit	Lentokoneen korjaussarja
-African_Biltong	Afrikkalainen kuivaliha
-Agaricus_Augustus	Agaricus Augustus
-Agaricus_Campestris	Agaricus Campestris
-Aloe_Vera	Agaaven lehti
-WeaponSights_AimPRO	AimPRO: punapistetähtäin
-Air_Pump	Ilmapumppu
 Weapon_AK15	AK-15
 Weapon_AK47	AK-47
 Magazine_AK15	AK15: lipas
@@ -172,6 +158,37 @@ Weapon_Parts_AKM	AKM: aseen osat
 Weapon_Parts_AKS_74U	AKS 74U: aseen osat
 Weapon_AKS_74U	AKS-74U
 Magazine_AKS_74U	AKS-74U: lipas
+Weapon_AS_Val	AS Val
+Weapon_Parts_AS_Val	AS Val: aseen osat
+WeaponFlashlight_AS_Val	AS Val/VSS: taskulamppu
+Magazine_AS_Val	AS Val/VSS: lipas
+Weapon_AT4_HEAT	AT4 HEAT
+Weapon_AWM	AWM
+Weapon_AWM_Desert	AWM (aavikko)
+Weapon_AWM_Green	AWM (vihreä)
+Magazine_AWM	AWM: lipas
+Weapon_AWM_Snake	AWM (käärmekuvio)
+Weapon_Parts_AWM	AWM: aseen osat
+Weapon_AWP	AWP
+Weapon_AWP_Desert	AWP (aavikko)
+Weapon_AWP_Green	AWP (vihreä)
+Magazine_AWP	AWP: lipas
+Weapon_AWP_Snake	AWP (käärmekuvio)
+Weapon_Parts_AWP	AWP: aseen osat
+Absinthe	Absinthe Father
+ActivatedCharcoal_01	Lääkehiili (läpipainopakkaus)
+ActivatedCharcoal_02	Lääkehiili (laatikko)
+ActivatedCharcoal_03	Lääkehiili (purkki)
+Compass_Advanced	Tarkkuuskompassi
+Lock_Security_Lvl3	Edistynyt lukkosuoja
+Lockpick_Advanced_Item	Tarkkuustiirikka
+Aeroplane_Repair_Kit	Lentokoneen korjaussarja
+African_Biltong	Afrikkalainen kuivaliha
+Agaricus_Augustus	Agaricus Augustus
+Agaricus_Campestris	Agaricus Campestris
+Aloe_Vera	Agaaven lehti
+WeaponSights_AimPRO	AimPRO: punapistetähtäin
+Air_Pump	Ilmapumppu
 Bag_of_Almonds	Mantelit
 Amanita_Muscaria	Amanita Muscaria
 Amanita_Pantherina	Amanita Pantherina
@@ -199,6 +216,13 @@ Antibiotic_Pill_Single	Antibiootit – 1000 mg
 Antibiotics_01	Antibiootit (läpipainopakkaus) – 1000 mg
 Antibiotics_02	Antibiootit (laatikko) – 1000 mg
 Antibiotics_03	Antibiootit (purkki) – 1000 mg
+Apex_Gauntlers_01_02	Huippupedon luuhansikkaat
+Bone_Spear	Huippupedon luukeihäs
+ApexBoots_01	Huippupedon saappaat
+Weapon_Hunter85_Ivory	Huippupedon norsunluinen Hunter 85
+Apex_Jacket_01	Huippupedon takki
+1H_Apex_Knife	Huippupedon veitsi
+Apex_Trousers_01	Huippupedon housut
 Apple	Omena
 Apple_2	Omena
 Crab_Apple	Omena
@@ -212,10 +236,6 @@ Armor_Tactical_Vest_01_02	Taktinen suojaliivi
 Armor_Tactical_Vest_01_03	Taktinen suojaliivi
 Armor_Tactical_Vest_01_04	Taktinen suojaliivi
 Armor_Tactical_Vest_01_05	Taktinen suojaliivi
-Weapon_AS_Val	AS Val
-Weapon_Parts_AS_Val	AS Val: aseen osat
-WeaponFlashlight_AS_Val	AS Val/VSS: taskulamppu
-Magazine_AS_Val	AS Val/VSS: lipas
 Aspirin	Aspiriini
 Military_Backpack_01_01	Rynnäkköreppu
 Military_Backpack_01_02	Rynnäkköreppu
@@ -226,22 +246,13 @@ Military_Backpack_01_06	Rynnäkköreppu
 Military_Backpack_01_07	Rynnäkköreppu
 Military_Backpack_01_08	Rynnäkköreppu
 Military_Backpack_01_09	Rynnäkköreppu
-Weapon_AT4_HEAT	AT4 HEAT
 AtropineInjection	Atropiiniruiske
-Weapon_AWM	AWM
-Weapon_AWM_Desert	AWM (aavikko)
-Weapon_AWM_Green	AWM (vihreä)
-Magazine_AWM	AWM: lipas
-Weapon_AWM_Snake	AWM (käärmekuvio)
-Weapon_Parts_AWM	AWM: aseen osat
-Weapon_AWP	AWP
-Weapon_AWP_Desert	AWP (aavikko)
-Weapon_AWP_Green	AWP (vihreä)
-Magazine_AWP	AWP: lipas
-Weapon_AWP_Snake	AWP (käärmekuvio)
-Weapon_Parts_AWP	AWP: aseen osat
 2H_Axe	Kirves
 WeaponCharm_Axe	Kirves (asekoriste)
+Book_Cooking_BBQ	Grillauskeittokirja
+BCU_Chip	BCU-siru
+BCULock_Item	BCU-lukko
+WeaponCharm_BCU	BCU (asekoriste)
 BabyFood	Vauvanruoka
 Backpack_02_01	Reppu
 Backpack_02_02	Reppu
@@ -297,10 +308,6 @@ Bass_Fillet	Isobassi (filee)
 1H_Police_Baton	Pamppu
 Batteries	Paristot
 Weapon_BayRifferBlock21	Bay Riffer Block21
-Book_Cooking_BBQ	Grillauskeittokirja
-BCU_Chip	BCU-siru
-BCULock_Item	BCU-lukko
-WeaponCharm_BCU	BCU (asekoriste)
 1H_Beam_Dildo	Beamasaurus-dildo
 Dish_Sandwich_Beans	Papuvoileipä
 Beenie_01	Pipo
@@ -332,6 +339,7 @@ Bear_Steak	Karhu (pihvi)
 Bear_Torso	Karhu (ruho)
 Bear_Left_Torso_Half	Karhu (ruhon puolikas)
 Bear_Right_Torso_Half	Karhu (ruhon puolikas)
+WeaponCharm_BearTrap	Karhunrauta-asekoriste
 Bedroll	Makuualusta
 BeefRavioli	Naudanliharavioli
 BeefStew	Naudanlihapata
@@ -370,12 +378,12 @@ Christmas_Present_Kar98_01	Suuri joululahja
 Christmas_Present_Kar98_02	Suuri joululahja
 Christmas_Present_Laika_Alternator	Suuri joululahja
 Christmas_Present_M1	Suuri joululahja
-Christmas_Present_M1_01	Suuri joululahja
-Christmas_Present_M1_02	Suuri joululahja
 Christmas_Present_M16A4	Suuri joululahja
 Christmas_Present_M16A4_01	Suuri joululahja
 Christmas_Present_M16A4_02	Suuri joululahja
 Christmas_Present_M1887	Suuri joululahja
+Christmas_Present_M1_01	Suuri joululahja
+Christmas_Present_M1_02	Suuri joululahja
 Christmas_Present_M249	Suuri joululahja
 Christmas_Present_M82A1	Suuri joululahja
 Christmas_Present_M82A1_01	Suuri joululahja
@@ -389,10 +397,10 @@ Christmas_Present_MK18_02	Suuri joululahja
 Christmas_Present_MP5	Suuri joululahja
 Christmas_Present_MP5_01	Suuri joululahja
 Christmas_Present_MP5_02	Suuri joululahja
-Christmas_Present_Rager_Alternator	Suuri joululahja
 Christmas_Present_RPK	Suuri joululahja
 Christmas_Present_RPK_01	Suuri joululahja
 Christmas_Present_RPK_02	Suuri joululahja
+Christmas_Present_Rager_Alternator	Suuri joululahja
 Christmas_Present_SCAR_DMR	Suuri joululahja
 Christmas_Present_SCAR_L	Suuri joululahja
 Christmas_Present_SCAR_L_01	Suuri joululahja
@@ -417,8 +425,8 @@ Ghillie_Suit_Jacket_02	Naamioasun yläosa (musta)
 BlackOlives	Mustat oliivit
 ColorCan_Black	Maalipurkki (musta)
 BlackPepper	Mustapippuri
-Blackberry	Karhunvatukka
 Recurve_Bow_90	BlackHawk 90#
+Blackberry	Karhunvatukka
 Weapon_BlackHawk_Crossbow	Blackhawk-varsijousi
 BlankSign	Tyhjä kyltti
 Blast_Cap	Räjäytysnalli
@@ -452,6 +460,9 @@ Bow_MicroStabilizer	Jousen vakaaja
 Bolts_Package_Box	Pulttilaatikko
 Nails_Package_Box	Naulalaatikko
 Boxer_Briefs_01	Bokserit
+BP_Base_Cauldron	Piirros: Tukikohdan pata
+BP_Base_Hanging_JackOLantern	Piirros: Riippuva kurpitsalyhty
+BP_Bed_Coffin	Piirros: Arkkusänky
 F_Undershirt_Bra_01	Rintaliivit
 F_Undershirt_Bra_02	Rintaliivit
 F_Undershirt_Bra_03	Rintaliivit
@@ -469,6 +480,7 @@ Broccoli	Parsakaali
 Broccoli_Seed_Bag	Parsakaali (siemenpussi)
 Broccoli_Seeds	Parsakaali (siemenet)
 Kilt_Brogue_Shoe_01	Brogue-kenkä
+WeaponCharm_Compass_Charm	Rikkinäinen kompassi -asekoriste
 Can03	Bubbles
 Buck_Head	Urospeura (pää)
 Buck_Left_Back_Leg	Urospeura (jalka)
@@ -483,11 +495,11 @@ Bulletproof_Vest_01_02	Luotiliivi
 Bulletproof_Vest_01_03	Luotiliivi
 Bulletproof_Vest_01_04	Luotiliivi
 Bulletproof_Vest_01_05	Luotiliivi
-Bundle_Of_Bobby_Pins	Hiuspinninippu
 Bundle_Of_Bricks	Tiilinippu
+Bundle_Rag_Stripes	Kangassuikalenippu
+Bundle_Of_Bobby_Pins	Hiuspinninippu
 Bundle_Of_Improvised_Lockpicks	Omatekoisten tiirikoiden nippu
 Bundle_Of_Lockpicks	Tiirikkakimppu
-Bundle_Rag_Stripes	Kangassuikalenippu
 Bundle_Of_Rags	Rättinippu
 Bundle_Of_Safety_Pins	Hakaneulanippu
 Bundle_Wooden_Plank	Lankkunippu
@@ -502,6 +514,7 @@ C4	C4-pommi
 C4_Detonator	C4-sytytin
 C4_Keypad	C4-näppäimistön piirilevy
 C4_CircuitBoard	C4-ajastimen piirilevy
+CD_Player	CD-soitin
 Cabbage	Keräkaali
 Cabbage_Seed_Bag	Keräkaali (siemenpussi)
 Cabbage_Seeds	Keräkaali (siemenet)
@@ -521,6 +534,8 @@ Camouflage_Jacket_02	Maastotakki
 Camouflage_Jacket_03	Maastotakki
 CanOpener	Tölkinavaaja
 Candle_01	Kynttilä
+Candleholder_Multiple	Monihaarainen kynttilänjalka
+Candleholder_Single	Yksinkertainen kynttilänjalka
 Candy_Bob	Candy Bob
 WeaponCharm_Candy_Cane	Karkkikeppi (asekoriste)
 CandyCorn_01	Maissikarkki
@@ -544,10 +559,11 @@ PETBottle01	Karamellilimonadi
 PETBottle02	Karamellilimonadi
 Carbon_Arrow	Hiilikuitunuoli
 Ammo_Crossbow_Bolt_Carbon	Hiilikuituinen varsijousen nuoli
-Weapon_CarbonHunter	Carbon Hunter
 Weapon_CarbonBear	Carbon Hunter Ironpaw
+Weapon_CarbonHunter	Carbon Hunter
 Magazine_CarbonHunter	Carbon Hunter: lipas
 Weapon_Parts_Carbon_Hunter	Carbon Hunter: aseen osat
+Aromatic_Bait_Paste_Lure	Petosyöttipalikka
 Fish_Carp	Karppi
 Carp_Fillet	Karppi (filee)
 Carp_Head	Karppi (pää)
@@ -562,8 +578,8 @@ CannedCatfood	Kissanruoka
 Fish_Catfish	Monni
 Catfish_Fillet	Monni (filee)
 Catfish_Head	Monni (pää)
+Cauldron	Pata
 Cauliflower	Kukkakaali
-CD_Player	CD-soitin
 Celery	Selleri
 CementBag	Sementtisäkki
 Chainsaw	Moottorisaha
@@ -622,14 +638,19 @@ Cocoa_Powder	Kaakaojauhe
 Coconut	Kookospähkinä
 Coffee	Kahvi
 Coffee_Cup	Kahvikuppi
+Coffin_Bed	Arkkusänky
 Can04	Koola
 ColorCan_ColdCyan	Maalipurkki (kylmä syaani)
 ColorCan_ColdGrey	Maalipurkki (kylmänharmaa)
 CombatBoots	Taistelukengät
 Combat_Helmet_01	Taistelukypärä
+Combat_Helmet_01_Event	Taistelukypärä
 Combat_Helmet_02	Taistelukypärä
+Combat_Helmet_02_Event	Taistelukypärä
 Combat_Helmet_03	Taistelukypärä
+Combat_Helmet_03_Event	Taistelukypärä
 Combat_Helmet_04	Taistelukypärä
+Combat_Helmet_04_Event	Taistelukypärä
 M1_Vietnam_Helmet	Taistelukypärä
 RH_Jacket	Yhdistelmätakki
 Compound_Bow	Taljajousi
@@ -655,10 +676,11 @@ Pot1	Kattila
 Copper_Coins	Kuparikolikot
 Coprinus_Comatus	Coprinus Comatus
 Corn	Maissi
-Corn_flakes	Maissihiutaleet
 FishingBait_Corn	Maissi (kalansyötti)
+Corn_flakes	Maissihiutaleet
 Corn_Seed_Bag	Maissi (siemenpussi)
 Corn_Seeds	Maissi (siemenet)
+Dish_Soup_CrowStew	Raatokeitto
 ColorCan_CottonCandy	Maalipurkki (hattaranpunainen)
 Hoodie_01	Puuvillahuppari
 Hoodie_02	Puuvillahuppari
@@ -677,6 +699,8 @@ Crackers	Suolakeksit
 Cream	Kerma
 Cricket	Sirkka
 FishingBait_Cricket	Sirkka (kalansyötti)
+CrowCorpse	Variksen raato
+Crow_Meat	Variksen liha
 1H_Crowbar	Sorkkarauta
 Fish_CrucianCarp	Ruutana
 Cruiser_Brakelight_Item	Cruiser-moottoripyörä: jarru, kevyt
@@ -695,12 +719,6 @@ Currant	Herukka
 Zombie_Impersonator_Suit	Kirottu nukkeasu
 WeaponCharm_Ear	Irtileikattu korva (asekoriste)
 WeaponCharm_Finger	Irtileikattu sormi (asekoriste)
-Dentex_Fillet	Hammasahven (filee)
-ColorCan_DarkBrown	Maalipurkki (tummanruskea)
-ColorCan_DarkGreen	Maalipurkki (tummanvihreä)
-ColorCan_DarkGrey	Maalipurkki (tummanharmaa)
-ColorCan_DarkUrban	Maalipurkki (tumma kaupunkimaastokuvio)
-Date	Taateli
 Weapon_Deagle_357	DEagle .357
 Magazine_DEagle_357	DEagle .357: lipas
 Magazine_DEagle_50	DEagle .50: lipas
@@ -708,6 +726,14 @@ Weapon_Parts_Deagle_357	DEagle 357: aseen osat
 Weapon_DEagle_50	DEagle 50
 Weapon_DEagle_50Gold	DEagle 50
 Weapon_Parts_DEagle_50	DEagle 50: aseen osat
+Weapon_DT11B	DT11B
+Weapon_Parts_DT11b	DT11B: aseen osat
+Dentex_Fillet	Hammasahven (filee)
+ColorCan_DarkBrown	Maalipurkki (tummanruskea)
+ColorCan_DarkGreen	Maalipurkki (tummanvihreä)
+ColorCan_DarkGrey	Maalipurkki (tummanharmaa)
+ColorCan_DarkUrban	Maalipurkki (tumma kaupunkimaastokuvio)
+Date	Taateli
 Christmas_Paper_01	Koristepaperi
 Christmas_Paper_02	Koristepaperi
 Christmas_Paper_03	Koristepaperi
@@ -755,6 +781,7 @@ Donkey_Steak	Aasi (pihvi)
 Donkey_Torso	Aasi (ruho)
 FishingHook2	Kaksoiskoukku
 FishingHookPack3	Kaksoiskoukkupakkaus
+FishingHookPack3_SpecialistAngler	Kaksihaarukoukku-pakkaus
 Double_Bang_Firecracker	Kaksoispamausraketti
 Christmas_tree	Douglaskuusi
 Baseball_Cap_11	Dreamreaper-lippalakki
@@ -764,9 +791,10 @@ Driving_Gloves_01_01	Ajohansikkaat
 Driving_Gloves_01_02	Ajohansikkaat
 Driving_Gloves_01_03	Ajohansikkaat
 Driving_Gloves_01_04	Ajohansikkaat
-Weapon_DT11B	DT11B
-Weapon_Parts_DT11B	DT11B: aseen osat
+WeaponCharm_Duck	Ankkamaali-asekoriste
 Duct_Tape	Ilmastointiteippi
+EMP_Grenade	EMP-kranaatti
+1H_EMpossible_Knife	EMpossible-veitsi
 2_pieces_Ear_Necklace	Korvakaulakoru
 4_pieces_Ear_Necklace	Korvakaulakoru
 6_pieces_Ear_Necklace	Korvakaulakoru
@@ -788,8 +816,6 @@ Emergency_bandage	Ensiapuside
 Emergency_bandage_Deluxe	Ensiapuside
 Emergency_bandage_Big	Ensiapusidepakkaus
 Emergency_bandage_Big_Deluxe	Ensiapusidepakkaus
-EMP_Grenade	EMP-kranaatti
-1H_EMpossible_Knife	EMpossible-veitsi
 EmptyBag	Tyhjä pussi
 Christmas_Box	Tyhjä laatikko
 Lock_Item_Advanced	Vahvistettu lukko
@@ -824,8 +850,8 @@ Work_Jacket_03	Palomiehen takki
 Working_pants_01_01	Palomiehen housut
 Working_pants_01_02	Palomiehen housut
 Working_pants_01_03	Palomiehen housut
-Fireworks_Small	Pieni ilotulite
 Fireworks_Big	Pieni ilotulite / Suuri ilotulite
+Fireworks_Small	Pieni ilotulite
 Fish	Kala
 FishingHook	Kalastuskoukku
 FishItem	Kalaesine
@@ -834,7 +860,9 @@ WeaponCharm_Fish_Bowl	Kalamalja (asekoriste)
 FishingFloater	Koho
 FishingFloater1	Koho
 FishingFloaterPack1	Kohopakkaus
+FishingFloaterPack1_SpecialistAngler	Kohopakkaus
 FishingFloaterPack2	Kohopakkaus
+FishingFloaterPack2_SpecialistAngler	Kohopakkaus 2
 Boonie_Hat_01	Kalastushattu
 Boonie_Hat_02	Kalastushattu
 Boonie_Hat_03	Kalastushattu
@@ -926,6 +954,12 @@ Guitar	Kitara
 Gun_Powder	Ruuti
 Zombie_guts	Sisälmykset
 Halloween_Anonymous_Mask_01	Guy Fawkes -naamio
+Weapon_SF19	HS SF19
+Magazine_SF19	HS SF19: lipas
+Weapon_Parts_SF19	HS SF19: aseen osat
+Weapon_HS9	HS-9
+Weapon_Parts_HS9	HS-9: aseen osat
+Magazine_HS9	HS9: lipas
 Halloween_Mask_BabyDoll_02	Halloween-naamio
 Halloween_Mask_Clown_03	Halloween-naamio
 Halloween_Mask_Greek	Halloween-naamio
@@ -939,12 +973,14 @@ Halloween_Mask_Wooden_09	Halloween-naamio
 Hand_Drill	Käsipora
 Hand_Fan_01	Viuhka
 WeaponSuppressor_Handgun	Pistooli: äänenvaimennin
+Hanging_JackOLantern	Riippuva kurpitsalyhty
 WeaponCharm_Happy_Emoji	Iloinen emoji (asekoriste)
 Harmonica	Huuliharppu
 Hazelnuts	Pähkinäpensas
 ColorCan_HazyPurple	Maalipurkki (sameanvioletti)
 Head_Bags_01	Päähuppu
 Hemostatic_Dressing	Verenvuotoa tyrehdyttävä sidos
+Animal_Lure	Kasvinsyöjäsyöttiseos
 HH_Shoes_03_01	Korkeakorkoiset nilkkurit
 HH_Shoes_03_02	Korkeakorkoiset nilkkurit
 HH_Shoes_03_03	Korkeakorkoiset nilkkurit
@@ -995,16 +1031,9 @@ WeaponCharm_Horseshoe	Hevosenkenkä (asekoriste)
 Hose	Letku
 Hospital_Pants	Sairaalahousut
 Hospital_Shirt_01	Sairaalapaita
-Weapon_SF19	HS SF19
-Magazine_SF19	HS SF19: lipas
-Weapon_Parts_SF19	HS SF19: aseen osat
-Weapon_HS9	HS-9
-Weapon_Parts_HS9	HS-9: aseen osat
-Magazine_HS9	HS9: lipas
 Prisoner_Left_Arm	Ihmisen käsivarsi
 Prisoner_Right_Arm	Ihmisen käsivarsi
 Human_Ears	Ihmisen korvat
-Prisoner_Left_Foot	Ihmisen jalkaterä
 Prisoner_Right_Foot	Ihmisen jalkaterä
 Human_guts	Ihmisen sisälmykset
 Prisoner_Head	Ihmisen pää
@@ -1015,11 +1044,13 @@ Human_Skin	Ihmisen nahka
 Human_Steak	Ihmisenlihapihvi
 Human_Teeth	Ihmisen hampaat
 Prisoner_Torso	Ihmisen torso
+Prisoner_Left_Foot	Ihmisen jalkaterä
 1H_Hunter	Hunter
 Weapon_Hunter85_V2	Hunter 85
 Magazine_Hunter85_V2	Hunter 85: lipas
 Weapon_Parts_Hunter85	Hunter 85: aseen osat
 WeaponSuppressor_Hunter	Hunter: äänenvaimennin
+HuntersBlind_WoodlandHunter	Metsästäjän kyttäyskoju
 WeaponScope_HuntingScope	Metsästyskiikaritähtäin
 Icing_Sugar	Tomusokeri
 ImprovisedCal50Turret	Omatekoinen .50-kaliiperin tykkitorni
@@ -1074,6 +1105,7 @@ WeaponSuppressor_ImprovisedOilCan_01	Omatekoinen öljytölkkiäänenvaimennin
 PaintSprayer	Omatekoinen maaliruisku
 Dish_Pasta_Improvised	Omatekoinen pastaruoka
 Weapon_Parts_Impro_Pistol	Omatekoinen pistooli: aseen osat
+Improvised_Quiver_02_Event	Omatekoinen nuoliviini
 Improvised_Quiver_02_Rags	Omatekoinen nuoliviini
 Raincoat_Improvised	Omatekoinen sadetakki
 Dish_Rice_Improvised	Omatekoinen riisiruoka
@@ -1111,6 +1143,7 @@ IntEA_Level2	Älykkyyttä parantava ampulli, taso 2
 IntEA_Level3	Älykkyyttä parantava ampulli, taso 3
 Lock_Item_Basic	Rautalukko
 Isopropyl_alcohol	Isopropyylialkoholi
+Baseball_Cap_12	JW-lippalakki
 Jack_o_Lantern_01	Kurpitsalyhty
 Jack_o_Lantern_02	Kurpitsalyhty
 Jack_o_Lantern_03	Kurpitsalyhty
@@ -1143,7 +1176,6 @@ Jock_Jacket_04	Urheilutakki
 Joint01	Kannabissätkä
 Weapon_Judge44	Judge 44
 Weapon_Parts_Judge44	Judge 44: aseen osat
-Baseball_Cap_12	JW-lippalakki
 K6-3_Helmet	K6-3-kypärä
 Weapon_98k_Karabiner	Kar98
 Kar98_Bayonet	Kar98: pistin
@@ -1185,6 +1217,7 @@ Weapon_Krueger	Krueger
 Magazine_Krueger	Krueger: lipas
 Weapon_Parts_Krueger	Krueger: aseen osat
 1H_Kunai	Kunai
+WeaponCharm_Emoji	LMAO-emoji (asekoriste)
 Laika_Engine_Alternator_Item	Laika: laturi
 Laika_Body_ArmorHeavy_Left	Laika: kori, panssari, raskas, vasen
 Laika_Body_ArmorHeavy_Right	Laika: kori, panssari, raskas, oikea
@@ -1246,12 +1279,11 @@ GlassBottle03	Limettimehu
 PETBottle03	Limettilimonadi
 PETBottle04	Limettilimonadi
 Ganoderma_Lucidum	Lakkakääpä
-WeaponCharm_Emoji	LMAO-emoji (asekoriste)
 Lockpick_Item	Tiirikka
 LockpickingBoard	Tiirikoinnin harjoitusalusta
 ImprovisedRail_Long	Pitkä omatekoinen kiinnityskisko
-Long_Paddle	Pitkä mela
 Long_wooden_stick	Pitkä puukeppi
+Long_Paddle	Pitkä mela
 Vest_01	Pitkähihainen paita
 Vest_02	Pitkähihainen paita
 Vest_03	Pitkähihainen paita
@@ -1313,6 +1345,20 @@ Weapon_MAC10	MAC-10
 Magazine_MAC10	MAC-10: lipas
 WeaponSuppressor_MAC10	MAC-10: äänenvaimennin
 Weapon_Parts_MAC10	MAC-10: aseen osat
+Weapon_MK18	MK18
+WeaponSuppressor_MK18	MK18: äänenvaimennin
+Weapon_Parts_MK18	MK18: aseen osat
+1H_MK5000_Black	MK5000
+1H_MK5000_Metal	MK5000
+MMA_Glove_01	Vapaaotteluhanskat
+Weapon_MP5	MP5
+Weapon_MP5_K	MP5 K
+Magazine_MP5	MP5: lipas
+Weapon_MP5_SD	MP5 SD
+WeaponSuppressor_MP5	MP5: äänenvaimennin
+Weapon_Parts_MP5	MP5: aseen osat
+MP5_Rail_Short	MP5: kiinnityskisko
+WeaponSights_MRO_Red_Dot	MRO: punapistetähtäin
 Magnifying_Glass1	Suurennuslasi
 Vodka	Majestic Bear -vodka
 Manchu_Bow_50	Manchu-jousi
@@ -1325,6 +1371,7 @@ Marine_Cap_05	Merijalkaväen lakki
 Marine_Cap_06	Merijalkaväen lakki
 Marine_Cap_07	Merijalkaväen lakki
 Marine_Cap_08	Merijalkaväen lakki
+Ultimate_QuestReward_Boots	Mestarimetsästäjän saappaat
 Matches	Tulitikut
 Mayonnaise	Majoneesi
 FishingBait_Meat	Liha (kalansyötti)
@@ -1334,6 +1381,7 @@ Medical_Glove_01	Lääkintäkäsineet
 1H_Medieval_Sword	Keskiaikainen miekka
 Battery_Charger_Medium	Keskikokoinen akkulaturi
 FishingHookPack2	Keskikokoisten koukkujen pakkaus
+FishingHookPack2_SpecialistAngler	Keskikokoinen koukkupakkaus
 Lock_Security_Lvl2	Keskitason lukkosuoja
 Medium_Vehicle_StorageRack	Keskikokoinen ajoneuvon tavarateline
 FishingHook1	Keskikokoinen kalastuskoukku
@@ -1358,6 +1406,10 @@ Bundle_Of_Metal_Tips	Metallikärjet
 HH_Shoes_05_01	Keskikorkeat sandaalit
 HH_Shoes_05_02	Keskikorkeat sandaalit
 HH_Shoes_05_03	Keskikorkeat sandaalit
+Bulletproof_Vest_01_Event	Armeijan luotiliivi (Tapahtuma)
+Bulletproof_Vest_02_Event	Armeijan luotiliivi (Tapahtuma)
+Bulletproof_Vest_03_Event	Armeijan luotiliivi (Tapahtuma)
+Bulletproof_Vest_04_Event	Armeijan luotiliivi (Tapahtuma)
 MilitaryBoots_JNA	Armeijan saappaat
 MilitaryBoots_Peace	Armeijan saappaat
 Military_Cap_01	Armeijan lakki
@@ -1402,20 +1454,11 @@ Military_Shirt_08	Armeijan paita
 1H_Military_Tomahawk	Armeijan tomahawk
 Milk	Maito
 Leather_Shoes	Mirdas-kengät
-Weapon_MK18	MK18
-WeaponSuppressor_MK18	MK18: äänenvaimennin
-Weapon_Parts_MK18	MK18: aseen osat
-1H_MK5000_Black	MK5000
-1H_MK5000_Metal	MK5000
-MMA_Glove_01	Vapaaotteluhanskat
 Mobile_Phone	Matkapuhelin
 Hazmat_Suit_Modern	Moderni kemikaalisuojapuku
 Recurve_Bow_80	Mohawk 80#
 Sensor_Detonator	Liiketunnistinsytytin
 Motorbike_Battery	Moottoripyörän akku
-Motorcycle_Boots_01	Moottoripyöräsaappaat
-Motorcycle_Boots_02	Moottoripyöräsaappaat
-Motorcycle_Boots_03	Moottoripyöräsaappaat
 Motorcycle_Glasses_01	Moottoripyörälasit
 Motorcycle_Glasses_02	Moottoripyörälasit
 Motorcycle_Jacket_01	Moottoripyörätakki
@@ -1426,22 +1469,24 @@ Motorcycle_Mask_02	Moottoripyöränaamio
 Motorcycle_Pants_01	Moottoripyörähousut
 Motorcycle_Pants_02	Moottoripyörähousut
 Motorcycle_Pants_03	Moottoripyörähousut
-Weapon_MP5	MP5
-Weapon_MP5_K	MP5 K
-Magazine_MP5	MP5: lipas
-MP5_Rail_Short	MP5: kiinnityskisko
-Weapon_MP5_SD	MP5 SD
-WeaponSuppressor_MP5	MP5: äänenvaimennin
-Weapon_Parts_MP5	MP5: aseen osat
-WeaponSights_MRO_Red_Dot	MRO: punapistetähtäin
+Motorcycle_Boots_01	Moottoripyöräsaappaat
+Motorcycle_Boots_02	Moottoripyöräsaappaat
+Motorcycle_Boots_03	Moottoripyöräsaappaat
 Mulberry	Mulperinmarja
 Mustard	Sinappi
 Mutant_Animal_Skin	Mutanttieläimen nahka
+Mutant_Bear_Hat_01	Mutanttikarhun hattu
 Bear_Head_Mutant	Mutanttikarhu (pää)
 Mutant_Bear_Steak	Mutanttikarhu (pihvi)
+Mutant_Boar_Hat_01	Mutanttisian hattu
 Boar_Head_Mutant	Mutanttivillisika (pää)
 Buck_Head_Mutant	Mutanttiurospeura (pää)
+Mutant_Deer_Hat_01	Mutanttipeuran hattu
 Mutant_Buck_Steak	Mutanttipeura (pihvi)
+Mutant_Pork_Steak	Porsaanpihvi / Mutanttiporsaan pihvi
+Mutant_Jacket	Mutantinnahkatakki
+Mutant_Pants	Mutantinnahkahousut
+Mutant_Wolf_Hat_01	Mutanttisuden hattu
 Wolf_Head_Mutant	Mutanttisusi (pää)
 Mutant_Wolf_Steak	Mutanttisusi (pihvi)
 1H_N9_Black	N9: pistin
@@ -1451,19 +1496,23 @@ ColorCan_NavyBlue	Maalipurkki (laivastonsininen)
 ColorCan_NavyGrey	Maalipurkki (laivastonharmaa)
 Needle	Neula
 Night_Vision_Goggles_01	Pimeänäkölaitteet
-FishingLine_2	Nailonsiima (keskipaksu, 0.18 mm)
 FishingLinePiece_2	Nailonsiima (keskipaksu, 0.18 mm)
-FishingLine_3	Nailonsiima (paksu, 0.25 mm)
+FishingLine_2	Nailonsiima (keskipaksu, 0.18 mm)
+FishingLine_2_SpecialistAngler	Nailonsiima keskivahva, 0,18 mm
 FishingLinePiece_3	Nailonsiima (paksu, 0.25 mm)
-FishingLine_4	Nailonsiima (paksu, 0.5 mm)
+FishingLine_3	Nailonsiima (paksu, 0.25 mm)
+FishingLine_3_SpecialistAngler	Nailonsiima paksu, 0,25 mm
 FishingLinePiece_4	Nailonsiima (paksu, 0.5 mm)
-FishingLine_1	Nailonsiima (ohut, 0.12 mm)
+FishingLine_4	Nailonsiima (paksu, 0.5 mm)
+FishingLine_4_SpecialistAngler	Nailonsiima paksu, 0,5 mm
 FishingLinePiece_1	Nailonsiima (ohut, 0.12 mm)
-Oak_Nuts	Tammenterhot
+FishingLine_1	Nailonsiima (ohut, 0.12 mm)
+FishingLine_1_SpecialistAngler	Nailonsiima ohut, 0,12 mm
 Cal_40_OG-7V	OG-7V
+WeaponSights_OKP-7_Holographic	OKP: holografitähtäin
+Oak_Nuts	Tammenterhot
 WeaponCharm_Ogre	Jätti (asekoriste)
 Oil_Filter	Öljynsuodatin
-WeaponSights_OKP-7_Holographic	OKP: holografitähtäin
 Olives	Oliivi
 Onion	Sipuli
 Chips3	Sipulirenkaat
@@ -1475,16 +1524,20 @@ Open_Finger_Gloves_05	Sormettomat käsineet
 Open_Finger_Gloves_06	Sormettomat käsineet
 Opuntia_Fig	Kaktusviikuna
 Orange	Appelsiini
-Can02	Appelsiinimehu
 GlassBottle04	Appelsiinimehu
 Orange_Seed_Bag	Appelsiini (siemenpussi)
 Orange_Seeds	Appelsiini (siemenet)
+Can02	Appelsiinimehu
 Fish_Orata	Kultaotsa-ahven
 Orata_Fillet	Kultaotsa-ahven (filee)
 Organic_Fertilizer	Eloperäinen lannoite
 HH_Boots_01	Ylipolvensaappaat
 WeaponScope_Dragunov	P-223: kiikaritähtäin
 P17_Bayonet	P17: pistin
+Cal_40_PG-7M	PG-7M
+WeaponScope_POSP	POSP 4x24V
+PromTrap	PROM-1-miina
+WeaponScope_PU	PU: kiikaritähtäin
 C4_Pack	Pakattu C4
 Padlock	Riippulukko
 Painkillers_01	Kipulääkkeet (läpipainopakkaus)
@@ -1493,10 +1546,10 @@ PainKillers_03	Kipulääkkeet (purkki)
 Pajama_Pants	Pyjamahousut
 Pajama_Shirt_01	Pyjamapaita
 Pan	Paistinpannu
-Inmate_pants	Housut
 Inmate_Pants_01_Forest_DigitalDeluxe	Housut
 Inmate_Pants_01_Snow_DigitalDeluxe	Housut
 Inmate_Pants_01_South_DigitalDeluxe	Housut
+Inmate_pants	Housut
 Pantyhose_01	Sukkahousut
 Paper	Paperi
 Parachute	Laskuvarjo
@@ -1507,7 +1560,7 @@ Party_Glasses_02	Juhlalasit
 Pasta	Pasta
 Book_Cooking_Pasta	Pastakeittokirja
 Weapon_PeaceKeeper38	Peacekeeper 38
-Weapon_Parts_PeaceKeeper38	Peacekeeper 38: osat
+Weapon_Parts_Peacekeeper38	Peacekeeper 38: osat
 Peach	Persikka
 CannedPeach	Persikkakompotti
 Peach_Seed_Bag	Persikka (siemenpussi)
@@ -1521,7 +1574,6 @@ Penicillin01	Penisilliini
 Peppers_Seeds	Paprika (siemenet)
 Peppers_Seed_Bag	Paprika (siemenpussi)
 Pesticide	Torjunta-aine
-Cal_40_PG-7M	PG-7M
 2H_Pickaxe	Hakku
 Rubber_sheet	Kuminpala
 Pike_Fillet	Hauki (filee)
@@ -1563,8 +1615,6 @@ Police_Shirt_01	Poliisin paita
 pOLICE_Sweater_01	Poliisin neule
 Armor_Police_Vest_01	Poliisin taktinen liivi
 Pork_Steak	Porsaanpihvi
-Mutant_Pork_Steak	Porsaanpihvi / Mutanttiporsaan pihvi
-WeaponScope_POSP	POSP 4x24V
 PotassiumIodide_Pills_01	Kaliumjodiditabletit (läpipainopakkaus)
 PotassiumIodide_Pills_02	Kaliumjodiditabletit (laatikko)
 PotassiumIodide_Pills_03	Kaliumjodiditabletit (purkki)
@@ -1580,10 +1630,8 @@ Car_Lamp_Ceiling	Laadukas sähkölamppu
 PressureCookerBomb	Painekattilapommi
 Pressure_Dressing	Paineside
 Compass_Primitive	Alkeellinen kompassi
-PromTrap	PROM-1-miina
 Fish_PrussianCarp	Hopearuutana
 Psilocybe_Cyanescens	Psilocybe Cyanescens
-WeaponScope_PU	PU: kiikaritähtäin
 Pumpkin	Kurpitsa
 Pumpkin_Seed_Bag	Kurpitsa (siemenpussi)
 Pumpkin_Seeds	Kurpitsa (siemenet)
@@ -1611,6 +1659,22 @@ HH_Wedge_Heels_01_03	Qipao-kengät
 HH_Wedge_Heels_01_04	Qipao-kengät
 HH_Wedge_Heels_01_05	Qipao-kengät
 HH_Wedge_Heels_01_06	Qipao-kengät
+ScopeRail_AK47	RIS-sovitin
+RIS_Armor_Military_Front_Item	RIS: panssari, sotilasversio, etuosa
+RIS_Body_Military_Item	RIS: kori, sotilasversio
+RIS_BrakeLight_Center_Item	RIS: jarru, kevyt, keskiosa
+RIS_BrakeLight_Left_Item	RIS: jarru, kevyt, vasen
+RIS_BrakeLight_Right_Item	RIS: jarru, kevyt, oikea
+RIS_Headlight_Left_Item	RIS: ajovalo, vasen
+RIS_Headlight_Right_Item	RIS: ajovalo, oikea
+RIS_Plow_Civilian	RIS: aura, siviiliversio
+RIS_Spikes_Military	RIS: piikit, sotilasversio
+RIS_Wheel_Armor_Item	RIS: pyörä, panssari
+Weapon_Parts_RPG	RPG: aseen osat
+Weapon_RPG7	RPG7
+Weapon_RPK-74	RPK
+Magazine_RPK	RPK: lipas
+Weapon_Parts_RPK-74	RPK: aseen osat
 Rabbit_Left_Front	Kanin vasen etuneljännes
 Rabbit_Left_Back	Kanin vasen takaneljännes
 RabbitLeg	Kani (jalka)
@@ -1696,26 +1760,10 @@ Rider_Helmet_01	Ajokypärä
 Rider_Helmet_02	Ajokypärä
 Rider_Helmet_03	Ajokypärä
 Riot_Helmet_02	Mellakkakypärä
-ScopeRail_AK47	RIS-sovitin
-RIS_Armor_Military_Front_Item	RIS: panssari, sotilasversio, etuosa
-RIS_Body_Military_Item	RIS: kori, sotilasversio
-RIS_BrakeLight_Center_Item	RIS: jarru, kevyt, keskiosa
-RIS_BrakeLight_Left_Item	RIS: jarru, kevyt, vasen
-RIS_BrakeLight_Right_Item	RIS: jarru, kevyt, oikea
-RIS_Headlight_Left_Item	RIS: ajovalo, vasen
-RIS_Headlight_Right_Item	RIS: ajovalo, oikea
-RIS_Plow_Civilian	RIS: aura, siviiliversio
-RIS_Spikes_Military	RIS: piikit, sotilasversio
-RIS_Wheel_Armor_Item	RIS: pyörä, panssari
 Tobacco_Rolled	Kääritty tupakka
 WeaponCharm_Roller_Skate	Rullaluistin (asekoriste)
 Rope1	Köysi 5 m
 Dog_Rose	Ruusunmarja
-Weapon_Parts_RPG	RPG: aseen osat
-Weapon_RPG7	RPG7
-Weapon_RPK-74	RPK
-Magazine_RPK	RPK: lipas
-Weapon_Parts_RPK-74	RPK: aseen osat
 Rubber_band	Kuminauha
 Fish_Ruffe	Kiiski
 Ruffe_Fillet	Kiiski (filee)
@@ -1726,6 +1774,24 @@ Skirt_02_04	Röyhelöhame
 Skirt_02_05	Röyhelöhame
 Skirt_02_06	Röyhelöhame
 Skirt_02_07	Röyhelöhame
+Weapon_Parts_SCAR_L	SCAR L: aseen osat
+Weapon_SCAR_DMR	SCAR-DMR
+Magazine_SCAR_DMR	SCAR-DMR: lipas
+Weapon_Parts_SCAR_DMR	SCAR-DMR: aseen osat
+Weapon_SCAR_L	SCAR-L
+Scum_Sunrise	SCUM Sunrise
+SCUMkin_Spice_Latte	SCUMkin Spice Latter
+Weapon_SDASS	SDASS 12M
+Weapon_Parts_SDASS	SDASS: aseen osat
+Weapon_SKS	SKS
+SKS_Bayonet	SKS: pistin
+Magazine_Clip_SKS	SKS: patruunakampa
+Weapon_Parts_SKS	SKS: aseen osat
+Spon	SPON
+Weapon_SVD_Dragunov	SVD
+Magazine_SVD_Dragunov	SVD: lipas
+WeaponSuppressor_SVD	SVD: äänenvaimennin
+Weapon_Parts_SVD	SVD: aseen osat
 Safety_Goggles	Suojalasit
 Safety_pin	Hakaneula
 Salsify_roots	Kaurajuuret
@@ -1740,11 +1806,6 @@ CannedSardine_Deluxe	Sardiini
 Sardine_Fillet	Sardiini (filee)
 FishingBait_Sardine	Sardiini (kalansyötti)
 1H_Scalpel	Leikkausveitsi
-Weapon_Parts_SCAR_L	SCAR L: aseen osat
-Weapon_SCAR_DMR	SCAR-DMR
-Magazine_SCAR_DMR	SCAR-DMR: lipas
-Weapon_Parts_SCAR_DMR	SCAR-DMR: aseen osat
-Weapon_SCAR_L	SCAR-L
 Rabbit_Mask_01	Pelottava kaninaamio
 School_Backpack_01	Koulureppu
 School_Backpack_Boy_02	Koulureppu
@@ -1757,12 +1818,11 @@ Recurve_Bow	Scorpion 40#
 1H_Scout_Black	Scout
 1H_Scout_White	Scout
 Screwdriver	Ruuvimeisseli
-Scum_Sunrise	SCUM Sunrise
-SCUMkin_Spice_Latte	SCUMkin Spice Latter
-Weapon_SDASS	SDASS 12M
-Weapon_Parts_SDASS	SDASS: aseen osat
 SeaSalt_01	Merisuola
 SeaSalt_02	Merisuola
+SeagullCorpse	Lokin raato
+Seagull_Meat	Lokin liha
+1H_Hunters_Skinning_Knife_01	Kokeneen metsästäjän nylkyveitsi
 WeaponSights_Sentry_RDRS	Vartiotorni RDRS
 WeaponCharm_Sentry	Vartija (asekoriste)
 Weapon_Serpent357	Serpent 357
@@ -1784,13 +1844,12 @@ Shemagh_Scarf_05	Shemagh-huivi
 Shemagh_Scarf_06	Shemagh-huivi
 Shemagh_Scarf_07	Shemagh-huivi
 Shemagh_Scarf_08	Shemagh-huivi
+Shimoro_Pants	Verryttelyhousut / Shimoro-housut
 Shimoro_Vest	Shimoro-liivi
-Inmate_shirt_01	Paita
 Inmate_Shirt_01_Forest_DigitalDeluxe	Paita
 Inmate_Shirt_01_South_DigitalDeluxe	Paita
+Inmate_shirt_01	Paita
 ImprovisedRail_Short	Lyhyt omatekoinen kiinnityskisko
-Short_Paddle_A	Lyhyt mela
-Short_Paddle_B	Lyhyt mela
 Shorts_Pants_01_01	Shortsit
 Shorts_Pants_01_02	Shortsit
 Shorts_Pants_01_03	Shortsit
@@ -1806,6 +1865,8 @@ Short_Trousers_01_02	Lyhyet housut
 Short_Trousers_01_03	Lyhyet housut
 Short_Trousers_01_04	Lyhyet housut
 Short_Trousers_01_05	Lyhyet housut
+Short_Paddle_A	Lyhyt mela
+Short_Paddle_B	Lyhyt mela
 2H_Shovel_02	Lapio
 1H_Shuriken	Heittotähti
 SidecarBike_Brakelight_Item	Sivuvaunullinen moottoripyörä: jarru, kevyt
@@ -1827,7 +1888,7 @@ Bear_Skinned	Nyljetty karhu
 Boar_Skinned	Nyljetty villisika
 Buck_Skinned	Nyljetty urospeura
 Doe_Skinned	Nyljetty naaraspeura
-Donkey_skinned	Nyljetty aasi
+Donkey_Skinned	Nyljetty aasi
 Goat_Skinned	Nyljetty vuohi
 Horse_Skinned	Nyljetty hevonen
 Rabbit_Skinned	Nyljetty kani
@@ -1836,10 +1897,6 @@ Skirt_01_01	Hame
 Skirt_01_02	Hame
 Skirt_01_03	Hame
 Skirt_02_08	Hame
-Weapon_SKS	SKS
-SKS_Bayonet	SKS: pistin
-Magazine_Clip_SKS	SKS: patruunakampa
-Weapon_Parts_SKS	SKS: aseen osat
 Halloween_Mask_Scream	Pääkallonaamio
 WeaponCharm_Skull	Pääkallo (asekoriste)
 Slav_Reviver	Slav Reviver
@@ -1865,12 +1922,12 @@ Slouch_Hat_01	Leveälierinen hattu
 Slouch_Hat_02	Leveälierinen hattu
 12_Gauge_Slug_Ammobox	Haulikon täyteispatruunoiden laatikko
 Small_Animal_guts	Pienen eläimen sisälmykset
-Mine_02	Pieni jalkaväkimiina
 1H_Small_Axe	Pieni kirves
 Battery_Charger_Small	Pieni akkulaturi
 WeaponCharm_SmallBullet	Pieni luoti (asekoriste)
 Christmas_Present_01	Pieni joululahja
 FishingHookPack1	Pienten kalastuskoukkujen pakkaus
+FishingHookPack1_SpecialistAngler	Pieni koukkupakkaus
 Gasoline_Canister_Small	Pieni bensiinikanisteri
 Improvised_Bag_Small_02	Pieni omatekoinen reppu
 LogShed_2	Pieni halkovaja
@@ -1885,6 +1942,7 @@ Wooden_Log_Small_01	Pieni tukki
 Wooden_Log_Small_02	Pieni tukki
 Wooden_Log_Small_03	Pieni tukki
 Wooden_Stick	Pieni puukeppi
+Mine_02	Pieni jalkaväkimiina
 Smartphone_Battery	Älypuhelimen akku
 Smoke_Grenade	Savukranaatti
 Smoke_Grenade_Green	Savukranaatti
@@ -1912,7 +1970,14 @@ Book_Cooking_Soup	Keittokeittokirja
 SoySauce	Soijakastike
 2H_Shovel_01	Pistolapio
 CannedSpaghetti	Spagetti ja lihapullat
+Specialist_Angler_Backpack_01_01	Erikoiskalastajan reppu
+Specialist_Angler_Boots	Erikoiskalastajan saappaat
+Specialist_Angler_Waders	Erikoiskalastajan kahluuhousut
+StoneTippedArrow	Erikoisjousiampujan nuoli
 Snake_Skin_Bow	Specialist Archer -jousi
+Animal_Skin_Quiver_01	Erikoisjousiampujan nuoliviini
+Utility_Belt_Hunter	Erikoistiedustelijan vyö
+Monocular	Erikoistiedustelijan monokulaari
 WeaponScope_Spektral_DR	SpektralDR
 SpicesMix_01	Mausteseos
 SpicesMix_02	Mausteseos
@@ -1933,7 +1998,6 @@ MA1_Spitfire_02	Spitfire-takki
 MA1_Spitfire_03	Spitfire-takki
 MA1_Spitfire_04	Spitfire-takki
 Spliff	Kannabis-tupakkasätkä
-Spon	SPON
 Dish_Sandwich_Spon	SPON-voileipä
 Spoon	Lusikka
 Scottish_Sporran_Bag_01	Sporran-laukku
@@ -1958,6 +2022,7 @@ Stabproof_Vest_01_06	Pistosuojaliivi
 Stabproof_Vest_01_07	Pistosuojaliivi
 Stabproof_Vest_01_08	Pistosuojaliivi
 Stabproof_Vest_01_09	Pistosuojaliivi
+SpecialistStalker_Tomahawk	Vaanijan tomahawk
 Credit_Card_Starter	Aloittelijan pankkikortti
 Book_Cooking_Stew	Pataruokakeittokirja
 Stinging_Nettle	Nokkonen
@@ -1970,6 +2035,7 @@ Stockings_06	Pitkät sukat
 Stockings_07	Pitkät sukat
 Stockings_08	Pitkät sukat
 Stone	Kivi
+WeaponCharm_StoneArrowhead	Kivinuolenkärki-asekoriste
 1H_Stone_Axe	Kivikirves
 1H_ImprovisedKnife	Kiviveitsi
 Ammo_Crossbow_Bolt_WoodenStoneTip	Kivikärkinen varsijousen nuoli
@@ -1982,10 +2048,6 @@ SugarBeet	Sokerijuurikas
 Round_Sunglasses	Aurinkolasit
 WeaponCharm_Sunglasses_Emoji	Aurinkolasiemoji (asekoriste)
 Super_Glue	Pikaliima
-Weapon_SVD_Dragunov	SVD
-Magazine_SVD_Dragunov	SVD: lipas
-WeaponSuppressor_SVD	SVD: äänenvaimennin
-Weapon_Parts_SVD	SVD: aseen osat
 Sweater_01	Neule
 Sweater_02	Neule
 Sweater_03	Neule
@@ -2001,13 +2063,18 @@ Tracksuit_Pants_02_02	Verryttelyhousut
 Tracksuit_Pants_02_03	Verryttelyhousut
 Tracksuit_Pants_02_04	Verryttelyhousut
 Tracksuit_Pants_02_05	Verryttelyhousut
-Shimoro_Pants	Verryttelyhousut / Shimoro-housut
 Canned_Corn	Sokerimaissi
 CantaloupeMelon_Seed_Bag	Makea meloni (siemenpussi)
 WeaponCharm_Sword	Miekka (asekoriste)
 Syringe	Ruisku
 TC_Backpack	T0pCL4SS-reppu
 Baseball_Cap_13	T0pCL4SS-lippalakki
+Weapon_590A11	TEC01 490
+Weapon_Parts_590A11	TEC01 490: aseen osat
+Weapon_M9	TEC01 M9
+Weapon_M9_Silver	TEC01 M9
+WeaponCharm_TEC1	TEC1 (asekoriste)
+TNT	TNT
 Tactical_Gloves_01_01	Taktiset käsineet
 Tactical_Gloves_01_02	Taktiset käsineet
 Tactical_Gloves_01_03	Taktiset käsineet
@@ -2017,13 +2084,6 @@ Tactical_Gloves_01_06	Taktiset käsineet
 Tactical_Gloves_01_07	Taktiset käsineet
 Tactical_Gloves_01_08	Taktiset käsineet
 Police_Handgun_Holster	Taktinen pistoolikotelo
-Tactical_Handgun_Holster_01	Taktinen pistoolikotelo
-Tactical_Handgun_Holster_02	Taktinen pistoolikotelo
-Tactical_Handgun_Holster_03	Taktinen pistoolikotelo
-Tactical_Handgun_Holster_04	Taktinen pistoolikotelo
-Tactical_Handgun_Holster_05	Taktinen pistoolikotelo
-Tactical_Handgun_Holster_06	Taktinen pistoolikotelo
-Tactical_Handgun_Holster_07	Taktinen pistoolikotelo
 Tactical_Jacket_01_01	Taktinen takki
 Tactical_Jacket_01_02	Taktinen takki
 Tactical_Jacket_01_03	Taktinen takki
@@ -2050,6 +2110,13 @@ Tactical_Sweater_05	Taktinen neule
 Tactical_Sweater_06	Taktinen neule
 Tactical_Sweater_07	Taktinen neule
 Tactical_Vest_01	Taktinen liivi
+Tactical_Handgun_Holster_01	Taktinen pistoolikotelo
+Tactical_Handgun_Holster_02	Taktinen pistoolikotelo
+Tactical_Handgun_Holster_03	Taktinen pistoolikotelo
+Tactical_Handgun_Holster_04	Taktinen pistoolikotelo
+Tactical_Handgun_Holster_05	Taktinen pistoolikotelo
+Tactical_Handgun_Holster_06	Taktinen pistoolikotelo
+Tactical_Handgun_Holster_07	Taktinen pistoolikotelo
 Takedown_Bow	Purettava jousi
 2H_Tang_Dao	Tang Dao
 2H_Tang_Dao_Black_Dragon	Tang Dao (musta lohikäärme)
@@ -2069,11 +2136,6 @@ Tangerine_Seed_Bag	Mandariini (siemenpussi)
 Tangerine_Seeds	Mandariini (siemenet)
 Tea_Pack	Teepakkaus
 TearGasGrenade	Kyynelkaasukranaatti
-Weapon_590A11	TEC01 490
-Weapon_Parts_590A11	TEC01 490: aseen osat
-Weapon_M9	TEC01 M9
-Weapon_M9_Silver	TEC01 M9
-WeaponCharm_TEC1	TEC1 (asekoriste)
 Tequila	Tequila
 The_Island_Special	Saaren erikoinen
 Thermometer	Lämpömittari
@@ -2082,7 +2144,6 @@ WeaponCharm_Tiger	Tiikeri (asekoriste)
 RH_Tights	Trikoot
 Tinder	Sytyke
 Tire_Repair_Kit	Renkaan korjaussarja
-TNT	TNT
 Toaster_Pastries	Paahdettavat leivonnaiset
 Toaster_Pastries2	Paahdettavat leivonnaiset
 Tobacco	Tupakka
@@ -2131,6 +2192,7 @@ Tractor_WheelArmorHeavy_Front_Item	Traktori: pyörä, panssari, raskas, etuosa
 HighTop_Shoes	Lenkkikengät
 1H_Traynors_Axe	Traynorin kirves
 FishingHookPack4	Kolmihaarakoukkupakkaus
+FishingHookPack4_SpecialistAngler	Kolmihaarakoukku-pakkaus
 FishingHook3	Kolmihaarakoukku
 Tree_Bark	Puunkuori
 Tree_Branches	Puunoksa
@@ -2164,21 +2226,26 @@ Underpants_03	Alushousut
 Underpants_04	Alushousut
 Underpants_05	Alushousut
 F_Bra_Supporter_01	Aluspaita
+Scum_Shirt_Event_Black	Aluspaita
+Scum_Shirt_Event_Orange	Aluspaita
+Scum_Shirt_Event_White	Aluspaita
 Scum_Shirt_Supporter_Pack_Black_01	Aluspaita
 Undershirt_01	Aluspaita
 Cereal_UpNGo	UpNGo-murot
 Utility_Belt_01	Varustevyö
 WeaponSights_V3_Holographic	V3: holografitähtäin
-WeaponScope_Vampyr	Vampyr: kiikaritähtäin
-VegetableOil	Kasviöljy
-ColorCan_VelvetBrown	Maalipurkki (sametinruskea)
-2H_Katana1	Vhendyan katana
 Weapon_VHS2_Rail	VHS 2
 Weapon_VHS2	VHS 2 CT
 Weapon_VHS_BG	VHS BG
 Weapon_Parts_VHSBG	VHS BG: aseen osat
 Magazine_VHS2	VHS: lipas
 Weapon_Parts_VHS	VHS2: aseen osat
+Weapon_VSS_VZ	VSS VZ
+Weapon_Parts_VSS_VZ	VSS VZ: aseen osat
+WeaponScope_Vampyr	Vampyr: kiikaritähtäin
+VegetableOil	Kasviöljy
+ColorCan_VelvetBrown	Maalipurkki (sametinruskea)
+2H_Katana1	Vhendyan katana
 Vinegar	Etikka
 Hazmat_Suit_Vintage	Vanha kemikaalisuojapuku
 Vintage_Jail_Cap_01	Vanha vanginlakki
@@ -2191,8 +2258,43 @@ Geek_Goggels	Silmälasit
 Vitamins_01	Vitamiinitabletit (läpipainopakkaus)
 Vitamins_02	Vitamiinitabletit (laatikko)
 Vitamins_03	Vitamiinitabletit (purkki)
-Weapon_VSS_VZ	VSS VZ
-Weapon_Parts_VSS_VZ	VSS VZ: aseen osat
+WW_Engine_Alternator_Item	WW: laturi
+WW_Bumper_Back_Item	WW: takaosa, puskuri
+WW_Body_Back	WW: kori, takaosa
+WW_Body_Front	WW: kori, etuosa
+WW_Body_Left	WW: kori, vasen
+WW_Body_Right	WW: kori, oikea
+WW_Body_Top	WW: kori, yläosa
+WW_Bumper_Armor_Back_Item	WW: puskuri, panssari, takaosa
+WW_Door_ArmorHeavy_BackLeft_Item	WW: ovi, panssari, raskas, takaosa, vasen
+WW_Door_ArmorHeavy_BackRight_Item	WW: ovi, panssari, raskas, takaosa, oikea
+WW_Door_ArmorHeavy_FrontLeft_Item	WW: ovi, panssari, raskas, etuosa, vasen
+WW_Door_ArmorHeavy_FrontRight_Item	WW: ovi, panssari, raskas, etuosa, oikea
+WW_Door_ArmorLight_BackLeft_Item	WW: ovi, panssari, kevyt, takaosa, vasen
+WW_Door_ArmorLight_BackRight_Item	WW: ovi, panssari, kevyt, takaosa, oikea
+WW_Door_ArmorLight_FrontLeft_Item	WW: ovi, panssari, kevyt, etuosa, vasen
+WW_Door_ArmorLight_FrontRight_Item	WW: ovi, panssari, kevyt, etuosa, oikea
+WW_Door_BackLeft_Item	WW: ovi, takaosa, vasen
+WW_Door_BackRight_Item	WW: ovi, takaosa, oikea
+WW_Door_FrontLeft_Item	WW: ovi, etuosa, vasen
+WW_Door_FrontRight_Item	WW: ovi, etuosa, oikea
+WW_Bumper_Front_Item	WW: etuosa, puskuri
+WW_Body_ArmorHeavy_Top_Item	WW: raskas, panssari, yläosa
+WW_DoorHood_Item	WW: konepelti
+WW_Lights_FrontLeft	WW: valot, etuosa, vasen
+WW_Lights_FrontRight	WW: valot, etuosa, oikea
+WW_Lights_RearLeft	WW: valot, takaosa, vasen
+WW_Lights_RearRight	WW: valot, takaosa, oikea
+WW_Seat_BackLeft_Item	WW: istuin, takaosa, vasen
+WW_Seat_BackRight_Item	WW: istuin, takaosa, oikea
+WW_Seat_FrontLeft_Item	WW: istuin, etuosa, vasen
+WW_Seat_FrontRight_Item	WW: istuin, etuosa, oikea
+WW_DoorTrunk_Item	WW: tavaratila
+WW_DoorTrunk_ArmorHeavy_Item	WW: tavaratila, panssari, raskas
+WW_DoorTrunk_ArmorLight_Item	WW: tavaratila, panssari, kevyt
+WW_Wheel_ArmorLight_FrontLeft_Item	WW: pyörä, panssari, etuosa, vasen
+WW_Wheel_ArmorLight_FrontRight_Item	WW: pyörä, panssari, etuosa, oikea
+WW2_German_Helmet_01	Saksalainen toisen maailmansodan kypärä
 Waist_Bag_Small_01	Vyölaukku
 Waist_Bag_Small_02	Vyölaukku
 Waist_Bag_Small_03	Vyölaukku
@@ -2260,7 +2362,17 @@ Wooden_Log_02	Tukki
 Wooden_Plank	Lankku
 Wooden_Spoon	Puulusikka
 2H_Wooden_Sword	Puumiekka
+T_Banner_WFP	Metsäläisviiri
+Hunt_Hearth	Metsän tulisija
+WoodlandHunter_AntlerBackpack_01	Metsämetsästäjän reppu
 Penobscot_Bow_40	Woodland Hunter -jousi
+WoodlandHunter_Hat_01	Metsämetsästäjän hattu
+WoodlandHunter_Facemask	Metsämetsästäjän naamio
+WoodlandHunter_Poncho_01	Metsämetsästäjän poncho
+WoodlandHunter_Quiver_01	Metsämetsästäjän nuoliviini
+1H_SkinningKnife	Metsämetsästäjän nylkyveitsi
+Bench_WFP_01	Metsän turkispenkki
+Chair_WFP_01	Metsän tyynytuoli
 Wool_Gloves_01_01	Villakäsineet
 Wool_Gloves_01_02	Villakäsineet
 Wool_Gloves_01_03	Villakäsineet
@@ -2275,43 +2387,6 @@ Working_Helmet_04	Työkypärä
 FishingBait_Worm	Mato (kalansyötti)
 Wushu_Spear_Metal	Metallinen wushu-keihäs
 Wushu_Spear_Wooden	Metallinen wushu-keihäs / Puinen wushu-keihäs
-WW_Engine_Alternator_Item	WW: laturi
-WW_Bumper_Back_Item	WW: takaosa, puskuri
-WW_Body_Back	WW: kori, takaosa
-WW_Body_Front	WW: kori, etuosa
-WW_Body_Left	WW: kori, vasen
-WW_Body_Right	WW: kori, oikea
-WW_Body_Top	WW: kori, yläosa
-WW_Bumper_Armor_Back_Item	WW: puskuri, panssari, takaosa
-WW_Door_ArmorHeavy_BackLeft_Item	WW: ovi, panssari, raskas, takaosa, vasen
-WW_Door_ArmorHeavy_BackRight_Item	WW: ovi, panssari, raskas, takaosa, oikea
-WW_Door_ArmorHeavy_FrontLeft_Item	WW: ovi, panssari, raskas, etuosa, vasen
-WW_Door_ArmorHeavy_FrontRight_Item	WW: ovi, panssari, raskas, etuosa, oikea
-WW_Door_ArmorLight_BackLeft_Item	WW: ovi, panssari, kevyt, takaosa, vasen
-WW_Door_ArmorLight_BackRight_Item	WW: ovi, panssari, kevyt, takaosa, oikea
-WW_Door_ArmorLight_FrontLeft_Item	WW: ovi, panssari, kevyt, etuosa, vasen
-WW_Door_ArmorLight_FrontRight_Item	WW: ovi, panssari, kevyt, etuosa, oikea
-WW_Door_BackLeft_Item	WW: ovi, takaosa, vasen
-WW_Door_BackRight_Item	WW: ovi, takaosa, oikea
-WW_Door_FrontLeft_Item	WW: ovi, etuosa, vasen
-WW_Door_FrontRight_Item	WW: ovi, etuosa, oikea
-WW_Bumper_Front_Item	WW: etuosa, puskuri
-WW_Body_ArmorHeavy_Top_Item	WW: raskas, panssari, yläosa
-WW_DoorHood_Item	WW: konepelti
-WW_Lights_FrontLeft	WW: valot, etuosa, vasen
-WW_Lights_FrontRight	WW: valot, etuosa, oikea
-WW_Lights_RearLeft	WW: valot, takaosa, vasen
-WW_Lights_RearRight	WW: valot, takaosa, oikea
-WW_Seat_BackLeft_Item	WW: istuin, takaosa, vasen
-WW_Seat_BackRight_Item	WW: istuin, takaosa, oikea
-WW_Seat_FrontLeft_Item	WW: istuin, etuosa, vasen
-WW_Seat_FrontRight_Item	WW: istuin, etuosa, oikea
-WW_DoorTrunk_Item	WW: tavaratila
-WW_DoorTrunk_ArmorHeavy_Item	WW: tavaratila, panssari, raskas
-WW_DoorTrunk_ArmorLight_Item	WW: tavaratila, panssari, kevyt
-WW_Wheel_ArmorLight_FrontLeft_Item	WW: pyörä, panssari, etuosa, vasen
-WW_Wheel_ArmorLight_FrontRight_Item	WW: pyörä, panssari, etuosa, oikea
-WW2_German_Helmet_01	Saksalainen toisen maailmansodan kypärä
 WeaponSights_XPS300_Holographic	XPS: holografitähtäin
 Yeast	Hiiva
 Snowballs_02	Keltainen lumipallo

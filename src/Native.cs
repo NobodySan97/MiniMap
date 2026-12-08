@@ -193,16 +193,26 @@ namespace ScumMiniMap {
             if(sample==null || sample.Width<40 || sample.Height<12) return false;
             // Normalize brightness vertically: translated tab labels remain text,
             // while the selected tab creates a broad, continuous light region.
-            int highlightedRows=0;
-            for(int y=1;y<sample.Height-1;y++) {
-                int brightPixels=0;
-                for(int x=0;x<sample.Width;x++) {
-                    System.Drawing.Color c=sample.GetPixel(x,y);
-                    if(c.R>170 && c.G>170 && c.B>170 && Math.Abs(c.R-c.G)<55 && Math.Abs(c.G-c.B)<55) brightPixels++;
+            int width=sample.Width, height=sample.Height;
+            var bits=sample.LockBits(new System.Drawing.Rectangle(0,0,width,height),
+                System.Drawing.Imaging.ImageLockMode.ReadOnly,System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            try {
+                int stride=bits.Stride;
+                int rowBytes=Math.Abs(stride);
+                byte[] row=new byte[width*4];
+                int highlightedRows=0;
+                for(int y=1;y<height-1;y++) {
+                    IntPtr ptr=IntPtr.Add(bits.Scan0,y*stride);
+                    Marshal.Copy(ptr,row,0,row.Length);
+                    int brightPixels=0;
+                    for(int x=0;x<row.Length;x+=4) {
+                        int b=row[x], g=row[x+1], r=row[x+2];
+                        if(r>170 && g>170 && b>170 && Math.Abs(r-g)<55 && Math.Abs(g-b)<55) brightPixels++;
+                    }
+                    if(brightPixels>=24) highlightedRows++;
                 }
-                if(brightPixels>=24) highlightedRows++;
-            }
-            return highlightedRows>=3;
+                return highlightedRows>=3;
+            } finally { sample.UnlockBits(bits); }
         }
 
 
@@ -351,7 +361,13 @@ namespace ScumMiniMap {
                 try {
                     IDataObject original=Clipboard.GetDataObject();
                     var snapshot=new DataObject();
-                    if(original!=null) foreach(string format in original.GetFormats(false)) snapshot.SetData(format,false,original.GetData(format,false));
+                    if(original!=null) foreach(string format in original.GetFormats(false)) {
+                        try {
+                            object data=original.GetData(format,false);
+                            if(data!=null) snapshot.SetData(format,false,data);
+                        } catch(ExternalException) { }
+                          catch(ArgumentException) { }
+                    }
                     completion.SetResult(snapshot);
                 } catch(Exception ex) { completion.SetException(ex); }
             }) { IsBackground=true,Name="MiniMap clipboard snapshot" };
@@ -415,17 +431,18 @@ namespace ScumMiniMap {
 
 
 
-        static uint cachedPid;
-
-
-
-        static bool cachedGame;
-
-
-
-        static long cacheUntil;
-
-
+        sealed class FocusCacheEntry {
+            internal uint Pid;
+            internal bool IsGame;
+            internal long Until;
+        }
+        sealed class ObsCacheEntry {
+            internal IntPtr Window;
+            internal uint Pid;
+            internal bool Focused;
+        }
+        static volatile FocusCacheEntry focusCache;
+        static volatile ObsCacheEntry obsCache;
 
         static readonly uint currentProcessId=ReadCurrentProcessId();
 
@@ -455,35 +472,56 @@ namespace ScumMiniMap {
             return (GetAsyncKeyState(0x02)&0x8000)!=0;
         }
 
-        static uint cachedObsPid;
-        static IntPtr cachedObsWindow;
-        static bool cachedObsFocused;
+        [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern bool QueryFullProcessImageName(IntPtr process,uint flags,System.Text.StringBuilder exeName,ref int size);
+
+        static string ReadProcessName(uint pid) {
+            if(pid==0) return null;
+            // Query via OpenProcess + QueryFullProcessImageName first so low-level input
+            // hooks never stall walking the OS process table under Process.GetProcessById.
+            IntPtr handle=OpenProcess(0x1000,false,pid);
+            if(handle!=IntPtr.Zero) {
+                try {
+                    var buffer=new System.Text.StringBuilder(260);
+                    int size=buffer.Capacity;
+                    if(QueryFullProcessImageName(handle,0,buffer,ref size) && size>0) {
+                        return System.IO.Path.GetFileNameWithoutExtension(buffer.ToString(0,size));
+                    }
+                } finally { CloseHandle(handle); }
+            }
+            try {
+                using(Process p=Process.GetProcessById((int)pid)) return p.ProcessName;
+            } catch { return null; }
+        }
+
         internal static bool ObsFocused() {
             IntPtr window=GetForegroundWindow();uint pid;
             if(window==IntPtr.Zero || GetWindowThreadProcessId(window,out pid)==0 || pid==0)return false;
-            if(window==cachedObsWindow && pid==cachedObsPid)return cachedObsFocused;
-            cachedObsWindow=window;cachedObsPid=pid;cachedObsFocused=false;
-            try { using(var process=Process.GetProcessById((int)pid))cachedObsFocused=IsObsProcessName(process.ProcessName); }
-            catch(ArgumentException){}catch(InvalidOperationException){}catch(System.ComponentModel.Win32Exception){}
-            return cachedObsFocused;
+            var cached=obsCache;
+            if(cached!=null && window==cached.Window && pid==cached.Pid)return cached.Focused;
+            string name=ReadProcessName(pid);
+            bool focused=name!=null && IsObsProcessName(name);
+            obsCache=new ObsCacheEntry { Window=window,Pid=pid,Focused=focused };
+            return focused;
         }
         internal static bool IsObsProcessName(string name) {
             return string.Equals(name,"obs64",StringComparison.OrdinalIgnoreCase) || string.Equals(name,"obs32",StringComparison.OrdinalIgnoreCase);
+        }
+        static bool LookupGameProcess(uint pid) {
+            if(pid==0) return false;
+            long now=Stopwatch.GetTimestamp();
+            var entry=focusCache;
+            if(entry!=null && entry.Pid==pid && now<entry.Until) return entry.IsGame;
+            string name=ReadProcessName(pid);
+            bool isGame=name!=null && (name.Equals("SCUM",StringComparison.OrdinalIgnoreCase) || name.Equals("SCUM-Win64-Shipping",StringComparison.OrdinalIgnoreCase));
+            if(isGame) knownGamePid=pid;
+            focusCache=new FocusCacheEntry { Pid=pid,IsGame=isGame,Until=now+(Stopwatch.Frequency/4) };
+            return isGame;
         }
         internal static bool GameFocused() {
             IntPtr fg=GetForegroundWindow();
             if(fg==IntPtr.Zero) return false;
             uint pid; GetWindowThreadProcessId(fg,out pid);
-            // Process identity is revalidated after the short foreground cache expires.
-            long now=Stopwatch.GetTimestamp();
-            if(pid==cachedPid && now<cacheUntil)return cachedGame;
-            cachedPid=pid; cacheUntil=now+(Stopwatch.Frequency/4); // 250ms cache for instant focus detection
-            try { using (Process p=Process.GetProcessById((int)pid)) {
-                cachedGame=p.ProcessName.Equals("SCUM",StringComparison.OrdinalIgnoreCase) || p.ProcessName.Equals("SCUM-Win64-Shipping",StringComparison.OrdinalIgnoreCase);
-                if(cachedGame) knownGamePid=pid;
-                return cachedGame;
-            }} catch { cachedGame=false; }
-            return cachedGame;
+            return LookupGameProcess(pid);
         }
 
         internal static bool IsAltOrTabOrWinDown() {
@@ -516,15 +554,19 @@ namespace ScumMiniMap {
         }
 
         internal static async void ReturnMapKey(IntPtr window,int key,int scan) {
-            // Only deliver the user's closing map press to the SCUM window that opened it.
-            if(window==IntPtr.Zero||!IsWindow(window))return;
-            uint pid;GetWindowThreadProcessId(window,out pid);
-            try { using(var process=Process.GetProcessById((int)pid))if(!process.ProcessName.Equals("SCUM",StringComparison.OrdinalIgnoreCase)&&!process.ProcessName.Equals("SCUM-Win64-Shipping",StringComparison.OrdinalIgnoreCase))return; } catch { return; }
-            if(!SetForegroundWindow(window))return;
-            for(int i=0;i<50&&(GetAsyncKeyState(key)&0x8000)!=0;i++)await Task.Delay(10);
-            if(GetForegroundWindow()!=window||(GetAsyncKeyState(key)&0x8000)!=0||IsAltOrTabOrWinDown())return;
-            var layout=GetKeyboardLayout(GetWindowThreadProcessId(window,out pid));
-            if(Key((uint)key,false,scan,layout))Key((uint)key,true,scan,layout);
+            try {
+                // Only deliver the user's closing map press to the SCUM window that opened it.
+                if(window==IntPtr.Zero||key<=0||key>=256||CopyInProgress||!IsGameWindow(window))return;
+                uint pid;GetWindowThreadProcessId(window,out pid);
+                if(!SetForegroundWindow(window))return;
+                for(int i=0;i<50&&(GetAsyncKeyState(key)&0x8000)!=0;i++)await Task.Delay(10);
+                if(CopyInProgress||GetForegroundWindow()!=window||!IsGameWindow(window)||(GetAsyncKeyState(key)&0x8000)!=0||IsAltOrTabOrWinDown())return;
+                var layout=GetKeyboardLayout(GetWindowThreadProcessId(window,out pid));
+                if(Key((uint)key,false,scan,layout,default(UIntPtr),false)) {
+                    if(!Key((uint)key,true,scan,layout,default(UIntPtr),false))
+                        Key((uint)key,true,scan,layout,default(UIntPtr),false);
+                }
+            } catch(Exception ex) { Program.LogException("ReturnMapKey",ex); }
         }
         internal static void ForceForeground(IntPtr window) {
 
@@ -576,35 +618,15 @@ namespace ScumMiniMap {
 
 
         internal static bool IsGameWindow(IntPtr window) {
-
-
-
             if(window==IntPtr.Zero || !IsWindow(window) || IsIconic(window)) return false;
-
-
-
             uint pid; GetWindowThreadProcessId(window,out pid);
-
-
-
-            try { using(Process p=Process.GetProcessById((int)pid)) {
-
-
-
-                return p.ProcessName.Equals("SCUM",StringComparison.OrdinalIgnoreCase) || p.ProcessName.Equals("SCUM-Win64-Shipping",StringComparison.OrdinalIgnoreCase);
-
-
-
-            } } catch { return false; }
-
-
-
+            return LookupGameProcess(pid);
         }
 
 
 
         internal static volatile bool CopyInProgress;
-        static CopyInputLease activeCopy;
+        static volatile CopyInputLease activeCopy;
         static volatile CopyInputDeliveryGate activeCopyDelivery;
         internal static void CancelCopyDelivery() {
             var delivery=activeCopyDelivery;
@@ -750,11 +772,11 @@ namespace ScumMiniMap {
 
 
 
-        internal static string CopyError="";
+        internal static volatile string CopyError="";
 
 
 
-        static bool Key(uint vk,bool up,int capturedScan=0,IntPtr layout=default(IntPtr),UIntPtr inputTag=default(UIntPtr)) {
+        static bool Key(uint vk,bool up,int capturedScan=0,IntPtr layout=default(IntPtr),UIntPtr inputTag=default(UIntPtr),bool recordError=true) {
 
 
 
@@ -769,7 +791,7 @@ namespace ScumMiniMap {
 
             uint mapped=capturedScan!=0?(uint)capturedScan:MapVirtualKeyEx(vk,4,layout);
             if(mapped==0) mapped=MapVirtualKey(vk,0);
-            if((mapped&0xFF)==0) { CopyError="Keyboard scan code is unavailable. Capture the Copy Location key in Settings."; return false; }
+            if((mapped&0xFF)==0) { if(recordError) CopyError="Keyboard scan code is unavailable. Capture the Copy Location key in Settings."; return false; }
             input.data.keyboard.scan=(ushort)(mapped&0xFF);
 
 
@@ -785,7 +807,7 @@ namespace ScumMiniMap {
 
 
 
-            if(!ok) CopyError="SendInput failed (Windows error "+inputError+").";
+            if(!ok && recordError) CopyError="SendInput failed (Windows error "+inputError+").";
 
 
 
@@ -812,6 +834,7 @@ namespace ScumMiniMap {
             IntPtr game=GetForegroundWindow();
             uint processId;
             IntPtr layout=GetKeyboardLayout(GetWindowThreadProcessId(game,out processId));
+            LookupGameProcess(processId);
             int effectiveCopyKey=copyKey;
 
 
@@ -832,7 +855,7 @@ namespace ScumMiniMap {
 
                 bool sent=await CopyChord(lease.Send,Task.Delay,()=>allowed() && delivery.AllowsDown(delivery.Tag),
                     copyModifierKey,effectiveCopyKey);
-                return ClassifyCopy(sent && !lease.Cancelled,CopyError);
+                return ClassifyCopy(sent && !lease.Cancelled && !delivery.Cancelled,CopyError);
             } finally { CancelActiveCopy(); activeCopy=null; activeCopyDelivery=null; CopyInProgress=false; }
         }
 

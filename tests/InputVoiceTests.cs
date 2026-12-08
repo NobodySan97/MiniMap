@@ -921,19 +921,22 @@ static class InputVoiceTests {
         Check(!player.Busy && player.LastError==null,"MP3 sequence completed without decoder errors");
     }
     static void TestExternalInput() {
-        var chat=new ChatState();int maps=0,shortcuts=0;
-        using(var hooks=new GameKeys((key,scan)=> {if(key==0x4D)maps++;else shortcuts++;},(key,scan)=>key==0x4D||key==0x77,chat,()=>0x54,
-            sharedGameBinding:(key,scan)=>key==0x4D)) {
+        var chat=new ChatState();int maps=0,shortcuts=0,emergencies=0;
+        using(var hooks=new GameKeys((key,scan)=> {if(key==0x4D)maps++;else if(key==0x78)emergencies++;else shortcuts++;},(key,scan)=>key==0x4D||key==0x77||key==0x78,chat,()=>0x54,
+            sharedGameBinding:(key,scan)=>key==0x4D,
+            bypassInputGate:(key,scan)=>key==0x78)) {
             var dispatch=Field<Control>(hooks,"keyboardDispatch");var keyType=typeof(GameKeys).GetNestedType("KeyboardData",BindingFlags.NonPublic);
             Exception failure=null;
             using(var completed=new ManualResetEvent(false)) {
                 dispatch.BeginInvoke(new Action(()=> {
                     IntPtr packet=Marshal.AllocHGlobal(Marshal.SizeOf(keyType));
                     try {
-                        SetField(hooks,"sampledGameWindow",Native.GetForegroundWindow());SetField(hooks,"wasFocused",true);
+                        IntPtr testWindow=Native.GetForegroundWindow();
+                        if(testWindow==IntPtr.Zero) { testWindow=dispatch.Handle; hooks.ForegroundWindowOverride=()=>testWindow; }
+                        SetField(hooks,"sampledGameWindow",testWindow);SetField(hooks,"wasFocused",true);
                         Func<int,uint,UIntPtr,bool,IntPtr> edge=(key,flags,tag,down)=> {
                             object data=Activator.CreateInstance(keyType);keyType.GetField("key").SetValue(data,(uint)key);
-                            keyType.GetField("scan").SetValue(data,key==0x4D?0x32u:0x14u);keyType.GetField("flags").SetValue(data,flags);keyType.GetField("extra").SetValue(data,tag);
+                            keyType.GetField("scan").SetValue(data,key==0x4D?0x32u:key==0x78?0x43u:0x14u);keyType.GetField("flags").SetValue(data,flags);keyType.GetField("extra").SetValue(data,tag);
                             Marshal.StructureToPtr(data,packet,false);return (IntPtr)Invoke(hooks,"OnKey",0,new IntPtr(down?0x100:0x101),packet);
                         };
                         foreach(uint flags in new[]{0x10u,0x12u}) {
@@ -949,19 +952,29 @@ static class InputVoiceTests {
                         edge(0x54,0x10,UIntPtr.Zero,true);edge(0x54,0x10,UIntPtr.Zero,false);prior=maps;
                         edge(0x4D,0x10,UIntPtr.Zero,true);edge(0x4D,0x10,UIntPtr.Zero,false);
                         Check(chat.Paused&&maps==prior,"Remote chat input protects typed map keys");
+                        int emergencyBefore=emergencies;
+                        edge(0x78,0x10,UIntPtr.Zero,true);edge(0x78,0x10,UIntPtr.Zero,false);
+                        Check(emergencies==emergencyBefore+1,"Emergency settings toggle still dispatches while chat protection is active");
                         edge(0x1B,0x10,UIntPtr.Zero,true);edge(0x1B,0x10,UIntPtr.Zero,false);
                         Check(!chat.Paused,"Remote Escape releases chat protection");
                         Check(edge(0x77,0x10,UIntPtr.Zero,true)==new IntPtr(1)&&edge(0x77,0x10,UIntPtr.Zero,false)==new IntPtr(1)&&shortcuts==1,
                             "Remote app shortcut consumes both edges and dispatches once");
                         prior=maps;Check(edge(0x4D,0x10,UIntPtr.Zero,true)!=new IntPtr(1)&&maps==prior+1,"Remote shared map key still reaches SCUM");edge(0x4D,0x10,UIntPtr.Zero,false);
+                        Invoke(hooks,"InstallKeyboardHook");
+                        Check(hooks.Available,"Hook refresh retains valid keyboard and mouse hooks");
                     }catch(Exception error) {failure=error;}
                     finally {Marshal.FreeHGlobal(packet);completed.Set();}
                 }));
                 Check(completed.WaitOne(5000)&&failure==null,"Remote input callback regression completes"+(failure==null?"":": "+failure));
+                Check(MapWindow.FocusStillInSession(dispatch.Handle,dispatch.Handle)
+                    && !MapWindow.FocusStillInSession(dispatch.Handle,new IntPtr(-1))
+                    && !MapWindow.FocusStillInSession(IntPtr.Zero,dispatch.Handle),
+                    "FocusStillInSession preserves matching handles and rejects foreign focus");
             }
         }
     }
     [STAThread] static void Main() {
+        Thread.CurrentThread.CurrentUICulture=new System.Globalization.CultureInfo("en-US");
         TestExternalInput();
         TestDiagnosticProfileIsolation();
         TestRelativeTeleportCommands();

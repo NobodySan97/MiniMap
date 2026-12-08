@@ -1,171 +1,155 @@
 # SCUM Database spawn item catalogue v2
-# Source: https://scum-db.com/ (game asset metadata; individual source links below)
-# Retrieved UTC: 2026-10-07T10:11:55Z
-# Query: https://scum-db.com/api/search?splitVariants=true; all pages
-# Eligibility: is_spawnable=true; asset_purpose=item; is_buildable/admin_spawn_hidden/removed_from_game are not true
-# Source search total: 2850; returned records: 2838; eligible distinct IDs: 2328; variants: 792
+# Source: scum-db-data-2026.11.2 (offline SCUM DB snapshot; game build 26320533; generated 2026-11-09T17:23:33Z)
+# Retrieved UTC: 2026-12-07T12:35:36Z
+# Eligibility: is_spawnable=1; asset_purpose=item; is_buildable/admin_spawn_hidden/removed_from_game are not 1
+# Source items total: 4041; eligible distinct IDs: 2403; variants: 818
 # Columns: ID<TAB>Name<TAB>Category<TAB>SourceUrl<TAB>Subcategory
-# Subcategory metadata retrieved UTC: 2026-10-07T10:39:17Z; source /api/search?limit=500&splitVariants=true, plus existing item lookups when needed; original 2328 IDs pinned
+Weapon_DT11B_Sawed_Off	"The Mule" DT11B short	weapon_ranged	https://scum-db.com/items/Weapon_DT11B_Sawed_Off	shotgun
 Cal_22	.22 Ammo	ammunition	https://scum-db.com/items/Cal_22	.22
 Cal_22_Ammobox	.22 Ammunition Box	ammunition	https://scum-db.com/items/Cal_22_Ammobox	.22
 Cal_22_Crafted	.22 Crafted Ammo	ammunition	https://scum-db.com/items/Cal_22_Crafted	.22
 Cal_22_TR	.22 Tracer Ammo	ammunition	https://scum-db.com/items/Cal_22_TR	.22
 Cal_22_Ammobox_TR	.22 Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_22_Ammobox_TR	.22
-Cal_30-06	.30-06 Ammo	ammunition	https://scum-db.com/items/Cal_30-06	.30-06
-Cal_30-06_Ammobox	.30-06 Ammunition Box	ammunition	https://scum-db.com/items/Cal_30-06_Ammobox	.30-06
 Cal_30-06_AP	.30-06 AP Ammo	ammunition	https://scum-db.com/items/Cal_30-06_AP	.30-06
 Cal_30-06_AP_CR	.30-06 AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_30-06_AP_CR	.30-06
+Cal_30-06	.30-06 Ammo	ammunition	https://scum-db.com/items/Cal_30-06	.30-06
+Cal_30-06_Ammobox	.30-06 Ammunition Box	ammunition	https://scum-db.com/items/Cal_30-06_Ammobox	.30-06
 Cal_30-06_Ammobox_AP	.30-06 Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_30-06_Ammobox_AP	.30-06
 Cal_30-06_Crafted	.30-06 Crafted Ammo	ammunition	https://scum-db.com/items/Cal_30-06_Crafted	.30-06
 Cal_30-06_TR	.30-06 Tracer Ammo	ammunition	https://scum-db.com/items/Cal_30-06_TR	.30-06
 Cal_30-06_Ammobox_TR	.30-06 Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_30-06_Ammobox_TR	.30-06
-Cal_308	.308 Ammo	ammunition	https://scum-db.com/items/Cal_308	.308
-Cal_308_Ammobox	.308 Ammunition Box	ammunition	https://scum-db.com/items/Cal_308_Ammobox	.308
 Cal_308_AP	.308 AP Ammo	ammunition	https://scum-db.com/items/Cal_308_AP	.308
 Cal_308_Ammobox_AP	.308 AP Ammunition Box	ammunition	https://scum-db.com/items/Cal_308_Ammobox_AP	.308
 Cal_308_AP_CR	.308 AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_308_AP_CR	.308
+Cal_308	.308 Ammo	ammunition	https://scum-db.com/items/Cal_308	.308
+Cal_308_Ammobox	.308 Ammunition Box	ammunition	https://scum-db.com/items/Cal_308_Ammobox	.308
 Cal_308_Crafted	.308 Crafted Ammo	ammunition	https://scum-db.com/items/Cal_308_Crafted	.308
 WeaponSuppressor_308_Black	.308 Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_308_Black	suppressor
 Cal_308_TR	.308 TR Ammo	ammunition	https://scum-db.com/items/Cal_308_TR	.308
 Cal_308_Ammobox_TR	.308 TR Ammunition Box	ammunition	https://scum-db.com/items/Cal_308_Ammobox_TR	.308
-Cal_338	.338 Ammo	ammunition	https://scum-db.com/items/Cal_338	.338
-Cal_338_Ammobox	.338 Ammunition Box	ammunition	https://scum-db.com/items/Cal_338_Ammobox	.338
 Cal_338_AP	.338 AP Ammo	ammunition	https://scum-db.com/items/Cal_338_AP	.338
 Cal_338_Ammobox_AP	.338 AP Ammunition Box	ammunition	https://scum-db.com/items/Cal_338_Ammobox_AP	.338
 Cal_338_AP_CR	.338 AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_338_AP_CR	.338
+Cal_338	.338 Ammo	ammunition	https://scum-db.com/items/Cal_338	.338
+Cal_338_Ammobox	.338 Ammunition Box	ammunition	https://scum-db.com/items/Cal_338_Ammobox	.338
 Cal_338_Crafted	.338 Crafted Ammo	ammunition	https://scum-db.com/items/Cal_338_Crafted	.338
 WeaponSuppressor_338_Black	.338 Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_338_Black	suppressor
 WeaponSuppressor_338_Green	.338 Suppressor Green	attachment	https://scum-db.com/items/WeaponSuppressor_338_Green	suppressor
 WeaponSuppressor_338_Tan	.338 Suppressor Tan	attachment	https://scum-db.com/items/WeaponSuppressor_338_Tan	suppressor
 Cal_338_TR	.338 TR Ammo	ammunition	https://scum-db.com/items/Cal_338_TR	.338
 Cal_338_Ammobox_TR	.338 Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_338_Ammobox_TR	.338
-Cal_357_Viper	.357 Ammo	ammunition	https://scum-db.com/items/Cal_357_Viper	.357
-Cal_357_Ammobox	.357 Ammunition Box	ammunition	https://scum-db.com/items/Cal_357_Ammobox	.357
 Cal_357_Viper_AP	.357 AP Ammo	ammunition	https://scum-db.com/items/Cal_357_Viper_AP	.357
 Cal_357_Viper_AP_CR	.357 AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_357_Viper_AP_CR	.357
+Cal_357_Viper	.357 Ammo	ammunition	https://scum-db.com/items/Cal_357_Viper	.357
+Cal_357_Ammobox	.357 Ammunition Box	ammunition	https://scum-db.com/items/Cal_357_Ammobox	.357
 Cal_357_Ammobox_AP	.357 Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_357_Ammobox_AP	.357
 Cal_357_Viper_Crafted	.357 Crafted Ammo	ammunition	https://scum-db.com/items/Cal_357_Viper_Crafted	.357
 Cal_357_Viper_TR	.357 Tracer Ammo	ammunition	https://scum-db.com/items/Cal_357_Viper_TR	.357
 Cal_357_Ammobox_TR	.357 Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_357_Ammobox_TR	.357
+Cal_38_AP	.38 AP Ammo	ammunition	https://scum-db.com/items/Cal_38_AP	.38
+Cal_38_AP_CR	.38 AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_38_AP_CR	.38
 Cal_38	.38 Ammo	ammunition	https://scum-db.com/items/Cal_38	.38
 Cal_38_Ammobox	.38 Ammunition Box	ammunition	https://scum-db.com/items/Cal_38_Ammobox	.38
 Cal_38_Ammobox_AP	.38 Ammunition Box Armor Piercing Rounds	ammunition	https://scum-db.com/items/Cal_38_Ammobox_AP	.38
 Cal_38_Ammobox_TR	.38 Ammunition Box Tracer Rounds	ammunition	https://scum-db.com/items/Cal_38_Ammobox_TR	.38
-Cal_38_AP	.38 AP Ammo	ammunition	https://scum-db.com/items/Cal_38_AP	.38
-Cal_38_AP_CR	.38 AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_38_AP_CR	.38
 Cal_38_Crafted	.38 Crafted Ammo	ammunition	https://scum-db.com/items/Cal_38_Crafted	.38
 Cal_38_TR	.38 TR Ammo	ammunition	https://scum-db.com/items/Cal_38_TR	.38
+Cal_44_Viper_AP_CR	.44 AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_44_Viper_AP_CR	.44
 Cal_44_Viper	.44 Ammo	ammunition	https://scum-db.com/items/Cal_44_Viper	.44
 Cal_44_Viper_Ammobox	.44 Ammunition Box	ammunition	https://scum-db.com/items/Cal_44_Viper_Ammobox	.44
-Cal_44_Viper_AP_CR	.44 AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_44_Viper_AP_CR	.44
 Cal_44_Viper_Ammobox_AP	.44 Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_44_Viper_Ammobox_AP	.44
 Cal_44_Viper_AP	.44 Armor Piercing Bullet	ammunition	https://scum-db.com/items/Cal_44_Viper_AP	.44
 Cal_44_Viper_Crafted	.44 Crafted Ammo	ammunition	https://scum-db.com/items/Cal_44_Viper_Crafted	.44
 Cal_44_Viper_TR	.44 Tracer Ammo	ammunition	https://scum-db.com/items/Cal_44_Viper_TR	.44
 Cal_44_Viper_Ammobox_TR	.44 Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_44_Viper_Ammobox_TR	.44
+Cal_45_AP_CR	.45 ACP AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_45_AP_CR	.45
 Cal_45	.45 ACP Ammo	ammunition	https://scum-db.com/items/Cal_45	.45
 Cal_45_Ammobox	.45 ACP Ammunition Box	ammunition	https://scum-db.com/items/Cal_45_Ammobox	.45
-Cal_45_AP_CR	.45 ACP AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_45_AP_CR	.45
 Cal_45_AP	.45 ACP Armor Piercing Ammo	ammunition	https://scum-db.com/items/Cal_45_AP	.45
 Cal_45_AP_Ammobox	.45 ACP Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_45_AP_Ammobox	.45
 Cal_45_Crafted	.45 ACP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_45_Crafted	.45
 WeaponSuppressor_45ACP	.45 ACP Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_45ACP	suppressor
 Cal_45_TR	.45 ACP Tracer Ammo	ammunition	https://scum-db.com/items/Cal_45_TR	.45
 Cal_45_Ammobox_TR	.45 ACP Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_45_Ammobox_TR	.45
-Cal_50_AE	.50 AE Ammo	ammunition	https://scum-db.com/items/Cal_50_AE	50mm AE
-Cal_50_AE_Ammobox	.50 AE Ammunition Box	ammunition	https://scum-db.com/items/Cal_50_AE_Ammobox	50mm AE
 Cal_50_AE_AP	.50 AE AP Ammo	ammunition	https://scum-db.com/items/Cal_50_AE_AP	50mm AE
 Cal_50_AE_AP_CR	.50 AE AP Crafted	ammunition	https://scum-db.com/items/Cal_50_AE_AP_CR	50mm AE
+Cal_50_AE	.50 AE Ammo	ammunition	https://scum-db.com/items/Cal_50_AE	50mm AE
+Cal_50_AE_Ammobox	.50 AE Ammunition Box	ammunition	https://scum-db.com/items/Cal_50_AE_Ammobox	50mm AE
 Cal_50_AE_AP_Ammobox	.50 AE Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_50_AE_AP_Ammobox	50mm AE
 Cal_50_AE_Crafted	.50 AE Crafted Ammo	ammunition	https://scum-db.com/items/Cal_50_AE_Crafted	50mm AE
 Cal_50_AE_TR	.50 AE Tracer Ammo	ammunition	https://scum-db.com/items/Cal_50_AE_TR	50mm AE
 Cal_50_AE_Ammobox_TR	.50 AE Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_50_AE_Ammobox_TR	50mm AE
+Cal_50BMG_AP	.50 BMG AP Ammo	ammunition	https://scum-db.com/items/Cal_50BMG_AP	.50 BMG
 Cal_50BMG	.50 BMG Ammo	ammunition	https://scum-db.com/items/Cal_50BMG	.50 BMG
 Cal_50BMG_Ammobox	.50 BMG Ammunition Box	ammunition	https://scum-db.com/items/Cal_50BMG_Ammobox	.50 BMG
-Cal_50BMG_AP	.50 BMG AP Ammo	ammunition	https://scum-db.com/items/Cal_50BMG_AP	.50 BMG
 Cal_50BMG_AP_Ammobox	.50 BMG Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_50BMG_AP_Ammobox	.50 BMG
 Cal_50BMG_Crafted	.50 BMG Crafted Ammo	ammunition	https://scum-db.com/items/Cal_50BMG_Crafted	.50 BMG
 Cal_50BMG_TR	.50 BMG Tracer Ammo	ammunition	https://scum-db.com/items/Cal_50BMG_TR	.50 BMG
 Cal_50BMG_Ammobox_TR	.50 BMG Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_50BMG_Ammobox_TR	.50 BMG
-Weapon_DT11B_Sawed_Off	"The Mule" DT11B short	weapon_ranged	https://scum-db.com/items/Weapon_DT11B_Sawed_Off	shotgun
-12_Gauge_Birdshot	12 Gauge Birdshot Cartridge	ammunition	https://scum-db.com/items/12_Gauge_Birdshot	12 Gauge
+12_Gauge_BirdShot	12 Gauge Birdshot Cartridge	ammunition	https://scum-db.com/items/12_Gauge_BirdShot	12 Gauge
 12_Gauge_Buckshot	12 Gauge Buckshot Cartridge	ammunition	https://scum-db.com/items/12_Gauge_Buckshot	12 Gauge
 12_Gauge_Buckshot_Crafted	12 Gauge Buckshot Improvised Cartridge	ammunition	https://scum-db.com/items/12_Gauge_Buckshot_Crafted	12 Gauge
 12_Gauge_Slug	12 Gauge Slug Shot Cartridge	ammunition	https://scum-db.com/items/12_Gauge_Slug	12 Gauge
 WeaponSuppressor_12_Gauge	12 Gauge Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_12_Gauge	suppressor
 Cal_40x46	40x46 Grenade	ammunition	https://scum-db.com/items/Cal_40x46	40x46
-Cal_5_45x39mm	5.45x39mm Ammo	ammunition	https://scum-db.com/items/Cal_5_45x39mm	5.45x39mm
-Cal_5_45x39mm_Ammobox	5.45x39mm Ammunition Box	ammunition	https://scum-db.com/items/Cal_5_45x39mm_Ammobox	5.45x39mm
 Cal_5_45x39mm_AP	5.45x39mm AP Ammo	ammunition	https://scum-db.com/items/Cal_5_45x39mm_AP	5.45x39mm
 Cal_5_45x39mm_AP_CR	5.45x39mm AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_5_45x39mm_AP_CR	5.45x39mm
+Cal_5_45x39mm	5.45x39mm Ammo	ammunition	https://scum-db.com/items/Cal_5_45x39mm	5.45x39mm
+Cal_5_45x39mm_Ammobox	5.45x39mm Ammunition Box	ammunition	https://scum-db.com/items/Cal_5_45x39mm_Ammobox	5.45x39mm
 Cal_5_45x39mm_AP_Ammobox	5.45x39mm Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_5_45x39mm_AP_Ammobox	5.45x39mm
 Cal_5_45x39mm_Crafted	5.45x39mm Crafted Ammo	ammunition	https://scum-db.com/items/Cal_5_45x39mm_Crafted	5.45x39mm
 WeaponSuppressor_5_45x39	5.45x39mm Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_5_45x39	suppressor
 Cal_5_45x39mm_TR	5.45x39mm Tracer Ammo	ammunition	https://scum-db.com/items/Cal_5_45x39mm_TR	5.45x39mm
 Cal_5_45x39mm_Ammobox_TR	5.45x39mm Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_5_45x39mm_Ammobox_TR	5.45x39mm
-Cal_5_56x45mm	5.56x45mm Ammo	ammunition	https://scum-db.com/items/Cal_5_56x45mm	5.56x45mm
-Cal_5_56x45mm_Ammobox	5.56x45mm Ammunition Box	ammunition	https://scum-db.com/items/Cal_5_56x45mm_Ammobox	5.56x45mm
 Cal_5_56x45mm_AP	5.56x45mm AP Ammo	ammunition	https://scum-db.com/items/Cal_5_56x45mm_AP	5.56x45mm
 Cal_5_56x45mm_AP_CR	5.56x45mm AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_5_56x45mm_AP_CR	5.56x45mm
+Cal_5_56x45mm	5.56x45mm Ammo	ammunition	https://scum-db.com/items/Cal_5_56x45mm	5.56x45mm
+Cal_5_56x45mm_Ammobox	5.56x45mm Ammunition Box	ammunition	https://scum-db.com/items/Cal_5_56x45mm_Ammobox	5.56x45mm
 Cal_5_56x45mm_AP_Ammobox	5.56x45mm Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_5_56x45mm_AP_Ammobox	5.56x45mm
 Cal_5_56x45mm_Crafted	5.56x45mm Crafted Ammo	ammunition	https://scum-db.com/items/Cal_5_56x45mm_Crafted	5.56x45mm
 Cal_5_56x45mm_TR	5.56x45mm Tracer Ammo	ammunition	https://scum-db.com/items/Cal_5_56x45mm_TR	5.56x45mm
 Cal_5_56x45mm_Ammobox_TR	5.56x45mm Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_5_56x45mm_Ammobox_TR	5.56x45mm
-Cal_7_62x39mm	7.62x39mm Ammo	ammunition	https://scum-db.com/items/Cal_7_62x39mm	7.62x39mm
-Cal_7_62x39mm_Ammobox	7.62x39mm Ammunition Box	ammunition	https://scum-db.com/items/Cal_7_62x39mm_Ammobox	7.62x39mm
 Cal_7_62x39mm_AP	7.62x39mm AP Ammo	ammunition	https://scum-db.com/items/Cal_7_62x39mm_AP	7.62x39mm
 Cal_7_62x39mm_AP_CR	7.62x39mm AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_7_62x39mm_AP_CR	7.62x39mm
+Cal_7_62x39mm	7.62x39mm Ammo	ammunition	https://scum-db.com/items/Cal_7_62x39mm	7.62x39mm
+Cal_7_62x39mm_Ammobox	7.62x39mm Ammunition Box	ammunition	https://scum-db.com/items/Cal_7_62x39mm_Ammobox	7.62x39mm
 Cal_7_62x39mm_AP_Ammobox	7.62x39mm Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_7_62x39mm_AP_Ammobox	7.62x39mm
 Cal_7_62x39mm_Crafted	7.62x39mm Crafted Ammo	ammunition	https://scum-db.com/items/Cal_7_62x39mm_Crafted	7.62x39mm
 Cal_7_62x39mm_TR	7.62x39mm Tracer Ammo	ammunition	https://scum-db.com/items/Cal_7_62x39mm_TR	7.62x39mm
 Cal_7_62x39mm_Ammobox_TR	7.62x39mm Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_7_62x39mm_Ammobox_TR	7.62x39mm
-Cal_7_62x54mmR	7.62x54mmR Ammo	ammunition	https://scum-db.com/items/Cal_7_62x54mmR	7.62x54mm
-Cal_7_62x54mmR_Ammobox	7.62x54mmR Ammunition Box	ammunition	https://scum-db.com/items/Cal_7_62x54mmR_Ammobox	7.62x54mm
 Cal_7_62x54mmR_AP	7.62x54mmR AP Ammo	ammunition	https://scum-db.com/items/Cal_7_62x54mmR_AP	7.62x54mm
 Cal_7_62x54mmR_AP_CR	7.62x54mmR AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_7_62x54mmR_AP_CR	7.62x54mm
+Cal_7_62x54mmR	7.62x54mmR Ammo	ammunition	https://scum-db.com/items/Cal_7_62x54mmR	7.62x54mm
+Cal_7_62x54mmR_Ammobox	7.62x54mmR Ammunition Box	ammunition	https://scum-db.com/items/Cal_7_62x54mmR_Ammobox	7.62x54mm
 Cal_7_62x54mmR_AP_Ammobox	7.62x54mmR Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_7_62x54mmR_AP_Ammobox	7.62x54mm
 Cal_7_62x54mmR_Crafted	7.62x54mmR Crafted Ammo	ammunition	https://scum-db.com/items/Cal_7_62x54mmR_Crafted	7.62x54mm
 Cal_7_62x54mmR_TR	7.62x54mmR Tracer Ammo	ammunition	https://scum-db.com/items/Cal_7_62x54mmR_TR	7.62x54mm
 Cal_7_62x54mmR_Ammobox_TR	7.62x54mmR Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_7_62x54mmR_Ammobox_TR	7.62x54mm
-Cal_7_92x57mm	7.92x57mm Ammo	ammunition	https://scum-db.com/items/Cal_7_92x57mm	7.92x57mm
-Cal_7_92x57mm_Ammobox	7.92x57mm Ammunition Box	ammunition	https://scum-db.com/items/Cal_7_92x57mm_Ammobox	7.92x57mm
 Cal_7_92x57mm_AP	7.92x57mm AP Ammo	ammunition	https://scum-db.com/items/Cal_7_92x57mm_AP	7.92x57mm
 Cal_7_92x57mm_AP_CR	7.92x57mm AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_7_92x57mm_AP_CR	7.92x57mm
+Cal_7_92x57mm	7.92x57mm Ammo	ammunition	https://scum-db.com/items/Cal_7_92x57mm	7.92x57mm
+Cal_7_92x57mm_Ammobox	7.92x57mm Ammunition Box	ammunition	https://scum-db.com/items/Cal_7_92x57mm_Ammobox	7.92x57mm
 Cal_7_92x57mm_AP_Ammobox	7.92x57mm Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_7_92x57mm_AP_Ammobox	7.92x57mm
 Cal_7_92x57mm_Crafted	7.92x57mm Crafted Ammo	ammunition	https://scum-db.com/items/Cal_7_92x57mm_Crafted	7.92x57mm
 Cal_7_92x57mm_TR	7.92x57mm Tracer Ammo	ammunition	https://scum-db.com/items/Cal_7_92x57mm_TR	7.92x57mm
 Cal_7_92x57mm_Ammobox_TR	7.92x57mm Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_7_92x57mm_Ammobox_TR	7.92x57mm
-Cal_9mm	9mm Ammo	ammunition	https://scum-db.com/items/Cal_9mm	9mm
-Cal_9mm_Ammobox	9mm Ammunition Box	ammunition	https://scum-db.com/items/Cal_9mm_Ammobox	9mm
 Cal_9mm_AP	9mm AP Ammo	ammunition	https://scum-db.com/items/Cal_9mm_AP	9mm
 Cal_9mm_AP_CR	9mm AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_9mm_AP_CR	9mm
+Cal_9mm	9mm Ammo	ammunition	https://scum-db.com/items/Cal_9mm	9mm
+Cal_9mm_Ammobox	9mm Ammunition Box	ammunition	https://scum-db.com/items/Cal_9mm_Ammobox	9mm
 Cal_9mm_AP_Ammobox	9mm Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_9mm_AP_Ammobox	9mm
 Cal_9mm_Crafted	9mm Crafted Ammo	ammunition	https://scum-db.com/items/Cal_9mm_Crafted	9mm
 Cal_9mm_TR	9mm Tracer Ammo	ammunition	https://scum-db.com/items/Cal_9mm_TR	9mm
 Cal_9mm_Ammobox_TR	9mm Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_9mm_Ammobox_TR	9mm
-Cal_9x39mm	9x39mm Ammo	ammunition	https://scum-db.com/items/Cal_9x39mm	9x39
-Cal_9x39mm_Ammobox	9x39mm Ammunition Box	ammunition	https://scum-db.com/items/Cal_9x39mm_Ammobox	9x39
 Cal_9x39mm_AP	9x39mm AP Ammo	ammunition	https://scum-db.com/items/Cal_9x39mm_AP	9x39
 Cal_9x39mm_AP_CR	9x39mm AP Crafted Ammo	ammunition	https://scum-db.com/items/Cal_9x39mm_AP_CR	9x39
+Cal_9x39mm	9x39mm Ammo	ammunition	https://scum-db.com/items/Cal_9x39mm	9x39
+Cal_9x39mm_Ammobox	9x39mm Ammunition Box	ammunition	https://scum-db.com/items/Cal_9x39mm_Ammobox	9x39
 Cal_9x39mm_AP_Ammobox	9x39mm Armor Piercing Ammunition Box	ammunition	https://scum-db.com/items/Cal_9x39mm_AP_Ammobox	9x39
 Cal_9x39mm_Crafted	9x39mm Crafted Ammo	ammunition	https://scum-db.com/items/Cal_9x39mm_Crafted	9x39
 Cal_9x39mm_TR	9x39mm Tracer Ammo	ammunition	https://scum-db.com/items/Cal_9x39mm_TR	9x39
 Cal_9x39mm_Ammobox_TR	9x39mm Tracer Ammunition Box	ammunition	https://scum-db.com/items/Cal_9x39mm_Ammobox_TR	9x39
-Absinthe	Absinthe Father	consumable	https://scum-db.com/items/Absinthe	alcoholic
 WeaponScope_ACOG_01	ACOG	attachment	https://scum-db.com/items/WeaponScope_ACOG_01	scope
-ActivatedCharcoal_01	Activated Charcoal - Blister	consumable	https://scum-db.com/items/ActivatedCharcoal_01	medical
-ActivatedCharcoal_02	Activated Charcoal - Box	consumable	https://scum-db.com/items/ActivatedCharcoal_02	medical
-ActivatedCharcoal_03	Activated Charcoal - Jar	consumable	https://scum-db.com/items/ActivatedCharcoal_03	medical
-Compass_Advanced	Advanced Compass	equipment	https://scum-db.com/items/Compass_Advanced	miscellaneous
-Lock_Security_Lvl3	Advanced Lock Protection	fortification	https://scum-db.com/items/Lock_Security_Lvl3	
-Lockpick_Advanced_Item	Advanced Lockpick	fortification	https://scum-db.com/items/Lockpick_Advanced_Item	lockpick
-Aeroplane_Repair_Kit	Aeroplane Repair Kit	equipment	https://scum-db.com/items/Aeroplane_Repair_Kit	repair_kit
-African_Biltong	African Biltong	consumable	https://scum-db.com/items/African_Biltong	food
-Agaricus_Augustus	Agaricus Augustus	consumable	https://scum-db.com/items/Agaricus_Augustus	food
-Agaricus_Campestris	Agaricus Campestris	consumable	https://scum-db.com/items/Agaricus_Campestris	food
-Aloe_Vera	Agave Leaf	consumable	https://scum-db.com/items/Aloe_Vera	food
-WeaponSights_AimPRO	AimPRO Red Dot Sight	attachment	https://scum-db.com/items/WeaponSights_AimPRO	sight
-Air_Pump	Air Pump	equipment	https://scum-db.com/items/Air_Pump	miscellaneous
 Weapon_AK15	AK-15	weapon_ranged	https://scum-db.com/items/Weapon_AK15	assault_rifle
 Weapon_AK47	AK-47	weapon_ranged	https://scum-db.com/items/Weapon_AK47	assault_rifle
 Magazine_AK15	AK15 Magazine	magazine	https://scum-db.com/items/Magazine_AK15	assault_rifle
@@ -179,6 +163,37 @@ Weapon_Parts_AKM	AKM Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_P
 Weapon_Parts_AKS_74U	AKS 74U Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_AKS_74U	smg_parts
 Weapon_AKS_74U	AKS-74U	weapon_ranged	https://scum-db.com/items/Weapon_AKS_74U	smg
 Magazine_AKS_74U	AKS-74U Magazine	magazine	https://scum-db.com/items/Magazine_AKS_74U	assault_rifle
+Weapon_AS_Val	AS Val	weapon_ranged	https://scum-db.com/items/Weapon_AS_Val	smg
+Weapon_Parts_AS_Val	AS Val Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_AS_Val	smg_parts
+WeaponFlashlight_AS_Val	AS Val/VSS Flashlight	attachment	https://scum-db.com/items/WeaponFlashlight_AS_Val	flashlight
+Magazine_AS_Val	AS Val/VSS Magazine	magazine	https://scum-db.com/items/Magazine_AS_Val	assault_rifle
+Weapon_AT4_HEAT	AT4 HEAT	weapon_ranged	https://scum-db.com/items/Weapon_AT4_HEAT	heavy
+Weapon_AWM	AWM	weapon_ranged	https://scum-db.com/items/Weapon_AWM	sniper
+Weapon_AWM_Desert	AWM Desert	weapon_ranged	https://scum-db.com/items/Weapon_AWM_Desert	sniper
+Weapon_AWM_Green	AWM Green	weapon_ranged	https://scum-db.com/items/Weapon_AWM_Green	sniper
+Magazine_AWM	AWM Magazine	magazine	https://scum-db.com/items/Magazine_AWM	sniper
+Weapon_AWM_Snake	AWM Snake	weapon_ranged	https://scum-db.com/items/Weapon_AWM_Snake	sniper
+Weapon_Parts_AWM	AWM Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_AWM	rifle_parts
+Weapon_AWP	AWP	weapon_ranged	https://scum-db.com/items/Weapon_AWP	sniper
+Weapon_AWP_Desert	AWP Desert	weapon_ranged	https://scum-db.com/items/Weapon_AWP_Desert	sniper
+Weapon_AWP_Green	AWP Green	weapon_ranged	https://scum-db.com/items/Weapon_AWP_Green	sniper
+Magazine_AWP	AWP Magazine	magazine	https://scum-db.com/items/Magazine_AWP	sniper
+Weapon_AWP_Snake	AWP Snake	weapon_ranged	https://scum-db.com/items/Weapon_AWP_Snake	sniper
+Weapon_Parts_AWP	AWP Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_AWP	rifle_parts
+Absinthe	Absinthe Father	consumable	https://scum-db.com/items/Absinthe	alcoholic
+ActivatedCharcoal_01	Activated Charcoal - Blister	consumable	https://scum-db.com/items/ActivatedCharcoal_01	medical
+ActivatedCharcoal_02	Activated Charcoal - Box	consumable	https://scum-db.com/items/ActivatedCharcoal_02	medical
+ActivatedCharcoal_03	Activated Charcoal - Jar	consumable	https://scum-db.com/items/ActivatedCharcoal_03	medical
+Compass_Advanced	Advanced Compass	equipment	https://scum-db.com/items/Compass_Advanced	miscellaneous
+Lock_Security_Lvl3	Advanced Lock Protection	fortification	https://scum-db.com/items/Lock_Security_Lvl3	
+Lockpick_Advanced_Item	Advanced Lockpick	fortification	https://scum-db.com/items/Lockpick_Advanced_Item	lockpick
+Aeroplane_Repair_Kit	Aeroplane Repair Kit	equipment	https://scum-db.com/items/Aeroplane_Repair_Kit	repair_kit
+African_Biltong	African Biltong	consumable	https://scum-db.com/items/African_Biltong	food
+Agaricus_Augustus	Agaricus Augustus	consumable	https://scum-db.com/items/Agaricus_Augustus	food
+Agaricus_Campestris	Agaricus Campestris	consumable	https://scum-db.com/items/Agaricus_Campestris	food
+Aloe_Vera	Agave Leaf	consumable	https://scum-db.com/items/Aloe_Vera	food
+WeaponSights_AimPRO	AimPRO Red Dot Sight	attachment	https://scum-db.com/items/WeaponSights_AimPRO	sight
+Air_Pump	Air Pump	equipment	https://scum-db.com/items/Air_Pump	miscellaneous
 Bag_of_Almonds	Almonds	consumable	https://scum-db.com/items/Bag_of_Almonds	food
 Amanita_Muscaria	Amanita Muscaria	consumable	https://scum-db.com/items/Amanita_Muscaria	food
 Amanita_Pantherina	Amanita Pantherina	consumable	https://scum-db.com/items/Amanita_Pantherina	food
@@ -206,6 +221,13 @@ Antibiotic_Pill_Single	Antibiotics - 1000mg	consumable	https://scum-db.com/items
 Antibiotics_01	Antibiotics - Blister - 1000mg	consumable	https://scum-db.com/items/Antibiotics_01	medical
 Antibiotics_02	Antibiotics - Box - 1000mg	consumable	https://scum-db.com/items/Antibiotics_02	medical
 Antibiotics_03	Antibiotics - Jar - 1000mg	consumable	https://scum-db.com/items/Antibiotics_03	medical
+Apex_Gauntlers_01_02	Apex Predator Bone Gauntlets	clothing	https://scum-db.com/items/Apex_Gauntlers_01_02	gloves
+Bone_Spear	Apex Predator Bone Spear	weapon_melee	https://scum-db.com/items/Bone_Spear	spear
+ApexBoots_01	Apex Predator Boots	clothing	https://scum-db.com/items/ApexBoots_01	footwear
+Weapon_Hunter85_Ivory	Apex Predator Ivory Hunter 85	weapon_ranged	https://scum-db.com/items/Weapon_Hunter85_Ivory	sniper
+Apex_Jacket_01	Apex Predator Jacket	clothing	https://scum-db.com/items/Apex_Jacket_01	jacket
+1H_Apex_Knife	Apex Predator Knife	weapon_melee	https://scum-db.com/items/1H_Apex_Knife	knife
+Apex_Trousers_01	Apex Predator Trousers	clothing	https://scum-db.com/items/Apex_Trousers_01	pants
 Apple	Apple	consumable	https://scum-db.com/items/Apple	food
 Apple_2	Apple	consumable	https://scum-db.com/items/Apple_2	food
 Crab_Apple	Apple	consumable	https://scum-db.com/items/Crab_Apple	food
@@ -219,10 +241,6 @@ Armor_Tactical_Vest_01_02	Armor Tactical Vest	armor	https://scum-db.com/items/Ar
 Armor_Tactical_Vest_01_03	Armor Tactical Vest	armor	https://scum-db.com/items/Armor_Tactical_Vest_01_03	body_armor
 Armor_Tactical_Vest_01_04	Armor Tactical Vest	armor	https://scum-db.com/items/Armor_Tactical_Vest_01_04	body_armor
 Armor_Tactical_Vest_01_05	Armor Tactical Vest	armor	https://scum-db.com/items/Armor_Tactical_Vest_01_05	body_armor
-Weapon_AS_Val	AS Val	weapon_ranged	https://scum-db.com/items/Weapon_AS_Val	smg
-Weapon_Parts_AS_Val	AS Val Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_AS_Val	smg_parts
-WeaponFlashlight_AS_Val	AS Val/VSS Flashlight	attachment	https://scum-db.com/items/WeaponFlashlight_AS_Val	flashlight
-Magazine_AS_Val	AS Val/VSS Magazine	magazine	https://scum-db.com/items/Magazine_AS_Val	assault_rifle
 Aspirin	Aspirin	consumable	https://scum-db.com/items/Aspirin	medical
 Military_Backpack_01_01	Assault Backpack	clothing	https://scum-db.com/items/Military_Backpack_01_01	backpack
 Military_Backpack_01_02	Assault Backpack	clothing	https://scum-db.com/items/Military_Backpack_01_02	backpack
@@ -233,22 +251,13 @@ Military_Backpack_01_06	Assault Backpack	clothing	https://scum-db.com/items/Mili
 Military_Backpack_01_07	Assault Backpack	clothing	https://scum-db.com/items/Military_Backpack_01_07	backpack
 Military_Backpack_01_08	Assault Backpack	clothing	https://scum-db.com/items/Military_Backpack_01_08	backpack
 Military_Backpack_01_09	Assault Backpack	clothing	https://scum-db.com/items/Military_Backpack_01_09	backpack
-Weapon_AT4_HEAT	AT4 HEAT	weapon_ranged	https://scum-db.com/items/Weapon_AT4_HEAT	heavy
 AtropineInjection	Atropine Injection	consumable	https://scum-db.com/items/AtropineInjection	medical
-Weapon_AWM	AWM	weapon_ranged	https://scum-db.com/items/Weapon_AWM	sniper
-Weapon_AWM_Desert	AWM Desert	weapon_ranged	https://scum-db.com/items/Weapon_AWM_Desert	sniper
-Weapon_AWM_Green	AWM Green	weapon_ranged	https://scum-db.com/items/Weapon_AWM_Green	sniper
-Magazine_AWM	AWM Magazine	magazine	https://scum-db.com/items/Magazine_AWM	sniper
-Weapon_AWM_Snake	AWM Snake	weapon_ranged	https://scum-db.com/items/Weapon_AWM_Snake	sniper
-Weapon_Parts_AWM	AWM Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_AWM	rifle_parts
-Weapon_AWP	AWP	weapon_ranged	https://scum-db.com/items/Weapon_AWP	sniper
-Weapon_AWP_Desert	AWP Desert	weapon_ranged	https://scum-db.com/items/Weapon_AWP_Desert	sniper
-Weapon_AWP_Green	AWP Green	weapon_ranged	https://scum-db.com/items/Weapon_AWP_Green	sniper
-Magazine_AWP	AWP Magazine	magazine	https://scum-db.com/items/Magazine_AWP	sniper
-Weapon_AWP_Snake	AWP Snake	weapon_ranged	https://scum-db.com/items/Weapon_AWP_Snake	sniper
-Weapon_Parts_AWP	AWP Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_AWP	rifle_parts
 2H_Axe	Axe	weapon_melee	https://scum-db.com/items/2H_Axe	axe
 WeaponCharm_Axe	Axe Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Axe	
+Book_Cooking_BBQ	BBQ Cookbook	book	https://scum-db.com/items/Book_Cooking_BBQ	cookbook
+BCU_Chip	BCU Chip	equipment	https://scum-db.com/items/BCU_Chip	miscellaneous
+BCULock_Item	BCU Lock	fortification	https://scum-db.com/items/BCULock_Item	security
+WeaponCharm_BCU	BCU Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_BCU	
 BabyFood	Baby Food	consumable	https://scum-db.com/items/BabyFood	food
 Backpack_02_01	Backpack	clothing	https://scum-db.com/items/Backpack_02_01	backpack
 Backpack_02_02	Backpack	clothing	https://scum-db.com/items/Backpack_02_02	backpack
@@ -283,8 +292,8 @@ Banjo	Banjo	equipment	https://scum-db.com/items/Banjo	miscellaneous
 Barbed_Wire	Barbed Wire	material	https://scum-db.com/items/Barbed_Wire	crafting_material
 Barberry	Barberry	consumable	https://scum-db.com/items/Barberry	food
 ColorCan_BaronBrown	Baron Brown Paint Can	material	https://scum-db.com/items/ColorCan_BaronBrown	paint
-BaseExpansionKit_Lvl1	Base Expansion Kit Lvl 1	buildable	https://scum-db.com/items/BaseExpansionKit_Lvl1	base_upgrades
-BaseExpansionKit_Lvl2	Base Expansion Kit Lvl 2	buildable	https://scum-db.com/items/BaseExpansionKit_Lvl2	base_upgrades
+BaseExpansionKit_Lvl1	Base Expansion Kit Lvl 1	other	https://scum-db.com/items/BaseExpansionKit_Lvl1	base_upgrades
+BaseExpansionKit_Lvl2	Base Expansion Kit Lvl 2	other	https://scum-db.com/items/BaseExpansionKit_Lvl2	base_upgrades
 2H_Baseball_Bat	Baseball Bat	weapon_melee	https://scum-db.com/items/2H_Baseball_Bat	blunt
 2H_Baseball_Bat_with_spikes	Baseball Bat with Nails	weapon_melee	https://scum-db.com/items/2H_Baseball_Bat_with_spikes	blunt
 Baseball_Cap_01	Baseball Cap	clothing	https://scum-db.com/items/Baseball_Cap_01	headwear
@@ -304,10 +313,6 @@ Bass_Fillet	Bass Fillet	consumable	https://scum-db.com/items/Bass_Fillet	food
 1H_Police_Baton	Baton	weapon_melee	https://scum-db.com/items/1H_Police_Baton	blunt
 Batteries	Batteries	material	https://scum-db.com/items/Batteries	fuel
 Weapon_BayRifferBlock21	Bay Riffer Block21	weapon_ranged	https://scum-db.com/items/Weapon_BayRifferBlock21	pistol
-Book_Cooking_BBQ	BBQ Cookbook	book	https://scum-db.com/items/Book_Cooking_BBQ	cookbook
-BCU_Chip	BCU Chip	equipment	https://scum-db.com/items/BCU_Chip	miscellaneous
-BCULock_Item	BCU Lock	fortification	https://scum-db.com/items/BCULock_Item	security
-WeaponCharm_BCU	BCU Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_BCU	
 1H_Beam_Dildo	Beamasaurus Dildo	weapon_melee	https://scum-db.com/items/1H_Beam_Dildo	blunt
 Dish_Sandwich_Beans	Bean Sandwich	consumable	https://scum-db.com/items/Dish_Sandwich_Beans	food
 Beenie_01	Beanie	clothing	https://scum-db.com/items/Beenie_01	headwear
@@ -339,6 +344,7 @@ Bear_Steak	Bear Steak	consumable	https://scum-db.com/items/Bear_Steak	food
 Bear_Torso	Bear Torso	hunting	https://scum-db.com/items/Bear_Torso	animal_part
 Bear_Left_Torso_Half	Bear Torso Half	hunting	https://scum-db.com/items/Bear_Left_Torso_Half	animal_part
 Bear_Right_Torso_Half	Bear Torso Half	hunting	https://scum-db.com/items/Bear_Right_Torso_Half	animal_part
+WeaponCharm_BearTrap	Bear Trap Charm	attachment	https://scum-db.com/items/WeaponCharm_BearTrap	
 Bedroll	Bedroll	clothing	https://scum-db.com/items/Bedroll	quiver
 BeefRavioli	Beef Ravioli	consumable	https://scum-db.com/items/BeefRavioli	food
 BeefStew	Beef Stew	consumable	https://scum-db.com/items/BeefStew	food
@@ -377,12 +383,12 @@ Christmas_Present_Kar98_01	Big Christmas Gift	seasonal_event	https://scum-db.com
 Christmas_Present_Kar98_02	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_Kar98_02	event
 Christmas_Present_Laika_Alternator	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_Laika_Alternator	event
 Christmas_Present_M1	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_M1	event
-Christmas_Present_M1_01	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_M1_01	event
-Christmas_Present_M1_02	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_M1_02	event
 Christmas_Present_M16A4	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_M16A4	event
 Christmas_Present_M16A4_01	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_M16A4_01	event
 Christmas_Present_M16A4_02	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_M16A4_02	event
 Christmas_Present_M1887	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_M1887	event
+Christmas_Present_M1_01	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_M1_01	event
+Christmas_Present_M1_02	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_M1_02	event
 Christmas_Present_M249	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_M249	event
 Christmas_Present_M82A1	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_M82A1	event
 Christmas_Present_M82A1_01	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_M82A1_01	event
@@ -396,10 +402,10 @@ Christmas_Present_MK18_02	Big Christmas Gift	seasonal_event	https://scum-db.com/
 Christmas_Present_MP5	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_MP5	event
 Christmas_Present_MP5_01	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_MP5_01	event
 Christmas_Present_MP5_02	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_MP5_02	event
-Christmas_Present_Rager_Alternator	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_Rager_Alternator	event
 Christmas_Present_RPK	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_RPK	event
 Christmas_Present_RPK_01	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_RPK_01	event
 Christmas_Present_RPK_02	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_RPK_02	event
+Christmas_Present_Rager_Alternator	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_Rager_Alternator	event
 Christmas_Present_SCAR_DMR	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_SCAR_DMR	event
 Christmas_Present_SCAR_L	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_SCAR_L	event
 Christmas_Present_SCAR_L_01	Big Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_SCAR_L_01	event
@@ -424,8 +430,8 @@ Ghillie_Suit_Jacket_02	Black Ghillie Suit Top	clothing	https://scum-db.com/items
 BlackOlives	Black Olives	consumable	https://scum-db.com/items/BlackOlives	food
 ColorCan_Black	Black Paint Can	material	https://scum-db.com/items/ColorCan_Black	paint
 BlackPepper	Black Pepper	consumable	https://scum-db.com/items/BlackPepper	food
-Blackberry	Blackberry	consumable	https://scum-db.com/items/Blackberry	food
 Recurve_Bow_90	BlackHawk 90#	weapon_ranged	https://scum-db.com/items/Recurve_Bow_90	bow
+Blackberry	Blackberry	consumable	https://scum-db.com/items/Blackberry	food
 Weapon_BlackHawk_Crossbow	Blackhawk Crossbow	weapon_ranged	https://scum-db.com/items/Weapon_BlackHawk_Crossbow	bow
 BlankSign	Blank Sign	other	https://scum-db.com/items/BlankSign	
 Blast_Cap	Blast Cap	throwable	https://scum-db.com/items/Blast_Cap	
@@ -451,7 +457,7 @@ FishingBait_BoiliesPrm1	Boilies Fish Bait	fishing_attachment	https://scum-db.com
 Boletus_Edulis	Boletus Edulis	consumable	https://scum-db.com/items/Boletus_Edulis	food
 Bolts	Bolts	material	https://scum-db.com/items/Bolts	tool
 Bone	Bone	material	https://scum-db.com/items/Bone	crafting_material
-Bone_Needle	Bone - Needle	material	https://scum-db.com/items/Bone_Needle	tool
+Bone_Needle	Bone Needle	material	https://scum-db.com/items/Bone_Needle	tool
 BoomBox_01	Boom Box	equipment	https://scum-db.com/items/BoomBox_01	miscellaneous
 WeaponCharm_Bottle_Opener	Bottle Opener Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Bottle_Opener	
 BowSilencer	Bow Silencer	attachment	https://scum-db.com/items/BowSilencer	suppressor
@@ -459,6 +465,9 @@ Bow_MicroStabilizer	Bow Stabilizer	attachment	https://scum-db.com/items/Bow_Micr
 Bolts_Package_Box	Box of Bolts	material	https://scum-db.com/items/Bolts_Package_Box	crafting_material
 Nails_Package_Box	Box of Nails	material	https://scum-db.com/items/Nails_Package_Box	crafting_material
 Boxer_Briefs_01	Boxer Briefs	clothing	https://scum-db.com/items/Boxer_Briefs_01	underwear
+BP_Base_Cauldron	Bp Base Cauldron	other	https://scum-db.com/items/BP_Base_Cauldron	
+BP_Base_Hanging_JackOLantern	Bp Base Hanging Jack Olantern	other	https://scum-db.com/items/BP_Base_Hanging_JackOLantern	
+BP_Bed_Coffin	Bp Bed Coffin	other	https://scum-db.com/items/BP_Bed_Coffin	
 F_Undershirt_Bra_01	Bra	clothing	https://scum-db.com/items/F_Undershirt_Bra_01	undershirt
 F_Undershirt_Bra_02	Bra	clothing	https://scum-db.com/items/F_Undershirt_Bra_02	undershirt
 F_Undershirt_Bra_03	Bra	clothing	https://scum-db.com/items/F_Undershirt_Bra_03	undershirt
@@ -473,9 +482,10 @@ Brick	Brick	equipment	https://scum-db.com/items/Brick	miscellaneous
 Carbon_BroadHead_Arrow	Broadhead Carbon Arrow	ammunition	https://scum-db.com/items/Carbon_BroadHead_Arrow	Arrow
 Metal_BroadHead_Arrow	Broadhead Metal Arrow	ammunition	https://scum-db.com/items/Metal_BroadHead_Arrow	Arrow
 Broccoli	Broccoli	consumable	https://scum-db.com/items/Broccoli	food
-Broccoli_Seed_Bag	Broccoli Seed Bag - Broccoli Seed Bag	consumable	https://scum-db.com/items/Broccoli_Seed_Bag	seed
+Broccoli_Seed_Bag	Broccoli Seed Bag	consumable	https://scum-db.com/items/Broccoli_Seed_Bag	seed
 Broccoli_Seeds	Broccoli Seeds	consumable	https://scum-db.com/items/Broccoli_Seeds	seed
 Kilt_Brogue_Shoe_01	Brogue Shoe	clothing	https://scum-db.com/items/Kilt_Brogue_Shoe_01	footwear
+WeaponCharm_Compass_Charm	Broken Compass Charm	attachment	https://scum-db.com/items/WeaponCharm_Compass_Charm	
 Can03	Bubbles	consumable	https://scum-db.com/items/Can03	beverage
 Buck_Head	Buck Head	hunting	https://scum-db.com/items/Buck_Head	animal_part
 Buck_Left_Back_Leg	Buck Leg	hunting	https://scum-db.com/items/Buck_Left_Back_Leg	animal_part
@@ -490,16 +500,16 @@ Bulletproof_Vest_01_02	Bulletproof Vest	armor	https://scum-db.com/items/Bulletpr
 Bulletproof_Vest_01_03	Bulletproof Vest	armor	https://scum-db.com/items/Bulletproof_Vest_01_03	body_armor
 Bulletproof_Vest_01_04	Bulletproof Vest	armor	https://scum-db.com/items/Bulletproof_Vest_01_04	body_armor
 Bulletproof_Vest_01_05	Bulletproof Vest	armor	https://scum-db.com/items/Bulletproof_Vest_01_05	body_armor
-Bundle_Of_Bobby_Pins	Bundle of Bobby Pins	equipment	https://scum-db.com/items/Bundle_Of_Bobby_Pins	miscellaneous
 Bundle_Of_Bricks	Bundle Of Bricks	equipment	https://scum-db.com/items/Bundle_Of_Bricks	miscellaneous
+Bundle_Rag_Stripes	Bundle Of Rag Strips	material	https://scum-db.com/items/Bundle_Rag_Stripes	crafting_material
+Bundle_Of_Bobby_Pins	Bundle of Bobby Pins	equipment	https://scum-db.com/items/Bundle_Of_Bobby_Pins	miscellaneous
 Bundle_Of_Improvised_Lockpicks	Bundle of Improvised Lockpicks	equipment	https://scum-db.com/items/Bundle_Of_Improvised_Lockpicks	miscellaneous
 Bundle_Of_Lockpicks	Bundle of Lockpicks	equipment	https://scum-db.com/items/Bundle_Of_Lockpicks	miscellaneous
-Bundle_Rag_Stripes	Bundle Of Rag Strips	material	https://scum-db.com/items/Bundle_Rag_Stripes	crafting_material
 Bundle_Of_Rags	Bundle of Rags	material	https://scum-db.com/items/Bundle_Of_Rags	crafting_material
 Bundle_Of_Safety_Pins	Bundle of Safety Pins	material	https://scum-db.com/items/Bundle_Of_Safety_Pins	crafting_material
 Bundle_Wooden_Plank	Bundle of Wooden Planks	material	https://scum-db.com/items/Bundle_Wooden_Plank	crafting_material
 Wooden_Sticks_Bundle_Large	Bundle of Wooden Sticks	material	https://scum-db.com/items/Wooden_Sticks_Bundle_Large	crafting_material
-Bunny_Slippers	Bunny Slippers - Bunny Slippers	clothing	https://scum-db.com/items/Bunny_Slippers	footwear
+Bunny_Slippers	Bunny Slippers	clothing	https://scum-db.com/items/Bunny_Slippers	footwear
 Cereal_BunnyStars	Bunny Stars Cereal	consumable	https://scum-db.com/items/Cereal_BunnyStars	food
 AntiburnGel	Burn Gel	consumable	https://scum-db.com/items/AntiburnGel	medical
 1H_Bushman	Bushman	weapon_melee	https://scum-db.com/items/1H_Bushman	knife
@@ -509,8 +519,9 @@ C4	C4 Bomb	other	https://scum-db.com/items/C4
 C4_Detonator	C4 Detonator	material	https://scum-db.com/items/C4_Detonator	crafting_material
 C4_Keypad	C4 Keypad Circuit Board	material	https://scum-db.com/items/C4_Keypad	crafting_material
 C4_CircuitBoard	C4 Timer Circuit Board	material	https://scum-db.com/items/C4_CircuitBoard	crafting_material
+CD_Player	CD Player	equipment	https://scum-db.com/items/CD_Player	miscellaneous
 Cabbage	Cabbage	consumable	https://scum-db.com/items/Cabbage	food
-Cabbage_Seed_Bag	Cabbage Seed Bag - Cabbage Seed Bag	consumable	https://scum-db.com/items/Cabbage_Seed_Bag	seed
+Cabbage_Seed_Bag	Cabbage Seed Bag	consumable	https://scum-db.com/items/Cabbage_Seed_Bag	seed
 Cabbage_Seeds	Cabbage Seeds	consumable	https://scum-db.com/items/Cabbage_Seeds	seed
 Book_Cooking_Cake	Cake Cookbook	book	https://scum-db.com/items/Book_Cooking_Cake	cookbook
 WeaponSuppressor_30_06	Cal .30-06 Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_30_06	suppressor
@@ -528,6 +539,8 @@ Camouflage_Jacket_02	Camouflage Jacket	clothing	https://scum-db.com/items/Camouf
 Camouflage_Jacket_03	Camouflage Jacket	clothing	https://scum-db.com/items/Camouflage_Jacket_03	jacket
 CanOpener	Can Opener	equipment	https://scum-db.com/items/CanOpener	miscellaneous
 Candle_01	Candle	equipment	https://scum-db.com/items/Candle_01	miscellaneous
+Candleholder_Multiple	Candleholder Multiple	other	https://scum-db.com/items/Candleholder_Multiple	
+Candleholder_Single	Candleholder Single	other	https://scum-db.com/items/Candleholder_Single	
 Candy_Bob	Candy Bob	consumable	https://scum-db.com/items/Candy_Bob	food
 WeaponCharm_Candy_Cane	Candy Cane Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Candy_Cane	
 CandyCorn_01	Candy Corn	consumable	https://scum-db.com/items/CandyCorn_01	food
@@ -551,16 +564,17 @@ PETBottle01	Caramel Soda	consumable	https://scum-db.com/items/PETBottle01	bevera
 PETBottle02	Caramel Soda	consumable	https://scum-db.com/items/PETBottle02	beverage
 Carbon_Arrow	Carbon Arrow	ammunition	https://scum-db.com/items/Carbon_Arrow	Arrow
 Ammo_Crossbow_Bolt_Carbon	Carbon Crossbow Bolt	ammunition	https://scum-db.com/items/Ammo_Crossbow_Bolt_Carbon	Crossbow Bolt
+Weapon_CarbonBear	Carbon Hunter	weapon_ranged	https://scum-db.com/items/Weapon_CarbonBear	
 Weapon_CarbonHunter	Carbon Hunter	weapon_ranged	https://scum-db.com/items/Weapon_CarbonHunter	sniper
-Weapon_CarbonBear	Carbon Hunter Ironpaw	weapon_ranged	https://scum-db.com/items/Weapon_CarbonBear	
 Magazine_CarbonHunter	Carbon Hunter Magazine	magazine	https://scum-db.com/items/Magazine_CarbonHunter	sniper
 Weapon_Parts_Carbon_Hunter	Carbon Hunter Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_Carbon_Hunter	unknown_parts
+Aromatic_Bait_Paste_Lure	Carnivore Bait Block	consumable	https://scum-db.com/items/Aromatic_Bait_Paste_Lure	food
 Fish_Carp	Carp	fishing	https://scum-db.com/items/Fish_Carp	results
 Carp_Fillet	Carp Fillet	consumable	https://scum-db.com/items/Carp_Fillet	food
 Carp_Head	Carp Head	equipment	https://scum-db.com/items/Carp_Head	miscellaneous
 Carrot	Carrot	consumable	https://scum-db.com/items/Carrot	food
 GlassBottle01	Carrot Juice	consumable	https://scum-db.com/items/GlassBottle01	beverage
-Carrot_Seed_Bag	Carrot Seed Bag - Carrot Seed Bag	consumable	https://scum-db.com/items/Carrot_Seed_Bag	seed
+Carrot_Seed_Bag	Carrot Seed Bag	consumable	https://scum-db.com/items/Carrot_Seed_Bag	seed
 Carrot_Seeds	Carrot Seeds	consumable	https://scum-db.com/items/Carrot_Seeds	seed
 CartridgeTrap	Cartridge Trap	other	https://scum-db.com/items/CartridgeTrap	
 Cash	Cash	equipment	https://scum-db.com/items/Cash	miscellaneous
@@ -569,8 +583,8 @@ CannedCatfood	Cat Food	consumable	https://scum-db.com/items/CannedCatfood	food
 Fish_Catfish	Catfish	fishing	https://scum-db.com/items/Fish_Catfish	results
 Catfish_Fillet	Catfish Fillet	consumable	https://scum-db.com/items/Catfish_Fillet	food
 Catfish_Head	Catfish Head	equipment	https://scum-db.com/items/Catfish_Head	miscellaneous
+Cauldron	Cauldron	buildable	https://scum-db.com/items/Cauldron	appliance
 Cauliflower	Cauliflower	consumable	https://scum-db.com/items/Cauliflower	food
-CD_Player	CD Player	equipment	https://scum-db.com/items/CD_Player	miscellaneous
 Celery	Celery	consumable	https://scum-db.com/items/Celery	food
 CementBag	Cement Bag	material	https://scum-db.com/items/CementBag	crafting_material
 Chainsaw	Chainsaw	weapon_melee	https://scum-db.com/items/Chainsaw	tool
@@ -581,7 +595,7 @@ Dish_Sandwich_Cheese	Cheese Sandwich	consumable	https://scum-db.com/items/Dish_S
 CheesePacked	Cheese Slices	consumable	https://scum-db.com/items/CheesePacked	food
 MRE_Cheeseburger	Cheeseburger MRE	consumable	https://scum-db.com/items/MRE_Cheeseburger	food
 ColorCan_CherryRed	Cherry Red Paint Can	material	https://scum-db.com/items/ColorCan_CherryRed	paint
-Cherry_Seed_Bag	Cherry Seed Bag - Cherry Seed Bag	consumable	https://scum-db.com/items/Cherry_Seed_Bag	seed
+Cherry_Seed_Bag	Cherry Seed Bag	consumable	https://scum-db.com/items/Cherry_Seed_Bag	seed
 Cherry_Seeds	Cherry Seeds	consumable	https://scum-db.com/items/Cherry_Seeds	seed
 ChickenDrumstick	Chicken Drumstick	consumable	https://scum-db.com/items/ChickenDrumstick	food
 ChickenMeat	Chicken Meat	consumable	https://scum-db.com/items/ChickenMeat	food
@@ -629,14 +643,19 @@ Cocoa_Powder	Cocoa Powder	consumable	https://scum-db.com/items/Cocoa_Powder	food
 Coconut	Coconut	consumable	https://scum-db.com/items/Coconut	food
 Coffee	Coffee	consumable	https://scum-db.com/items/Coffee	food
 Coffee_Cup	Coffee Cup	consumable	https://scum-db.com/items/Coffee_Cup	soft_drink
+Coffin_Bed	Coffin Bed	other	https://scum-db.com/items/Coffin_Bed	
 Can04	Cola	consumable	https://scum-db.com/items/Can04	beverage
 ColorCan_ColdCyan	Cold Cyan Paint Can	material	https://scum-db.com/items/ColorCan_ColdCyan	paint
 ColorCan_ColdGrey	Cold Grey Paint Can	material	https://scum-db.com/items/ColorCan_ColdGrey	paint
 CombatBoots	Combat Boots	clothing	https://scum-db.com/items/CombatBoots	footwear
 Combat_Helmet_01	Combat Helmet	armor	https://scum-db.com/items/Combat_Helmet_01	headwear
+Combat_Helmet_01_Event	Combat Helmet	armor	https://scum-db.com/items/Combat_Helmet_01_Event	helmet
 Combat_Helmet_02	Combat Helmet	armor	https://scum-db.com/items/Combat_Helmet_02	headwear
+Combat_Helmet_02_Event	Combat Helmet	clothing	https://scum-db.com/items/Combat_Helmet_02_Event	headwear
 Combat_Helmet_03	Combat Helmet	armor	https://scum-db.com/items/Combat_Helmet_03	headwear
+Combat_Helmet_03_Event	Combat Helmet	clothing	https://scum-db.com/items/Combat_Helmet_03_Event	headwear
 Combat_Helmet_04	Combat Helmet	armor	https://scum-db.com/items/Combat_Helmet_04	headwear
+Combat_Helmet_04_Event	Combat Helmet	armor	https://scum-db.com/items/Combat_Helmet_04_Event	helmet
 M1_Vietnam_Helmet	Combat Helmet	armor	https://scum-db.com/items/M1_Vietnam_Helmet	headwear
 RH_Jacket	Combined jacket	clothing	https://scum-db.com/items/RH_Jacket	jacket
 Compound_Bow	Compound Bow	weapon_ranged	https://scum-db.com/items/Compound_Bow	bow
@@ -662,10 +681,11 @@ Pot1	Cooking Pot	equipment	https://scum-db.com/items/Pot1	tool
 Copper_Coins	Copper Coins	material	https://scum-db.com/items/Copper_Coins	crafting_material
 Coprinus_Comatus	Coprinus Comatus	consumable	https://scum-db.com/items/Coprinus_Comatus	food
 Corn	Corn	consumable	https://scum-db.com/items/Corn	food
-Corn_flakes	Corn - flakes	consumable	https://scum-db.com/items/Corn_flakes	food
 FishingBait_Corn	Corn Fish Bait	fishing_attachment	https://scum-db.com/items/FishingBait_Corn	fishing_attachment
-Corn_Seed_Bag	Corn Seed Bag - Corn Seed Bag	consumable	https://scum-db.com/items/Corn_Seed_Bag	seed
+Corn_flakes	Corn Flakes	consumable	https://scum-db.com/items/Corn_flakes	food
+Corn_Seed_Bag	Corn Seed Bag	consumable	https://scum-db.com/items/Corn_Seed_Bag	seed
 Corn_Seeds	Corn Seeds	consumable	https://scum-db.com/items/Corn_Seeds	seed
+Dish_Soup_CrowStew	Corpse Soup	consumable	https://scum-db.com/items/Dish_Soup_CrowStew	food
 ColorCan_CottonCandy	Cotton Candy Paint Can	material	https://scum-db.com/items/ColorCan_CottonCandy	paint
 Hoodie_01	Cotton Hoodie	clothing	https://scum-db.com/items/Hoodie_01	sweater
 Hoodie_02	Cotton Hoodie	clothing	https://scum-db.com/items/Hoodie_02	sweater
@@ -684,6 +704,8 @@ Crackers	Crackers	consumable	https://scum-db.com/items/Crackers	food
 Cream	Cream	consumable	https://scum-db.com/items/Cream	food
 Cricket	Cricket	consumable	https://scum-db.com/items/Cricket	food
 FishingBait_Cricket	Cricket Fish Bait	fishing_attachment	https://scum-db.com/items/FishingBait_Cricket	fishing_attachment
+CrowCorpse	Crow Corpse	other	https://scum-db.com/items/CrowCorpse	
+Crow_Meat	Crow Meat	consumable	https://scum-db.com/items/Crow_Meat	food
 1H_Crowbar	Crowbar	weapon_melee	https://scum-db.com/items/1H_Crowbar	blunt
 Fish_CrucianCarp	Crucian Carp	fishing	https://scum-db.com/items/Fish_CrucianCarp	results
 Cruiser_Brakelight_Item	Cruiser Brake Light	vehicle_part	https://scum-db.com/items/Cruiser_Brakelight_Item	light
@@ -696,18 +718,12 @@ Cruiser_Wind_Deflector_Item	Cruiser Wind Deflector	vehicle_part	https://scum-db.
 Crutch	Crutch	weapon_melee	https://scum-db.com/items/Crutch	blunt
 Cuban_Cigar	Cuban Cigar	clothing	https://scum-db.com/items/Cuban_Cigar	mask
 Cucumber	Cucumber	consumable	https://scum-db.com/items/Cucumber	food
-Cucumber_Seed_Bag	Cucumber Seed Bag - Cucumber Seed Bag	consumable	https://scum-db.com/items/Cucumber_Seed_Bag	seed
+Cucumber_Seed_Bag	Cucumber Seed Bag	consumable	https://scum-db.com/items/Cucumber_Seed_Bag	seed
 Cucumber_Seeds	Cucumber Seeds	consumable	https://scum-db.com/items/Cucumber_Seeds	seed
 Currant	Currant	consumable	https://scum-db.com/items/Currant	food
 Zombie_Impersonator_Suit	Cursed Puppet Suit	clothing	https://scum-db.com/items/Zombie_Impersonator_Suit	shirt
 WeaponCharm_Ear	Cut-off Ear Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Ear	
 WeaponCharm_Finger	Cut-off Finger Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Finger	
-Dentex_Fillet	Dantex Fillet	consumable	https://scum-db.com/items/Dentex_Fillet	food
-ColorCan_DarkBrown	Dark Brown Paint Can	material	https://scum-db.com/items/ColorCan_DarkBrown	paint
-ColorCan_DarkGreen	Dark Green Paint Can	material	https://scum-db.com/items/ColorCan_DarkGreen	paint
-ColorCan_DarkGrey	Dark Grey Paint Can	material	https://scum-db.com/items/ColorCan_DarkGrey	paint
-ColorCan_DarkUrban	Dark Urban Paint Can	material	https://scum-db.com/items/ColorCan_DarkUrban	paint
-Date	Date	consumable	https://scum-db.com/items/Date	seed
 Weapon_Deagle_357	DEagle .357	weapon_ranged	https://scum-db.com/items/Weapon_Deagle_357	pistol
 Magazine_DEagle_357	DEagle .357 Magazine	magazine	https://scum-db.com/items/Magazine_DEagle_357	pistol
 Magazine_DEagle_50	DEagle .50 Magazine	magazine	https://scum-db.com/items/Magazine_DEagle_50	pistol
@@ -715,6 +731,14 @@ Weapon_Parts_Deagle_357	DEagle 357 Weapon Parts	weapon_part	https://scum-db.com/
 Weapon_DEagle_50	DEagle 50	weapon_ranged	https://scum-db.com/items/Weapon_DEagle_50	pistol
 Weapon_DEagle_50Gold	DEagle 50	weapon_ranged	https://scum-db.com/items/Weapon_DEagle_50Gold	pistol
 Weapon_Parts_DEagle_50	DEagle 50 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_DEagle_50	pistol_parts
+Weapon_DT11B	DT11B	weapon_ranged	https://scum-db.com/items/Weapon_DT11B	shotgun
+Weapon_Parts_DT11b	DT11B Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_DT11b	unknown_parts
+Dentex_Fillet	Dantex Fillet	consumable	https://scum-db.com/items/Dentex_Fillet	food
+ColorCan_DarkBrown	Dark Brown Paint Can	material	https://scum-db.com/items/ColorCan_DarkBrown	paint
+ColorCan_DarkGreen	Dark Green Paint Can	material	https://scum-db.com/items/ColorCan_DarkGreen	paint
+ColorCan_DarkGrey	Dark Grey Paint Can	material	https://scum-db.com/items/ColorCan_DarkGrey	paint
+ColorCan_DarkUrban	Dark Urban Paint Can	material	https://scum-db.com/items/ColorCan_DarkUrban	paint
+Date	Date	consumable	https://scum-db.com/items/Date	seed
 Christmas_Paper_01	Decoration Paper	material	https://scum-db.com/items/Christmas_Paper_01	crafting_material
 Christmas_Paper_02	Decoration Paper	material	https://scum-db.com/items/Christmas_Paper_02	crafting_material
 Christmas_Paper_03	Decoration Paper	material	https://scum-db.com/items/Christmas_Paper_03	crafting_material
@@ -724,7 +748,7 @@ Deer_Steak	Deer Steak	consumable	https://scum-db.com/items/Deer_Steak	food
 Fish_Dentex	Dentex	fishing	https://scum-db.com/items/Fish_Dentex	results
 Dentex_Head	Dentex Head	equipment	https://scum-db.com/items/Dentex_Head	miscellaneous
 Depleted_Uranium	Depleted Uranium	equipment	https://scum-db.com/items/Depleted_Uranium	miscellaneous
-Depleted_Uranium_Container	Depleted Uranium - Container	equipment	https://scum-db.com/items/Depleted_Uranium_Container	miscellaneous
+Depleted_Uranium_Container	Depleted Uranium Container	equipment	https://scum-db.com/items/Depleted_Uranium_Container	miscellaneous
 WeaponFlashlight_DesertEagle	Desert Eagle Flashlight	attachment	https://scum-db.com/items/WeaponFlashlight_DesertEagle	flashlight
 WeaponSights_Deagle_RedDot	Desert Eagle Red Dot	attachment	https://scum-db.com/items/WeaponSights_Deagle_RedDot	sight
 Ghillie_Suit_Pants_03	Desert Ghillie Suit Bottom	clothing	https://scum-db.com/items/Ghillie_Suit_Pants_03	pants
@@ -762,6 +786,7 @@ Donkey_Steak	Donkey Steak	consumable	https://scum-db.com/items/Donkey_Steak	food
 Donkey_Torso	Donkey Torso	hunting	https://scum-db.com/items/Donkey_Torso	animal_part
 FishingHook2	Double Fish Hook	fishing_attachment	https://scum-db.com/items/FishingHook2	fishing_attachment
 FishingHookPack3	Double Fish Hook Pack	fishing	https://scum-db.com/items/FishingHookPack3	equipment
+FishingHookPack3_SpecialistAngler	Double Fish Hook Pack	equipment	https://scum-db.com/items/FishingHookPack3_SpecialistAngler	miscellaneous
 Double_Bang_Firecracker	Double-Bang Firecracker	throwable	https://scum-db.com/items/Double_Bang_Firecracker	
 Christmas_tree	Douglas Fir	material	https://scum-db.com/items/Christmas_tree	crafting_material
 Baseball_Cap_11	Dreamreaper Cap	clothing	https://scum-db.com/items/Baseball_Cap_11	headwear
@@ -771,9 +796,10 @@ Driving_Gloves_01_01	Driving Gloves	clothing	https://scum-db.com/items/Driving_G
 Driving_Gloves_01_02	Driving Gloves	clothing	https://scum-db.com/items/Driving_Gloves_01_02	gloves
 Driving_Gloves_01_03	Driving Gloves	clothing	https://scum-db.com/items/Driving_Gloves_01_03	gloves
 Driving_Gloves_01_04	Driving Gloves	clothing	https://scum-db.com/items/Driving_Gloves_01_04	gloves
-Weapon_DT11B	DT11B	weapon_ranged	https://scum-db.com/items/Weapon_DT11B	shotgun
-Weapon_Parts_DT11B	DT11B Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_DT11B	shotgun_parts
+WeaponCharm_Duck	Duck Target Charm	attachment	https://scum-db.com/items/WeaponCharm_Duck	
 Duct_Tape	Duct Tape	material	https://scum-db.com/items/Duct_Tape	repair_material
+EMP_Grenade	EMP Grenade	throwable	https://scum-db.com/items/EMP_Grenade	
+1H_EMpossible_Knife	EMpossible Knife	weapon_melee	https://scum-db.com/items/1H_EMpossible_Knife	knife
 2_pieces_Ear_Necklace	Ear Necklace	equipment	https://scum-db.com/items/2_pieces_Ear_Necklace	cosmetic
 4_pieces_Ear_Necklace	Ear Necklace	equipment	https://scum-db.com/items/4_pieces_Ear_Necklace	cosmetic
 6_pieces_Ear_Necklace	Ear Necklace	equipment	https://scum-db.com/items/6_pieces_Ear_Necklace	cosmetic
@@ -795,8 +821,6 @@ Emergency_bandage	Emergency Bandage	equipment	https://scum-db.com/items/Emergenc
 Emergency_bandage_Deluxe	Emergency Bandage	equipment	https://scum-db.com/items/Emergency_bandage_Deluxe	miscellaneous
 Emergency_bandage_Big	Emergency Bandage Pack	equipment	https://scum-db.com/items/Emergency_bandage_Big	miscellaneous
 Emergency_bandage_Big_Deluxe	Emergency Bandage Pack	equipment	https://scum-db.com/items/Emergency_bandage_Big_Deluxe	miscellaneous
-EMP_Grenade	EMP Grenade	throwable	https://scum-db.com/items/EMP_Grenade	
-1H_EMpossible_Knife	EMpossible Knife	weapon_melee	https://scum-db.com/items/1H_EMpossible_Knife	knife
 EmptyBag	Empty Bag	material	https://scum-db.com/items/EmptyBag	crafting_material
 Christmas_Box	Empty Box	seasonal_event	https://scum-db.com/items/Christmas_Box	event
 Lock_Item_Advanced	Enforced Lock	fortification	https://scum-db.com/items/Lock_Item_Advanced	security
@@ -817,7 +841,7 @@ Zombie_Fat	Fat	consumable	https://scum-db.com/items/Zombie_Fat	food
 Feather	Feather	material	https://scum-db.com/items/Feather	crafting_material
 Medieval_Helmet_01	Feudal's Polished Helmet	armor	https://scum-db.com/items/Medieval_Helmet_01	headwear
 Fig	Fig	consumable	https://scum-db.com/items/Fig	food
-Fig_Seed_Bag	Fig Seed Bag - Fig Seed Bag	consumable	https://scum-db.com/items/Fig_Seed_Bag	seed
+Fig_Seed_Bag	Fig Seed Bag	consumable	https://scum-db.com/items/Fig_Seed_Bag	seed
 Fig_Seeds	Fig Seeds	consumable	https://scum-db.com/items/Fig_Seeds	seed
 Fire_deflector_shield	Fire Deflector Shield	equipment	https://scum-db.com/items/Fire_deflector_shield	miscellaneous
 Fire_Hand_Drill_new	Fire Drill	equipment	https://scum-db.com/items/Fire_Hand_Drill_new	miscellaneous
@@ -831,8 +855,8 @@ Work_Jacket_03	Firefighter Jacket	clothing	https://scum-db.com/items/Work_Jacket
 Working_pants_01_01	Firefighter Pants	clothing	https://scum-db.com/items/Working_pants_01_01	pants
 Working_pants_01_02	Firefighter Pants	clothing	https://scum-db.com/items/Working_pants_01_02	pants
 Working_pants_01_03	Firefighter Pants	clothing	https://scum-db.com/items/Working_pants_01_03	pants
+Fireworks_Big	Fireworks Big	material	https://scum-db.com/items/Fireworks_Big	crafting_material
 Fireworks_Small	Fireworks Small	material	https://scum-db.com/items/Fireworks_Small	crafting_material
-Fireworks_Big	Fireworks Small - Fireworks Big	material	https://scum-db.com/items/Fireworks_Big	crafting_material
 Fish	Fish	other	https://scum-db.com/items/Fish	
 FishingHook	Fish Hook	fishing_attachment	https://scum-db.com/items/FishingHook	fishing_attachment
 FishItem	Fish Item	fishing	https://scum-db.com/items/FishItem	results
@@ -841,7 +865,9 @@ WeaponCharm_Fish_Bowl	Fishbowl Weapon Charm	attachment	https://scum-db.com/items
 FishingFloater	Fishing Floater	fishing	https://scum-db.com/items/FishingFloater	miscellaneous
 FishingFloater1	Fishing Floater	fishing	https://scum-db.com/items/FishingFloater1	miscellaneous
 FishingFloaterPack1	Fishing Floater Pack	fishing	https://scum-db.com/items/FishingFloaterPack1	equipment
+FishingFloaterPack1_SpecialistAngler	Fishing Floater Pack	equipment	https://scum-db.com/items/FishingFloaterPack1_SpecialistAngler	miscellaneous
 FishingFloaterPack2	Fishing Floater Pack	fishing	https://scum-db.com/items/FishingFloaterPack2	equipment
+FishingFloaterPack2_SpecialistAngler	Fishing Floater Pack	equipment	https://scum-db.com/items/FishingFloaterPack2_SpecialistAngler	miscellaneous
 Boonie_Hat_01	Fishing Hat	clothing	https://scum-db.com/items/Boonie_Hat_01	headwear
 Boonie_Hat_02	Fishing Hat	clothing	https://scum-db.com/items/Boonie_Hat_02	headwear
 Boonie_Hat_03	Fishing Hat	clothing	https://scum-db.com/items/Boonie_Hat_03	headwear
@@ -891,7 +917,7 @@ Fuse_800A	Fuse 800A	equipment	https://scum-db.com/items/Fuse_800A	miscellaneous
 ColorCan_GalaxyBlue	Galaxy Blue Paint Can	material	https://scum-db.com/items/ColorCan_GalaxyBlue	paint
 ColorCan_GalaxyGrey	Galaxy Grey Paint Can	material	https://scum-db.com/items/ColorCan_GalaxyGrey	paint
 Garlic	Garlic	consumable	https://scum-db.com/items/Garlic	food
-Garlic_Seed_Bag	Garlic Seed Bag - Garlic Seed Bag	consumable	https://scum-db.com/items/Garlic_Seed_Bag	seed
+Garlic_Seed_Bag	Garlic Seed Bag	consumable	https://scum-db.com/items/Garlic_Seed_Bag	seed
 Garlic_Seeds	Garlic Seeds	consumable	https://scum-db.com/items/Garlic_Seeds	seed
 Garrison_Cap_01	Garrison Cap	clothing	https://scum-db.com/items/Garrison_Cap_01	headwear
 Garrison_Cap_02	Garrison Cap	clothing	https://scum-db.com/items/Garrison_Cap_02	headwear
@@ -933,6 +959,12 @@ Guitar	Guitar	equipment	https://scum-db.com/items/Guitar	miscellaneous
 Gun_Powder	Gun Powder	equipment	https://scum-db.com/items/Gun_Powder	miscellaneous
 Zombie_guts	Guts	other	https://scum-db.com/items/Zombie_guts	
 Halloween_Anonymous_Mask_01	Guy Fawkes Mask	clothing	https://scum-db.com/items/Halloween_Anonymous_Mask_01	mask
+Weapon_SF19	HS SF19	weapon_ranged	https://scum-db.com/items/Weapon_SF19	pistol
+Magazine_SF19	HS SF19 Magazine	magazine	https://scum-db.com/items/Magazine_SF19	pistol
+Weapon_Parts_SF19	HS SF19 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_SF19	pistol_parts
+Weapon_HS9	HS-9	weapon_ranged	https://scum-db.com/items/Weapon_HS9	pistol
+Weapon_Parts_HS9	HS-9 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_HS9	pistol_parts
+Magazine_HS9	HS9 Magazine	magazine	https://scum-db.com/items/Magazine_HS9	pistol
 Halloween_Mask_BabyDoll_02	Halloween Mask	clothing	https://scum-db.com/items/Halloween_Mask_BabyDoll_02	mask
 Halloween_Mask_Clown_03	Halloween Mask	clothing	https://scum-db.com/items/Halloween_Mask_Clown_03	mask
 Halloween_Mask_Greek	Halloween Mask	clothing	https://scum-db.com/items/Halloween_Mask_Greek	mask
@@ -946,12 +978,14 @@ Halloween_Mask_Wooden_09	Halloween Mask	clothing	https://scum-db.com/items/Hallo
 Hand_Drill	Hand Drill	equipment	https://scum-db.com/items/Hand_Drill	miscellaneous
 Hand_Fan_01	Hand Fan	equipment	https://scum-db.com/items/Hand_Fan_01	miscellaneous
 WeaponSuppressor_Handgun	Handgun Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_Handgun	suppressor
+Hanging_JackOLantern	Hanging Jack Olantern	other	https://scum-db.com/items/Hanging_JackOLantern	
 WeaponCharm_Happy_Emoji	Happy Emoji Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Happy_Emoji	
 Harmonica	Harmonica	equipment	https://scum-db.com/items/Harmonica	miscellaneous
 Hazelnuts	Hazel	consumable	https://scum-db.com/items/Hazelnuts	seed
 ColorCan_HazyPurple	Hazy Purple Paint Can	material	https://scum-db.com/items/ColorCan_HazyPurple	paint
 Head_Bags_01	Head Sack	clothing	https://scum-db.com/items/Head_Bags_01	mask
 Hemostatic_Dressing	Hemostatic Dressing	consumable	https://scum-db.com/items/Hemostatic_Dressing	food
+Animal_Lure	Herbivore Bait Mixture	consumable	https://scum-db.com/items/Animal_Lure	food
 HH_Shoes_03_01	High Heel Ankle Boots	clothing	https://scum-db.com/items/HH_Shoes_03_01	footwear
 HH_Shoes_03_02	High Heel Ankle Boots	clothing	https://scum-db.com/items/HH_Shoes_03_02	footwear
 HH_Shoes_03_03	High Heel Ankle Boots	clothing	https://scum-db.com/items/HH_Shoes_03_03	footwear
@@ -997,21 +1031,14 @@ Horse_Back_Limb	Horse Leg	hunting	https://scum-db.com/items/Horse_Back_Limb	anim
 Horse_Front_Limb	Horse Leg	hunting	https://scum-db.com/items/Horse_Front_Limb	animal_part
 Horse_Steak	Horse Steak	consumable	https://scum-db.com/items/Horse_Steak	food
 Horse_Torso	Horse Torso	hunting	https://scum-db.com/items/Horse_Torso	animal_part
-Horse_Torso_Half	Horse Torso - Half	hunting	https://scum-db.com/items/Horse_Torso_Half	results
+Horse_Torso_Half	Horse Torso Half	hunting	https://scum-db.com/items/Horse_Torso_Half	results
 WeaponCharm_Horseshoe	Horseshoe Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Horseshoe	
 Hose	Hose	equipment	https://scum-db.com/items/Hose	miscellaneous
 Hospital_Pants	Hospital Pants	clothing	https://scum-db.com/items/Hospital_Pants	pants
 Hospital_Shirt_01	Hospital Shirt	clothing	https://scum-db.com/items/Hospital_Shirt_01	shirt
-Weapon_SF19	HS SF19	weapon_ranged	https://scum-db.com/items/Weapon_SF19	pistol
-Magazine_SF19	HS SF19 Magazine	magazine	https://scum-db.com/items/Magazine_SF19	pistol
-Weapon_Parts_SF19	HS SF19 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_SF19	pistol_parts
-Weapon_HS9	HS-9	weapon_ranged	https://scum-db.com/items/Weapon_HS9	pistol
-Weapon_Parts_HS9	HS-9 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_HS9	pistol_parts
-Magazine_HS9	HS9 Magazine	magazine	https://scum-db.com/items/Magazine_HS9	pistol
 Prisoner_Left_Arm	Human Arm	consumable	https://scum-db.com/items/Prisoner_Left_Arm	animal_part
 Prisoner_Right_Arm	Human Arm	consumable	https://scum-db.com/items/Prisoner_Right_Arm	animal_part
 Human_Ears	Human Ears	material	https://scum-db.com/items/Human_Ears	organic
-Prisoner_Left_Foot	Human foot	consumable	https://scum-db.com/items/Prisoner_Left_Foot	animal_part
 Prisoner_Right_Foot	Human Foot	consumable	https://scum-db.com/items/Prisoner_Right_Foot	animal_part
 Human_guts	Human Guts	consumable	https://scum-db.com/items/Human_guts	food
 Prisoner_Head	Human Head	consumable	https://scum-db.com/items/Prisoner_Head	food
@@ -1022,11 +1049,13 @@ Human_Skin	Human Skin	equipment	https://scum-db.com/items/Human_Skin	miscellaneo
 Human_Steak	Human Steak	consumable	https://scum-db.com/items/Human_Steak	food
 Human_Teeth	Human Teeth	material	https://scum-db.com/items/Human_Teeth	organic
 Prisoner_Torso	Human Torso	consumable	https://scum-db.com/items/Prisoner_Torso	food
+Prisoner_Left_Foot	Human foot	consumable	https://scum-db.com/items/Prisoner_Left_Foot	animal_part
 1H_Hunter	Hunter	weapon_melee	https://scum-db.com/items/1H_Hunter	knife
 Weapon_Hunter85_V2	Hunter 85	weapon_ranged	https://scum-db.com/items/Weapon_Hunter85_V2	sniper
 Magazine_Hunter85_V2	Hunter 85 Magazine	magazine	https://scum-db.com/items/Magazine_Hunter85_V2	sniper
 Weapon_Parts_Hunter85	Hunter 85 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_Hunter85	rifle_parts
 WeaponSuppressor_Hunter	Hunter Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_Hunter	suppressor
+HuntersBlind_WoodlandHunter	Hunter's Blind	other	https://scum-db.com/items/HuntersBlind_WoodlandHunter	
 WeaponScope_HuntingScope	Hunting Scope	attachment	https://scum-db.com/items/WeaponScope_HuntingScope	scope
 Icing_Sugar	Icing Sugar	consumable	https://scum-db.com/items/Icing_Sugar	food
 ImprovisedCal50Turret	Improvised .50 Cal Turret	other	https://scum-db.com/items/ImprovisedCal50Turret	
@@ -1081,6 +1110,7 @@ WeaponSuppressor_ImprovisedOilCan_01	Improvised Oil Can Suppressor	attachment	ht
 PaintSprayer	Improvised Paint Sprayer	equipment	https://scum-db.com/items/PaintSprayer	miscellaneous
 Dish_Pasta_Improvised	Improvised Pasta Dish	consumable	https://scum-db.com/items/Dish_Pasta_Improvised	food
 Weapon_Parts_Impro_Pistol	Improvised Pistol Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_Impro_Pistol	pistol_parts
+Improvised_Quiver_02_Event	Improvised Quiver	clothing	https://scum-db.com/items/Improvised_Quiver_02_Event	quiver
 Improvised_Quiver_02_Rags	Improvised Quiver	clothing	https://scum-db.com/items/Improvised_Quiver_02_Rags	quiver
 Raincoat_Improvised	Improvised Raincoat	clothing	https://scum-db.com/items/Raincoat_Improvised	raincoat
 Dish_Rice_Improvised	Improvised Rice Dish	consumable	https://scum-db.com/items/Dish_Rice_Improvised	food
@@ -1118,6 +1148,7 @@ IntEA_Level2	Intelligence Enhancement Ampule Level 2	player_modification	https:/
 IntEA_Level3	Intelligence Enhancement Ampule Level 3	player_modification	https://scum-db.com/items/IntEA_Level3	enhancement
 Lock_Item_Basic	Iron Lock	fortification	https://scum-db.com/items/Lock_Item_Basic	security
 Isopropyl_alcohol	Isopropyl alcohol	consumable	https://scum-db.com/items/Isopropyl_alcohol	medical
+Baseball_Cap_12	JW Cap	clothing	https://scum-db.com/items/Baseball_Cap_12	headwear
 Jack_o_Lantern_01	Jack-o'-lantern	equipment	https://scum-db.com/items/Jack_o_Lantern_01	miscellaneous
 Jack_o_Lantern_02	Jack-o'-lantern	equipment	https://scum-db.com/items/Jack_o_Lantern_02	miscellaneous
 Jack_o_Lantern_03	Jack-o'-lantern	equipment	https://scum-db.com/items/Jack_o_Lantern_03	miscellaneous
@@ -1150,7 +1181,6 @@ Jock_Jacket_04	Jock Jacket	clothing	https://scum-db.com/items/Jock_Jacket_04	jac
 Joint01	Joint	clothing	https://scum-db.com/items/Joint01	mask
 Weapon_Judge44	Judge 44	weapon_ranged	https://scum-db.com/items/Weapon_Judge44	revolver
 Weapon_Parts_Judge44	Judge 44 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_Judge44	pistol_parts
-Baseball_Cap_12	JW Cap	clothing	https://scum-db.com/items/Baseball_Cap_12	headwear
 K6-3_Helmet	K6-3 Helmet	armor	https://scum-db.com/items/K6-3_Helmet	headwear
 Weapon_98k_Karabiner	Kar98	weapon_ranged	https://scum-db.com/items/Weapon_98k_Karabiner	sniper
 Kar98_Bayonet	Kar98 Bayonet	attachment	https://scum-db.com/items/Kar98_Bayonet	bayonet
@@ -1192,6 +1222,7 @@ Weapon_Krueger	Krueger	weapon_ranged	https://scum-db.com/items/Weapon_Krueger	pi
 Magazine_Krueger	Krueger Magazine	magazine	https://scum-db.com/items/Magazine_Krueger	pistol
 Weapon_Parts_Krueger	Krueger Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_Krueger	pistol_parts
 1H_Kunai	Kunai	weapon_melee	https://scum-db.com/items/1H_Kunai	knife
+WeaponCharm_Emoji	LMAO Emoji Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Emoji	
 Laika_Engine_Alternator_Item	Laika Alternator	vehicle_part	https://scum-db.com/items/Laika_Engine_Alternator_Item	engine
 Laika_Body_ArmorHeavy_Left	Laika Body Armor Heavy Left	vehicle_part	https://scum-db.com/items/Laika_Body_ArmorHeavy_Left	armor
 Laika_Body_ArmorHeavy_Right	Laika Body Armor Heavy Right	vehicle_part	https://scum-db.com/items/Laika_Body_ArmorHeavy_Right	armor
@@ -1238,11 +1269,11 @@ Leather_MiniSkirt_03	Leather Mini Skirt	clothing	https://scum-db.com/items/Leath
 Leather_Sheet	Leather Sheet	material	https://scum-db.com/items/Leather_Sheet	crafting_material
 Leather_Shoes_02	Leather Shoe	clothing	https://scum-db.com/items/Leather_Shoes_02	footwear
 Lemon	Lemon	consumable	https://scum-db.com/items/Lemon	food
-Lemon_Seed_Bag	Lemon Seed Bag - Lemon Seed Bag	consumable	https://scum-db.com/items/Lemon_Seed_Bag	seed
+Lemon_Seed_Bag	Lemon Seed Bag	consumable	https://scum-db.com/items/Lemon_Seed_Bag	seed
 Lemon_Seeds	Lemon Seeds	consumable	https://scum-db.com/items/Lemon_Seeds	seed
 Lepiota_Procera	Lepiota Procera	consumable	https://scum-db.com/items/Lepiota_Procera	food
 Lettuce	Lettuce	consumable	https://scum-db.com/items/Lettuce	food
-Lettuce_Seed_Bag	Lettuce Seed Bag - Lettuce Seed Bag	consumable	https://scum-db.com/items/Lettuce_Seed_Bag	seed
+Lettuce_Seed_Bag	Lettuce Seed Bag	consumable	https://scum-db.com/items/Lettuce_Seed_Bag	seed
 Lettuce_Seeds	Lettuce Seeds	consumable	https://scum-db.com/items/Lettuce_Seeds	seed
 ColorCan_LightBrown	Light Brown Paint Can	material	https://scum-db.com/items/ColorCan_LightBrown	paint
 ColorCan_LightUrban	Light Urban Paint Can	material	https://scum-db.com/items/ColorCan_LightUrban	paint
@@ -1253,12 +1284,11 @@ GlassBottle03	Lime Juice	consumable	https://scum-db.com/items/GlassBottle03	beve
 PETBottle03	Lime Soda	consumable	https://scum-db.com/items/PETBottle03	beverage
 PETBottle04	Lime Soda	consumable	https://scum-db.com/items/PETBottle04	beverage
 Ganoderma_Lucidum	Lingzhi Mushroom	consumable	https://scum-db.com/items/Ganoderma_Lucidum	food
-WeaponCharm_Emoji	LMAO Emoji Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Emoji	
 Lockpick_Item	Lockpick	fortification	https://scum-db.com/items/Lockpick_Item	lockpick
 LockpickingBoard	Lockpicking Board	fortification	https://scum-db.com/items/LockpickingBoard	lockpick
 ImprovisedRail_Long	Long Improvised Rail	attachment	https://scum-db.com/items/ImprovisedRail_Long	rail
-Long_Paddle	Long paddle	equipment	https://scum-db.com/items/Long_Paddle	miscellaneous
 Long_wooden_stick	Long Wooden Stick	material	https://scum-db.com/items/Long_wooden_stick	crafting_material
+Long_Paddle	Long paddle	equipment	https://scum-db.com/items/Long_Paddle	miscellaneous
 Vest_01	Long-sleeve shirt	clothing	https://scum-db.com/items/Vest_01	sweater
 Vest_02	Long-sleeve shirt	clothing	https://scum-db.com/items/Vest_02	sweater
 Vest_03	Long-sleeve shirt	clothing	https://scum-db.com/items/Vest_03	sweater
@@ -1320,6 +1350,20 @@ Weapon_MAC10	MAC-10	weapon_ranged	https://scum-db.com/items/Weapon_MAC10	smg
 Magazine_MAC10	MAC-10 Magazine	magazine	https://scum-db.com/items/Magazine_MAC10	smg
 WeaponSuppressor_MAC10	MAC-10 Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_MAC10	suppressor
 Weapon_Parts_MAC10	MAC-10 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_MAC10	smg_parts
+Weapon_MK18	MK18	weapon_ranged	https://scum-db.com/items/Weapon_MK18	assault_rifle
+WeaponSuppressor_MK18	MK18 Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_MK18	suppressor
+Weapon_Parts_MK18	MK18 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_MK18	rifle_parts
+1H_MK5000_Black	MK5000	weapon_melee	https://scum-db.com/items/1H_MK5000_Black	knife
+1H_MK5000_Metal	MK5000	weapon_melee	https://scum-db.com/items/1H_MK5000_Metal	blunt
+MMA_Glove_01	MMA Gloves	clothing	https://scum-db.com/items/MMA_Glove_01	gloves
+Weapon_MP5	MP5	weapon_ranged	https://scum-db.com/items/Weapon_MP5	smg
+Weapon_MP5_K	MP5 K	weapon_ranged	https://scum-db.com/items/Weapon_MP5_K	smg
+Magazine_MP5	MP5 Magazine	magazine	https://scum-db.com/items/Magazine_MP5	smg
+Weapon_MP5_SD	MP5 SD	weapon_ranged	https://scum-db.com/items/Weapon_MP5_SD	smg
+WeaponSuppressor_MP5	MP5 Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_MP5	suppressor
+Weapon_Parts_MP5	MP5 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_MP5	smg_parts
+MP5_Rail_Short	MP5 rail	attachment	https://scum-db.com/items/MP5_Rail_Short	rail
+WeaponSights_MRO_Red_Dot	MRO Red Dot Sight	attachment	https://scum-db.com/items/WeaponSights_MRO_Red_Dot	sight
 Magnifying_Glass1	Magnifying Glass	equipment	https://scum-db.com/items/Magnifying_Glass1	miscellaneous
 Vodka	Majestic Bear Vodka	consumable	https://scum-db.com/items/Vodka	alcoholic
 Manchu_Bow_50	Manchu Bow	weapon_ranged	https://scum-db.com/items/Manchu_Bow_50	bow
@@ -1332,6 +1376,7 @@ Marine_Cap_05	Marine Cap	clothing	https://scum-db.com/items/Marine_Cap_05	headwe
 Marine_Cap_06	Marine Cap	clothing	https://scum-db.com/items/Marine_Cap_06	headwear
 Marine_Cap_07	Marine Cap	clothing	https://scum-db.com/items/Marine_Cap_07	headwear
 Marine_Cap_08	Marine Cap	clothing	https://scum-db.com/items/Marine_Cap_08	headwear
+Ultimate_QuestReward_Boots	Master Hunter Boots	clothing	https://scum-db.com/items/Ultimate_QuestReward_Boots	footwear
 Matches	Matches	equipment	https://scum-db.com/items/Matches	fire_starter
 Mayonnaise	Mayonnaise	consumable	https://scum-db.com/items/Mayonnaise	food
 FishingBait_Meat	Meat Fish Bait	fishing_attachment	https://scum-db.com/items/FishingBait_Meat	fishing_attachment
@@ -1341,6 +1386,7 @@ Medical_Glove_01	Medical Gloves	clothing	https://scum-db.com/items/Medical_Glove
 1H_Medieval_Sword	Medieval Sword	weapon_melee	https://scum-db.com/items/1H_Medieval_Sword	sword
 Battery_Charger_Medium	Medium Battery Charger	material	https://scum-db.com/items/Battery_Charger_Medium	fuel
 FishingHookPack2	Medium Hook Pack	fishing	https://scum-db.com/items/FishingHookPack2	equipment
+FishingHookPack2_SpecialistAngler	Medium Hook Pack	equipment	https://scum-db.com/items/FishingHookPack2_SpecialistAngler	miscellaneous
 Lock_Security_Lvl2	Medium Lock Protection	fortification	https://scum-db.com/items/Lock_Security_Lvl2	
 Medium_Vehicle_StorageRack	Medium Vehicle Storage Rack	vehicle_part	https://scum-db.com/items/Medium_Vehicle_StorageRack	storage
 FishingHook1	Medium-Sized Fishing Hook	fishing_attachment	https://scum-db.com/items/FishingHook1	fishing_attachment
@@ -1365,6 +1411,10 @@ Bundle_Of_Metal_Tips	Metal Tips	material	https://scum-db.com/items/Bundle_Of_Met
 HH_Shoes_05_01	Mid Heel Sandals	clothing	https://scum-db.com/items/HH_Shoes_05_01	footwear
 HH_Shoes_05_02	Mid Heel Sandals	clothing	https://scum-db.com/items/HH_Shoes_05_02	footwear
 HH_Shoes_05_03	Mid Heel Sandals	clothing	https://scum-db.com/items/HH_Shoes_05_03	footwear
+Bulletproof_Vest_01_Event	Military Ballistic Vest (Event)	armor	https://scum-db.com/items/Bulletproof_Vest_01_Event	vest
+Bulletproof_Vest_02_Event	Military Ballistic Vest (Event)	armor	https://scum-db.com/items/Bulletproof_Vest_02_Event	body_armor
+Bulletproof_Vest_03_Event	Military Ballistic Vest (Event)	armor	https://scum-db.com/items/Bulletproof_Vest_03_Event	body_armor
+Bulletproof_Vest_04_Event	Military Ballistic Vest (Event)	armor	https://scum-db.com/items/Bulletproof_Vest_04_Event	body_armor
 MilitaryBoots_JNA	Military Boots	clothing	https://scum-db.com/items/MilitaryBoots_JNA	footwear
 MilitaryBoots_Peace	Military Boots	clothing	https://scum-db.com/items/MilitaryBoots_Peace	footwear
 Military_Cap_01	Military Cap	clothing	https://scum-db.com/items/Military_Cap_01	headwear
@@ -1409,20 +1459,11 @@ Military_Shirt_08	Military Shirt	clothing	https://scum-db.com/items/Military_Shi
 1H_Military_Tomahawk	Military Tomahawk	weapon_melee	https://scum-db.com/items/1H_Military_Tomahawk	axe
 Milk	Milk	consumable	https://scum-db.com/items/Milk	food
 Leather_Shoes	Mirdas Shoes	clothing	https://scum-db.com/items/Leather_Shoes	footwear
-Weapon_MK18	MK18	weapon_ranged	https://scum-db.com/items/Weapon_MK18	assault_rifle
-WeaponSuppressor_MK18	MK18 Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_MK18	suppressor
-Weapon_Parts_MK18	MK18 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_MK18	rifle_parts
-1H_MK5000_Black	MK5000	weapon_melee	https://scum-db.com/items/1H_MK5000_Black	knife
-1H_MK5000_Metal	MK5000	weapon_melee	https://scum-db.com/items/1H_MK5000_Metal	blunt
-MMA_Glove_01	MMA Gloves	clothing	https://scum-db.com/items/MMA_Glove_01	gloves
 Mobile_Phone	Mobile phone	material	https://scum-db.com/items/Mobile_Phone	crafting_material
 Hazmat_Suit_Modern	Modern Hazmat Suit	clothing	https://scum-db.com/items/Hazmat_Suit_Modern	hazmat_suit
 Recurve_Bow_80	Mohawk 80#	weapon_ranged	https://scum-db.com/items/Recurve_Bow_80	bow
 Sensor_Detonator	Motion Sensor Detonator	throwable	https://scum-db.com/items/Sensor_Detonator	
 Motorbike_Battery	Motorbike Battery	material	https://scum-db.com/items/Motorbike_Battery	fuel
-Motorcycle_Boots_01	Motorcycle boots	clothing	https://scum-db.com/items/Motorcycle_Boots_01	footwear
-Motorcycle_Boots_02	Motorcycle boots	clothing	https://scum-db.com/items/Motorcycle_Boots_02	footwear
-Motorcycle_Boots_03	Motorcycle boots	clothing	https://scum-db.com/items/Motorcycle_Boots_03	footwear
 Motorcycle_Glasses_01	Motorcycle Glasses	clothing	https://scum-db.com/items/Motorcycle_Glasses_01	eyewear
 Motorcycle_Glasses_02	Motorcycle Glasses	clothing	https://scum-db.com/items/Motorcycle_Glasses_02	eyewear
 Motorcycle_Jacket_01	Motorcycle Jacket	clothing	https://scum-db.com/items/Motorcycle_Jacket_01	jacket
@@ -1433,24 +1474,26 @@ Motorcycle_Mask_02	Motorcycle Mask	clothing	https://scum-db.com/items/Motorcycle
 Motorcycle_Pants_01	Motorcycle Pants	clothing	https://scum-db.com/items/Motorcycle_Pants_01	pants
 Motorcycle_Pants_02	Motorcycle Pants	clothing	https://scum-db.com/items/Motorcycle_Pants_02	pants
 Motorcycle_Pants_03	Motorcycle Pants	clothing	https://scum-db.com/items/Motorcycle_Pants_03	pants
-Weapon_MP5	MP5	weapon_ranged	https://scum-db.com/items/Weapon_MP5	smg
-Weapon_MP5_K	MP5 K	weapon_ranged	https://scum-db.com/items/Weapon_MP5_K	smg
-Magazine_MP5	MP5 Magazine	magazine	https://scum-db.com/items/Magazine_MP5	smg
-MP5_Rail_Short	MP5 rail	attachment	https://scum-db.com/items/MP5_Rail_Short	rail
-Weapon_MP5_SD	MP5 SD	weapon_ranged	https://scum-db.com/items/Weapon_MP5_SD	smg
-WeaponSuppressor_MP5	MP5 Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_MP5	suppressor
-Weapon_Parts_MP5	MP5 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_MP5	smg_parts
-WeaponSights_MRO_Red_Dot	MRO Red Dot Sight	attachment	https://scum-db.com/items/WeaponSights_MRO_Red_Dot	sight
+Motorcycle_Boots_01	Motorcycle boots	clothing	https://scum-db.com/items/Motorcycle_Boots_01	footwear
+Motorcycle_Boots_02	Motorcycle boots	clothing	https://scum-db.com/items/Motorcycle_Boots_02	footwear
+Motorcycle_Boots_03	Motorcycle boots	clothing	https://scum-db.com/items/Motorcycle_Boots_03	footwear
 Mulberry	Mulberry	consumable	https://scum-db.com/items/Mulberry	food
 Mustard	Mustard	consumable	https://scum-db.com/items/Mustard	food
-Mutant_Animal_Skin	Mutant Animal Skin - Mutant Animal Skin	equipment	https://scum-db.com/items/Mutant_Animal_Skin	miscellaneous
+Mutant_Animal_Skin	Mutant Animal Skin	equipment	https://scum-db.com/items/Mutant_Animal_Skin	miscellaneous
+Mutant_Bear_Hat_01	Mutant Bear Hat	clothing	https://scum-db.com/items/Mutant_Bear_Hat_01	headwear
 Bear_Head_Mutant	Mutant Bear Head	hunting	https://scum-db.com/items/Bear_Head_Mutant	miscellaneous
-Mutant_Bear_Steak	Mutant Bear Steak - Mutant Bear Steak	consumable	https://scum-db.com/items/Mutant_Bear_Steak	food
+Mutant_Bear_Steak	Mutant Bear Steak	consumable	https://scum-db.com/items/Mutant_Bear_Steak	food
+Mutant_Boar_Hat_01	Mutant Boar Hat	clothing	https://scum-db.com/items/Mutant_Boar_Hat_01	headwear
 Boar_Head_Mutant	Mutant Boar Head	material	https://scum-db.com/items/Boar_Head_Mutant	crafting_material
 Buck_Head_Mutant	Mutant Buck Head	hunting	https://scum-db.com/items/Buck_Head_Mutant	miscellaneous
+Mutant_Deer_Hat_01	Mutant Deer Hat	clothing	https://scum-db.com/items/Mutant_Deer_Hat_01	headwear
 Mutant_Buck_Steak	Mutant Deer Steak	consumable	https://scum-db.com/items/Mutant_Buck_Steak	food
+Mutant_Pork_Steak	Mutant Pork Steak	consumable	https://scum-db.com/items/Mutant_Pork_Steak	food
+Mutant_Jacket	Mutant Skin Jacket	clothing	https://scum-db.com/items/Mutant_Jacket	shirt
+Mutant_Pants	Mutant Skin Pants	clothing	https://scum-db.com/items/Mutant_Pants	pants
+Mutant_Wolf_Hat_01	Mutant Wolf Hat	clothing	https://scum-db.com/items/Mutant_Wolf_Hat_01	headwear
 Wolf_Head_Mutant	Mutant Wolf Head	hunting	https://scum-db.com/items/Wolf_Head_Mutant	miscellaneous
-Mutant_Wolf_Steak	Mutant Wolf Steak - Mutant Wolf Steak	consumable	https://scum-db.com/items/Mutant_Wolf_Steak	food
+Mutant_Wolf_Steak	Mutant Wolf Steak	consumable	https://scum-db.com/items/Mutant_Wolf_Steak	food
 1H_N9_Black	N9 Bayonet	attachment	https://scum-db.com/items/1H_N9_Black	bayonet
 1H_N9_White	N9 Bayonet	attachment	https://scum-db.com/items/1H_N9_White	bayonet
 Nails	Nails	material	https://scum-db.com/items/Nails	tool
@@ -1458,19 +1501,23 @@ ColorCan_NavyBlue	Navy Blue Paint Can	material	https://scum-db.com/items/ColorCa
 ColorCan_NavyGrey	Navy Grey Paint Can	material	https://scum-db.com/items/ColorCan_NavyGrey	paint
 Needle	Needle	material	https://scum-db.com/items/Needle	crafting_material
 Night_Vision_Goggles_01	Night Vision Goggles	clothing	https://scum-db.com/items/Night_Vision_Goggles_01	headwear
-FishingLine_2	Nylon line, medium, 0.18 mm	material	https://scum-db.com/items/FishingLine_2	crafting_material
 FishingLinePiece_2	Nylon line, medium, 0.18 mm	fishing_attachment	https://scum-db.com/items/FishingLinePiece_2	fishing_attachment
-FishingLine_3	Nylon line, thick, 0.25 mm	material	https://scum-db.com/items/FishingLine_3	crafting_material
+FishingLine_2	Nylon line, medium, 0.18 mm	material	https://scum-db.com/items/FishingLine_2	crafting_material
+FishingLine_2_SpecialistAngler	Nylon line, medium, 0.18 mm	equipment	https://scum-db.com/items/FishingLine_2_SpecialistAngler	miscellaneous
 FishingLinePiece_3	Nylon line, thick, 0.25 mm	fishing_attachment	https://scum-db.com/items/FishingLinePiece_3	fishing_attachment
-FishingLine_4	Nylon line, thick, 0.5 mm	material	https://scum-db.com/items/FishingLine_4	crafting_material
+FishingLine_3	Nylon line, thick, 0.25 mm	material	https://scum-db.com/items/FishingLine_3	crafting_material
+FishingLine_3_SpecialistAngler	Nylon line, thick, 0.25 mm	material	https://scum-db.com/items/FishingLine_3_SpecialistAngler	crafting_material
 FishingLinePiece_4	Nylon line, thick, 0.5 mm	fishing_attachment	https://scum-db.com/items/FishingLinePiece_4	fishing_attachment
-FishingLine_1	Nylon line, thin, 0.12 mm	material	https://scum-db.com/items/FishingLine_1	crafting_material
+FishingLine_4	Nylon line, thick, 0.5 mm	material	https://scum-db.com/items/FishingLine_4	crafting_material
+FishingLine_4_SpecialistAngler	Nylon line, thick, 0.5 mm	material	https://scum-db.com/items/FishingLine_4_SpecialistAngler	crafting_material
 FishingLinePiece_1	Nylon line, thin, 0.12 mm	fishing_attachment	https://scum-db.com/items/FishingLinePiece_1	fishing_attachment
-Oak_Nuts	Oak Nuts	consumable	https://scum-db.com/items/Oak_Nuts	seed
+FishingLine_1	Nylon line, thin, 0.12 mm	material	https://scum-db.com/items/FishingLine_1	crafting_material
+FishingLine_1_SpecialistAngler	Nylon line, thin, 0.12 mm	equipment	https://scum-db.com/items/FishingLine_1_SpecialistAngler	miscellaneous
 Cal_40_OG-7V	OG-7V	ammunition	https://scum-db.com/items/Cal_40_OG-7V	40mm OG-7V
+WeaponSights_OKP-7_Holographic	OKP Holographic Sight	attachment	https://scum-db.com/items/WeaponSights_OKP-7_Holographic	sight
+Oak_Nuts	Oak Nuts	consumable	https://scum-db.com/items/Oak_Nuts	seed
 WeaponCharm_Ogre	Ogre Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Ogre	
 Oil_Filter	Oil Filter	material	https://scum-db.com/items/Oil_Filter	fuel
-WeaponSights_OKP-7_Holographic	OKP Holographic Sight	attachment	https://scum-db.com/items/WeaponSights_OKP-7_Holographic	sight
 Olives	Olive	consumable	https://scum-db.com/items/Olives	food
 Onion	Onion	consumable	https://scum-db.com/items/Onion	food
 Chips3	Onion Rings	consumable	https://scum-db.com/items/Chips3	food
@@ -1482,16 +1529,20 @@ Open_Finger_Gloves_05	Open Finger Gloves	clothing	https://scum-db.com/items/Open
 Open_Finger_Gloves_06	Open Finger Gloves	clothing	https://scum-db.com/items/Open_Finger_Gloves_06	gloves
 Opuntia_Fig	Opuntia Fig	consumable	https://scum-db.com/items/Opuntia_Fig	food
 Orange	Orange	consumable	https://scum-db.com/items/Orange	food
-Can02	Orange juice	consumable	https://scum-db.com/items/Can02	beverage
 GlassBottle04	Orange Juice	consumable	https://scum-db.com/items/GlassBottle04	beverage
-Orange_Seed_Bag	Orange Seed Bag - Orange Seed Bag	consumable	https://scum-db.com/items/Orange_Seed_Bag	seed
+Orange_Seed_Bag	Orange Seed Bag	consumable	https://scum-db.com/items/Orange_Seed_Bag	seed
 Orange_Seeds	Orange Seeds	consumable	https://scum-db.com/items/Orange_Seeds	seed
+Can02	Orange juice	consumable	https://scum-db.com/items/Can02	beverage
 Fish_Orata	Orata	fishing	https://scum-db.com/items/Fish_Orata	results
 Orata_Fillet	Orata Fillet	consumable	https://scum-db.com/items/Orata_Fillet	food
 Organic_Fertilizer	Organic Fertilizer	farming	https://scum-db.com/items/Organic_Fertilizer	equipment
 HH_Boots_01	Over The Knee Boots	clothing	https://scum-db.com/items/HH_Boots_01	footwear
 WeaponScope_Dragunov	P-223 Scope	attachment	https://scum-db.com/items/WeaponScope_Dragunov	scope
 P17_Bayonet	P17 Bayonet	attachment	https://scum-db.com/items/P17_Bayonet	bayonet
+Cal_40_PG-7M	PG-7M	ammunition	https://scum-db.com/items/Cal_40_PG-7M	40mm PG-7M
+WeaponScope_POSP	POSP 4x24V	attachment	https://scum-db.com/items/WeaponScope_POSP	scope
+PromTrap	PROM-1 Mine	throwable	https://scum-db.com/items/PromTrap	
+WeaponScope_PU	PU Scope	attachment	https://scum-db.com/items/WeaponScope_PU	scope
 C4_Pack	Packed C4	material	https://scum-db.com/items/C4_Pack	crafting_material
 Padlock	Padlock	fortification	https://scum-db.com/items/Padlock	security
 Painkillers_01	Painkillers - Blister	consumable	https://scum-db.com/items/Painkillers_01	medical
@@ -1500,10 +1551,10 @@ PainKillers_03	Painkillers - Jar	consumable	https://scum-db.com/items/PainKiller
 Pajama_Pants	Pajama Pants	clothing	https://scum-db.com/items/Pajama_Pants	pants
 Pajama_Shirt_01	Pajama Shirt	clothing	https://scum-db.com/items/Pajama_Shirt_01	shirt
 Pan	Pan	equipment	https://scum-db.com/items/Pan	tool
-Inmate_pants	Pants	clothing	https://scum-db.com/items/Inmate_pants	pants
 Inmate_Pants_01_Forest_DigitalDeluxe	Pants	clothing	https://scum-db.com/items/Inmate_Pants_01_Forest_DigitalDeluxe	pants
 Inmate_Pants_01_Snow_DigitalDeluxe	Pants	clothing	https://scum-db.com/items/Inmate_Pants_01_Snow_DigitalDeluxe	pants
 Inmate_Pants_01_South_DigitalDeluxe	Pants	clothing	https://scum-db.com/items/Inmate_Pants_01_South_DigitalDeluxe	pants
+Inmate_pants	Pants	clothing	https://scum-db.com/items/Inmate_pants	pants
 Pantyhose_01	Pantyhose	clothing	https://scum-db.com/items/Pantyhose_01	underwear
 Paper	Paper	equipment	https://scum-db.com/items/Paper	miscellaneous
 Parachute	Parachute	clothing	https://scum-db.com/items/Parachute	backpack
@@ -1514,21 +1565,20 @@ Party_Glasses_02	Party Glasses	clothing	https://scum-db.com/items/Party_Glasses_
 Pasta	Pasta	consumable	https://scum-db.com/items/Pasta	food
 Book_Cooking_Pasta	Pasta Cookbook	book	https://scum-db.com/items/Book_Cooking_Pasta	cookbook
 Weapon_PeaceKeeper38	Peacekeeper 38	weapon_ranged	https://scum-db.com/items/Weapon_PeaceKeeper38	revolver
-Weapon_Parts_PeaceKeeper38	Peacekeeper 38 Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_PeaceKeeper38	pistol_parts
+Weapon_Parts_Peacekeeper38	Peacekeeper 38 Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_Peacekeeper38	unknown_parts
 Peach	Peach	consumable	https://scum-db.com/items/Peach	food
 CannedPeach	Peach Compote	consumable	https://scum-db.com/items/CannedPeach	food
-Peach_Seed_Bag	Peach Seed Bag - Peach Seed Bag	consumable	https://scum-db.com/items/Peach_Seed_Bag	seed
+Peach_Seed_Bag	Peach Seed Bag	consumable	https://scum-db.com/items/Peach_Seed_Bag	seed
 Peach_Seeds	Peach Seeds	consumable	https://scum-db.com/items/Peach_Seeds	seed
 Pear	Pear	consumable	https://scum-db.com/items/Pear	food
 CannedPear	Pear Compote	consumable	https://scum-db.com/items/CannedPear	food
-Pear_Seed_Bag	Pear Seed Bag - Pear Seed Bag	consumable	https://scum-db.com/items/Pear_Seed_Bag	seed
+Pear_Seed_Bag	Pear Seed Bag	consumable	https://scum-db.com/items/Pear_Seed_Bag	seed
 Pear_Seeds	Pear Seeds	consumable	https://scum-db.com/items/Pear_Seeds	seed
 Pen	Pen	equipment	https://scum-db.com/items/Pen	miscellaneous
 Penicillin01	Penicillin	consumable	https://scum-db.com/items/Penicillin01	medical
 Peppers_Seeds	Pepper Seeds	consumable	https://scum-db.com/items/Peppers_Seeds	seed
-Peppers_Seed_Bag	Peppers Seed Bag - Peppers Seed Bag	consumable	https://scum-db.com/items/Peppers_Seed_Bag	seed
+Peppers_Seed_Bag	Peppers Seed Bag	consumable	https://scum-db.com/items/Peppers_Seed_Bag	seed
 Pesticide	Pesticide	farming	https://scum-db.com/items/Pesticide	equipment
-Cal_40_PG-7M	PG-7M	ammunition	https://scum-db.com/items/Cal_40_PG-7M	40mm PG-7M
 2H_Pickaxe	Pickaxe	weapon_melee	https://scum-db.com/items/2H_Pickaxe	axe
 Rubber_sheet	Piece of Rubber	material	https://scum-db.com/items/Rubber_sheet	crafting_material
 Pike_Fillet	Pike Fillet	consumable	https://scum-db.com/items/Pike_Fillet	food
@@ -1552,7 +1602,7 @@ Book_Cooking_Pizza	Pizza Cookbook	book	https://scum-db.com/items/Book_Cooking_Pi
 Scissors_Plastic	Plastic Scissors	material	https://scum-db.com/items/Scissors_Plastic	crafting_material
 Hen_Torso	Plucked Chicken	consumable	https://scum-db.com/items/Hen_Torso	food
 Plum	Plum	consumable	https://scum-db.com/items/Plum	food
-Plum_Seed_Bag	Plum Seed Bag - Plum Seed Bag	consumable	https://scum-db.com/items/Plum_Seed_Bag	seed
+Plum_Seed_Bag	Plum Seed Bag	consumable	https://scum-db.com/items/Plum_Seed_Bag	seed
 Plum_Seeds	Plum Seeds	consumable	https://scum-db.com/items/Plum_Seeds	seed
 Police_Backpack_01	Police Assault Backpack	clothing	https://scum-db.com/items/Police_Backpack_01	backpack
 Police_Backpack_03	Police Backpack	clothing	https://scum-db.com/items/Police_Backpack_03	backpack
@@ -1570,14 +1620,12 @@ Police_Shirt_01	Police Shirt	clothing	https://scum-db.com/items/Police_Shirt_01	
 pOLICE_Sweater_01	Police Sweater	clothing	https://scum-db.com/items/pOLICE_Sweater_01	sweater
 Armor_Police_Vest_01	Police Tactical Vest	armor	https://scum-db.com/items/Armor_Police_Vest_01	body_armor
 Pork_Steak	Pork Steak	consumable	https://scum-db.com/items/Pork_Steak	food
-Mutant_Pork_Steak	Pork Steak - Mutant Pork Steak	consumable	https://scum-db.com/items/Mutant_Pork_Steak	food
-WeaponScope_POSP	POSP 4x24V	attachment	https://scum-db.com/items/WeaponScope_POSP	scope
 PotassiumIodide_Pills_01	Potassium Iodide Pills - Blister	consumable	https://scum-db.com/items/PotassiumIodide_Pills_01	medical
 PotassiumIodide_Pills_02	Potassium Iodide Pills - Box	consumable	https://scum-db.com/items/PotassiumIodide_Pills_02	medical
 PotassiumIodide_Pills_03	Potassium Iodide Pills - Jar	consumable	https://scum-db.com/items/PotassiumIodide_Pills_03	medical
 Potato	Potato	consumable	https://scum-db.com/items/Potato	food
 Chips4	Potato Chips Salty	consumable	https://scum-db.com/items/Chips4	food
-Potato_Seed_Bag	Potato Seed Bag - Potato Seed Bag	consumable	https://scum-db.com/items/Potato_Seed_Bag	seed
+Potato_Seed_Bag	Potato Seed Bag	consumable	https://scum-db.com/items/Potato_Seed_Bag	seed
 Potatoes_Seeds	Potato Seeds	consumable	https://scum-db.com/items/Potatoes_Seeds	seed
 PracticeTrap	Practice Bomb	throwable	https://scum-db.com/items/PracticeTrap	
 Recurve_Bow_70	Predator 70#	weapon_ranged	https://scum-db.com/items/Recurve_Bow_70	bow
@@ -1587,12 +1635,10 @@ Car_Lamp_Ceiling	Premium Electric Lamp	other	https://scum-db.com/items/Car_Lamp_
 PressureCookerBomb	Pressure Cooker Bomb	other	https://scum-db.com/items/PressureCookerBomb	
 Pressure_Dressing	Pressure Dressing	consumable	https://scum-db.com/items/Pressure_Dressing	food
 Compass_Primitive	Primitive Compass	equipment	https://scum-db.com/items/Compass_Primitive	miscellaneous
-PromTrap	PROM-1 Mine	throwable	https://scum-db.com/items/PromTrap	
 Fish_PrussianCarp	Prussian Carp	fishing	https://scum-db.com/items/Fish_PrussianCarp	results
 Psilocybe_Cyanescens	Psilocybe Cyanescens	consumable	https://scum-db.com/items/Psilocybe_Cyanescens	food
-WeaponScope_PU	PU Scope	attachment	https://scum-db.com/items/WeaponScope_PU	scope
 Pumpkin	Pumpkin	consumable	https://scum-db.com/items/Pumpkin	food
-Pumpkin_Seed_Bag	Pumpkin Seed Bag - Pumpkin Seed Bag	consumable	https://scum-db.com/items/Pumpkin_Seed_Bag	seed
+Pumpkin_Seed_Bag	Pumpkin Seed Bag	consumable	https://scum-db.com/items/Pumpkin_Seed_Bag	seed
 Pumpkin_Seeds	Pumpkin Seeds	consumable	https://scum-db.com/items/Pumpkin_Seeds	seed
 Zombie_01_Left_Arm	Puppet Arm	hunting	https://scum-db.com/items/Zombie_01_Left_Arm	animal_part
 Zombie_01_Right_Arm	Puppet Arm	hunting	https://scum-db.com/items/Zombie_01_Right_Arm	animal_part
@@ -1618,6 +1664,22 @@ HH_Wedge_Heels_01_03	Qipao Shoes	clothing	https://scum-db.com/items/HH_Wedge_Hee
 HH_Wedge_Heels_01_04	Qipao Shoes	clothing	https://scum-db.com/items/HH_Wedge_Heels_01_04	footwear
 HH_Wedge_Heels_01_05	Qipao Shoes	clothing	https://scum-db.com/items/HH_Wedge_Heels_01_05	footwear
 HH_Wedge_Heels_01_06	Qipao Shoes	clothing	https://scum-db.com/items/HH_Wedge_Heels_01_06	footwear
+ScopeRail_AK47	RIS Adapter	attachment	https://scum-db.com/items/ScopeRail_AK47	scope
+RIS_Armor_Military_Front_Item	RIS Armor Military Front	vehicle_part	https://scum-db.com/items/RIS_Armor_Military_Front_Item	armor
+RIS_Body_Military_Item	RIS Body Military	vehicle_part	https://scum-db.com/items/RIS_Body_Military_Item	body
+RIS_BrakeLight_Center_Item	RIS Brake Light Center	vehicle_part	https://scum-db.com/items/RIS_BrakeLight_Center_Item	light
+RIS_BrakeLight_Left_Item	RIS Brake Light Left	vehicle_part	https://scum-db.com/items/RIS_BrakeLight_Left_Item	light
+RIS_BrakeLight_Right_Item	RIS Brake Light Right	vehicle_part	https://scum-db.com/items/RIS_BrakeLight_Right_Item	light
+RIS_Headlight_Left_Item	RIS Headlight Left	vehicle_part	https://scum-db.com/items/RIS_Headlight_Left_Item	light
+RIS_Headlight_Right_Item	RIS Headlight Right	vehicle_part	https://scum-db.com/items/RIS_Headlight_Right_Item	light
+RIS_Plow_Civilian	RIS Plow Civilian	vehicle_part	https://scum-db.com/items/RIS_Plow_Civilian	utility
+RIS_Spikes_Military	RIS Spikes Military	vehicle_part	https://scum-db.com/items/RIS_Spikes_Military	utility
+RIS_Wheel_Armor_Item	RIS Wheel Armor	vehicle_part	https://scum-db.com/items/RIS_Wheel_Armor_Item	wheel
+Weapon_Parts_RPG	RPG Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_RPG	unknown_parts
+Weapon_RPG7	RPG7	weapon_ranged	https://scum-db.com/items/Weapon_RPG7	heavy
+Weapon_RPK-74	RPK	weapon_ranged	https://scum-db.com/items/Weapon_RPK-74	lmg
+Magazine_RPK	RPK Magazine	magazine	https://scum-db.com/items/Magazine_RPK	lmg
+Weapon_Parts_RPK-74	RPK Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_RPK-74	ranged_parts
 Rabbit_Left_Front	Rabbit Left Forequarter	hunting	https://scum-db.com/items/Rabbit_Left_Front	animal_part
 Rabbit_Left_Back	Rabbit Left Hindquarter	hunting	https://scum-db.com/items/Rabbit_Left_Back	animal_part
 RabbitLeg	Rabbit Leg	consumable	https://scum-db.com/items/RabbitLeg	food
@@ -1703,26 +1765,10 @@ Rider_Helmet_01	Rider Helmet	armor	https://scum-db.com/items/Rider_Helmet_01	hea
 Rider_Helmet_02	Rider Helmet	armor	https://scum-db.com/items/Rider_Helmet_02	headwear
 Rider_Helmet_03	Rider Helmet	armor	https://scum-db.com/items/Rider_Helmet_03	headwear
 Riot_Helmet_02	Riot Helmet	clothing	https://scum-db.com/items/Riot_Helmet_02	headwear
-ScopeRail_AK47	RIS Adapter	attachment	https://scum-db.com/items/ScopeRail_AK47	scope
-RIS_Armor_Military_Front_Item	RIS Armor Military Front	vehicle_part	https://scum-db.com/items/RIS_Armor_Military_Front_Item	armor
-RIS_Body_Military_Item	RIS Body Military	vehicle_part	https://scum-db.com/items/RIS_Body_Military_Item	body
-RIS_BrakeLight_Center_Item	RIS Brake Light Center	vehicle_part	https://scum-db.com/items/RIS_BrakeLight_Center_Item	light
-RIS_BrakeLight_Left_Item	RIS Brake Light Left	vehicle_part	https://scum-db.com/items/RIS_BrakeLight_Left_Item	light
-RIS_BrakeLight_Right_Item	RIS Brake Light Right	vehicle_part	https://scum-db.com/items/RIS_BrakeLight_Right_Item	light
-RIS_Headlight_Left_Item	RIS Headlight Left	vehicle_part	https://scum-db.com/items/RIS_Headlight_Left_Item	light
-RIS_Headlight_Right_Item	RIS Headlight Right	vehicle_part	https://scum-db.com/items/RIS_Headlight_Right_Item	light
-RIS_Plow_Civilian	RIS Plow Civilian	vehicle_part	https://scum-db.com/items/RIS_Plow_Civilian	utility
-RIS_Spikes_Military	RIS Spikes Military	vehicle_part	https://scum-db.com/items/RIS_Spikes_Military	utility
-RIS_Wheel_Armor_Item	RIS Wheel Armor	vehicle_part	https://scum-db.com/items/RIS_Wheel_Armor_Item	wheel
 Tobacco_Rolled	Rolled Tobacco	clothing	https://scum-db.com/items/Tobacco_Rolled	mask
 WeaponCharm_Roller_Skate	Roller Skate Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Roller_Skate	
 Rope1	Rope 5m	material	https://scum-db.com/items/Rope1	tool
 Dog_Rose	Rose Hip	consumable	https://scum-db.com/items/Dog_Rose	food
-Weapon_Parts_RPG	RPG Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_RPG	unknown_parts
-Weapon_RPG7	RPG7	weapon_ranged	https://scum-db.com/items/Weapon_RPG7	heavy
-Weapon_RPK-74	RPK	weapon_ranged	https://scum-db.com/items/Weapon_RPK-74	lmg
-Magazine_RPK	RPK Magazine	magazine	https://scum-db.com/items/Magazine_RPK	lmg
-Weapon_Parts_RPK-74	RPK Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_RPK-74	ranged_parts
 Rubber_band	Rubber Band	material	https://scum-db.com/items/Rubber_band	crafting_material
 Fish_Ruffe	Ruffe	fishing	https://scum-db.com/items/Fish_Ruffe	results
 Ruffe_Fillet	Ruffe Fillet	consumable	https://scum-db.com/items/Ruffe_Fillet	food
@@ -1733,6 +1779,24 @@ Skirt_02_04	Ruffle Skirt	clothing	https://scum-db.com/items/Skirt_02_04	skirt
 Skirt_02_05	Ruffle Skirt	clothing	https://scum-db.com/items/Skirt_02_05	skirt
 Skirt_02_06	Ruffle Skirt	clothing	https://scum-db.com/items/Skirt_02_06	skirt
 Skirt_02_07	Ruffle Skirt	clothing	https://scum-db.com/items/Skirt_02_07	skirt
+Weapon_Parts_SCAR_L	SCAR L Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_SCAR_L	rifle_parts
+Weapon_SCAR_DMR	SCAR-DMR	weapon_ranged	https://scum-db.com/items/Weapon_SCAR_DMR	sniper
+Magazine_SCAR_DMR	SCAR-DMR Magazine	magazine	https://scum-db.com/items/Magazine_SCAR_DMR	assault_rifle
+Weapon_Parts_SCAR_DMR	SCAR-DMR Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_SCAR_DMR	rifle_parts
+Weapon_SCAR_L	SCAR-L	weapon_ranged	https://scum-db.com/items/Weapon_SCAR_L	assault_rifle
+Scum_Sunrise	SCUM Sunrise	consumable	https://scum-db.com/items/Scum_Sunrise	beverage
+SCUMkin_Spice_Latte	SCUMkin Spice Latter	consumable	https://scum-db.com/items/SCUMkin_Spice_Latte	beverage
+Weapon_SDASS	SDASS 12M	weapon_ranged	https://scum-db.com/items/Weapon_SDASS	shotgun
+Weapon_Parts_SDASS	SDASS Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_SDASS	shotgun_parts
+Weapon_SKS	SKS	weapon_ranged	https://scum-db.com/items/Weapon_SKS	sniper
+SKS_Bayonet	SKS Bayonet	attachment	https://scum-db.com/items/SKS_Bayonet	bayonet
+Magazine_Clip_SKS	SKS Clip	magazine	https://scum-db.com/items/Magazine_Clip_SKS	
+Weapon_Parts_SKS	SKS Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_SKS	rifle_parts
+Spon	SPON	consumable	https://scum-db.com/items/Spon	food
+Weapon_SVD_Dragunov	SVD	weapon_ranged	https://scum-db.com/items/Weapon_SVD_Dragunov	assault_rifle
+Magazine_SVD_Dragunov	SVD Magazine	magazine	https://scum-db.com/items/Magazine_SVD_Dragunov	sniper
+WeaponSuppressor_SVD	SVD Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_SVD	suppressor
+Weapon_Parts_SVD	SVD Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_SVD	unknown_parts
 Safety_Goggles	Safety Goggles	clothing	https://scum-db.com/items/Safety_Goggles	eyewear
 Safety_pin	Safety Pin	material	https://scum-db.com/items/Safety_pin	crafting_material
 Salsify_roots	Salsify - roots	consumable	https://scum-db.com/items/Salsify_roots	food
@@ -1747,11 +1811,6 @@ CannedSardine_Deluxe	Sardine	consumable	https://scum-db.com/items/CannedSardine_
 Sardine_Fillet	Sardine Fillet	consumable	https://scum-db.com/items/Sardine_Fillet	food
 FishingBait_Sardine	Sardine Fish Bait	fishing_attachment	https://scum-db.com/items/FishingBait_Sardine	fishing_attachment
 1H_Scalpel	Scalpel	weapon_melee	https://scum-db.com/items/1H_Scalpel	knife
-Weapon_Parts_SCAR_L	SCAR L Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_SCAR_L	rifle_parts
-Weapon_SCAR_DMR	SCAR-DMR	weapon_ranged	https://scum-db.com/items/Weapon_SCAR_DMR	sniper
-Magazine_SCAR_DMR	SCAR-DMR Magazine	magazine	https://scum-db.com/items/Magazine_SCAR_DMR	assault_rifle
-Weapon_Parts_SCAR_DMR	SCAR-DMR Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_SCAR_DMR	rifle_parts
-Weapon_SCAR_L	SCAR-L	weapon_ranged	https://scum-db.com/items/Weapon_SCAR_L	assault_rifle
 Rabbit_Mask_01	Scary Rabbit Mask	clothing	https://scum-db.com/items/Rabbit_Mask_01	mask
 School_Backpack_01	School Backpack	clothing	https://scum-db.com/items/School_Backpack_01	backpack
 School_Backpack_Boy_02	School Backpack	clothing	https://scum-db.com/items/School_Backpack_Boy_02	backpack
@@ -1764,12 +1823,11 @@ Recurve_Bow	Scorpion 40#	weapon_ranged	https://scum-db.com/items/Recurve_Bow	bow
 1H_Scout_Black	Scout	weapon_melee	https://scum-db.com/items/1H_Scout_Black	knife
 1H_Scout_White	Scout	weapon_melee	https://scum-db.com/items/1H_Scout_White	knife
 Screwdriver	Screwdriver	fortification	https://scum-db.com/items/Screwdriver	lockpick
-Scum_Sunrise	SCUM Sunrise	consumable	https://scum-db.com/items/Scum_Sunrise	beverage
-SCUMkin_Spice_Latte	SCUMkin Spice Latter	consumable	https://scum-db.com/items/SCUMkin_Spice_Latte	beverage
-Weapon_SDASS	SDASS 12M	weapon_ranged	https://scum-db.com/items/Weapon_SDASS	shotgun
-Weapon_Parts_SDASS	SDASS Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_SDASS	shotgun_parts
 SeaSalt_01	Sea Salt	consumable	https://scum-db.com/items/SeaSalt_01	food
 SeaSalt_02	Sea Salt	consumable	https://scum-db.com/items/SeaSalt_02	food
+SeagullCorpse	Seagull Corpse	other	https://scum-db.com/items/SeagullCorpse	
+Seagull_Meat	Seagull Meat	consumable	https://scum-db.com/items/Seagull_Meat	food
+1H_Hunters_Skinning_Knife_01	Seasoned Hunter Skinning Knife	weapon_melee	https://scum-db.com/items/1H_Hunters_Skinning_Knife_01	knife
 WeaponSights_Sentry_RDRS	Sentry RDRS	attachment	https://scum-db.com/items/WeaponSights_Sentry_RDRS	sight
 WeaponCharm_Sentry	Sentry Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Sentry	
 Weapon_Serpent357	Serpent 357	weapon_ranged	https://scum-db.com/items/Weapon_Serpent357	revolver
@@ -1791,13 +1849,12 @@ Shemagh_Scarf_05	Shemagh Scarf	clothing	https://scum-db.com/items/Shemagh_Scarf_
 Shemagh_Scarf_06	Shemagh Scarf	clothing	https://scum-db.com/items/Shemagh_Scarf_06	scarf
 Shemagh_Scarf_07	Shemagh Scarf	clothing	https://scum-db.com/items/Shemagh_Scarf_07	scarf
 Shemagh_Scarf_08	Shemagh Scarf	clothing	https://scum-db.com/items/Shemagh_Scarf_08	scarf
+Shimoro_Pants	Shimoro Pants	clothing	https://scum-db.com/items/Shimoro_Pants	pants
 Shimoro_Vest	Shimoro Vest	clothing	https://scum-db.com/items/Shimoro_Vest	sweater
-Inmate_shirt_01	Shirt	clothing	https://scum-db.com/items/Inmate_shirt_01	shirt
 Inmate_Shirt_01_Forest_DigitalDeluxe	Shirt	clothing	https://scum-db.com/items/Inmate_Shirt_01_Forest_DigitalDeluxe	shirt
 Inmate_Shirt_01_South_DigitalDeluxe	Shirt	clothing	https://scum-db.com/items/Inmate_Shirt_01_South_DigitalDeluxe	shirt
+Inmate_shirt_01	Shirt	clothing	https://scum-db.com/items/Inmate_shirt_01	shirt
 ImprovisedRail_Short	Short Improvised Rail	attachment	https://scum-db.com/items/ImprovisedRail_Short	rail
-Short_Paddle_A	Short paddle	equipment	https://scum-db.com/items/Short_Paddle_A	miscellaneous
-Short_Paddle_B	Short paddle	equipment	https://scum-db.com/items/Short_Paddle_B	miscellaneous
 Shorts_Pants_01_01	Short Pants	clothing	https://scum-db.com/items/Shorts_Pants_01_01	pants
 Shorts_Pants_01_02	Short Pants	clothing	https://scum-db.com/items/Shorts_Pants_01_02	pants
 Shorts_Pants_01_03	Short Pants	clothing	https://scum-db.com/items/Shorts_Pants_01_03	pants
@@ -1813,6 +1870,8 @@ Short_Trousers_01_02	Short Trousers	clothing	https://scum-db.com/items/Short_Tro
 Short_Trousers_01_03	Short Trousers	clothing	https://scum-db.com/items/Short_Trousers_01_03	pants
 Short_Trousers_01_04	Short Trousers	clothing	https://scum-db.com/items/Short_Trousers_01_04	pants
 Short_Trousers_01_05	Short Trousers	clothing	https://scum-db.com/items/Short_Trousers_01_05	pants
+Short_Paddle_A	Short paddle	equipment	https://scum-db.com/items/Short_Paddle_A	miscellaneous
+Short_Paddle_B	Short paddle	equipment	https://scum-db.com/items/Short_Paddle_B	miscellaneous
 2H_Shovel_02	Shovel	weapon_melee	https://scum-db.com/items/2H_Shovel_02	blunt
 1H_Shuriken	Shuriken	weapon_melee	https://scum-db.com/items/1H_Shuriken	knife
 SidecarBike_Brakelight_Item	Sidecar Bike Brake Light	vehicle_part	https://scum-db.com/items/SidecarBike_Brakelight_Item	light
@@ -1834,7 +1893,7 @@ Bear_Skinned	Skinned Bear	hunting	https://scum-db.com/items/Bear_Skinned	animal_
 Boar_Skinned	Skinned Boar	hunting	https://scum-db.com/items/Boar_Skinned	animal_part
 Buck_Skinned	Skinned Buck	hunting	https://scum-db.com/items/Buck_Skinned	animal_part
 Doe_Skinned	Skinned Doe	hunting	https://scum-db.com/items/Doe_Skinned	animal_part
-Donkey_skinned	Skinned Donkey	hunting	https://scum-db.com/items/Donkey_skinned	animal_part
+Donkey_Skinned	Skinned Donkey	equipment	https://scum-db.com/items/Donkey_Skinned	animal_part
 Goat_Skinned	Skinned Goat	hunting	https://scum-db.com/items/Goat_Skinned	animal_part
 Horse_Skinned	Skinned Horse	hunting	https://scum-db.com/items/Horse_Skinned	animal_part
 Rabbit_Skinned	Skinned Rabbit	hunting	https://scum-db.com/items/Rabbit_Skinned	animal_part
@@ -1843,10 +1902,6 @@ Skirt_01_01	Skirt	clothing	https://scum-db.com/items/Skirt_01_01	skirt
 Skirt_01_02	Skirt	clothing	https://scum-db.com/items/Skirt_01_02	skirt
 Skirt_01_03	Skirt	clothing	https://scum-db.com/items/Skirt_01_03	skirt
 Skirt_02_08	Skirt	clothing	https://scum-db.com/items/Skirt_02_08	skirt
-Weapon_SKS	SKS	weapon_ranged	https://scum-db.com/items/Weapon_SKS	sniper
-SKS_Bayonet	SKS Bayonet	attachment	https://scum-db.com/items/SKS_Bayonet	bayonet
-Magazine_Clip_SKS	SKS Clip	magazine	https://scum-db.com/items/Magazine_Clip_SKS	
-Weapon_Parts_SKS	SKS Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_SKS	rifle_parts
 Halloween_Mask_Scream	Skull Mask	clothing	https://scum-db.com/items/Halloween_Mask_Scream	mask
 WeaponCharm_Skull	Skull Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Skull	
 Slav_Reviver	Slav Reviver	consumable	https://scum-db.com/items/Slav_Reviver	beverage
@@ -1872,12 +1927,12 @@ Slouch_Hat_01	Slouch Hat	clothing	https://scum-db.com/items/Slouch_Hat_01	headwe
 Slouch_Hat_02	Slouch Hat	clothing	https://scum-db.com/items/Slouch_Hat_02	headwear
 12_Gauge_Slug_Ammobox	Slugs Shotgun Ammunition Box	ammunition	https://scum-db.com/items/12_Gauge_Slug_Ammobox	12 Gauge
 Small_Animal_guts	Small Animal Guts	consumable	https://scum-db.com/items/Small_Animal_guts	food
-Mine_02	Small anti-personnel mine	other	https://scum-db.com/items/Mine_02	
 1H_Small_Axe	Small Axe	weapon_melee	https://scum-db.com/items/1H_Small_Axe	axe
 Battery_Charger_Small	Small Battery Charger	material	https://scum-db.com/items/Battery_Charger_Small	fuel
 WeaponCharm_SmallBullet	Small Bullet Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_SmallBullet	
 Christmas_Present_01	Small Christmas Gift	seasonal_event	https://scum-db.com/items/Christmas_Present_01	event
 FishingHookPack1	Small Fish Hook Pack	fishing	https://scum-db.com/items/FishingHookPack1	equipment
+FishingHookPack1_SpecialistAngler	Small Fish Hook Pack	equipment	https://scum-db.com/items/FishingHookPack1_SpecialistAngler	miscellaneous
 Gasoline_Canister_Small	Small Gasoline Canister	material	https://scum-db.com/items/Gasoline_Canister_Small	fuel
 Improvised_Bag_Small_02	Small Improvised Backpack	clothing	https://scum-db.com/items/Improvised_Bag_Small_02	backpack
 LogShed_2	Small Log Shed	other	https://scum-db.com/items/LogShed_2	
@@ -1892,6 +1947,7 @@ Wooden_Log_Small_01	Small Wooden Log	material	https://scum-db.com/items/Wooden_L
 Wooden_Log_Small_02	Small Wooden Log	material	https://scum-db.com/items/Wooden_Log_Small_02	tool
 Wooden_Log_Small_03	Small Wooden Log	material	https://scum-db.com/items/Wooden_Log_Small_03	tool
 Wooden_Stick	Small Wooden Stick	material	https://scum-db.com/items/Wooden_Stick	crafting_material
+Mine_02	Small anti-personnel mine	other	https://scum-db.com/items/Mine_02	
 Smartphone_Battery	Smartphone Battery	material	https://scum-db.com/items/Smartphone_Battery	fuel
 Smoke_Grenade	Smoke grenade	throwable	https://scum-db.com/items/Smoke_Grenade	
 Smoke_Grenade_Green	Smoke grenade	throwable	https://scum-db.com/items/Smoke_Grenade_Green	
@@ -1919,13 +1975,20 @@ Book_Cooking_Soup	Soup Cookbook	book	https://scum-db.com/items/Book_Cooking_Soup
 SoySauce	Soy Sauce	consumable	https://scum-db.com/items/SoySauce	food
 2H_Shovel_01	Spade Shovel	weapon_melee	https://scum-db.com/items/2H_Shovel_01	blunt
 CannedSpaghetti	Spaghetti With Meatballs	consumable	https://scum-db.com/items/CannedSpaghetti	food
+Specialist_Angler_Backpack_01_01	Specialist Angler Backpack	clothing	https://scum-db.com/items/Specialist_Angler_Backpack_01_01	backpack
+Specialist_Angler_Boots	Specialist Angler Boots	clothing	https://scum-db.com/items/Specialist_Angler_Boots	footwear
+Specialist_Angler_Waders	Specialist Angler Waders	clothing	https://scum-db.com/items/Specialist_Angler_Waders	pants
+StoneTippedArrow	Specialist Archer Arrow	ammunition	https://scum-db.com/items/StoneTippedArrow	Arrow
 Snake_Skin_Bow	Specialist Archer Bow	weapon_ranged	https://scum-db.com/items/Snake_Skin_Bow	bow
+Animal_Skin_Quiver_01	Specialist Archer Quiver	clothing	https://scum-db.com/items/Animal_Skin_Quiver_01	quiver
+Utility_Belt_Hunter	Specialist Scout Belt	clothing	https://scum-db.com/items/Utility_Belt_Hunter	backpack
+Monocular	Specialist Scout Monocular	equipment	https://scum-db.com/items/Monocular	miscellaneous
 WeaponScope_Spektral_DR	SpektralDR	attachment	https://scum-db.com/items/WeaponScope_Spektral_DR	scope
 SpicesMix_01	Spice Mix	consumable	https://scum-db.com/items/SpicesMix_01	food
 SpicesMix_02	Spice Mix	consumable	https://scum-db.com/items/SpicesMix_02	food
 Chips2	Spicy Nacho Chips	consumable	https://scum-db.com/items/Chips2	food
 Spinach	Spinach	consumable	https://scum-db.com/items/Spinach	food
-Spinach_Seed_Bag	Spinach Seed Bag - Spinach Seed Bag	consumable	https://scum-db.com/items/Spinach_Seed_Bag	seed
+Spinach_Seed_Bag	Spinach Seed Bag	consumable	https://scum-db.com/items/Spinach_Seed_Bag	seed
 Spinach_Seeds	Spinach Seeds	consumable	https://scum-db.com/items/Spinach_Seeds	seed
 College_Jacket_01	Spitfire Jacket	clothing	https://scum-db.com/items/College_Jacket_01	jacket
 College_Jacket_02	Spitfire Jacket	clothing	https://scum-db.com/items/College_Jacket_02	jacket
@@ -1940,7 +2003,6 @@ MA1_Spitfire_02	Spitfire Jacket	clothing	https://scum-db.com/items/MA1_Spitfire_
 MA1_Spitfire_03	Spitfire Jacket	clothing	https://scum-db.com/items/MA1_Spitfire_03	jacket
 MA1_Spitfire_04	Spitfire Jacket	clothing	https://scum-db.com/items/MA1_Spitfire_04	jacket
 Spliff	Spliff	clothing	https://scum-db.com/items/Spliff	mask
-Spon	SPON	consumable	https://scum-db.com/items/Spon	food
 Dish_Sandwich_Spon	Spon Sandwich	consumable	https://scum-db.com/items/Dish_Sandwich_Spon	food
 Spoon	Spoon	equipment	https://scum-db.com/items/Spoon	miscellaneous
 Scottish_Sporran_Bag_01	Sporran Bag	clothing	https://scum-db.com/items/Scottish_Sporran_Bag_01	backpack
@@ -1965,6 +2027,7 @@ Stabproof_Vest_01_06	Stab-Proof Vest	armor	https://scum-db.com/items/Stabproof_V
 Stabproof_Vest_01_07	Stab-Proof Vest	armor	https://scum-db.com/items/Stabproof_Vest_01_07	body_armor
 Stabproof_Vest_01_08	Stab-Proof Vest	armor	https://scum-db.com/items/Stabproof_Vest_01_08	body_armor
 Stabproof_Vest_01_09	Stab-Proof Vest	armor	https://scum-db.com/items/Stabproof_Vest_01_09	body_armor
+SpecialistStalker_Tomahawk	Stalker Tomahawk	weapon_melee	https://scum-db.com/items/SpecialistStalker_Tomahawk	axe
 Credit_Card_Starter	Starter Bank Card	equipment	https://scum-db.com/items/Credit_Card_Starter	miscellaneous
 Book_Cooking_Stew	Stew Cookbook	book	https://scum-db.com/items/Book_Cooking_Stew	cookbook
 Stinging_Nettle	Stinging Nettle	consumable	https://scum-db.com/items/Stinging_Nettle	food
@@ -1977,6 +2040,7 @@ Stockings_06	Stockings	clothing	https://scum-db.com/items/Stockings_06	socks
 Stockings_07	Stockings	clothing	https://scum-db.com/items/Stockings_07	socks
 Stockings_08	Stockings	clothing	https://scum-db.com/items/Stockings_08	socks
 Stone	Stone	material	https://scum-db.com/items/Stone	crafting_material
+WeaponCharm_StoneArrowhead	Stone Arrowhead Charm	attachment	https://scum-db.com/items/WeaponCharm_StoneArrowhead	
 1H_Stone_Axe	Stone Axe	weapon_melee	https://scum-db.com/items/1H_Stone_Axe	axe
 1H_ImprovisedKnife	Stone Knife	weapon_melee	https://scum-db.com/items/1H_ImprovisedKnife	knife
 Ammo_Crossbow_Bolt_WoodenStoneTip	Stone Tip Crossbow Bolt	ammunition	https://scum-db.com/items/Ammo_Crossbow_Bolt_WoodenStoneTip	Crossbow Bolt
@@ -1989,10 +2053,6 @@ SugarBeet	Sugar Beet	consumable	https://scum-db.com/items/SugarBeet	food
 Round_Sunglasses	Sunglasses	clothing	https://scum-db.com/items/Round_Sunglasses	eyewear
 WeaponCharm_Sunglasses_Emoji	Sunglasses Emoji Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Sunglasses_Emoji	
 Super_Glue	Super Glue	material	https://scum-db.com/items/Super_Glue	adhesive
-Weapon_SVD_Dragunov	SVD	weapon_ranged	https://scum-db.com/items/Weapon_SVD_Dragunov	assault_rifle
-Magazine_SVD_Dragunov	SVD Magazine	magazine	https://scum-db.com/items/Magazine_SVD_Dragunov	sniper
-WeaponSuppressor_SVD	SVD Suppressor	attachment	https://scum-db.com/items/WeaponSuppressor_SVD	suppressor
-Weapon_Parts_SVD	SVD Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_SVD	unknown_parts
 Sweater_01	Sweater	clothing	https://scum-db.com/items/Sweater_01	sweater
 Sweater_02	Sweater	clothing	https://scum-db.com/items/Sweater_02	sweater
 Sweater_03	Sweater	clothing	https://scum-db.com/items/Sweater_03	sweater
@@ -2008,13 +2068,18 @@ Tracksuit_Pants_02_02	Sweatpants	clothing	https://scum-db.com/items/Tracksuit_Pa
 Tracksuit_Pants_02_03	Sweatpants	clothing	https://scum-db.com/items/Tracksuit_Pants_02_03	pants
 Tracksuit_Pants_02_04	Sweatpants	clothing	https://scum-db.com/items/Tracksuit_Pants_02_04	pants
 Tracksuit_Pants_02_05	Sweatpants	clothing	https://scum-db.com/items/Tracksuit_Pants_02_05	pants
-Shimoro_Pants	Sweatpants - Shimoro Pants	clothing	https://scum-db.com/items/Shimoro_Pants	pants
 Canned_Corn	Sweet Corn	consumable	https://scum-db.com/items/Canned_Corn	food
 CantaloupeMelon_Seed_Bag	Sweet Melon Seed Bag	consumable	https://scum-db.com/items/CantaloupeMelon_Seed_Bag	seed
 WeaponCharm_Sword	Sword Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_Sword	
 Syringe	Syringe	consumable	https://scum-db.com/items/Syringe	medical
 TC_Backpack	T0pCL4SS Backpack	clothing	https://scum-db.com/items/TC_Backpack	backpack
 Baseball_Cap_13	T0pCL4SS Cap	clothing	https://scum-db.com/items/Baseball_Cap_13	headwear
+Weapon_590A11	TEC01 490	weapon_ranged	https://scum-db.com/items/Weapon_590A11	shotgun
+Weapon_Parts_590A11	TEC01 490 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_590A11	shotgun_parts
+Weapon_M9	TEC01 M9	weapon_ranged	https://scum-db.com/items/Weapon_M9	pistol
+Weapon_M9_Silver	TEC01 M9	weapon_ranged	https://scum-db.com/items/Weapon_M9_Silver	pistol
+WeaponCharm_TEC1	TEC1 Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_TEC1	
+TNT	TNT	throwable	https://scum-db.com/items/TNT	
 Tactical_Gloves_01_01	Tactical Gloves	clothing	https://scum-db.com/items/Tactical_Gloves_01_01	gloves
 Tactical_Gloves_01_02	Tactical Gloves	clothing	https://scum-db.com/items/Tactical_Gloves_01_02	gloves
 Tactical_Gloves_01_03	Tactical Gloves	clothing	https://scum-db.com/items/Tactical_Gloves_01_03	gloves
@@ -2024,13 +2089,6 @@ Tactical_Gloves_01_06	Tactical Gloves	clothing	https://scum-db.com/items/Tactica
 Tactical_Gloves_01_07	Tactical Gloves	clothing	https://scum-db.com/items/Tactical_Gloves_01_07	gloves
 Tactical_Gloves_01_08	Tactical Gloves	clothing	https://scum-db.com/items/Tactical_Gloves_01_08	gloves
 Police_Handgun_Holster	Tactical Handgun Holster	clothing	https://scum-db.com/items/Police_Handgun_Holster	holster
-Tactical_Handgun_Holster_01	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_01	holster
-Tactical_Handgun_Holster_02	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_02	holster
-Tactical_Handgun_Holster_03	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_03	holster
-Tactical_Handgun_Holster_04	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_04	holster
-Tactical_Handgun_Holster_05	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_05	holster
-Tactical_Handgun_Holster_06	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_06	holster
-Tactical_Handgun_Holster_07	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_07	holster
 Tactical_Jacket_01_01	Tactical Jacket	clothing	https://scum-db.com/items/Tactical_Jacket_01_01	jacket
 Tactical_Jacket_01_02	Tactical Jacket	clothing	https://scum-db.com/items/Tactical_Jacket_01_02	jacket
 Tactical_Jacket_01_03	Tactical Jacket	clothing	https://scum-db.com/items/Tactical_Jacket_01_03	jacket
@@ -2057,6 +2115,13 @@ Tactical_Sweater_05	Tactical Sweater	clothing	https://scum-db.com/items/Tactical
 Tactical_Sweater_06	Tactical Sweater	clothing	https://scum-db.com/items/Tactical_Sweater_06	sweater
 Tactical_Sweater_07	Tactical Sweater	clothing	https://scum-db.com/items/Tactical_Sweater_07	sweater
 Tactical_Vest_01	Tactical Vest	armor	https://scum-db.com/items/Tactical_Vest_01	body_armor
+Tactical_Handgun_Holster_01	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_01	holster
+Tactical_Handgun_Holster_02	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_02	holster
+Tactical_Handgun_Holster_03	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_03	holster
+Tactical_Handgun_Holster_04	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_04	holster
+Tactical_Handgun_Holster_05	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_05	holster
+Tactical_Handgun_Holster_06	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_06	holster
+Tactical_Handgun_Holster_07	Tactical handgun holster	clothing	https://scum-db.com/items/Tactical_Handgun_Holster_07	holster
 Takedown_Bow	Takedown Bow	weapon_ranged	https://scum-db.com/items/Takedown_Bow	bow
 2H_Tang_Dao	Tang Dao	weapon_melee	https://scum-db.com/items/2H_Tang_Dao	sword
 2H_Tang_Dao_Black_Dragon	Tang Dao Black Dragon	weapon_melee	https://scum-db.com/items/2H_Tang_Dao_Black_Dragon	sword
@@ -2072,15 +2137,10 @@ Tang_shirt_03	Tang Shirt	clothing	https://scum-db.com/items/Tang_shirt_03	shirt
 Tang_shirt_04	Tang Shirt	clothing	https://scum-db.com/items/Tang_shirt_04	shirt
 Tang_shirt_05	Tang Shirt	clothing	https://scum-db.com/items/Tang_shirt_05	shirt
 Tangerine	Tangerine	consumable	https://scum-db.com/items/Tangerine	food
-Tangerine_Seed_Bag	Tangerine Seed Bag - Tangerine Seed Bag	consumable	https://scum-db.com/items/Tangerine_Seed_Bag	seed
+Tangerine_Seed_Bag	Tangerine Seed Bag	consumable	https://scum-db.com/items/Tangerine_Seed_Bag	seed
 Tangerine_Seeds	Tangerine Seeds	consumable	https://scum-db.com/items/Tangerine_Seeds	seed
 Tea_Pack	Tea Pack	consumable	https://scum-db.com/items/Tea_Pack	food
 TearGasGrenade	Tear Gas Grenade	throwable	https://scum-db.com/items/TearGasGrenade	
-Weapon_590A11	TEC01 490	weapon_ranged	https://scum-db.com/items/Weapon_590A11	shotgun
-Weapon_Parts_590A11	TEC01 490 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_590A11	shotgun_parts
-Weapon_M9	TEC01 M9	weapon_ranged	https://scum-db.com/items/Weapon_M9	pistol
-Weapon_M9_Silver	TEC01 M9	weapon_ranged	https://scum-db.com/items/Weapon_M9_Silver	pistol
-WeaponCharm_TEC1	TEC1 Weapon Charm	attachment	https://scum-db.com/items/WeaponCharm_TEC1	
 Tequila	Tequila	consumable	https://scum-db.com/items/Tequila	beverage
 The_Island_Special	The Island Special	consumable	https://scum-db.com/items/The_Island_Special	beverage
 Thermometer	Thermometer	equipment	https://scum-db.com/items/Thermometer	miscellaneous
@@ -2089,16 +2149,15 @@ WeaponCharm_Tiger	Tiger Weapon Charm	attachment	https://scum-db.com/items/Weapon
 RH_Tights	Tights	clothing	https://scum-db.com/items/RH_Tights	leggings
 Tinder	Tinder	equipment	https://scum-db.com/items/Tinder	miscellaneous
 Tire_Repair_Kit	Tire Repair Kit	material	https://scum-db.com/items/Tire_Repair_Kit	repair_material
-TNT	TNT	throwable	https://scum-db.com/items/TNT	
 Toaster_Pastries	Toaster Pastries	consumable	https://scum-db.com/items/Toaster_Pastries	food
 Toaster_Pastries2	Toaster Pastries	consumable	https://scum-db.com/items/Toaster_Pastries2	food
 Tobacco	Tobacco	consumable	https://scum-db.com/items/Tobacco	food
-Tobacco_Seed_Bag	Tobacco Seed Bag - Tobacco Seed Bag	consumable	https://scum-db.com/items/Tobacco_Seed_Bag	seed
+Tobacco_Seed_Bag	Tobacco Seed Bag	consumable	https://scum-db.com/items/Tobacco_Seed_Bag	seed
 Tobacco_Seeds	Tobacco Seeds	consumable	https://scum-db.com/items/Tobacco_Seeds	seed
 Tomato	Tomato	consumable	https://scum-db.com/items/Tomato	food
 TomatoPelate	Tomato Pelati	consumable	https://scum-db.com/items/TomatoPelate	food
 TomatoSauce	Tomato Sauce	consumable	https://scum-db.com/items/TomatoSauce	food
-Tomato_Seed_Bag	Tomato Seed Bag - Tomato Seed Bag	consumable	https://scum-db.com/items/Tomato_Seed_Bag	seed
+Tomato_Seed_Bag	Tomato Seed Bag	consumable	https://scum-db.com/items/Tomato_Seed_Bag	seed
 Tomato_Seeds	Tomato Seeds	consumable	https://scum-db.com/items/Tomato_Seeds	seed
 Weapon_TommyGun	Tommy Gun	weapon_ranged	https://scum-db.com/items/Weapon_TommyGun	lmg
 Magazine_TommyGun	Tommy Gun Magazine	magazine	https://scum-db.com/items/Magazine_TommyGun	smg
@@ -2138,6 +2197,7 @@ Tractor_WheelArmorHeavy_Front_Item	Tractor Wheel Armor Heavy Front	vehicle_part	
 HighTop_Shoes	Trainer Shoes	clothing	https://scum-db.com/items/HighTop_Shoes	footwear
 1H_Traynors_Axe	Traynor’s Axe	weapon_melee	https://scum-db.com/items/1H_Traynors_Axe	axe
 FishingHookPack4	Treble Fish Hook Pack	fishing	https://scum-db.com/items/FishingHookPack4	equipment
+FishingHookPack4_SpecialistAngler	Treble Fish Hook Pack	equipment	https://scum-db.com/items/FishingHookPack4_SpecialistAngler	miscellaneous
 FishingHook3	Treble Fishing Hook	fishing_attachment	https://scum-db.com/items/FishingHook3	fishing_attachment
 Tree_Bark	Tree Bark	material	https://scum-db.com/items/Tree_Bark	crafting_material
 Tree_Branches	Tree Branch	material	https://scum-db.com/items/Tree_Branches	crafting_material
@@ -2171,21 +2231,26 @@ Underpants_03	Underpants	clothing	https://scum-db.com/items/Underpants_03	underw
 Underpants_04	Underpants	clothing	https://scum-db.com/items/Underpants_04	underwear
 Underpants_05	Underpants	clothing	https://scum-db.com/items/Underpants_05	underwear
 F_Bra_Supporter_01	Undershirt	clothing	https://scum-db.com/items/F_Bra_Supporter_01	undershirt
+Scum_Shirt_Event_Black	Undershirt	clothing	https://scum-db.com/items/Scum_Shirt_Event_Black	shirt
+Scum_Shirt_Event_Orange	Undershirt	clothing	https://scum-db.com/items/Scum_Shirt_Event_Orange	shirt
+Scum_Shirt_Event_White	Undershirt	clothing	https://scum-db.com/items/Scum_Shirt_Event_White	shirt
 Scum_Shirt_Supporter_Pack_Black_01	Undershirt	clothing	https://scum-db.com/items/Scum_Shirt_Supporter_Pack_Black_01	shirt
 Undershirt_01	Undershirt	clothing	https://scum-db.com/items/Undershirt_01	shirt
 Cereal_UpNGo	UpNGo Cereal	consumable	https://scum-db.com/items/Cereal_UpNGo	food
 Utility_Belt_01	Utility Belt	clothing	https://scum-db.com/items/Utility_Belt_01	backpack
 WeaponSights_V3_Holographic	V3 Holographic Sight	attachment	https://scum-db.com/items/WeaponSights_V3_Holographic	sight
-WeaponScope_Vampyr	Vampyr Scope	attachment	https://scum-db.com/items/WeaponScope_Vampyr	scope
-VegetableOil	Vegetable Oil	consumable	https://scum-db.com/items/VegetableOil	food
-ColorCan_VelvetBrown	Velvet Brown Paint Can	material	https://scum-db.com/items/ColorCan_VelvetBrown	paint
-2H_Katana1	Vhendya's Katana	weapon_melee	https://scum-db.com/items/2H_Katana1	sword
 Weapon_VHS2_Rail	VHS 2	weapon_ranged	https://scum-db.com/items/Weapon_VHS2_Rail	assault_rifle
 Weapon_VHS2	VHS 2 CT	weapon_ranged	https://scum-db.com/items/Weapon_VHS2	assault_rifle
 Weapon_VHS_BG	VHS BG	weapon_ranged	https://scum-db.com/items/Weapon_VHS_BG	single_shot
 Weapon_Parts_VHSBG	VHS BG Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_VHSBG	unknown_parts
 Magazine_VHS2	VHS Magazine	magazine	https://scum-db.com/items/Magazine_VHS2	assault_rifle
 Weapon_Parts_VHS	VHS2 Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_VHS	unknown_parts
+Weapon_VSS_VZ	VSS VZ	weapon_ranged	https://scum-db.com/items/Weapon_VSS_VZ	smg
+Weapon_Parts_VSS_VZ	VSS VZ Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_VSS_VZ	smg_parts
+WeaponScope_Vampyr	Vampyr Scope	attachment	https://scum-db.com/items/WeaponScope_Vampyr	scope
+VegetableOil	Vegetable Oil	consumable	https://scum-db.com/items/VegetableOil	food
+ColorCan_VelvetBrown	Velvet Brown Paint Can	material	https://scum-db.com/items/ColorCan_VelvetBrown	paint
+2H_Katana1	Vhendya's Katana	weapon_melee	https://scum-db.com/items/2H_Katana1	sword
 Vinegar	Vinegar	consumable	https://scum-db.com/items/Vinegar	food
 Hazmat_Suit_Vintage	Vintage Hazmat Suit	clothing	https://scum-db.com/items/Hazmat_Suit_Vintage	hazmat_suit
 Vintage_Jail_Cap_01	Vintage Jail Cap	clothing	https://scum-db.com/items/Vintage_Jail_Cap_01	headwear
@@ -2198,8 +2263,43 @@ Geek_Goggels	Vision Glasses	clothing	https://scum-db.com/items/Geek_Goggels	eyew
 Vitamins_01	Vitamin Pills - Blister	consumable	https://scum-db.com/items/Vitamins_01	medical
 Vitamins_02	Vitamin Pills - Box	consumable	https://scum-db.com/items/Vitamins_02	medical
 Vitamins_03	Vitamin Pills - Jar	consumable	https://scum-db.com/items/Vitamins_03	medical
-Weapon_VSS_VZ	VSS VZ	weapon_ranged	https://scum-db.com/items/Weapon_VSS_VZ	smg
-Weapon_Parts_VSS_VZ	VSS VZ Weapon Parts	weapon_part	https://scum-db.com/items/Weapon_Parts_VSS_VZ	smg_parts
+WW_Engine_Alternator_Item	WW Alternator	vehicle_part	https://scum-db.com/items/WW_Engine_Alternator_Item	engine
+WW_Bumper_Back_Item	WW Back Bumper	vehicle_part	https://scum-db.com/items/WW_Bumper_Back_Item	bumper
+WW_Body_Back	WW Body Back	vehicle_part	https://scum-db.com/items/WW_Body_Back	body
+WW_Body_Front	WW Body Front	vehicle_part	https://scum-db.com/items/WW_Body_Front	body
+WW_Body_Left	WW Body Left	vehicle_part	https://scum-db.com/items/WW_Body_Left	body
+WW_Body_Right	WW Body Right	vehicle_part	https://scum-db.com/items/WW_Body_Right	body
+WW_Body_Top	WW Body Top	vehicle_part	https://scum-db.com/items/WW_Body_Top	body
+WW_Bumper_Armor_Back_Item	WW Bumper Armor Back	vehicle_part	https://scum-db.com/items/WW_Bumper_Armor_Back_Item	bumper
+WW_Door_ArmorHeavy_BackLeft_Item	WW Door Armor Heavy Back Left	vehicle_part	https://scum-db.com/items/WW_Door_ArmorHeavy_BackLeft_Item	door
+WW_Door_ArmorHeavy_BackRight_Item	WW Door Armor Heavy Back Right	vehicle_part	https://scum-db.com/items/WW_Door_ArmorHeavy_BackRight_Item	door
+WW_Door_ArmorHeavy_FrontLeft_Item	WW Door Armor Heavy Front Left	vehicle_part	https://scum-db.com/items/WW_Door_ArmorHeavy_FrontLeft_Item	door
+WW_Door_ArmorHeavy_FrontRight_Item	WW Door Armor Heavy Front Right	vehicle_part	https://scum-db.com/items/WW_Door_ArmorHeavy_FrontRight_Item	door
+WW_Door_ArmorLight_BackLeft_Item	WW Door Armor Light Back Left	vehicle_part	https://scum-db.com/items/WW_Door_ArmorLight_BackLeft_Item	door
+WW_Door_ArmorLight_BackRight_Item	WW Door Armor Light Back Right	vehicle_part	https://scum-db.com/items/WW_Door_ArmorLight_BackRight_Item	door
+WW_Door_ArmorLight_FrontLeft_Item	WW Door Armor Light Front Left	vehicle_part	https://scum-db.com/items/WW_Door_ArmorLight_FrontLeft_Item	door
+WW_Door_ArmorLight_FrontRight_Item	WW Door Armor Light Front Right	vehicle_part	https://scum-db.com/items/WW_Door_ArmorLight_FrontRight_Item	door
+WW_Door_BackLeft_Item	WW Door Back Left	vehicle_part	https://scum-db.com/items/WW_Door_BackLeft_Item	door
+WW_Door_BackRight_Item	WW Door Back Right	vehicle_part	https://scum-db.com/items/WW_Door_BackRight_Item	door
+WW_Door_FrontLeft_Item	WW Door Front Left	vehicle_part	https://scum-db.com/items/WW_Door_FrontLeft_Item	door
+WW_Door_FrontRight_Item	WW Door Front Right	vehicle_part	https://scum-db.com/items/WW_Door_FrontRight_Item	door
+WW_Bumper_Front_Item	WW Front Bumper	vehicle_part	https://scum-db.com/items/WW_Bumper_Front_Item	bumper
+WW_Body_ArmorHeavy_Top_Item	WW Heavy Armor Top	vehicle_part	https://scum-db.com/items/WW_Body_ArmorHeavy_Top_Item	armor
+WW_DoorHood_Item	WW Hood	vehicle_part	https://scum-db.com/items/WW_DoorHood_Item	door
+WW_Lights_FrontLeft	WW Lights Front Left	vehicle_part	https://scum-db.com/items/WW_Lights_FrontLeft	light
+WW_Lights_FrontRight	WW Lights Front Right	vehicle_part	https://scum-db.com/items/WW_Lights_FrontRight	light
+WW_Lights_RearLeft	WW Lights Rear Left	vehicle_part	https://scum-db.com/items/WW_Lights_RearLeft	light
+WW_Lights_RearRight	WW Lights Rear Right	vehicle_part	https://scum-db.com/items/WW_Lights_RearRight	light
+WW_Seat_BackLeft_Item	WW Seat Back Left	vehicle_part	https://scum-db.com/items/WW_Seat_BackLeft_Item	seat
+WW_Seat_BackRight_Item	WW Seat Back Right	vehicle_part	https://scum-db.com/items/WW_Seat_BackRight_Item	seat
+WW_Seat_FrontLeft_Item	WW Seat Front Left	vehicle_part	https://scum-db.com/items/WW_Seat_FrontLeft_Item	seat
+WW_Seat_FrontRight_Item	WW Seat Front Right	vehicle_part	https://scum-db.com/items/WW_Seat_FrontRight_Item	seat
+WW_DoorTrunk_Item	WW Trunk	vehicle_part	https://scum-db.com/items/WW_DoorTrunk_Item	door
+WW_DoorTrunk_ArmorHeavy_Item	WW Trunk Armor Heavy	vehicle_part	https://scum-db.com/items/WW_DoorTrunk_ArmorHeavy_Item	door
+WW_DoorTrunk_ArmorLight_Item	WW Trunk Armor Light	vehicle_part	https://scum-db.com/items/WW_DoorTrunk_ArmorLight_Item	door
+WW_Wheel_ArmorLight_FrontLeft_Item	WW Wheel Armor Front Left	vehicle_part	https://scum-db.com/items/WW_Wheel_ArmorLight_FrontLeft_Item	wheel
+WW_Wheel_ArmorLight_FrontRight_Item	WW Wheel Armor Front Right	vehicle_part	https://scum-db.com/items/WW_Wheel_ArmorLight_FrontRight_Item	wheel
+WW2_German_Helmet_01	WW2 German Helmet	armor	https://scum-db.com/items/WW2_German_Helmet_01	headwear
 Waist_Bag_Small_01	Waist Bag	clothing	https://scum-db.com/items/Waist_Bag_Small_01	backpack
 Waist_Bag_Small_02	Waist Bag	clothing	https://scum-db.com/items/Waist_Bag_Small_02	backpack
 Waist_Bag_Small_03	Waist Bag	clothing	https://scum-db.com/items/Waist_Bag_Small_03	backpack
@@ -2209,9 +2309,9 @@ ColorCan_WarmGrey	Warm Grey Paint Can	material	https://scum-db.com/items/ColorCa
 WeaponSights_Wasp	Wasp Reflex Sight	attachment	https://scum-db.com/items/WeaponSights_Wasp	sight
 Water_05l	Water Bottle	consumable	https://scum-db.com/items/Water_05l	water
 Water_Bucket	Water Bucket	equipment	https://scum-db.com/items/Water_Bucket	miscellaneous
-Watering_Can	Water Bucket - Watering Can	equipment	https://scum-db.com/items/Watering_Can	miscellaneous
+Watering_Can	Watering Can	equipment	https://scum-db.com/items/Watering_Can	miscellaneous
 Watermelon	Watermelon	consumable	https://scum-db.com/items/Watermelon	food
-Watermelon_Seed_Bag	Watermelon Seed Bag - Watermelon Seed Bag	consumable	https://scum-db.com/items/Watermelon_Seed_Bag	seed
+Watermelon_Seed_Bag	Watermelon Seed Bag	consumable	https://scum-db.com/items/Watermelon_Seed_Bag	seed
 Watermelon_Seeds	Watermelon Seeds	consumable	https://scum-db.com/items/Watermelon_Seeds	seed
 Watermelon_slice	Watermelon slice	consumable	https://scum-db.com/items/Watermelon_slice	food
 WeaponGhillie_Desert	Weapon Ghillie	attachment	https://scum-db.com/items/WeaponGhillie_Desert	ghillie
@@ -2267,7 +2367,17 @@ Wooden_Log_02	Wooden Log	material	https://scum-db.com/items/Wooden_Log_02	crafti
 Wooden_Plank	Wooden Plank	material	https://scum-db.com/items/Wooden_Plank	crafting_material
 Wooden_Spoon	Wooden Spoon	material	https://scum-db.com/items/Wooden_Spoon	crafting_material
 2H_Wooden_Sword	Wooden Sword	material	https://scum-db.com/items/2H_Wooden_Sword	tool
+T_Banner_WFP	Woodland Banner	other	https://scum-db.com/items/T_Banner_WFP	
+Hunt_Hearth	Woodland Hearth	other	https://scum-db.com/items/Hunt_Hearth	
+WoodlandHunter_AntlerBackpack_01	Woodland Hunter Backpack	clothing	https://scum-db.com/items/WoodlandHunter_AntlerBackpack_01	backpack
 Penobscot_Bow_40	Woodland Hunter Bow	weapon_ranged	https://scum-db.com/items/Penobscot_Bow_40	bow
+WoodlandHunter_Hat_01	Woodland Hunter Hat	clothing	https://scum-db.com/items/WoodlandHunter_Hat_01	headwear
+WoodlandHunter_Facemask	Woodland Hunter Mask	clothing	https://scum-db.com/items/WoodlandHunter_Facemask	mask
+WoodlandHunter_Poncho_01	Woodland Hunter Poncho	clothing	https://scum-db.com/items/WoodlandHunter_Poncho_01	shirt
+WoodlandHunter_Quiver_01	Woodland Hunter Quiver	clothing	https://scum-db.com/items/WoodlandHunter_Quiver_01	quiver
+1H_SkinningKnife	Woodland Hunter Skinning Knife	weapon_melee	https://scum-db.com/items/1H_SkinningKnife	knife
+Bench_WFP_01	Woodland Pelted Bench	buildable	https://scum-db.com/items/Bench_WFP_01	upgrade_workstation
+Chair_WFP_01	Woodland Pillow Chair	buildable	https://scum-db.com/items/Chair_WFP_01	upgrade_furniture
 Wool_Gloves_01_01	Wool Gloves	clothing	https://scum-db.com/items/Wool_Gloves_01_01	gloves
 Wool_Gloves_01_02	Wool Gloves	clothing	https://scum-db.com/items/Wool_Gloves_01_02	gloves
 Wool_Gloves_01_03	Wool Gloves	clothing	https://scum-db.com/items/Wool_Gloves_01_03	gloves
@@ -2281,44 +2391,7 @@ Working_Helmet_03	Work Helmet	armor	https://scum-db.com/items/Working_Helmet_03	
 Working_Helmet_04	Work Helmet	armor	https://scum-db.com/items/Working_Helmet_04	headwear
 FishingBait_Worm	Worm Fish Bait	fishing_attachment	https://scum-db.com/items/FishingBait_Worm	fishing_attachment
 Wushu_Spear_Metal	Wushu Spear Metal	weapon_melee	https://scum-db.com/items/Wushu_Spear_Metal	spear
-Wushu_Spear_Wooden	Wushu Spear Metal - Wushu Spear Wooden	weapon_melee	https://scum-db.com/items/Wushu_Spear_Wooden	spear
-WW_Engine_Alternator_Item	WW Alternator	vehicle_part	https://scum-db.com/items/WW_Engine_Alternator_Item	engine
-WW_Bumper_Back_Item	WW Back Bumper	vehicle_part	https://scum-db.com/items/WW_Bumper_Back_Item	bumper
-WW_Body_Back	WW Body Back	vehicle_part	https://scum-db.com/items/WW_Body_Back	body
-WW_Body_Front	WW Body Front	vehicle_part	https://scum-db.com/items/WW_Body_Front	body
-WW_Body_Left	WW Body Left	vehicle_part	https://scum-db.com/items/WW_Body_Left	body
-WW_Body_Right	WW Body Right	vehicle_part	https://scum-db.com/items/WW_Body_Right	body
-WW_Body_Top	WW Body Top	vehicle_part	https://scum-db.com/items/WW_Body_Top	body
-WW_Bumper_Armor_Back_Item	WW Bumper Armor Back	vehicle_part	https://scum-db.com/items/WW_Bumper_Armor_Back_Item	bumper
-WW_Door_ArmorHeavy_BackLeft_Item	WW Door Armor Heavy Back Left	vehicle_part	https://scum-db.com/items/WW_Door_ArmorHeavy_BackLeft_Item	door
-WW_Door_ArmorHeavy_BackRight_Item	WW Door Armor Heavy Back Right	vehicle_part	https://scum-db.com/items/WW_Door_ArmorHeavy_BackRight_Item	door
-WW_Door_ArmorHeavy_FrontLeft_Item	WW Door Armor Heavy Front Left	vehicle_part	https://scum-db.com/items/WW_Door_ArmorHeavy_FrontLeft_Item	door
-WW_Door_ArmorHeavy_FrontRight_Item	WW Door Armor Heavy Front Right	vehicle_part	https://scum-db.com/items/WW_Door_ArmorHeavy_FrontRight_Item	door
-WW_Door_ArmorLight_BackLeft_Item	WW Door Armor Light Back Left	vehicle_part	https://scum-db.com/items/WW_Door_ArmorLight_BackLeft_Item	door
-WW_Door_ArmorLight_BackRight_Item	WW Door Armor Light Back Right	vehicle_part	https://scum-db.com/items/WW_Door_ArmorLight_BackRight_Item	door
-WW_Door_ArmorLight_FrontLeft_Item	WW Door Armor Light Front Left	vehicle_part	https://scum-db.com/items/WW_Door_ArmorLight_FrontLeft_Item	door
-WW_Door_ArmorLight_FrontRight_Item	WW Door Armor Light Front Right	vehicle_part	https://scum-db.com/items/WW_Door_ArmorLight_FrontRight_Item	door
-WW_Door_BackLeft_Item	WW Door Back Left	vehicle_part	https://scum-db.com/items/WW_Door_BackLeft_Item	door
-WW_Door_BackRight_Item	WW Door Back Right	vehicle_part	https://scum-db.com/items/WW_Door_BackRight_Item	door
-WW_Door_FrontLeft_Item	WW Door Front Left	vehicle_part	https://scum-db.com/items/WW_Door_FrontLeft_Item	door
-WW_Door_FrontRight_Item	WW Door Front Right	vehicle_part	https://scum-db.com/items/WW_Door_FrontRight_Item	door
-WW_Bumper_Front_Item	WW Front Bumper	vehicle_part	https://scum-db.com/items/WW_Bumper_Front_Item	bumper
-WW_Body_ArmorHeavy_Top_Item	WW Heavy Armor Top	vehicle_part	https://scum-db.com/items/WW_Body_ArmorHeavy_Top_Item	armor
-WW_DoorHood_Item	WW Hood	vehicle_part	https://scum-db.com/items/WW_DoorHood_Item	door
-WW_Lights_FrontLeft	WW Lights Front Left	vehicle_part	https://scum-db.com/items/WW_Lights_FrontLeft	light
-WW_Lights_FrontRight	WW Lights Front Right	vehicle_part	https://scum-db.com/items/WW_Lights_FrontRight	light
-WW_Lights_RearLeft	WW Lights Rear Left	vehicle_part	https://scum-db.com/items/WW_Lights_RearLeft	light
-WW_Lights_RearRight	WW Lights Rear Right	vehicle_part	https://scum-db.com/items/WW_Lights_RearRight	light
-WW_Seat_BackLeft_Item	WW Seat Back Left	vehicle_part	https://scum-db.com/items/WW_Seat_BackLeft_Item	seat
-WW_Seat_BackRight_Item	WW Seat Back Right	vehicle_part	https://scum-db.com/items/WW_Seat_BackRight_Item	seat
-WW_Seat_FrontLeft_Item	WW Seat Front Left	vehicle_part	https://scum-db.com/items/WW_Seat_FrontLeft_Item	seat
-WW_Seat_FrontRight_Item	WW Seat Front Right	vehicle_part	https://scum-db.com/items/WW_Seat_FrontRight_Item	seat
-WW_DoorTrunk_Item	WW Trunk	vehicle_part	https://scum-db.com/items/WW_DoorTrunk_Item	door
-WW_DoorTrunk_ArmorHeavy_Item	WW Trunk Armor Heavy	vehicle_part	https://scum-db.com/items/WW_DoorTrunk_ArmorHeavy_Item	door
-WW_DoorTrunk_ArmorLight_Item	WW Trunk Armor Light	vehicle_part	https://scum-db.com/items/WW_DoorTrunk_ArmorLight_Item	door
-WW_Wheel_ArmorLight_FrontLeft_Item	WW Wheel Armor Front Left	vehicle_part	https://scum-db.com/items/WW_Wheel_ArmorLight_FrontLeft_Item	wheel
-WW_Wheel_ArmorLight_FrontRight_Item	WW Wheel Armor Front Right	vehicle_part	https://scum-db.com/items/WW_Wheel_ArmorLight_FrontRight_Item	wheel
-WW2_German_Helmet_01	WW2 German Helmet	armor	https://scum-db.com/items/WW2_German_Helmet_01	headwear
+Wushu_Spear_Wooden	Wushu Spear Wooden	weapon_melee	https://scum-db.com/items/Wushu_Spear_Wooden	spear
 WeaponSights_XPS300_Holographic	XPS Holographic Sight	attachment	https://scum-db.com/items/WeaponSights_XPS300_Holographic	sight
 Yeast	Yeast	consumable	https://scum-db.com/items/Yeast	food
 Snowballs_02	Yellow Snowball	material	https://scum-db.com/items/Snowballs_02	seasonal_craft
@@ -2332,5 +2405,5 @@ Tights_01_06	Yoga Leggings	clothing	https://scum-db.com/items/Tights_01_06	leggi
 WeaponScope_ZF39	ZF39	attachment	https://scum-db.com/items/WeaponScope_ZF39	scope
 2H_ZhanMaDao_Sword	Zhan Ma Dao	weapon_melee	https://scum-db.com/items/2H_ZhanMaDao_Sword	sword
 Zucchini	Zucchini	consumable	https://scum-db.com/items/Zucchini	food
-Zucchini_Seed_Bag	Zucchini Seed Bag - Zucchini Seed Bag	consumable	https://scum-db.com/items/Zucchini_Seed_Bag	seed
+Zucchini_Seed_Bag	Zucchini Seed Bag	consumable	https://scum-db.com/items/Zucchini_Seed_Bag	seed
 Zucchini_Seeds	Zucchini Seeds	consumable	https://scum-db.com/items/Zucchini_Seeds	seed

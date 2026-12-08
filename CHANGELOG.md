@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.3.30] - 2026-12-08
+
+- Smoothed compact WPF HUD motion and heading interpolation at 60 FPS with cached terrain rendering.
+- Expanded Squad GPS member swatch palette to 24 high-contrast distinguishable colors.
+- Improved keyboard/mouse hook resilience, fast foreground process lookup, session focus continuity, and modal/shutdown safety across WPF windows.
+- Configured auto-updater and GitHub Release tag workflow for `NobodySan97/MiniMap`.
+
 ## [2.3.29] - 2026-11-29
 
 - Simplified setup to one required tracking-key confirmation, with appearance and feature setup available as an optional continuation.

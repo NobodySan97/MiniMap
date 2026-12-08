@@ -322,12 +322,19 @@ namespace ScumMiniMap {
             populating=true;BeginUpdate();
             try {
                 Items.Clear();Groups.Clear();nativeGroupIds.Clear();
-                foreach(var group in definition)Groups.Add(new ListViewGroup(group.Key,group.Label+" ("+group.Matches.Count.ToString(CultureInfo.InvariantCulture)+")"));
+                var groupMap=new Dictionary<string,ListViewGroup>(definition.Count,StringComparer.Ordinal);
+                foreach(var group in definition) {
+                    var lvGroup=new ListViewGroup(group.Key,group.Label+" ("+group.Matches.Count.ToString(CultureInfo.InvariantCulture)+")");
+                    Groups.Add(lvGroup);
+                    groupMap[group.Key]=lvGroup;
+                }
                 var rows=new List<ListViewItem>(matches.Count);
                 foreach(var match in matches) {
                     string related=compatibilityLabel(match);
+                    ListViewGroup lvGroup;
+                    groupMap.TryGetValue(SpawnResultGroups.Key(match.Item),out lvGroup);
                     rows.Add(new ListViewItem(new[]{Localization.DisplayLocalizedText(match.Item.DisplayName),Localization.DisplayLocalizedText(related),Localization.DisplayIdentifier(match.Item.Id)}) {
-                        Group=Groups[SpawnResultGroups.Key(match.Item)],Tag=match,
+                        Group=lvGroup,Tag=match,
                         ToolTipText=Localization.Get("SpawnCartId")+": "+Localization.DisplayIdentifier(match.Item.Id)+(related.Length==0?"":"\n"+related)
                     });
                 }

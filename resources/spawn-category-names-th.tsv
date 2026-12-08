@@ -135,3 +135,8 @@ KeyCardSector	ภาคคีย์การ์ด
 StackCount	จำนวนสแต็ค
 Radiation	การแผ่รังสี
 Weight	น้ำหนัก (กก.)
+helmet	หมวกนิรภัย
+vest	เสื้อกั๊ก
+appliance	อุปกรณ์เครื่องใช้
+upgrade_furniture	เฟอร์นิเจอร์อัปเกรด
+upgrade_workstation	โต๊ะงานอัปเกรด

@@ -380,7 +380,9 @@ Sea Dentex Activity Spot|Punto de actividad de dentones en el mar|Морская
             foreach (var table in new[] { objects, categories }) {
                 foreach (var entry in table) {
                     if ((bestKey == null || entry.Key.Length > bestKey.Length) &&
-                        name.EndsWith(" " + entry.Key, StringComparison.OrdinalIgnoreCase)) {
+                        name.Length > entry.Key.Length + 1 &&
+                        name[name.Length - entry.Key.Length - 1] == ' ' &&
+                        name.EndsWith(entry.Key, StringComparison.OrdinalIgnoreCase)) {
                         bestKey = entry.Key; bestValue = entry.Value;
                     }
                 }

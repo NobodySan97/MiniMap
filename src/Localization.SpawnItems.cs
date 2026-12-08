@@ -23,13 +23,17 @@ namespace ScumMiniMap {
                 using (var reader = new StreamReader(stream, new UTF8Encoding(false,true))) {
                     string line;
                     while ((line = reader.ReadLine()) != null) {
-                        if (line.Length == 0 || line.StartsWith("#",StringComparison.Ordinal)) continue;
-                        string[] fields = line.Split('\t');
-                        if (fields.Length != 2 || string.IsNullOrWhiteSpace(fields[0]) || string.IsNullOrWhiteSpace(fields[1]) || fields[1].Length > 256)
+                        if (line.Length == 0 || line[0] == '#') continue;
+                        int tab = line.IndexOf('\t');
+                        if (tab <= 0 || tab + 1 >= line.Length || line.IndexOf('\t', tab + 1) >= 0)
                             throw new FormatException("Invalid localized spawn label: " + resource);
-                        foreach(char character in fields[1])
+                        string id = line.Substring(0, tab);
+                        string label = line.Substring(tab + 1);
+                        if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(label) || label.Length > 256)
+                            throw new FormatException("Invalid localized spawn label: " + resource);
+                        foreach(char character in label)
                             if(char.IsControl(character))throw new FormatException("Control character in localized spawn label: " + resource);
-                        names.Add(fields[0],fields[1]);
+                        names.Add(id,label);
                     }
                 }
             }
@@ -191,6 +195,11 @@ utility|Użytkowe
 vehicle_attachment|Akcesoria pojazdów
 water|Woda
 wheel|Koła
+helmet|Hełmy
+vest|Kamizelki
+appliance|Urządzenia
+upgrade_furniture|Meble ulepszeń
+upgrade_workstation|Stanowiska ulepszeń
 Health|Stan
 Uses|Pozostałe użycia
 Dirtiness|Zabrudzenie

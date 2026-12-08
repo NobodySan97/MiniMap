@@ -56,9 +56,10 @@ namespace ScumMiniMap {
         }
         public bool Contains(PointF point) {
             if(!BoundsReady) ComputeBounds();
-            if(point.X < MinX || point.X > MaxX || point.Y < MinY || point.Y > MaxY) return false;
+            if(Rings==null || point.X < MinX || point.X > MaxX || point.Y < MinY || point.Y > MaxY) return false;
             int winding=0;
             foreach(PointF[] ring in Rings) {
+                if(ring==null || ring.Length<3) continue;
                 for(int i=0,j=ring.Length-1;i<ring.Length;j=i++) {
                     PointF a=ring[j],b=ring[i];
                     double cross=((double)b.X-a.X)*(point.Y-a.Y)-((double)point.X-a.X)*(b.Y-a.Y);
@@ -71,7 +72,8 @@ namespace ScumMiniMap {
         }
         public GraphicsPath CreatePath() {
             GraphicsPath path=new GraphicsPath(FillMode.Winding);
-            foreach(PointF[] ring in Rings) if(ring.Length>=3) path.AddPolygon(ring);
+            if(Rings==null) return path;
+            foreach(PointF[] ring in Rings) if(ring!=null && ring.Length>=3) path.AddPolygon(ring);
             return path;
         }
     }
@@ -87,6 +89,7 @@ namespace ScumMiniMap {
         // 32x32 spatial index covering 0..1 map coordinate space
         const int GridSize = 32;
         readonly List<int>[,] _grid = new List<int>[GridSize, GridSize];
+        int _indexedMarkerCount;
 
         // Filter state
         readonly HashSet<int> _disabledCategories = new HashSet<int>();
@@ -216,6 +219,7 @@ namespace ScumMiniMap {
 
                 int markerCount = ReadCount(r,200000);
                 Markers.Clear();
+                _indexedMarkerCount = 0;
                 for (int x = 0; x < GridSize; x++) {
                     for (int y = 0; y < GridSize; y++) {
                         _grid[x, y].Clear();
@@ -252,6 +256,7 @@ namespace ScumMiniMap {
                     int gy = Math.Max(0, Math.Min(GridSize - 1, (int)(m.Y * GridSize)));
                     _grid[gx, gy].Add(markerIdx);
                 }
+                _indexedMarkerCount = Markers.Count;
                 if(version>=2) {
                     int count=ReadCount(r,10000);
                     for(int i=0;i<count;i++) {
@@ -298,7 +303,11 @@ namespace ScumMiniMap {
             int count=ReadCount(r,100000); byte[] data=r.ReadBytes(count);
             if(data.Length!=count) throw new EndOfStreamException(); return Encoding.UTF8.GetString(data);
         }
-        public bool IsHabitatEnabled(ScumMapHabitat h) { return MasterEnabled && h.CategoryIds.Any(IsCategoryEnabled); }
+        public bool IsHabitatEnabled(ScumMapHabitat h) {
+            if(!MasterEnabled || h==null || h.CategoryIds==null) return false;
+            for(int i=0;i<h.CategoryIds.Length;i++) if(IsCategoryEnabled(h.CategoryIds[i])) return true;
+            return false;
+        }
         public string HabitatDisplayName(ScumMapHabitat h) {
             string[] species=h.CategoryIds.Where(IsCategoryEnabled).Select(id=>Localization.GetCategoryName(CategoryById[id].Name)).OrderBy(name=>name).ToArray();
             string label=string.Join(", ",species.Take(3));
@@ -310,10 +319,10 @@ namespace ScumMiniMap {
             ScumMapHabitat best=null; float area=float.MaxValue;
             foreach(ScumMapHabitat h in Habitats) {
                 if(!IsHabitatEnabled(h)) continue;
-                using(GraphicsPath p=h.CreatePath()) {
-                    RectangleF bounds=p.GetBounds(); float size=bounds.Width*bounds.Height;
-                    if(size<area && bounds.Contains(point) && h.Contains(point)) { best=h; area=size; }
-                }
+                if(!h.BoundsReady) h.ComputeBounds();
+                if(point.X<h.MinX || point.X>h.MaxX || point.Y<h.MinY || point.Y>h.MaxY) continue;
+                float size=(h.MaxX-h.MinX)*(h.MaxY-h.MinY);
+                if(size<area && h.Contains(point)) { best=h; area=size; }
             }
             return best;
         }
@@ -540,13 +549,13 @@ namespace ScumMiniMap {
             if (_settlements.Count == 0 && Markers.Count > 0) IndexSettlements();
 
             string nearestSettlement = null;
-            double minD = double.MaxValue;
+            double minDSq = double.MaxValue;
             for (int i = 0; i < _settlements.Count; i++) {
                 SettlementAnchor si = _settlements[i];
                 double dx = m.X - si.X, dy = m.Y - si.Y;
-                double d = Math.Sqrt(dx * dx + dy * dy);
-                if (d <= si.Radius && d < minD) {
-                    minD = d;
+                double dSq = dx * dx + dy * dy;
+                if (dSq <= (double)si.Radius * si.Radius && dSq < minDSq) {
+                    minDSq = dSq;
                     nearestSettlement = si.Name;
                 }
             }
@@ -582,12 +591,14 @@ namespace ScumMiniMap {
             if (!MasterEnabled || mapScreenBounds.Width<=0 || mapScreenBounds.Height<=0) return;
             DrawHabitats(g,mapScreenBounds);
             if(Markers.Count==0) return;
+            EnsureGridSynced();
 
             // Compute visible map normalized rectangle [0..1]
-            float leftNorm = Math.Max(0f, Math.Min(1f, -mapScreenBounds.Left / mapScreenBounds.Width));
-            float rightNorm = Math.Max(0f, Math.Min(1f, (g.VisibleClipBounds.Width - mapScreenBounds.Left) / mapScreenBounds.Width));
-            float topNorm = Math.Max(0f, Math.Min(1f, -mapScreenBounds.Top / mapScreenBounds.Height));
-            float bottomNorm = Math.Max(0f, Math.Min(1f, (g.VisibleClipBounds.Height - mapScreenBounds.Top) / mapScreenBounds.Height));
+            RectangleF clip = g.VisibleClipBounds;
+            float leftNorm = Math.Max(0f, Math.Min(1f, (clip.Left - mapScreenBounds.Left) / mapScreenBounds.Width));
+            float rightNorm = Math.Max(0f, Math.Min(1f, (clip.Right - mapScreenBounds.Left) / mapScreenBounds.Width));
+            float topNorm = Math.Max(0f, Math.Min(1f, (clip.Top - mapScreenBounds.Top) / mapScreenBounds.Height));
+            float bottomNorm = Math.Max(0f, Math.Min(1f, (clip.Bottom - mapScreenBounds.Top) / mapScreenBounds.Height));
 
             if (leftNorm > rightNorm || topNorm > bottomNorm) return;
 
@@ -697,29 +708,58 @@ namespace ScumMiniMap {
         }
 
         public ScumMapMarker HitTest(PointF screenPt, RectangleF mapScreenBounds, float maxDistancePixels) {
-            if (!MasterEnabled || Markers.Count == 0) return null;
+            if (!MasterEnabled || Markers.Count == 0 || mapScreenBounds.Width <= 0f || mapScreenBounds.Height <= 0f) return null;
 
             float mapX = (screenPt.X - mapScreenBounds.Left) / mapScreenBounds.Width;
             float mapY = (screenPt.Y - mapScreenBounds.Top) / mapScreenBounds.Height;
             if (mapX < 0f || mapX > 1f || mapY < 0f || mapY > 1f) return null;
 
             float maxDistNorm = maxDistancePixels / Math.Min(mapScreenBounds.Width, mapScreenBounds.Height);
-            float maxDistNormSq = maxDistNorm * maxDistNorm;
+            return FindClosestMarker(new PointF(mapX, mapY), maxDistNorm, false);
+        }
 
+        void EnsureGridSynced() {
+            if (_indexedMarkerCount == Markers.Count) return;
+            int start = _indexedMarkerCount;
+            if (Markers.Count < start || start < 0) {
+                for (int x = 0; x < GridSize; x++) {
+                    for (int y = 0; y < GridSize; y++) _grid[x, y].Clear();
+                }
+                start = 0;
+            }
+            for (int i = start; i < Markers.Count; i++) {
+                ScumMapMarker m = Markers[i];
+                int gx = Math.Max(0, Math.Min(GridSize - 1, (int)(m.X * GridSize)));
+                int gy = Math.Max(0, Math.Min(GridSize - 1, (int)(m.Y * GridSize)));
+                _grid[gx, gy].Add(i);
+            }
+            _indexedMarkerCount = Markers.Count;
+        }
+
+        internal ScumMapMarker FindClosestMarker(PointF normalizedPt, float maxDistNorm, bool includeHidden) {
+            if ((!includeHidden && !MasterEnabled) || Markers.Count == 0 || maxDistNorm <= 0f) return null;
+            float mapX = normalizedPt.X;
+            float mapY = normalizedPt.Y;
+            if (mapX < 0f || mapX > 1f || mapY < 0f || mapY > 1f) return null;
+            EnsureGridSynced();
+
+            float maxDistNormSq = maxDistNorm * maxDistNorm;
             int cellX = Math.Max(0, Math.Min(GridSize - 1, (int)(mapX * GridSize)));
             int cellY = Math.Max(0, Math.Min(GridSize - 1, (int)(mapY * GridSize)));
 
             ScumMapMarker closest = null;
             float closestDistSq = maxDistNormSq;
 
-            int rMinX = Math.Max(0, cellX - 1), rMaxX = Math.Min(GridSize - 1, cellX + 1);
-            int rMinY = Math.Max(0, cellY - 1), rMaxY = Math.Min(GridSize - 1, cellY + 1);
+            int rMinX = Math.Max(0, Math.Min(GridSize - 1, (int)Math.Floor((mapX - maxDistNorm) * GridSize)));
+            int rMaxX = Math.Max(0, Math.Min(GridSize - 1, (int)Math.Floor((mapX + maxDistNorm) * GridSize)));
+            int rMinY = Math.Max(0, Math.Min(GridSize - 1, (int)Math.Floor((mapY - maxDistNorm) * GridSize)));
+            int rMaxY = Math.Max(0, Math.Min(GridSize - 1, (int)Math.Floor((mapY + maxDistNorm) * GridSize)));
 
             for (int gx = rMinX; gx <= rMaxX; gx++) {
                 for (int gy = rMinY; gy <= rMaxY; gy++) {
                     foreach (int idx in _grid[gx, gy]) {
                         ScumMapMarker m = Markers[idx];
-                        if (_disabledCategories.Contains(m.CategoryId)) continue;
+                        if (!includeHidden && _disabledCategories.Contains(m.CategoryId)) continue;
                         float dx = m.X - mapX;
                         float dy = m.Y - mapY;
                         float distSq = dx * dx + dy * dy;

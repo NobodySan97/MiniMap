@@ -22,17 +22,28 @@ namespace ScumMiniMap {
         sealed class Request { internal int Revision;internal RoadRouteMode Mode;internal PointF? Origin;internal PointF[] Stops; }
         readonly object gate=new object();readonly Func<PointF,PointF,RoadRouteMode,RoadRoute> calculate;
         static readonly SemaphoreSlim calculations=new SemaphoreSlim(2);
-        int revision;bool worker,disposed,busy;Request pending;SquadRoutePlan plan;
+        int revision;bool worker,disposed,busy;Request pending;SquadRoutePlan plan;PointF[] lastStops;
         internal SquadRoutePlanner(Func<PointF,PointF,RoadRoute> calculate):this((a,b,mode)=>calculate(a,b)) {}
         internal SquadRoutePlanner(Func<PointF,PointF,RoadRouteMode,RoadRoute> calculate) { this.calculate=calculate; }
         internal bool Busy { get { lock(gate)return busy; } }
         internal SquadRoutePlan Plan { get { lock(gate)return plan; } }
         static bool Valid(PointF p) { return !float.IsNaN(p.X)&&!float.IsNaN(p.Y)&&p.X>=0&&p.X<=1&&p.Y>=0&&p.Y<=1; }
+        static bool SameStops(PointF[] a,PointF[] b) {
+            if(a==null||b==null||a.Length!=b.Length)return false;
+            for(int i=0;i<a.Length;i++)if(a[i].X!=b[i].X||a[i].Y!=b[i].Y)return false;
+            return true;
+        }
         internal void Update(PointF? origin,PointF[] stops,RoadRouteMode mode=RoadRouteMode.Shortest) {
             if(!Enum.IsDefined(typeof(RoadRouteMode),mode))throw new ArgumentOutOfRangeException("mode");
             if(stops==null||stops.Length<1||stops.Length>16||stops.Any(p=>!Valid(p))||origin.HasValue&&!Valid(origin.Value))throw new ArgumentException();
             lock(gate) {
-                if(disposed)return;pending=new Request { Revision=++revision,Mode=mode,Origin=origin,Stops=(PointF[])stops.Clone() };plan=null;busy=true;
+                if(disposed)return;
+                var copy=(PointF[])stops.Clone();
+                bool keepPlan=plan!=null&&plan.Mode==mode&&plan.HasOrigin&&origin.HasValue&&SameStops(lastStops,copy);
+                pending=new Request { Revision=++revision,Mode=mode,Origin=origin,Stops=copy };
+                lastStops=copy;
+                if(!keepPlan)plan=null;
+                busy=true;
                 if(!worker) { worker=true;Task.Run((Func<Task>)Work); }
             }
         }

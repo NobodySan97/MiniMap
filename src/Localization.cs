@@ -32,11 +32,12 @@ namespace ScumMiniMap {
         public static event Action LanguageChanged;
 
         private static AppLanguage currentLanguage = AppLanguage.English;
+        static readonly string[] languageDisplayNames={"English","Español (Argentina)","Français","Deutsch","Nederlands","Русский","中文 (简体)","Türkçe","العربية","Português (Brasil)","한국어","Polski","Português (Portugal)","ไทย","中文（繁體）","日本語","Čeština","Italiano","Українська","Suomi","Lietuvių","Kiswahili"};
         public static string[] LanguageDisplayNames {
-            get { return new[]{"English","Español (Argentina)","Français","Deutsch","Nederlands","Русский","中文 (简体)","Türkçe","العربية","Português (Brasil)","한국어","Polski","Português (Portugal)","ไทย","中文（繁體）","日本語","Čeština","Italiano","Українська","Suomi","Lietuvių","Kiswahili"}; }
+            get { return (string[])languageDisplayNames.Clone(); }
         }
         public static AppLanguage LanguageAt(int index) {
-            return index>=0 && index<LanguageDisplayNames.Length ? (AppLanguage)index : AppLanguage.English;
+            return index>=0 && index<languageDisplayNames.Length ? (AppLanguage)index : AppLanguage.English;
         }
 
         public static AppLanguage Current {
@@ -252,27 +253,46 @@ namespace ScumMiniMap {
             for(int i=0;i<rows.Length;i++) { var values=rows[i].Split('|');if(values.Length!=keys.Length)throw new InvalidOperationException("Audit copy "+i);for(int k=0;k<keys.Length;k++)catalogues[i].Add(keys[k],values[k]);catalogues[i].Add("GroupSaveName",saveNames[i]);catalogues[i].Add("InvalidNumber",invalidNumbers[i]);catalogues[i]["RouteAutoHelp"]=values[11]; }
         }
 
+        static readonly Dictionary<AppLanguage, Dictionary<string,string>> ZoneNameCache = new Dictionary<AppLanguage, Dictionary<string,string>>();
+        static readonly object ZoneNameCacheLock = new object();
+
         public static string GetZoneName(string englishName) {
             if (string.IsNullOrEmpty(englishName)) return string.Empty;
-            if ((currentLanguage==AppLanguage.French || currentLanguage==AppLanguage.Chinese ||
-                 currentLanguage==AppLanguage.Turkish || currentLanguage==AppLanguage.Arabic ||
-                 currentLanguage==AppLanguage.Portuguese || currentLanguage==AppLanguage.PortuguesePortugal ||
-                 currentLanguage==AppLanguage.Thai || currentLanguage==AppLanguage.ChineseTraditional ||
-                 currentLanguage==AppLanguage.Japanese || currentLanguage==AppLanguage.Czech ||
-                 currentLanguage==AppLanguage.Italian || currentLanguage==AppLanguage.Ukrainian || currentLanguage==AppLanguage.Finnish ||
-                 currentLanguage==AppLanguage.Lithuanian || currentLanguage==AppLanguage.Swahili) &&
+            AppLanguage lang = currentLanguage;
+            if (lang == AppLanguage.English) return englishName;
+            lock (ZoneNameCacheLock) {
+                Dictionary<string,string> cache;
+                if (!ZoneNameCache.TryGetValue(lang, out cache)) {
+                    cache = new Dictionary<string,string>(StringComparer.Ordinal);
+                    ZoneNameCache.Add(lang, cache);
+                }
+                string cached;
+                if (cache.TryGetValue(englishName, out cached)) return cached;
+                string computed = ComputeZoneName(lang, englishName);
+                if (cache.Count < 16384) cache.Add(englishName, computed);
+                return computed;
+            }
+        }
+        static string ComputeZoneName(AppLanguage lang, string englishName) {
+            if ((lang==AppLanguage.French || lang==AppLanguage.Chinese ||
+                 lang==AppLanguage.Turkish || lang==AppLanguage.Arabic ||
+                 lang==AppLanguage.Portuguese || lang==AppLanguage.PortuguesePortugal ||
+                 lang==AppLanguage.Thai || lang==AppLanguage.ChineseTraditional ||
+                 lang==AppLanguage.Japanese || lang==AppLanguage.Czech ||
+                 lang==AppLanguage.Italian || lang==AppLanguage.Ukrainian || lang==AppLanguage.Finnish ||
+                 lang==AppLanguage.Lithuanian || lang==AppLanguage.Swahili) &&
                 ZoneNamesEsAr.ContainsKey(englishName))
                 return TranslateMapObject(englishName,CurrentMapObjects,CurrentMapCategories);
-            Dictionary<string,string> additionalZones = currentLanguage == AppLanguage.German ? GermanZoneNames.Value :
-                currentLanguage == AppLanguage.Dutch ? DutchZoneNames.Value :
-                currentLanguage == AppLanguage.Polish ? PolishZoneNames.Value : null;
+            Dictionary<string,string> additionalZones = lang == AppLanguage.German ? GermanZoneNames.Value :
+                lang == AppLanguage.Dutch ? DutchZoneNames.Value :
+                lang == AppLanguage.Polish ? PolishZoneNames.Value : null;
             string additionalName;
             if (additionalZones != null && additionalZones.TryGetValue(englishName, out additionalName)) return additionalName;
-            if (currentLanguage == AppLanguage.Russian) {
+            if (lang == AppLanguage.Russian) {
                 string localized;
                 if (ZoneNamesRu.TryGetValue(englishName, out localized)) return localized;
             }
-            if (currentLanguage == AppLanguage.Korean) {
+            if (lang == AppLanguage.Korean) {
                 string localized;
                 if (ZoneNamesKo.TryGetValue(englishName, out localized)) return localized;
                 if (englishName.StartsWith("Gas Station - ", StringComparison.OrdinalIgnoreCase)) {
@@ -281,7 +301,7 @@ namespace ScumMiniMap {
                     return "주유소 - " + (ZoneNamesKo.TryGetValue(sub, out locSub) ? locSub : sub);
                 }
             }
-            if (currentLanguage == AppLanguage.SpanishArgentina) {
+            if (lang == AppLanguage.SpanishArgentina) {
                 string localized;
                 if (ZoneNamesEsAr != null && ZoneNamesEsAr.TryGetValue(englishName, out localized)) {
                     return localized;

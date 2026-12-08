@@ -252,7 +252,7 @@ namespace ScumMiniMap {
 
 
 
-        bool fullMapActive;
+        volatile bool fullMapActive;
 
 
 
@@ -494,7 +494,7 @@ namespace ScumMiniMap {
         int scumMapScanCode,scumChatScanCode;
         int settingsShortcutKey=0x24,pinShortcutKey=0x2D,searchShortcutKey=0x2E;
         int settingsShortcutScanCode,pinShortcutScanCode,searchShortcutScanCode;
-        bool shortcutCaptureOpen;
+        volatile bool shortcutCaptureOpen;
 
 
 
@@ -659,7 +659,8 @@ namespace ScumMiniMap {
 
 
 
-        bool tickBusy,closing;
+        bool tickBusy;
+        volatile bool closing;
         int renderQueued;
 
 
@@ -887,11 +888,12 @@ namespace ScumMiniMap {
 
 
 
-            Font=OverlayTheme.UiFont(9); StartPosition=FormStartPosition.Manual;
+            Font=OverlayTheme.CachedUiFont(9); StartPosition=FormStartPosition.Manual;
 
 
 
-            Location=new Point(Screen.PrimaryScreen.WorkingArea.Right-450,80);
+            var screen=Screen.PrimaryScreen;
+            Location=screen!=null?new Point(screen.WorkingArea.Right-450,80):new Point(100,80);
 
 
 
@@ -1109,35 +1111,34 @@ namespace ScumMiniMap {
 
 
 
+            // Allow focus handoffs that stay strictly inside SCUM or our own windows
+            // while still rejecting queued shortcuts if focus leaves the game session.
             keys=new GameKeys((key,scanCode) => {
-
-
 
                 if(closing || IsDisposed || !IsHandleCreated || (shortcutCaptureOpen && !(WpfFieldConsoleRuntime.Active!=null&&WpfFieldConsoleRuntime.Active.IsSettingsToggleKey(key,scanCode)))) {
                     return;
                 }
-
-
 
                 int bindingRevision=controlBindingRevision;
                 long chatRevision=chat.Revision;
                 IntPtr origin=Native.GetForegroundWindow();
                 try { BeginInvoke((Action)(()=> {
                     TraceShortcutContext("queued",key,scanCode);
-                    if(key>0 && key<fallbackKeyDown.Length) fallbackKeyDown[key]=true;
-                    if(bindingRevision!=controlBindingRevision || !chat.AllowsQueuedShortcut(chatRevision) || Native.GetForegroundWindow()!=origin || adminCommandBusy) {
+                    IntPtr foreground=Native.GetForegroundWindow();
+                    bool focusChanged=!FocusStillInSession(origin,foreground);
+                    if(bindingRevision!=controlBindingRevision || !chat.AllowsQueuedShortcut(chatRevision) || focusChanged || adminCommandBusy) {
                         if(Native.InputTraceActive) Native.TraceInput("shortcut queued rejected vk="+key+" scan="+scanCode+
                             " bindingsChanged="+(bindingRevision!=controlBindingRevision)+" chatChanged="+!chat.AllowsQueuedShortcut(chatRevision)+
-                            " focusChanged="+(Native.GetForegroundWindow()!=origin)+" admin="+adminCommandBusy);
+                            " focusChanged="+focusChanged+" admin="+adminCommandBusy);
                         return;
                     }
+                    if(key>0 && key<fallbackKeyDown.Length) fallbackKeyDown[key]=true;
                     OnGameKey(key,scanCode);
                 })); } catch(InvalidOperationException) { }
 
-
-
             }, IsWatchedPhysicalKey, chat, () => scumChatKey, () => scumCopyModifierKey, () => inventoryInputLocked, () => scumCopyKey, () => scumChatScanCode,
-                (key,scan)=>PhysicalKeyCapture.Matches(key,scan,scumMapKey,scumMapScanCode));
+                (key,scan)=>PhysicalKeyCapture.Matches(key,scan,scumMapKey,scumMapScanCode),
+                (key,scan)=>WpfFieldConsoleRuntime.Active!=null&&WpfFieldConsoleRuntime.Active.IsSettingsToggleKey(key,scan));
             keys.SuppressPhysicalMouse=(message,point,data)=>WpfFieldConsoleRuntime.Active!=null&&WpfFieldConsoleRuntime.Active.SuppressMapMouse(message,point,data);
             keys.OnPhysicalMouse = (message,point) => {
                 if(closing || IsDisposed || !IsHandleCreated) return;
@@ -1180,7 +1181,7 @@ namespace ScumMiniMap {
             status.Dock=DockStyle.Top;
             status.Height=32;
             status.Padding=new Padding(2,0,2,0);
-            status.Font=OverlayTheme.UiFont(7.8f);
+            status.Font=OverlayTheme.CachedUiFont(7.8f);
             status.ForeColor=OverlayTheme.InkMuted;
             status.BackColor=OverlayTheme.Surface;
 
@@ -1712,7 +1713,7 @@ namespace ScumMiniMap {
 
 
 
-        public const string VersionString = "2.3.29";
+        public const string VersionString = "2.3.30";
 
 
 
@@ -1989,7 +1990,7 @@ namespace ScumMiniMap {
 
                     closing=true;
 
-
+                    if(WpfFieldConsoleRuntime.Active!=null)WpfFieldConsoleRuntime.Active.RequestExit();
 
                     Close();
 
@@ -2069,6 +2070,7 @@ namespace ScumMiniMap {
 
 
             if(tray!=null) { tray.Visible=false; tray.Dispose(); }
+            if(trayMenu!=null) trayMenu.Dispose();
 
 
 
@@ -2155,7 +2157,10 @@ namespace ScumMiniMap {
             if(adminCommandsPanel!=null && !adminCommandsPanel.IsDisposed)adminCommandsPanel.Hide();
         }
 
-        IWin32Window UiDialogOwner { get { return SettingsVisible && IsHandleCreated ? (IWin32Window)this : null; } }
+        IWin32Window UiDialogOwner { get {
+            var wpf=WpfFieldConsoleRuntime.Active!=null?WpfFieldConsoleRuntime.Active.DialogOwner:null;
+            return wpf??(SettingsVisible && IsHandleCreated ? (IWin32Window)this : null);
+        } }
 
         bool ToolWindowVisible {
             get { return (spawnCartDialog!=null && !spawnCartDialog.IsDisposed && spawnCartDialog.Visible)
@@ -2272,6 +2277,7 @@ namespace ScumMiniMap {
                 List<MapZone> editableZones=zones.Where(zone=>!IsCustomWaypointZone(zone)).ToList();
                 using(ZoneEditor editor=new ZoneEditor(map,editableZones,zonesPath,value=> {
                     zones=value.Concat(existingWaypoints).ToList();
+                    cachedLocationAnchors=null;
                     try { if(File.Exists(zonesPath)) lastZonesFileWriteTimeUtc=File.GetLastWriteTimeUtc(zonesPath); } catch {}
                     SettingsChanged();
                 },existingWaypoints)) {
@@ -2456,7 +2462,7 @@ namespace ScumMiniMap {
 
 
 
-        bool searchOpen;
+        volatile bool searchOpen;
 
 
 
@@ -2513,7 +2519,7 @@ namespace ScumMiniMap {
 
 
 
-                    dlg.Font=OverlayTheme.UiFont(9);
+                    dlg.Font=OverlayTheme.CachedUiFont(9);
 
 
 
@@ -2562,7 +2568,7 @@ namespace ScumMiniMap {
 
 
                     OverlayTheme.Style(dlg);
-            go.BackColor=OverlayTheme.Accent; go.ForeColor=Color.FromArgb(14,17,20); go.Font=OverlayTheme.UiFont(9f, FontStyle.Bold);
+            go.BackColor=OverlayTheme.Accent; go.ForeColor=Color.FromArgb(14,17,20); go.Font=OverlayTheme.CachedUiFont(9f, FontStyle.Bold);
             buttons.Controls.AddRange(new Control[]{go,clear,cancel});
 
 
@@ -2748,6 +2754,7 @@ namespace ScumMiniMap {
 
 
                     ContextMenuStrip listMenu=new ContextMenuStrip();
+                    dlg.Disposed+=(s,e)=>listMenu.Dispose();
 
 
 
@@ -2941,7 +2948,7 @@ namespace ScumMiniMap {
 
 
                     FieldConsoleSearchView.Compose(dlg,search,hint,list,status,buttons,go,clear,cancel);
-                    go.BackColor=OverlayTheme.Accent; go.ForeColor=Color.FromArgb(14,17,20); go.FlatAppearance.BorderColor=OverlayTheme.AccentHover; go.Font=OverlayTheme.UiFont(9f, FontStyle.Bold);
+                    go.BackColor=OverlayTheme.Accent; go.ForeColor=Color.FromArgb(14,17,20); go.FlatAppearance.BorderColor=OverlayTheme.AccentHover; go.Font=OverlayTheme.CachedUiFont(9f, FontStyle.Bold);
 
 
 
@@ -3381,9 +3388,9 @@ namespace ScumMiniMap {
                     Cursor=Cursors.Default
                 }) {
                     OverlayTheme.Frame(prompt, Localization.Get("WaypointNameTitle"), () => prompt.DialogResult = DialogResult.Cancel);
-                    Label lbl=new Label { Left=20,Top=64,Width=340,Text=Localization.Get("WaypointNamePrompt"),TabIndex=1,ForeColor=OverlayTheme.InkMuted,Font=OverlayTheme.UiFont(9f) };
-                    TextBox txt=new TextBox { Left=20,Top=92,Width=340,TabIndex=0,BackColor=OverlayTheme.Surface,ForeColor=OverlayTheme.Ink,BorderStyle=BorderStyle.FixedSingle,Font=OverlayTheme.UiFont(10f) };
-                    Button ok=new Button { Text=Localization.Get("Done"),Left=190,Top=132,Width=80,Height=30,DialogResult=DialogResult.OK,TabIndex=2,BackColor=OverlayTheme.Accent,ForeColor=Color.FromArgb(12,12,12),Font=OverlayTheme.UiFont(9f, FontStyle.Bold),FlatStyle=FlatStyle.Flat,Cursor=Cursors.Hand };
+                    Label lbl=new Label { Left=20,Top=64,Width=340,Text=Localization.Get("WaypointNamePrompt"),TabIndex=1,ForeColor=OverlayTheme.InkMuted,Font=OverlayTheme.CachedUiFont(9f) };
+                    TextBox txt=new TextBox { Left=20,Top=92,Width=340,TabIndex=0,BackColor=OverlayTheme.Surface,ForeColor=OverlayTheme.Ink,BorderStyle=BorderStyle.FixedSingle,Font=OverlayTheme.CachedUiFont(10f) };
+                    Button ok=new Button { Text=Localization.Get("Done"),Left=190,Top=132,Width=80,Height=30,DialogResult=DialogResult.OK,TabIndex=2,BackColor=OverlayTheme.Accent,ForeColor=Color.FromArgb(12,12,12),Font=OverlayTheme.CachedUiFont(9f, FontStyle.Bold),FlatStyle=FlatStyle.Flat,Cursor=Cursors.Hand };
                     ok.FlatAppearance.BorderColor=OverlayTheme.AccentHover;
                     Button cn=new Button { Text=Localization.Get("Cancel"),Left=280,Top=132,Width=80,Height=30,DialogResult=DialogResult.Cancel,TabIndex=3,BackColor=OverlayTheme.Surface,ForeColor=OverlayTheme.Ink,FlatStyle=FlatStyle.Flat,Cursor=Cursors.Hand };
                     cn.FlatAppearance.BorderColor=OverlayTheme.Border;
@@ -3437,6 +3444,7 @@ namespace ScumMiniMap {
                 if(zonesLoadFailed) throw new InvalidDataException(Localization.Get("NoteZonesLoadFail"));
                 MapSidecarStore.Save(mapSidecarPaths,candidate);
                 zones=candidate;
+                cachedLocationAnchors=null;
                 try { lastZonesFileWriteTimeUtc=File.GetLastWriteTimeUtc(zonesPath); } catch(IOException) {} catch(UnauthorizedAccessException) {}
                 try { lastWaypointsFileWriteTimeUtc=File.GetLastWriteTimeUtc(customWaypointsPath); } catch(IOException) {} catch(UnauthorizedAccessException) {}
                 return true;
@@ -3501,8 +3509,8 @@ namespace ScumMiniMap {
             Form prompt=new Form { Text=Localization.Get("RemoveWaypoint"),ClientSize=new Size(420,170),
                 StartPosition=FormStartPosition.CenterScreen,MaximizeBox=false,MinimizeBox=false,TopMost=true,ShowInTaskbar=true,Cursor=Cursors.Default };
             OverlayTheme.Frame(prompt, Localization.Get("RemoveWaypoint"), () => prompt.DialogResult = DialogResult.Cancel);
-            Label message=new Label { Text=Localization.T("WaypointDeleteConfirm",displayName),Left=20,Top=64,Width=380,Height=50,ForeColor=OverlayTheme.Ink,Font=OverlayTheme.UiFont(9.25f) };
-            Button remove=new Button { Text=Localization.Get("RemoveWaypoint"),Left=140,Top=122,Width=150,Height=32,DialogResult=DialogResult.Yes,TabIndex=1,BackColor=OverlayTheme.Accent,ForeColor=Color.FromArgb(12,12,12),Font=OverlayTheme.UiFont(9f, FontStyle.Bold),FlatStyle=FlatStyle.Flat,Cursor=Cursors.Hand };
+            Label message=new Label { Text=Localization.T("WaypointDeleteConfirm",displayName),Left=20,Top=64,Width=380,Height=50,ForeColor=OverlayTheme.Ink,Font=OverlayTheme.CachedUiFont(9.25f) };
+            Button remove=new Button { Text=Localization.Get("RemoveWaypoint"),Left=140,Top=122,Width=150,Height=32,DialogResult=DialogResult.Yes,TabIndex=1,BackColor=OverlayTheme.Accent,ForeColor=Color.FromArgb(12,12,12),Font=OverlayTheme.CachedUiFont(9f, FontStyle.Bold),FlatStyle=FlatStyle.Flat,Cursor=Cursors.Hand };
             remove.FlatAppearance.BorderColor=OverlayTheme.AccentHover;
             Button cancel=new Button { Text=Localization.Get("Cancel"),Left=300,Top=122,Width=100,Height=32,DialogResult=DialogResult.Cancel,TabIndex=0,BackColor=OverlayTheme.Surface,ForeColor=OverlayTheme.Ink,FlatStyle=FlatStyle.Flat,Cursor=Cursors.Hand };
             cancel.FlatAppearance.BorderColor=OverlayTheme.Border;
@@ -4089,7 +4097,7 @@ namespace ScumMiniMap {
 
 
 
-            position=p; updated=now; if(SettingsVisible)canvas.Invalidate();
+            position=p; updated=now; WpfPositionRevision++; if(SettingsVisible)canvas.Invalidate();
             RecordLocationHistory(currentPt,now);
 
 
@@ -4231,6 +4239,7 @@ namespace ScumMiniMap {
                     DateTime waypointsWrite=File.Exists(customWaypointsPath)?File.GetLastWriteTimeUtc(customWaypointsPath):DateTime.MinValue;
                     if(zonesWrite>lastZonesFileWriteTimeUtc || waypointsWrite>lastWaypointsFileWriteTimeUtc) {
                         zones=MapSidecarStore.Reload(mapSidecarPaths);
+                        cachedLocationAnchors=null;
                         lastZonesFileWriteTimeUtc=zonesWrite;
                         lastWaypointsFileWriteTimeUtc=waypointsWrite;
                         InvalidateFullMapSidebar();
@@ -5996,7 +6005,7 @@ namespace ScumMiniMap {
                             }
                         }
                         if(p!=null) pending=false;
-                        else { clipboardSnapshotReady=false; if(pending) clipboardRestoreAllowed=false; }
+                        else { clipboardSnapshotReady=false; savedDataObject=null; if(pending) clipboardRestoreAllowed=false; }
                     }
                 }
                 if(pending && !copyInProgress && (now-sent).TotalMilliseconds>Program.CopyResponseTimeoutMs(scumCopyModifierKey)) {
@@ -6058,7 +6067,7 @@ namespace ScumMiniMap {
                 if(System.Threading.Interlocked.Exchange(ref diagnosticWriteBusy,1)==0) {
                     string line=DateTime.UtcNow.ToString("o")+" "+diagnostic+Environment.NewLine;
                     ThreadPool.QueueUserWorkItem(_=> {
-                        try { File.AppendAllText(diagnosticPath,line); } catch(IOException) {} catch(UnauthorizedAccessException) {}
+                        try { Program.AppendLogLine(diagnosticPath,line); }
                         finally { System.Threading.Interlocked.Exchange(ref diagnosticWriteBusy,0); }
                     });
                 }
@@ -6275,19 +6284,22 @@ namespace ScumMiniMap {
             }
 
             if (!foundSpecific && anchors.Count > 0) {
-                // 2. Sort anchors by distance to current player point
-                var sortedByDist = new List<KeyValuePair<double, LocationAnchor>>();
+                // 2. Single O(N) pass for the two nearest anchors and nearby approaching candidates
+                LocationAnchor closest = default(LocationAnchor), second = default(LocationAnchor);
+                double closestDist = double.MaxValue, secondDist = double.MaxValue;
+                bool hasSecond = false;
+                var nearbyCandidates = new List<KeyValuePair<double, LocationAnchor>>();
                 foreach (LocationAnchor a in anchors) {
                     double dist = a.DistanceTo(p);
-                    sortedByDist.Add(new KeyValuePair<double, LocationAnchor>(dist, a));
+                    if (dist < closestDist) {
+                        if (closestDist < double.MaxValue) { second = closest; secondDist = closestDist; hasSecond = true; }
+                        closest = a; closestDist = dist;
+                    } else if (dist < secondDist) {
+                        second = a; secondDist = dist; hasSecond = true;
+                    }
+                    if (dist <= 0.075) nearbyCandidates.Add(new KeyValuePair<double, LocationAnchor>(dist, a));
                 }
-                sortedByDist.Sort((a, b) => a.Key.CompareTo(b.Key));
-
-                LocationAnchor closest = sortedByDist[0].Value;
-                double closestDist = sortedByDist[0].Key;
-                LocationAnchor second = sortedByDist.Count > 1 ? sortedByDist[1].Value : default(LocationAnchor);
-                double secondDist = sortedByDist.Count > 1 ? sortedByDist[1].Key : double.MaxValue;
-                bool hasSecond = sortedByDist.Count > 1;
+                if (nearbyCandidates.Count > 1) nearbyCandidates.Sort((a, b) => a.Key.CompareTo(b.Key));
 
                 // 3. Motion & heading analysis
                 if (previousMapPoint.HasValue) {
@@ -6321,7 +6333,7 @@ namespace ScumMiniMap {
 
                         // Check if actively approaching any candidate ahead
                         if (!foundSpecific) {
-                            foreach (var kvp in sortedByDist) {
+                            foreach (var kvp in nearbyCandidates) {
                                 if (kvp.Key > 0.075) break;
                                 LocationAnchor candidate = kvp.Value;
                                 double curD = kvp.Key;
@@ -6722,7 +6734,7 @@ namespace ScumMiniMap {
 
 
 
-            PointF p=position==null?new PointF(.5f,.5f):(motion!=null && motion.Point.X>0?motion.Point:ToMap(position));
+            PointF p=position==null?new PointF(.5f,.5f):(motion!=null && motion.HasPoint?motion.Point:ToMap(position));
 
 
 
@@ -6746,11 +6758,11 @@ namespace ScumMiniMap {
 
 
 
-            OverlayWindow.ApplyOpacityAndShape(bitmap,fullMapActive?EffectiveFullMapOpacity:mapOpacity,zoom==1?mapLeft:-1,zoom==1?mapTop:-1,zoom==1?mapRight:-1,zoom==1?mapBottom:-1,fullMapActive?"Square":overlayShape,mapBounds);
+            OverlayWindow.ApplyOpacityAndShape(bitmap,fullMapActive?EffectiveFullMapOpacity:mapOpacity,currentZoom==1?mapLeft:-1,currentZoom==1?mapTop:-1,currentZoom==1?mapRight:-1,currentZoom==1?mapBottom:-1,fullMapActive?"Square":overlayShape,mapBounds);
 
             // Keep destination guidance crisp above the terrain's edge fade.
             using(Graphics g=Graphics.FromImage(bitmap)) {
-                DrawDestinationIndicator(g,mapBounds,zoom==1 && mapLeft!=-1 && mapTop!=-1 && mapRight!=-1 && mapBottom!=-1);
+                DrawDestinationIndicator(g,mapBounds,currentZoom==1 && mapLeft!=-1 && mapTop!=-1 && mapRight!=-1 && mapBottom!=-1);
             }
 
 
@@ -6891,7 +6903,7 @@ namespace ScumMiniMap {
 
             float effectiveZoom=fullMapActive?fullMapZoom:zoom;
             float side=Math.Min(bounds.Width,bounds.Height)*effectiveZoom;
-            PointF p=position==null?new PointF(.5f,.5f):(motion!=null && motion.Point.X>0?motion.Point:ToMap(position));
+            PointF p=position==null?new PointF(.5f,.5f):(motion!=null && motion.HasPoint?motion.Point:ToMap(position));
             PointF mapCentre=fullMapActive?fullMapPan:(effectiveZoom==1?new PointF(.5f,.5f):p);
             float cx=bounds.Left+bounds.Width/2f;
             float cy=bounds.Top+bounds.Height/2f;
@@ -7318,7 +7330,7 @@ namespace ScumMiniMap {
 
 
                 if(showHeading) {
-                    double drawYaw = motion!=null && motion.Point.X>0 ? motion.Yaw : position.Yaw;
+                    double drawYaw = motion!=null && motion.Initialized ? motion.Yaw : position.Yaw;
                     float yawDeg = (float)(drawYaw - 180.0);
                     GraphicsState gs = g.Save();
                     try {

@@ -138,7 +138,9 @@ def extract(screenshot, reference, matrix):
     delta = cv2.GaussianBlur(screenshot.astype(np.float32) - aligned.astype(np.float32), (0, 0), 1.2)
     b, g, r = cv2.split(delta)
     hsv = cv2.cvtColor(screenshot, cv2.COLOR_BGR2HSV)
-    hue, sat, val = cv2.split(hsv)
+    sat = hsv[:, :, 1]
+    val = hsv[:, :, 2]
+    del hsv
     gray_scr = cv2.cvtColor(screenshot, cv2.COLOR_BGR2GRAY).astype(np.float32)
     gray_aln = cv2.cvtColor(aligned, cv2.COLOR_BGR2GRAY).astype(np.float32)
     delta_gray = gray_scr - gray_aln
@@ -159,9 +161,11 @@ def extract(screenshot, reference, matrix):
     circle_scales = sorted(set([max(5, int(round(base_r * s))) for s in (0.8, 0.9, 1.0, 1.1, 1.2)]))
 
     found = []
+    circle_angles = 2 * np.pi * np.arange(32, dtype=np.float32) / 32
+    circle_unit = np.column_stack((np.cos(circle_angles), np.sin(circle_angles))).astype(np.float32)
     for colour, pixels in masks.items():
-        mask_float = pixels.astype(np.float32)
         if colour == 'White':
+            mask_float = pixels.astype(np.float32)
             best_res = np.zeros((height, width), dtype=np.float32)
             best_rad = np.zeros((height, width), dtype=np.float32)
             for rad in circle_scales:
@@ -175,7 +179,8 @@ def extract(screenshot, reference, matrix):
                 best_res[better] = res_pad[better]
                 best_rad[better] = rad
 
-            locs = np.where(best_res >= 0.70)
+            local_max = best_res >= cv2.dilate(best_res, np.ones((5, 5), np.uint8))
+            locs = np.where((best_res >= 0.70) & local_max)
             candidates = list(zip(locs[1], locs[0], best_res[locs], best_rad[locs]))
             candidates.sort(key=lambda c: -c[2])
 
@@ -185,11 +190,7 @@ def extract(screenshot, reference, matrix):
                     chosen_circles.append((cx, cy, score, rad))
 
             for cx, cy, score, rad in chosen_circles:
-                circle_pts = []
-                for s in range(32):
-                    ang = 2 * np.pi * s / 32
-                    circle_pts.append([cx + rad * np.cos(ang), cy + rad * np.sin(ang)])
-                approx = np.array(circle_pts, dtype=np.float32)
+                approx = np.array([cx, cy], dtype=np.float32) + rad * circle_unit
                 found.append({
                     'colour': colour,
                     'rgb': colours[colour],
@@ -204,6 +205,7 @@ def extract(screenshot, reference, matrix):
         binary = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, np.ones((close_size, close_size), np.uint8))
         binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
         contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        contours = sorted(contours, key=cv2.contourArea, reverse=True)
         for contour in contours:
             area = cv2.contourArea(contour)
             if area < (750 if colour in ('Red', 'Yellow') else 650 if colour == 'Green' else 550 if colour == 'Blue' else 350) or area > width * height * .03:
@@ -266,16 +268,25 @@ def area_marker_owners(outlines, markers):
     """A settlement marker belongs to one outline, not every nearby zone."""
     owners = {}
     scale = np.array([15216.18, 15236.18], dtype=np.float32)
+    prepared = []
+    for points in outlines:
+        scaled = points * scale
+        min_x = float(scaled[:, 0].min()) - 500.0
+        max_x = float(scaled[:, 0].max()) + 500.0
+        min_y = float(scaled[:, 1].min()) - 500.0
+        max_y = float(scaled[:, 1].max()) + 500.0
+        prepared.append((scaled, outline_center(points), min_x, max_x, min_y, max_y))
     for marker_index, marker in enumerate(markers):
         if not is_area_marker(marker):
             continue
-        location = (marker['x'] * scale[0], marker['y'] * scale[1])
+        lx, ly = float(marker['x'] * scale[0]), float(marker['y'] * scale[1])
         candidates = []
-        for zone_index, points in enumerate(outlines):
-            signed = cv2.pointPolygonTest(points * scale, tuple(map(float, location)), True)
+        for zone_index, (scaled, center, min_x, max_x, min_y, max_y) in enumerate(prepared):
+            if lx < min_x or lx > max_x or ly < min_y or ly > max_y:
+                continue
+            signed = cv2.pointPolygonTest(scaled, (lx, ly), True)
             if signed < -500:
                 continue
-            center = outline_center(points)
             distance = math.hypot((center[0] - marker['x']) * scale[0], (center[1] - marker['y']) * scale[1])
             candidates.append(((signed < 0, max(0, -signed), distance), zone_index))
         if candidates:
@@ -454,14 +465,22 @@ def assign_scum_names(zones, matrix, ref_shape, scummap_path):
                 used_canonical.add(assigned_name)
 
         if not assigned_name:
+            min_nx = float(norm_pts[:, 0].min())
+            max_nx = float(norm_pts[:, 0].max())
+            min_ny = float(norm_pts[:, 1].min())
+            max_ny = float(norm_pts[:, 1].max())
             candidates = []
             for marker_index, m in enumerate(markers):
                 if is_area_marker(m) and owners.get(marker_index) != zone_index:
                     continue
-                dx = (m['x'] - cx) * 15216.18
-                dy = (m['y'] - cy) * 15236.18
+                mx, my = float(m['x']), float(m['y'])
+                dx = (mx - cx) * 15216.18
+                dy = (my - cy) * 15236.18
                 dist = math.hypot(dx, dy)
-                inside = cv2.pointPolygonTest(norm_pts, (float(m['x']), float(m['y'])), False) >= 0
+                in_bbox = min_nx <= mx <= max_nx and min_ny <= my <= max_ny
+                if dist > 500 and not in_bbox:
+                    continue
+                inside = in_bbox and cv2.pointPolygonTest(norm_pts, (mx, my), False) >= 0
                 if dist > 500 and not inside:
                     continue
                 prio = get_priority(m)

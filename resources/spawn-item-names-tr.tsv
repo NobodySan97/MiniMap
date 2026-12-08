@@ -1,164 +1,150 @@
 # Offline translation draft; native terminology review pending. Canonical identities retained.
+Weapon_DT11B_Sawed_Off	"The Mule" DT11B kısa
 Cal_22	Mühimmat — .22
 Cal_22_Ammobox	.22 Mühimmat Kutusu
 Cal_22_Crafted	El yapımı mühimmat — .22
 Cal_22_TR	İzli mühimmat — .22
 Cal_22_Ammobox_TR	.22 Tracer Mühimmat Kutusu
-Cal_30-06	Mühimmat — .30-06
-Cal_30-06_Ammobox	.30-06 Mühimmat Kutusu
 Cal_30-06_AP	Zırh delici mühimmat — .30-06 (AP)
 Cal_30-06_AP_CR	El yapımı zırh delici mühimmat — .30-06 (AP)
+Cal_30-06	Mühimmat — .30-06
+Cal_30-06_Ammobox	.30-06 Mühimmat Kutusu
 Cal_30-06_Ammobox_AP	.30-06 Zırh Delici Mühimmat Kutusu
 Cal_30-06_Crafted	El yapımı mühimmat — .30-06
 Cal_30-06_TR	İzli mühimmat — .30-06
 Cal_30-06_Ammobox_TR	.30-06 Tracer Mühimmat Kutusu
-Cal_308	Mühimmat — .308
-Cal_308_Ammobox	.308 Mühimmat Kutusu
 Cal_308_AP	Zırh delici mühimmat — .308 (AP)
 Cal_308_Ammobox_AP	.308 AP Mühimmat Kutusu
 Cal_308_AP_CR	El yapımı zırh delici mühimmat — .308 (AP)
+Cal_308	Mühimmat — .308
+Cal_308_Ammobox	.308 Mühimmat Kutusu
 Cal_308_Crafted	El yapımı mühimmat — .308
 WeaponSuppressor_308_Black	Susturucu — .308
 Cal_308_TR	İzli mühimmat — .308 (TR)
 Cal_308_Ammobox_TR	.308 TR Mühimmat Kutusu
-Cal_338	Mühimmat — .338
-Cal_338_Ammobox	.338 Mühimmat Kutusu
 Cal_338_AP	Zırh delici mühimmat — .338 (AP)
 Cal_338_Ammobox_AP	.338 AP Mühimmat Kutusu
 Cal_338_AP_CR	El yapımı zırh delici mühimmat — .338 (AP)
+Cal_338	Mühimmat — .338
+Cal_338_Ammobox	.338 Mühimmat Kutusu
 Cal_338_Crafted	El yapımı mühimmat — .338
 WeaponSuppressor_338_Black	Susturucu — .338
 WeaponSuppressor_338_Green	.338 Baskılayıcı Yeşil
 WeaponSuppressor_338_Tan	.338 Baskılayıcı Tan
 Cal_338_TR	İzli mühimmat — .338 (TR)
 Cal_338_Ammobox_TR	.338 Tracer Mühimmat Kutusu
-Cal_357_Viper	Mühimmat — .357
-Cal_357_Ammobox	.357 Mühimmat Kutusu
 Cal_357_Viper_AP	Zırh delici mühimmat — .357 (AP)
 Cal_357_Viper_AP_CR	El yapımı zırh delici mühimmat — .357 (AP)
+Cal_357_Viper	Mühimmat — .357
+Cal_357_Ammobox	.357 Mühimmat Kutusu
 Cal_357_Ammobox_AP	.357 Zırh Delici Mühimmat Kutusu
 Cal_357_Viper_Crafted	El yapımı mühimmat — .357
 Cal_357_Viper_TR	İzli mühimmat — .357
 Cal_357_Ammobox_TR	.357 Tracer Mühimmat Kutusu
+Cal_38_AP	Zırh delici mühimmat — .38 (AP)
+Cal_38_AP_CR	El yapımı zırh delici mühimmat — .38 (AP)
 Cal_38	Mühimmat — .38
 Cal_38_Ammobox	.38 Mühimmat Kutusu
 Cal_38_Ammobox_AP	.38 Mühimmat Kutusu Zırh Delici Mermiler
 Cal_38_Ammobox_TR	.38 Mühimmat Kutusu Takip Mermileri
-Cal_38_AP	Zırh delici mühimmat — .38 (AP)
-Cal_38_AP_CR	El yapımı zırh delici mühimmat — .38 (AP)
 Cal_38_Crafted	El yapımı mühimmat — .38
 Cal_38_TR	İzli mühimmat — .38 (TR)
+Cal_44_Viper_AP_CR	El yapımı zırh delici mühimmat — .44 (AP)
 Cal_44_Viper	Mühimmat — .44
 Cal_44_Viper_Ammobox	.44 Mühimmat Kutusu
-Cal_44_Viper_AP_CR	El yapımı zırh delici mühimmat — .44 (AP)
 Cal_44_Viper_Ammobox_AP	.44 Zırh Delici Mühimmat Kutusu
 Cal_44_Viper_AP	Zırh delici mühimmat — .44
 Cal_44_Viper_Crafted	El yapımı mühimmat — .44
 Cal_44_Viper_TR	İzli mühimmat — .44
 Cal_44_Viper_Ammobox_TR	.44 Tracer Mühimmat Kutusu
+Cal_45_AP_CR	El yapımı zırh delici mühimmat — .45 ACP (AP)
 Cal_45	Mühimmat — .45 ACP
 Cal_45_Ammobox	.45 ACP Mühimmat Kutusu
-Cal_45_AP_CR	El yapımı zırh delici mühimmat — .45 ACP (AP)
 Cal_45_AP	Zırh delici mühimmat — .45 ACP
 Cal_45_AP_Ammobox	.45 ACP Zırh Delici Mühimmat Kutusu
 Cal_45_Crafted	El yapımı mühimmat — .45 ACP
 WeaponSuppressor_45ACP	Susturucu — .45 ACP
 Cal_45_TR	İzli mühimmat — .45 ACP
 Cal_45_Ammobox_TR	.45 ACP İzli Mühimmat Kutusu
-Cal_50_AE	Mühimmat — .50 AE
-Cal_50_AE_Ammobox	.50 AE Mühimmat Kutusu
 Cal_50_AE_AP	Zırh delici mühimmat — .50 AE (AP)
 Cal_50_AE_AP_CR	El yapımı zırh delici mühimmat — .50 AE (AP)
+Cal_50_AE	Mühimmat — .50 AE
+Cal_50_AE_Ammobox	.50 AE Mühimmat Kutusu
 Cal_50_AE_AP_Ammobox	.50 AE Zırh Delici Mühimmat Kutusu
 Cal_50_AE_Crafted	El yapımı mühimmat — .50 AE
 Cal_50_AE_TR	İzli mühimmat — .50 AE
 Cal_50_AE_Ammobox_TR	.50 AE İzli Mühimmat Kutusu
+Cal_50BMG_AP	Zırh delici mühimmat — .50 BMG (AP)
 Cal_50BMG	Mühimmat — .50 BMG
 Cal_50BMG_Ammobox	.50 BMG Mühimmat Kutusu
-Cal_50BMG_AP	Zırh delici mühimmat — .50 BMG (AP)
 Cal_50BMG_AP_Ammobox	.50 BMG Zırh Delici Mühimmat Kutusu
 Cal_50BMG_Crafted	El yapımı mühimmat — .50 BMG
 Cal_50BMG_TR	İzli mühimmat — .50 BMG
 Cal_50BMG_Ammobox_TR	.50 BMG İzli Mühimmat Kutusu
-Weapon_DT11B_Sawed_Off	"The Mule" DT11B kısa
-12_Gauge_Birdshot	12 Göstergeli Kuş Atışı Kartuşu
+12_Gauge_BirdShot	12 Göstergeli Kuş Atışı Kartuşu
 12_Gauge_Buckshot	12 Gösterge Buckshot Kartuşu
 12_Gauge_Buckshot_Crafted	12 Gösterge Buckshot Doğaçlama Kartuş
 12_Gauge_Slug	12 Göstergeli Sümüklü Atış Kartuşu
 WeaponSuppressor_12_Gauge	12 Gösterge Bastırıcı
 Cal_40x46	40x46 El Bombası
-Cal_5_45x39mm	Mühimmat — 5.45x39mm
-Cal_5_45x39mm_Ammobox	5.45x39mm Mühimmat Kutusu
 Cal_5_45x39mm_AP	Zırh delici mühimmat — 5.45x39mm (AP)
 Cal_5_45x39mm_AP_CR	El yapımı zırh delici mühimmat — 5.45x39mm (AP)
+Cal_5_45x39mm	Mühimmat — 5.45x39mm
+Cal_5_45x39mm_Ammobox	5.45x39mm Mühimmat Kutusu
 Cal_5_45x39mm_AP_Ammobox	5.45x39mm Zırh Delici Mühimmat Kutusu
 Cal_5_45x39mm_Crafted	El yapımı mühimmat — 5.45x39mm
 WeaponSuppressor_5_45x39	Susturucu — 5.45x39mm
 Cal_5_45x39mm_TR	İzli mühimmat — 5.45x39mm
 Cal_5_45x39mm_Ammobox_TR	5.45x39mm İzli Mühimmat Kutusu
-Cal_5_56x45mm	Mühimmat — 5.56x45mm
-Cal_5_56x45mm_Ammobox	5.56x45mm Mühimmat Kutusu
 Cal_5_56x45mm_AP	Zırh delici mühimmat — 5.56x45mm (AP)
 Cal_5_56x45mm_AP_CR	El yapımı zırh delici mühimmat — 5.56x45mm (AP)
+Cal_5_56x45mm	Mühimmat — 5.56x45mm
+Cal_5_56x45mm_Ammobox	5.56x45mm Mühimmat Kutusu
 Cal_5_56x45mm_AP_Ammobox	5.56x45mm Zırh Delici Mühimmat Kutusu
 Cal_5_56x45mm_Crafted	El yapımı mühimmat — 5.56x45mm
 Cal_5_56x45mm_TR	İzli mühimmat — 5.56x45mm
 Cal_5_56x45mm_Ammobox_TR	5.56x45mm İzli Mühimmat Kutusu
-Cal_7_62x39mm	Mühimmat — 7.62x39mm
-Cal_7_62x39mm_Ammobox	7.62x39mm Mühimmat Kutusu
 Cal_7_62x39mm_AP	Zırh delici mühimmat — 7.62x39mm (AP)
 Cal_7_62x39mm_AP_CR	El yapımı zırh delici mühimmat — 7.62x39mm (AP)
+Cal_7_62x39mm	Mühimmat — 7.62x39mm
+Cal_7_62x39mm_Ammobox	7.62x39mm Mühimmat Kutusu
 Cal_7_62x39mm_AP_Ammobox	7.62x39mm Zırh Delici Mühimmat Kutusu
 Cal_7_62x39mm_Crafted	El yapımı mühimmat — 7.62x39mm
 Cal_7_62x39mm_TR	İzli mühimmat — 7.62x39mm
 Cal_7_62x39mm_Ammobox_TR	7.62x39mm İzli Mühimmat Kutusu
-Cal_7_62x54mmR	Mühimmat — 7.62x54mmR
-Cal_7_62x54mmR_Ammobox	7.62x54mmR Mühimmat Kutusu
 Cal_7_62x54mmR_AP	Zırh delici mühimmat — 7.62x54mmR (AP)
 Cal_7_62x54mmR_AP_CR	El yapımı zırh delici mühimmat — 7.62x54mmR (AP)
+Cal_7_62x54mmR	Mühimmat — 7.62x54mmR
+Cal_7_62x54mmR_Ammobox	7.62x54mmR Mühimmat Kutusu
 Cal_7_62x54mmR_AP_Ammobox	7.62x54mmR Zırh Delici Mühimmat Kutusu
 Cal_7_62x54mmR_Crafted	El yapımı mühimmat — 7.62x54mmR
 Cal_7_62x54mmR_TR	İzli mühimmat — 7.62x54mmR
 Cal_7_62x54mmR_Ammobox_TR	7.62x54mmR İzli Mühimmat Kutusu
-Cal_7_92x57mm	Mühimmat — 7.92x57mm
-Cal_7_92x57mm_Ammobox	7.92x57mm Mühimmat Kutusu
 Cal_7_92x57mm_AP	Zırh delici mühimmat — 7.92x57mm (AP)
 Cal_7_92x57mm_AP_CR	El yapımı zırh delici mühimmat — 7.92x57mm (AP)
+Cal_7_92x57mm	Mühimmat — 7.92x57mm
+Cal_7_92x57mm_Ammobox	7.92x57mm Mühimmat Kutusu
 Cal_7_92x57mm_AP_Ammobox	7.92x57mm Zırh Delici Mühimmat Kutusu
 Cal_7_92x57mm_Crafted	El yapımı mühimmat — 7.92x57mm
 Cal_7_92x57mm_TR	İzli mühimmat — 7.92x57mm
 Cal_7_92x57mm_Ammobox_TR	7.92x57mm İzli Mühimmat Kutusu
-Cal_9mm	Mühimmat — 9mm
-Cal_9mm_Ammobox	9mm Mühimmat Kutusu
 Cal_9mm_AP	Zırh delici mühimmat — 9mm (AP)
 Cal_9mm_AP_CR	El yapımı zırh delici mühimmat — 9mm (AP)
+Cal_9mm	Mühimmat — 9mm
+Cal_9mm_Ammobox	9mm Mühimmat Kutusu
 Cal_9mm_AP_Ammobox	9mm Zırh Delici Mühimmat Kutusu
 Cal_9mm_Crafted	El yapımı mühimmat — 9mm
 Cal_9mm_TR	İzli mühimmat — 9mm
 Cal_9mm_Ammobox_TR	9mm İzli Mühimmat Kutusu
-Cal_9x39mm	Mühimmat — 9x39mm
-Cal_9x39mm_Ammobox	9x39mm Mühimmat Kutusu
 Cal_9x39mm_AP	Zırh delici mühimmat — 9x39mm (AP)
 Cal_9x39mm_AP_CR	El yapımı zırh delici mühimmat — 9x39mm (AP)
+Cal_9x39mm	Mühimmat — 9x39mm
+Cal_9x39mm_Ammobox	9x39mm Mühimmat Kutusu
 Cal_9x39mm_AP_Ammobox	9x39mm Zırh Delici Mühimmat Kutusu
 Cal_9x39mm_Crafted	El yapımı mühimmat — 9x39mm
 Cal_9x39mm_TR	İzli mühimmat — 9x39mm
 Cal_9x39mm_Ammobox_TR	9x39mm İzli Mühimmat Kutusu
-Absinthe	Absinthe Father
 WeaponScope_ACOG_01	ACOG
-ActivatedCharcoal_01	Aktif Kömür - Blister
-ActivatedCharcoal_02	Aktif Kömür - Kutu
-ActivatedCharcoal_03	Aktif Kömür - Kavanoz
-Compass_Advanced	Gelişmiş Pusula
-Lock_Security_Lvl3	Gelişmiş Kilit Koruması
-Lockpick_Advanced_Item	Gelişmiş Kilit Seçimi
-Aeroplane_Repair_Kit	Uçak Tamir Takımı
-African_Biltong	Afrika Biltong'u
-Agaricus_Augustus	Agaricus Augustus
-Agaricus_Campestris	Agaricus Campestris
-Aloe_Vera	Agav Yaprağı
-WeaponSights_AimPRO	Kırmızı nokta nişangâhı — AimPRO
-Air_Pump	Hava Pompası
 Weapon_AK15	AK-15
 Weapon_AK47	AK-47
 Magazine_AK15	Şarjör — AK15
@@ -172,6 +158,37 @@ Weapon_Parts_AKM	AKM Silah Parçaları
 Weapon_Parts_AKS_74U	AKS 74U Silah Parçaları
 Weapon_AKS_74U	AKS-74U
 Magazine_AKS_74U	Şarjör — AKS-74U
+Weapon_AS_Val	AS Val
+Weapon_Parts_AS_Val	AS Val Silah Parçaları
+WeaponFlashlight_AS_Val	AS Val/VSS El Feneri
+Magazine_AS_Val	AS Val/VSS Dergi
+Weapon_AT4_HEAT	AT4 HEAT
+Weapon_AWM	AWM
+Weapon_AWM_Desert	AWM Çöl
+Weapon_AWM_Green	AWM Yeşil
+Magazine_AWM	Şarjör — AWM
+Weapon_AWM_Snake	AWM Yılan
+Weapon_Parts_AWM	AWM Silah Parçaları
+Weapon_AWP	AWP
+Weapon_AWP_Desert	AWP Çöl
+Weapon_AWP_Green	AWP Yeşil
+Magazine_AWP	Şarjör — AWP
+Weapon_AWP_Snake	AWP Yılan
+Weapon_Parts_AWP	AWP Silah Parçaları
+Absinthe	Absinthe Father
+ActivatedCharcoal_01	Aktif Kömür - Blister
+ActivatedCharcoal_02	Aktif Kömür - Kutu
+ActivatedCharcoal_03	Aktif Kömür - Kavanoz
+Compass_Advanced	Gelişmiş Pusula
+Lock_Security_Lvl3	Gelişmiş Kilit Koruması
+Lockpick_Advanced_Item	Gelişmiş Kilit Seçimi
+Aeroplane_Repair_Kit	Uçak Tamir Takımı
+African_Biltong	Afrika Biltong'u
+Agaricus_Augustus	Agaricus Augustus
+Agaricus_Campestris	Agaricus Campestris
+Aloe_Vera	Agav Yaprağı
+WeaponSights_AimPRO	Kırmızı nokta nişangâhı — AimPRO
+Air_Pump	Hava Pompası
 Bag_of_Almonds	Badem
 Amanita_Muscaria	Amanita Muscaria
 Amanita_Pantherina	Amanita Pantherina
@@ -199,6 +216,13 @@ Antibiotic_Pill_Single	Antibiyotikler - 1000mg
 Antibiotics_01	Antibiyotikler - Kabarcık - 1000mg
 Antibiotics_02	Antibiyotikler - Kutu - 1000mg
 Antibiotics_03	Antibiyotikler - Kavanoz - 1000mg
+Apex_Gauntlers_01_02	Zirve Avcısı Kemik Eldiveni
+Bone_Spear	Zirve Avcısı Kemik Mızrağı
+ApexBoots_01	Zirve Avcısı Çizmesi
+Weapon_Hunter85_Ivory	Zirve Avcısı Fildişi Hunter 85
+Apex_Jacket_01	Zirve Avcısı Ceketi
+1H_Apex_Knife	Zirve Avcısı Bıçağı
+Apex_Trousers_01	Zirve Avcısı Pantolonu
 Apple	Elma
 Apple_2	Elma
 Crab_Apple	Elma
@@ -212,10 +236,6 @@ Armor_Tactical_Vest_01_02	Zırh Taktik Yelek
 Armor_Tactical_Vest_01_03	Zırh Taktik Yelek
 Armor_Tactical_Vest_01_04	Zırh Taktik Yelek
 Armor_Tactical_Vest_01_05	Zırh Taktik Yelek
-Weapon_AS_Val	AS Val
-Weapon_Parts_AS_Val	AS Val Silah Parçaları
-WeaponFlashlight_AS_Val	AS Val/VSS El Feneri
-Magazine_AS_Val	AS Val/VSS Dergi
 Aspirin	Aspirin
 Military_Backpack_01_01	Saldırı Sırt Çantası
 Military_Backpack_01_02	Saldırı Sırt Çantası
@@ -226,22 +246,13 @@ Military_Backpack_01_06	Saldırı Sırt Çantası
 Military_Backpack_01_07	Saldırı Sırt Çantası
 Military_Backpack_01_08	Saldırı Sırt Çantası
 Military_Backpack_01_09	Saldırı Sırt Çantası
-Weapon_AT4_HEAT	AT4 HEAT
 AtropineInjection	Atropin Enjeksiyonu
-Weapon_AWM	AWM
-Weapon_AWM_Desert	AWM Çöl
-Weapon_AWM_Green	AWM Yeşil
-Magazine_AWM	Şarjör — AWM
-Weapon_AWM_Snake	AWM Yılan
-Weapon_Parts_AWM	AWM Silah Parçaları
-Weapon_AWP	AWP
-Weapon_AWP_Desert	AWP Çöl
-Weapon_AWP_Green	AWP Yeşil
-Magazine_AWP	Şarjör — AWP
-Weapon_AWP_Snake	AWP Yılan
-Weapon_Parts_AWP	AWP Silah Parçaları
 2H_Axe	Balta
 WeaponCharm_Axe	Balta Silah Tılsımı
+Book_Cooking_BBQ	BBQ Yemek Kitabı
+BCU_Chip	BCU Çip
+BCULock_Item	BCU Kilitle
+WeaponCharm_BCU	BCU Silah Büyüsü
 BabyFood	Bebek Maması
 Backpack_02_01	Sırt çantası
 Backpack_02_02	Sırt çantası
@@ -297,10 +308,6 @@ Bass_Fillet	Levrek Fileto
 1H_Police_Baton	cop
 Batteries	Piller
 Weapon_BayRifferBlock21	Bay Riffer Block21
-Book_Cooking_BBQ	BBQ Yemek Kitabı
-BCU_Chip	BCU Çip
-BCULock_Item	BCU Kilitle
-WeaponCharm_BCU	BCU Silah Büyüsü
 1H_Beam_Dildo	Beamasaurus Yapay penis
 Dish_Sandwich_Beans	Fasulyeli Sandviç
 Beenie_01	Bere
@@ -332,6 +339,7 @@ Bear_Steak	Ayı Bifteği
 Bear_Torso	Ayı Gövdesi
 Bear_Left_Torso_Half	Ayı Gövde Yarımı
 Bear_Right_Torso_Half	Ayı Gövde Yarımı
+WeaponCharm_BearTrap	Ayı Tuzağı Süsü
 Bedroll	Yatak Örtüsü
 BeefRavioli	Dana mantı
 BeefStew	Dana Yahnisi
@@ -370,12 +378,12 @@ Christmas_Present_Kar98_01	Büyük Noel Hediyesi
 Christmas_Present_Kar98_02	Büyük Noel Hediyesi
 Christmas_Present_Laika_Alternator	Büyük Noel Hediyesi
 Christmas_Present_M1	Büyük Noel Hediyesi
-Christmas_Present_M1_01	Büyük Noel Hediyesi
-Christmas_Present_M1_02	Büyük Noel Hediyesi
 Christmas_Present_M16A4	Büyük Noel Hediyesi
 Christmas_Present_M16A4_01	Büyük Noel Hediyesi
 Christmas_Present_M16A4_02	Büyük Noel Hediyesi
 Christmas_Present_M1887	Büyük Noel Hediyesi
+Christmas_Present_M1_01	Büyük Noel Hediyesi
+Christmas_Present_M1_02	Büyük Noel Hediyesi
 Christmas_Present_M249	Büyük Noel Hediyesi
 Christmas_Present_M82A1	Büyük Noel Hediyesi
 Christmas_Present_M82A1_01	Büyük Noel Hediyesi
@@ -389,10 +397,10 @@ Christmas_Present_MK18_02	Büyük Noel Hediyesi
 Christmas_Present_MP5	Büyük Noel Hediyesi
 Christmas_Present_MP5_01	Büyük Noel Hediyesi
 Christmas_Present_MP5_02	Büyük Noel Hediyesi
-Christmas_Present_Rager_Alternator	Büyük Noel Hediyesi
 Christmas_Present_RPK	Büyük Noel Hediyesi
 Christmas_Present_RPK_01	Büyük Noel Hediyesi
 Christmas_Present_RPK_02	Büyük Noel Hediyesi
+Christmas_Present_Rager_Alternator	Büyük Noel Hediyesi
 Christmas_Present_SCAR_DMR	Büyük Noel Hediyesi
 Christmas_Present_SCAR_L	Büyük Noel Hediyesi
 Christmas_Present_SCAR_L_01	Büyük Noel Hediyesi
@@ -417,8 +425,8 @@ Ghillie_Suit_Jacket_02	Siyah Ghillie Takım Elbise Üstü
 BlackOlives	Siyah Zeytin
 ColorCan_Black	Siyah Boya Kutusu
 BlackPepper	Karabiber
-Blackberry	Böğürtlen
 Recurve_Bow_90	BlackHawk 90#
+Blackberry	Böğürtlen
 Weapon_BlackHawk_Crossbow	Blackhawk Arbalet
 BlankSign	Boş İşaret
 Blast_Cap	Patlama Kapağı
@@ -452,6 +460,9 @@ Bow_MicroStabilizer	Yay Sabitleyici
 Bolts_Package_Box	Cıvata Kutusu
 Nails_Package_Box	Çivi Kutusu
 Boxer_Briefs_01	Boxer Külot
+BP_Base_Cauldron	Plan: Üs Kazanı
+BP_Base_Hanging_JackOLantern	Plan: Asılı Balkabağı Feneri
+BP_Bed_Coffin	Plan: Tabut Yatak
 F_Undershirt_Bra_01	Sütyen
 F_Undershirt_Bra_02	Sütyen
 F_Undershirt_Bra_03	Sütyen
@@ -469,6 +480,7 @@ Broccoli	Brokoli
 Broccoli_Seed_Bag	Brokoli Tohum Torbası - Brokoli Tohum Torbası
 Broccoli_Seeds	Brokoli Tohumları
 Kilt_Brogue_Shoe_01	Brogue Ayakkabı
+WeaponCharm_Compass_Charm	Kırık Pusula Süsü
 Can03	Bubbles
 Buck_Head	Buck Kafası
 Buck_Left_Back_Leg	Buck Bacak
@@ -483,11 +495,11 @@ Bulletproof_Vest_01_02	Kurşun Geçirmez Yelek
 Bulletproof_Vest_01_03	Kurşun Geçirmez Yelek
 Bulletproof_Vest_01_04	Kurşun Geçirmez Yelek
 Bulletproof_Vest_01_05	Kurşun Geçirmez Yelek
-Bundle_Of_Bobby_Pins	Bobby Pin Paketi
 Bundle_Of_Bricks	Tuğla Demeti
+Bundle_Rag_Stripes	Paçavra Şeritleri Paketi
+Bundle_Of_Bobby_Pins	Bobby Pin Paketi
 Bundle_Of_Improvised_Lockpicks	Doğaçlama Kilitleme Paketi
 Bundle_Of_Lockpicks	Kilit Seçimi Paketi
-Bundle_Rag_Stripes	Paçavra Şeritleri Paketi
 Bundle_Of_Rags	Paçavra Paketi
 Bundle_Of_Safety_Pins	Emniyet Pimleri Paketi
 Bundle_Wooden_Plank	Ahşap Kalas Paketi
@@ -502,6 +514,7 @@ C4	C4 Bombası
 C4_Detonator	C4 Patlatıcı
 C4_Keypad	C4 Tuş Takımı Devre Kartı
 C4_CircuitBoard	C4 Zamanlayıcı Devre Kartı
+CD_Player	CD Oyuncu
 Cabbage	Lahana
 Cabbage_Seed_Bag	Lahana Tohumu Torbası - Lahana Tohumu Torbası
 Cabbage_Seeds	Lahana tohumları
@@ -521,6 +534,8 @@ Camouflage_Jacket_02	Kamuflaj Ceket
 Camouflage_Jacket_03	Kamuflaj Ceket
 CanOpener	Konserve Açacağı
 Candle_01	Mum
+Candleholder_Multiple	Çoklu Şamdan
+Candleholder_Single	Tekli Şamdan
 Candy_Bob	Candy Bob
 WeaponCharm_Candy_Cane	Şeker Kamışı Silah Charm'ı
 CandyCorn_01	Şekerli Mısır
@@ -544,10 +559,11 @@ PETBottle01	Karamelli Soda
 PETBottle02	Karamelli Soda
 Carbon_Arrow	Karbon Ok
 Ammo_Crossbow_Bolt_Carbon	Karbon Arbalet Cıvatası
-Weapon_CarbonHunter	Karbon Avcısı
 Weapon_CarbonBear	Karbon Avcısı Ironpaw
+Weapon_CarbonHunter	Karbon Avcısı
 Magazine_CarbonHunter	Karbon Avcısı Dergisi
 Weapon_Parts_Carbon_Hunter	Karbon Avcısı Silah Parçaları
+Aromatic_Bait_Paste_Lure	Etçil Yem Bloğu
 Fish_Carp	Sazan
 Carp_Fillet	Sazan Fileto
 Carp_Head	Sazan Başı
@@ -562,8 +578,8 @@ CannedCatfood	Kedi Maması
 Fish_Catfish	Yayın balığı
 Catfish_Fillet	Yayın balığı filetosu
 Catfish_Head	Yayın balığı kafası
+Cauldron	Kazan
 Cauliflower	karnabahar
-CD_Player	CD Oyuncu
 Celery	Kereviz
 CementBag	Çimento Torbası
 Chainsaw	Testere
@@ -622,14 +638,19 @@ Cocoa_Powder	Kakao Tozu
 Coconut	Hindistan cevizi
 Coffee	Kahve
 Coffee_Cup	Kahve Fincanı
+Coffin_Bed	Tabut Yatak
 Can04	Kola
 ColorCan_ColdCyan	Soğuk Camgöbeği Boya Kutusu
 ColorCan_ColdGrey	Soğuk Gri Boya Kutusu
 CombatBoots	Savaş Botları
 Combat_Helmet_01	Savaş Kaskı
+Combat_Helmet_01_Event	Savaş Kaskı
 Combat_Helmet_02	Savaş Kaskı
+Combat_Helmet_02_Event	Savaş Kaskı
 Combat_Helmet_03	Savaş Kaskı
+Combat_Helmet_03_Event	Savaş Kaskı
 Combat_Helmet_04	Savaş Kaskı
+Combat_Helmet_04_Event	Savaş Kaskı
 M1_Vietnam_Helmet	Savaş Kaskı
 RH_Jacket	Kombine ceket
 Compound_Bow	Bileşik Yay
@@ -655,10 +676,11 @@ Pot1	Tencere
 Copper_Coins	Bakır Paralar
 Coprinus_Comatus	Coprinus Comatus
 Corn	Mısır
-Corn_flakes	Mısır gevreği
 FishingBait_Corn	Mısır Balık Yemi
+Corn_flakes	Mısır gevreği
 Corn_Seed_Bag	Mısır Tohumu Torbası - Mısır Tohumu Torbası
 Corn_Seeds	Mısır Tohumları
+Dish_Soup_CrowStew	Leş Çorbası
 ColorCan_CottonCandy	Pamuk Şeker Boya Kutusu
 Hoodie_01	Pamuklu Kapüşonlu Üst
 Hoodie_02	Pamuklu Kapüşonlu Üst
@@ -677,6 +699,8 @@ Crackers	Kraker
 Cream	Krem
 Cricket	Kriket
 FishingBait_Cricket	Kriket Balık Yemi
+CrowCorpse	Karga Leşi
+Crow_Meat	Karga Eti
 1H_Crowbar	Kazayağı
 Fish_CrucianCarp	Havuz Sazanı
 Cruiser_Brakelight_Item	Kruvazör Fren Lambası
@@ -695,12 +719,6 @@ Currant	Frenk üzümü
 Zombie_Impersonator_Suit	Lanetli Kukla Elbisesi
 WeaponCharm_Ear	Kesilmiş Kulak Silah Charm'ı
 WeaponCharm_Finger	Kesici Parmak Silah Charm'ı
-Dentex_Fillet	Dantex Fileto
-ColorCan_DarkBrown	Koyu Kahverengi Boya Kutusu
-ColorCan_DarkGreen	Koyu Yeşil Boya Kutusu
-ColorCan_DarkGrey	Koyu Gri Boya Kutusu
-ColorCan_DarkUrban	Koyu Kentsel Boya Kutusu
-Date	Tarih
 Weapon_Deagle_357	DEagle .357
 Magazine_DEagle_357	Şarjör — DEagle .357
 Magazine_DEagle_50	Şarjör — DEagle .50
@@ -708,6 +726,14 @@ Weapon_Parts_Deagle_357	DEagle 357 Silah Parçaları
 Weapon_DEagle_50	DEagle 50
 Weapon_DEagle_50Gold	DEagle 50
 Weapon_Parts_DEagle_50	DEagle 50 Silah Parçaları
+Weapon_DT11B	DT11B
+Weapon_Parts_DT11b	DT11B Silah Parçaları
+Dentex_Fillet	Dantex Fileto
+ColorCan_DarkBrown	Koyu Kahverengi Boya Kutusu
+ColorCan_DarkGreen	Koyu Yeşil Boya Kutusu
+ColorCan_DarkGrey	Koyu Gri Boya Kutusu
+ColorCan_DarkUrban	Koyu Kentsel Boya Kutusu
+Date	Tarih
 Christmas_Paper_01	Dekorasyon Kağıdı
 Christmas_Paper_02	Dekorasyon Kağıdı
 Christmas_Paper_03	Dekorasyon Kağıdı
@@ -755,6 +781,7 @@ Donkey_Steak	Eşek bifteği
 Donkey_Torso	Eşek gövdesi
 FishingHook2	Çift Balık Kancası
 FishingHookPack3	İkili Balık Kancası Paketi
+FishingHookPack3_SpecialistAngler	Çift İğne Paketi
 Double_Bang_Firecracker	Çift Patlama Havai Fişek
 Christmas_tree	Douglas Köknar
 Baseball_Cap_11	Dreamreaper Kapak
@@ -764,9 +791,10 @@ Driving_Gloves_01_01	Sürüş Eldivenleri
 Driving_Gloves_01_02	Sürüş Eldivenleri
 Driving_Gloves_01_03	Sürüş Eldivenleri
 Driving_Gloves_01_04	Sürüş Eldivenleri
-Weapon_DT11B	DT11B
-Weapon_Parts_DT11B	DT11B Silah Parçaları
+WeaponCharm_Duck	Ördek Hedef Süsü
 Duct_Tape	Koli Bandı
+EMP_Grenade	EMP El bombası
+1H_EMpossible_Knife	EMpossible Bıçak
 2_pieces_Ear_Necklace	Kulak Kolye
 4_pieces_Ear_Necklace	Kulak Kolye
 6_pieces_Ear_Necklace	Kulak Kolye
@@ -788,8 +816,6 @@ Emergency_bandage	Acil Durum Bandajı
 Emergency_bandage_Deluxe	Acil Durum Bandajı
 Emergency_bandage_Big	Acil Durum Bandajı Paketi
 Emergency_bandage_Big_Deluxe	Acil Durum Bandajı Paketi
-EMP_Grenade	EMP El bombası
-1H_EMpossible_Knife	EMpossible Bıçak
 EmptyBag	Boş Çanta
 Christmas_Box	Boş Kutu
 Lock_Item_Advanced	Zorunlu Kilit
@@ -824,8 +850,8 @@ Work_Jacket_03	İtfaiyeci Ceketi
 Working_pants_01_01	İtfaiyeci Pantolonu
 Working_pants_01_02	İtfaiyeci Pantolonu
 Working_pants_01_03	İtfaiyeci Pantolonu
-Fireworks_Small	Havai Fişek Küçük
 Fireworks_Big	Fireworks Küçük - Fireworks Büyük
+Fireworks_Small	Havai Fişek Küçük
 Fish	Balık
 FishingHook	Balık Kancası
 FishItem	Balık Öğesi
@@ -834,7 +860,9 @@ WeaponCharm_Fish_Bowl	Akvaryum Silah Tılsımı
 FishingFloater	Balıkçılık Şamandırası
 FishingFloater1	Balıkçılık Şamandırası
 FishingFloaterPack1	Balıkçılık Şamandıra Paketi
+FishingFloaterPack1_SpecialistAngler	Balık Şamandıra Paketi
 FishingFloaterPack2	Balıkçılık Şamandıra Paketi
+FishingFloaterPack2_SpecialistAngler	Balık Şamandıra Paketi 2
 Boonie_Hat_01	Balıkçı Şapkası
 Boonie_Hat_02	Balıkçı Şapkası
 Boonie_Hat_03	Balıkçı Şapkası
@@ -926,6 +954,12 @@ Guitar	Gitar
 Gun_Powder	Silah Tozu
 Zombie_guts	Cesaret
 Halloween_Anonymous_Mask_01	Guy Fawkes Maske
+Weapon_SF19	HS SF19
+Magazine_SF19	Şarjör — HS SF19
+Weapon_Parts_SF19	HS SF19 Silah Parçaları
+Weapon_HS9	HS-9
+Weapon_Parts_HS9	HS-9 Silah Parçaları
+Magazine_HS9	Şarjör — HS9
 Halloween_Mask_BabyDoll_02	Cadılar Bayramı Maskesi
 Halloween_Mask_Clown_03	Cadılar Bayramı Maskesi
 Halloween_Mask_Greek	Cadılar Bayramı Maskesi
@@ -939,12 +973,14 @@ Halloween_Mask_Wooden_09	Cadılar Bayramı Maskesi
 Hand_Drill	El Matkabı
 Hand_Fan_01	El Fanı
 WeaponSuppressor_Handgun	Tabanca Bastırıcı
+Hanging_JackOLantern	Asılı Balkabağı Feneri
 WeaponCharm_Happy_Emoji	Mutlu Emoji Silah Charm'ı
 Harmonica	Mızıka
 Hazelnuts	ela
 ColorCan_HazyPurple	Puslu Mor Boya Kutusu
 Head_Bags_01	Kafa Çuval
 Hemostatic_Dressing	Hemostatik Pansuman
+Animal_Lure	Otçul Yem Karışımı
 HH_Shoes_03_01	Yüksek Topuk Ayak Bileği Çizmeler
 HH_Shoes_03_02	Yüksek Topuk Ayak Bileği Çizmeler
 HH_Shoes_03_03	Yüksek Topuk Ayak Bileği Çizmeler
@@ -995,16 +1031,9 @@ WeaponCharm_Horseshoe	At Nalı Silah Charm'ı
 Hose	Hortum
 Hospital_Pants	Hastane Pantolonu
 Hospital_Shirt_01	Hastane Gömleği
-Weapon_SF19	HS SF19
-Magazine_SF19	Şarjör — HS SF19
-Weapon_Parts_SF19	HS SF19 Silah Parçaları
-Weapon_HS9	HS-9
-Weapon_Parts_HS9	HS-9 Silah Parçaları
-Magazine_HS9	Şarjör — HS9
 Prisoner_Left_Arm	İnsan Kolu
 Prisoner_Right_Arm	İnsan Kolu
 Human_Ears	İnsan Kulağı
-Prisoner_Left_Foot	İnsan ayağı
 Prisoner_Right_Foot	İnsan Ayağı
 Human_guts	İnsan Bağırsakları
 Prisoner_Head	İnsan kafası
@@ -1015,11 +1044,13 @@ Human_Skin	İnsan Derisi
 Human_Steak	İnsan Biftek
 Human_Teeth	İnsan Dişleri
 Prisoner_Torso	İnsan Gövdesi
+Prisoner_Left_Foot	İnsan ayağı
 1H_Hunter	Avcı
 Weapon_Hunter85_V2	Hunter 85
 Magazine_Hunter85_V2	Şarjör — Hunter 85
 Weapon_Parts_Hunter85	Hunter 85 Silah Parçaları
 WeaponSuppressor_Hunter	Susturucu — Hunter
+HuntersBlind_WoodlandHunter	Avcı Gizlenme Çadırı
 WeaponScope_HuntingScope	Dürbün — avcılık
 Icing_Sugar	Pudra Şekeri
 ImprovisedCal50Turret	Doğaçlama .50 Cal Taret
@@ -1074,6 +1105,7 @@ WeaponSuppressor_ImprovisedOilCan_01	Doğaçlama Yağ Kutusu Bastırıcı
 PaintSprayer	Doğaçlama Boya Püskürtücü
 Dish_Pasta_Improvised	Doğaçlama Makarna Yemeği
 Weapon_Parts_Impro_Pistol	Doğaçlama Tabanca Silah Parçaları
+Improvised_Quiver_02_Event	Doğaçlama Sadak
 Improvised_Quiver_02_Rags	Doğaçlama Sadak
 Raincoat_Improvised	Doğaçlama Yağmurluk
 Dish_Rice_Improvised	Doğaçlama Pilav Yemeği
@@ -1111,6 +1143,7 @@ IntEA_Level2	Zeka Geliştirme Ampul Seviyesi 2
 IntEA_Level3	Zeka Geliştirme Ampul Seviyesi 3
 Lock_Item_Basic	Demir Kilit
 Isopropyl_alcohol	İzopropil alkol
+Baseball_Cap_12	JW Kapak
 Jack_o_Lantern_01	Jack-o'-fener
 Jack_o_Lantern_02	Jack-o'-fener
 Jack_o_Lantern_03	Jack-o'-fener
@@ -1143,7 +1176,6 @@ Jock_Jacket_04	Sporcu Ceketi
 Joint01	Ortak
 Weapon_Judge44	Yargıç 44
 Weapon_Parts_Judge44	Yargıç 44 Silah Parçaları
-Baseball_Cap_12	JW Kapak
 K6-3_Helmet	K6-3 Kask
 Weapon_98k_Karabiner	Kar98
 Kar98_Bayonet	Kar98 Süngü
@@ -1185,6 +1217,7 @@ Weapon_Krueger	Krueger
 Magazine_Krueger	Şarjör — Krueger
 Weapon_Parts_Krueger	Krueger Silah Parçaları
 1H_Kunai	Kunai
+WeaponCharm_Emoji	LMAO Emoji Silah Charm'ı
 Laika_Engine_Alternator_Item	Laika Alternatör
 Laika_Body_ArmorHeavy_Left	Laika Vücut Zırhı Ağır Sol
 Laika_Body_ArmorHeavy_Right	Laika Vücut Zırhı Ağır Sağ
@@ -1246,12 +1279,11 @@ GlassBottle03	Limon Suyu
 PETBottle03	Limonlu Soda
 PETBottle04	Limonlu Soda
 Ganoderma_Lucidum	Lingzhi Mantarı
-WeaponCharm_Emoji	LMAO Emoji Silah Charm'ı
 Lockpick_Item	Kilitli
 LockpickingBoard	Kilit Açma Tahtası
 ImprovisedRail_Long	Uzun Doğaçlama Ray
-Long_Paddle	Uzun kürek
 Long_wooden_stick	Uzun Tahta Çubuk
+Long_Paddle	Uzun kürek
 Vest_01	Uzun kollu gömlek
 Vest_02	Uzun kollu gömlek
 Vest_03	Uzun kollu gömlek
@@ -1313,6 +1345,20 @@ Weapon_MAC10	MAC-10
 Magazine_MAC10	Şarjör — MAC-10
 WeaponSuppressor_MAC10	Susturucu — MAC-10
 Weapon_Parts_MAC10	MAC-10 Silah Parçaları
+Weapon_MK18	MK18
+WeaponSuppressor_MK18	Susturucu — MK18
+Weapon_Parts_MK18	MK18 Silah Parçaları
+1H_MK5000_Black	MK5000
+1H_MK5000_Metal	MK5000
+MMA_Glove_01	MMA Eldiven
+Weapon_MP5	MP5
+Weapon_MP5_K	MP5 K
+Magazine_MP5	Şarjör — MP5
+Weapon_MP5_SD	MP5 SD
+WeaponSuppressor_MP5	Susturucu — MP5
+Weapon_Parts_MP5	MP5 Silah Parçaları
+MP5_Rail_Short	MP5 demiryolu
+WeaponSights_MRO_Red_Dot	Kırmızı nokta nişangâhı — MRO
 Magnifying_Glass1	Büyüteç
 Vodka	Majestic Bear Votka
 Manchu_Bow_50	Manchu Yay
@@ -1325,6 +1371,7 @@ Marine_Cap_05	Denizcilik Şapkası
 Marine_Cap_06	Denizcilik Şapkası
 Marine_Cap_07	Denizcilik Şapkası
 Marine_Cap_08	Denizcilik Şapkası
+Ultimate_QuestReward_Boots	Usta Avcı Çizmeleri
 Matches	Maçlar
 Mayonnaise	Mayonez
 FishingBait_Meat	Et Balık Yemi
@@ -1334,6 +1381,7 @@ Medical_Glove_01	Medikal Eldivenler
 1H_Medieval_Sword	Ortaçağ Kılıcı
 Battery_Charger_Medium	Orta Boy Pil Şarj Cihazı
 FishingHookPack2	Orta Kanca Paketi
+FishingHookPack2_SpecialistAngler	Orta Boy İğne Paketi
 Lock_Security_Lvl2	Orta Kilit Koruması
 Medium_Vehicle_StorageRack	Orta Boy Araç Depolama Rafı
 FishingHook1	Orta Boy Balık Tutma Kancası
@@ -1358,6 +1406,10 @@ Bundle_Of_Metal_Tips	Metal İpuçları
 HH_Shoes_05_01	Orta Topuklu Sandalet
 HH_Shoes_05_02	Orta Topuklu Sandalet
 HH_Shoes_05_03	Orta Topuklu Sandalet
+Bulletproof_Vest_01_Event	Askeri Balistik Yelek (Etkinlik)
+Bulletproof_Vest_02_Event	Askeri Balistik Yelek (Etkinlik)
+Bulletproof_Vest_03_Event	Askeri Balistik Yelek (Etkinlik)
+Bulletproof_Vest_04_Event	Askeri Balistik Yelek (Etkinlik)
 MilitaryBoots_JNA	Askeri Bot
 MilitaryBoots_Peace	Askeri Bot
 Military_Cap_01	Askeri Şapka
@@ -1402,20 +1454,11 @@ Military_Shirt_08	Askeri Gömlek
 1H_Military_Tomahawk	Askeri Tomahawk
 Milk	Süt
 Leather_Shoes	Mirdas Ayakkabı
-Weapon_MK18	MK18
-WeaponSuppressor_MK18	Susturucu — MK18
-Weapon_Parts_MK18	MK18 Silah Parçaları
-1H_MK5000_Black	MK5000
-1H_MK5000_Metal	MK5000
-MMA_Glove_01	MMA Eldiven
 Mobile_Phone	Cep telefonu
 Hazmat_Suit_Modern	Modern Tehlikeli Madde Elbisesi
 Recurve_Bow_80	Mohawk 80#
 Sensor_Detonator	Hareket Sensörü Patlatıcı
 Motorbike_Battery	Motosiklet Aküsü
-Motorcycle_Boots_01	Motosiklet botları
-Motorcycle_Boots_02	Motosiklet botları
-Motorcycle_Boots_03	Motosiklet botları
 Motorcycle_Glasses_01	Motosiklet Gözlükleri
 Motorcycle_Glasses_02	Motosiklet Gözlükleri
 Motorcycle_Jacket_01	Motosiklet Ceketi
@@ -1426,22 +1469,24 @@ Motorcycle_Mask_02	Motosiklet Maskesi
 Motorcycle_Pants_01	Motosiklet Pantolonu
 Motorcycle_Pants_02	Motosiklet Pantolonu
 Motorcycle_Pants_03	Motosiklet Pantolonu
-Weapon_MP5	MP5
-Weapon_MP5_K	MP5 K
-Magazine_MP5	Şarjör — MP5
-MP5_Rail_Short	MP5 demiryolu
-Weapon_MP5_SD	MP5 SD
-WeaponSuppressor_MP5	Susturucu — MP5
-Weapon_Parts_MP5	MP5 Silah Parçaları
-WeaponSights_MRO_Red_Dot	Kırmızı nokta nişangâhı — MRO
+Motorcycle_Boots_01	Motosiklet botları
+Motorcycle_Boots_02	Motosiklet botları
+Motorcycle_Boots_03	Motosiklet botları
 Mulberry	Dut
 Mustard	Hardal
 Mutant_Animal_Skin	Mutant Hayvan Derisi - Mutant Hayvan Derisi
+Mutant_Bear_Hat_01	Mutant Ayı Şapkası
 Bear_Head_Mutant	Mutant Ayı Kafası
 Mutant_Bear_Steak	Mutant Ayı Bifteği - Mutant Ayı Bifteği
+Mutant_Boar_Hat_01	Mutant Yaban Domuzu Şapkası
 Boar_Head_Mutant	Mutant Domuz Kafası
 Buck_Head_Mutant	Mutant Buck Kafası
+Mutant_Deer_Hat_01	Mutant Geyik Şapkası
 Mutant_Buck_Steak	Mutant Geyik Bifteği
+Mutant_Pork_Steak	Domuz Biftek - Mutant Domuz Biftek
+Mutant_Jacket	Mutant Derisi Ceket
+Mutant_Pants	Mutant Derisi Pantolon
+Mutant_Wolf_Hat_01	Mutant Kurt Şapkası
 Wolf_Head_Mutant	Mutant Kurt Kafası
 Mutant_Wolf_Steak	Mutant Kurt Bifteği - Mutant Kurt Bifteği
 1H_N9_Black	N9 Süngü
@@ -1451,19 +1496,23 @@ ColorCan_NavyBlue	Lacivert Boya Kutusu
 ColorCan_NavyGrey	Lacivert Gri Boya Kutusu
 Needle	İğne
 Night_Vision_Goggles_01	Gece Görüş Gözlüğü
-FishingLine_2	Naylon ip, orta, 0.18 mm
 FishingLinePiece_2	Naylon ip, orta, 0.18 mm
-FishingLine_3	Naylon ip, kalın, 0.25 mm
+FishingLine_2	Naylon ip, orta, 0.18 mm
+FishingLine_2_SpecialistAngler	Orta Naylon Misina, 0.18 mm
 FishingLinePiece_3	Naylon ip, kalın, 0.25 mm
-FishingLine_4	Naylon ip, kalın, 0.5 mm
+FishingLine_3	Naylon ip, kalın, 0.25 mm
+FishingLine_3_SpecialistAngler	Kalın Naylon Misina, 0.25 mm
 FishingLinePiece_4	Naylon ip, kalın, 0.5 mm
-FishingLine_1	Naylon ip, ince, 0.12 mm
+FishingLine_4	Naylon ip, kalın, 0.5 mm
+FishingLine_4_SpecialistAngler	Kalın Naylon Misina, 0.5 mm
 FishingLinePiece_1	Naylon ip, ince, 0.12 mm
-Oak_Nuts	Meşe Fındığı
+FishingLine_1	Naylon ip, ince, 0.12 mm
+FishingLine_1_SpecialistAngler	İnce Naylon Misina, 0.12 mm
 Cal_40_OG-7V	OG-7V
+WeaponSights_OKP-7_Holographic	Holografik nişangâh — OKP
+Oak_Nuts	Meşe Fındığı
 WeaponCharm_Ogre	Ogre Silah Büyüsü
 Oil_Filter	Yağ Filtresi
-WeaponSights_OKP-7_Holographic	Holografik nişangâh — OKP
 Olives	zeytin
 Onion	Soğan
 Chips3	Soğan Halkaları
@@ -1475,16 +1524,20 @@ Open_Finger_Gloves_05	Açık Parmaklı Eldiven
 Open_Finger_Gloves_06	Açık Parmaklı Eldiven
 Opuntia_Fig	Opuntia İnciri
 Orange	Turuncu
-Can02	Portakal suyu
 GlassBottle04	Portakal Suyu
 Orange_Seed_Bag	Portakal Çekirdeği Torbası - Portakal Çekirdeği Torbası
 Orange_Seeds	Portakal Tohumları
+Can02	Portakal suyu
 Fish_Orata	Çipura
 Orata_Fillet	Orata Fileto
 Organic_Fertilizer	Organik Gübre
 HH_Boots_01	Diz üstü çizmeler
 WeaponScope_Dragunov	Dürbün — P-223
 P17_Bayonet	P17 Süngü
+Cal_40_PG-7M	PG-7M
+WeaponScope_POSP	POSP 4x24V
+PromTrap	PROM-1 Benimki
+WeaponScope_PU	Dürbün — PU
 C4_Pack	Paketlenmiş C4
 Padlock	Asma kilit
 Painkillers_01	Ağrı kesiciler - Kabarcık
@@ -1493,10 +1546,10 @@ PainKillers_03	Ağrı kesici - Kavanoz
 Pajama_Pants	Pijama Pantolonu
 Pajama_Shirt_01	Pijama Gömleği
 Pan	Tava
-Inmate_pants	Pantolon
 Inmate_Pants_01_Forest_DigitalDeluxe	Pantolon
 Inmate_Pants_01_Snow_DigitalDeluxe	Pantolon
 Inmate_Pants_01_South_DigitalDeluxe	Pantolon
+Inmate_pants	Pantolon
 Pantyhose_01	Külotlu çorap
 Paper	Kağıt
 Parachute	Paraşüt
@@ -1507,7 +1560,7 @@ Party_Glasses_02	Parti Gözlükleri
 Pasta	Makarna
 Book_Cooking_Pasta	Makarna Yemek Kitabı
 Weapon_PeaceKeeper38	Barış Muhafızı 38
-Weapon_Parts_PeaceKeeper38	Barış Muhafızı 38 Parçalar
+Weapon_Parts_Peacekeeper38	Barış Muhafızı 38 Parçalar
 Peach	şeftali
 CannedPeach	Şeftali Kompostosu
 Peach_Seed_Bag	Şeftali Çekirdeği Çantası - Şeftali Çekirdeği Çantası
@@ -1521,7 +1574,6 @@ Penicillin01	penisilin
 Peppers_Seeds	Biber Tohumları
 Peppers_Seed_Bag	Biber Tohumu Torbası - Biber Tohumu Torbası
 Pesticide	Pestisit
-Cal_40_PG-7M	PG-7M
 2H_Pickaxe	kazma
 Rubber_sheet	Kauçuk Parçası
 Pike_Fillet	Turna Filetosu
@@ -1563,8 +1615,6 @@ Police_Shirt_01	Polis Gömleği
 pOLICE_Sweater_01	Polis Kazak
 Armor_Police_Vest_01	Polis Taktik Yeleği
 Pork_Steak	Domuz bifteği
-Mutant_Pork_Steak	Domuz Biftek - Mutant Domuz Biftek
-WeaponScope_POSP	POSP 4x24V
 PotassiumIodide_Pills_01	Potasyum İyodür Hapları - Blister
 PotassiumIodide_Pills_02	Potasyum İyodür Hapları - Kutu
 PotassiumIodide_Pills_03	Potasyum İyodür Hapları - Kavanoz
@@ -1580,10 +1630,8 @@ Car_Lamp_Ceiling	Premium Elektrik Lambası
 PressureCookerBomb	Düdüklü Tencere Bombası
 Pressure_Dressing	Basınçlı Pansuman
 Compass_Primitive	İlkel Pusula
-PromTrap	PROM-1 Benimki
 Fish_PrussianCarp	Gümüşi havuz balığı
 Psilocybe_Cyanescens	Psilocybe Cyanescens
-WeaponScope_PU	Dürbün — PU
 Pumpkin	Balkabağı
 Pumpkin_Seed_Bag	Kabak Çekirdeği Çanta - Kabak Çekirdeği Çanta
 Pumpkin_Seeds	Kabak Çekirdeği
@@ -1611,6 +1659,22 @@ HH_Wedge_Heels_01_03	Qipao Ayakkabı
 HH_Wedge_Heels_01_04	Qipao Ayakkabı
 HH_Wedge_Heels_01_05	Qipao Ayakkabı
 HH_Wedge_Heels_01_06	Qipao Ayakkabı
+ScopeRail_AK47	RIS Adaptör
+RIS_Armor_Military_Front_Item	RIS Zırh Askeri Cephesi
+RIS_Body_Military_Item	RIS Vücut Askeri
+RIS_BrakeLight_Center_Item	RIS Fren Lambası Merkezi
+RIS_BrakeLight_Left_Item	RIS Fren Lambası Sol
+RIS_BrakeLight_Right_Item	RIS Fren Lambası Sağ
+RIS_Headlight_Left_Item	RIS Far Sol
+RIS_Headlight_Right_Item	RIS Far Sağ
+RIS_Plow_Civilian	RIS Sivil Pulluk
+RIS_Spikes_Military	RIS Spikes Askeri
+RIS_Wheel_Armor_Item	RIS Tekerlek Zırhı
+Weapon_Parts_RPG	RPG Silah Parçaları
+Weapon_RPG7	RPG7
+Weapon_RPK-74	RPK
+Magazine_RPK	Şarjör — RPK
+Weapon_Parts_RPK-74	RPK Silah Parçaları
 Rabbit_Left_Front	Tavşan Sol Ön Çeyrek
 Rabbit_Left_Back	Tavşanın Sol Arka Çeyreği
 RabbitLeg	Tavşan Bacağı
@@ -1696,26 +1760,10 @@ Rider_Helmet_01	Binici Kaskı
 Rider_Helmet_02	Binici Kaskı
 Rider_Helmet_03	Binici Kaskı
 Riot_Helmet_02	İsyan Kaskı
-ScopeRail_AK47	RIS Adaptör
-RIS_Armor_Military_Front_Item	RIS Zırh Askeri Cephesi
-RIS_Body_Military_Item	RIS Vücut Askeri
-RIS_BrakeLight_Center_Item	RIS Fren Lambası Merkezi
-RIS_BrakeLight_Left_Item	RIS Fren Lambası Sol
-RIS_BrakeLight_Right_Item	RIS Fren Lambası Sağ
-RIS_Headlight_Left_Item	RIS Far Sol
-RIS_Headlight_Right_Item	RIS Far Sağ
-RIS_Plow_Civilian	RIS Sivil Pulluk
-RIS_Spikes_Military	RIS Spikes Askeri
-RIS_Wheel_Armor_Item	RIS Tekerlek Zırhı
 Tobacco_Rolled	Haddelenmiş Tütün
 WeaponCharm_Roller_Skate	Paten Silahı Charm'ı
 Rope1	Halat 5m
 Dog_Rose	Kuşburnu
-Weapon_Parts_RPG	RPG Silah Parçaları
-Weapon_RPG7	RPG7
-Weapon_RPK-74	RPK
-Magazine_RPK	Şarjör — RPK
-Weapon_Parts_RPK-74	RPK Silah Parçaları
 Rubber_band	Lastik Bant
 Fish_Ruffe	Trakya levreği
 Ruffe_Fillet	Fırfır Fileto
@@ -1726,6 +1774,24 @@ Skirt_02_04	Fırfırlı Etek
 Skirt_02_05	Fırfırlı Etek
 Skirt_02_06	Fırfırlı Etek
 Skirt_02_07	Fırfırlı Etek
+Weapon_Parts_SCAR_L	SCAR L Silah Parçaları
+Weapon_SCAR_DMR	SCAR-DMR
+Magazine_SCAR_DMR	Şarjör — SCAR-DMR
+Weapon_Parts_SCAR_DMR	SCAR-DMR Silah Parçaları
+Weapon_SCAR_L	SCAR-L
+Scum_Sunrise	SCUM Sunrise
+SCUMkin_Spice_Latte	SCUMkin Spice Latter
+Weapon_SDASS	SDASS 12M
+Weapon_Parts_SDASS	SDASS Silah Parçaları
+Weapon_SKS	SKS
+SKS_Bayonet	SKS Süngü
+Magazine_Clip_SKS	Fişek klipsi — SKS
+Weapon_Parts_SKS	SKS Silah Parçaları
+Spon	SPON
+Weapon_SVD_Dragunov	SVD
+Magazine_SVD_Dragunov	Şarjör — SVD
+WeaponSuppressor_SVD	Susturucu — SVD
+Weapon_Parts_SVD	SVD Silah Parçaları
 Safety_Goggles	Güvenlik Gözlükleri
 Safety_pin	Emniyet Pimi
 Salsify_roots	Salsifikasyon - kökler
@@ -1740,11 +1806,6 @@ CannedSardine_Deluxe	Sardalya
 Sardine_Fillet	Sardalya Fileto
 FishingBait_Sardine	Sardalya Balık Yemi
 1H_Scalpel	Neşter
-Weapon_Parts_SCAR_L	SCAR L Silah Parçaları
-Weapon_SCAR_DMR	SCAR-DMR
-Magazine_SCAR_DMR	Şarjör — SCAR-DMR
-Weapon_Parts_SCAR_DMR	SCAR-DMR Silah Parçaları
-Weapon_SCAR_L	SCAR-L
 Rabbit_Mask_01	Korkunç Tavşan Maskesi
 School_Backpack_01	Okul Sırt Çantası
 School_Backpack_Boy_02	Okul Sırt Çantası
@@ -1757,12 +1818,11 @@ Recurve_Bow	Akrep 40#
 1H_Scout_Black	Scout
 1H_Scout_White	Scout
 Screwdriver	Tornavida
-Scum_Sunrise	SCUM Sunrise
-SCUMkin_Spice_Latte	SCUMkin Spice Latter
-Weapon_SDASS	SDASS 12M
-Weapon_Parts_SDASS	SDASS Silah Parçaları
 SeaSalt_01	Deniz Tuzu
 SeaSalt_02	Deniz Tuzu
+SeagullCorpse	Martı Leşi
+Seagull_Meat	Martı Eti
+1H_Hunters_Skinning_Knife_01	Deneyimli Avcı Yüzme Bıçağı
 WeaponSights_Sentry_RDRS	Nöbetçi RDRS
 WeaponCharm_Sentry	Nöbetçi Silah Büyüsü
 Weapon_Serpent357	Yılan 357
@@ -1784,13 +1844,12 @@ Shemagh_Scarf_05	Shemagh Eşarp
 Shemagh_Scarf_06	Shemagh Eşarp
 Shemagh_Scarf_07	Shemagh Eşarp
 Shemagh_Scarf_08	Shemagh Eşarp
+Shimoro_Pants	Eşofman Altı - Shimoro Pantolon
 Shimoro_Vest	Shimoro Yelek
-Inmate_shirt_01	Gömlek
 Inmate_Shirt_01_Forest_DigitalDeluxe	Gömlek
 Inmate_Shirt_01_South_DigitalDeluxe	Gömlek
+Inmate_shirt_01	Gömlek
 ImprovisedRail_Short	Kısa Doğaçlama Ray
-Short_Paddle_A	Kısa kürek
-Short_Paddle_B	Kısa kürek
 Shorts_Pants_01_01	Kısa Pantolon
 Shorts_Pants_01_02	Kısa Pantolon
 Shorts_Pants_01_03	Kısa Pantolon
@@ -1806,6 +1865,8 @@ Short_Trousers_01_02	Kısa Pantolon
 Short_Trousers_01_03	Kısa Pantolon
 Short_Trousers_01_04	Kısa Pantolon
 Short_Trousers_01_05	Kısa Pantolon
+Short_Paddle_A	Kısa kürek
+Short_Paddle_B	Kısa kürek
 2H_Shovel_02	Kürek
 1H_Shuriken	Şuriken
 SidecarBike_Brakelight_Item	Sepet Bisiklet Fren Lambası
@@ -1827,7 +1888,7 @@ Bear_Skinned	Derisi Yüzülen Ayı
 Boar_Skinned	Derisi yüzülmüş domuz
 Buck_Skinned	Derili Buck
 Doe_Skinned	Derisi yüzülmüş geyik
-Donkey_skinned	Derisi yüzülmüş eşek
+Donkey_Skinned	Derisi yüzülmüş eşek
 Goat_Skinned	Derili Keçi
 Horse_Skinned	Derisi yüzülmüş at
 Rabbit_Skinned	Derisi yüzülmüş tavşan
@@ -1836,10 +1897,6 @@ Skirt_01_01	Etek
 Skirt_01_02	Etek
 Skirt_01_03	Etek
 Skirt_02_08	Etek
-Weapon_SKS	SKS
-SKS_Bayonet	SKS Süngü
-Magazine_Clip_SKS	Fişek klipsi — SKS
-Weapon_Parts_SKS	SKS Silah Parçaları
 Halloween_Mask_Scream	Kafatası Maskesi
 WeaponCharm_Skull	Kafatası Silah Charm'ı
 Slav_Reviver	Slav Reviver
@@ -1865,12 +1922,12 @@ Slouch_Hat_01	Kambur Şapka
 Slouch_Hat_02	Kambur Şapka
 12_Gauge_Slug_Ammobox	Slugs Av Tüfeği Mühimmat Kutusu
 Small_Animal_guts	Küçük Hayvan Bağırsakları
-Mine_02	Küçük anti-personel mayını
 1H_Small_Axe	Küçük Balta
 Battery_Charger_Small	Küçük Pil Şarj Cihazı
 WeaponCharm_SmallBullet	Küçük Kurşun Silah Charm'ı
 Christmas_Present_01	Küçük Noel Hediyesi
 FishingHookPack1	Küçük Balık Kancası Paketi
+FishingHookPack1_SpecialistAngler	Küçük İğne Paketi
 Gasoline_Canister_Small	Küçük Benzin Bidonu
 Improvised_Bag_Small_02	Küçük Doğaçlama Sırt Çantası
 LogShed_2	Küçük Kütük Kulübesi
@@ -1885,6 +1942,7 @@ Wooden_Log_Small_01	Küçük Ahşap Kütük
 Wooden_Log_Small_02	Küçük Ahşap Kütük
 Wooden_Log_Small_03	Küçük Ahşap Kütük
 Wooden_Stick	Küçük Tahta Çubuk
+Mine_02	Küçük anti-personel mayını
 Smartphone_Battery	Akıllı Telefon Pili
 Smoke_Grenade	Sis bombası
 Smoke_Grenade_Green	Sis bombası
@@ -1912,7 +1970,14 @@ Book_Cooking_Soup	Çorba Yemek Kitabı
 SoySauce	Soya Sosu
 2H_Shovel_01	Maça Küreği
 CannedSpaghetti	Köfteli Spagetti
+Specialist_Angler_Backpack_01_01	Uzman Balıkçı Sırt Çantası
+Specialist_Angler_Boots	Uzman Balıkçı Çizmesi
+Specialist_Angler_Waders	Uzman Balıkçı Tulumu
+StoneTippedArrow	Uzman Okçu Oku
 Snake_Skin_Bow	Specialist Archer Yay
+Animal_Skin_Quiver_01	Uzman Okçu Sadağı
+Utility_Belt_Hunter	Uzman İzci Kemeri
+Monocular	Uzman İzci Monoküleri
 WeaponScope_Spektral_DR	SpektralDR
 SpicesMix_01	Baharat Karışımı
 SpicesMix_02	Baharat Karışımı
@@ -1933,7 +1998,6 @@ MA1_Spitfire_02	Spitfire Ceket
 MA1_Spitfire_03	Spitfire Ceket
 MA1_Spitfire_04	Spitfire Ceket
 Spliff	Spliff
-Spon	SPON
 Dish_Sandwich_Spon	Kaşık Sandviç
 Spoon	Kaşık
 Scottish_Sporran_Bag_01	Sporran Çanta
@@ -1958,6 +2022,7 @@ Stabproof_Vest_01_06	Bıçaklanmaya Dayanıklı Yelek
 Stabproof_Vest_01_07	Bıçaklanmaya Dayanıklı Yelek
 Stabproof_Vest_01_08	Bıçaklanmaya Dayanıklı Yelek
 Stabproof_Vest_01_09	Bıçaklanmaya Dayanıklı Yelek
+SpecialistStalker_Tomahawk	Takipçi Tomahawk’ı
 Credit_Card_Starter	Başlangıç Banka Kartı
 Book_Cooking_Stew	Güveç Yemek Kitabı
 Stinging_Nettle	Isırgan Otu
@@ -1970,6 +2035,7 @@ Stockings_06	Çoraplar
 Stockings_07	Çoraplar
 Stockings_08	Çoraplar
 Stone	Taş
+WeaponCharm_StoneArrowhead	Taş Ok Ucu Süsü
 1H_Stone_Axe	Taş Balta
 1H_ImprovisedKnife	Taş Bıçak
 Ammo_Crossbow_Bolt_WoodenStoneTip	Taş Ucu Arbalet Oku
@@ -1982,10 +2048,6 @@ SugarBeet	Şeker Pancarı
 Round_Sunglasses	Güneş gözlüğü
 WeaponCharm_Sunglasses_Emoji	Güneş Gözlüğü Emoji Silah Charmı
 Super_Glue	Süper Tutkal
-Weapon_SVD_Dragunov	SVD
-Magazine_SVD_Dragunov	Şarjör — SVD
-WeaponSuppressor_SVD	Susturucu — SVD
-Weapon_Parts_SVD	SVD Silah Parçaları
 Sweater_01	Kazak
 Sweater_02	Kazak
 Sweater_03	Kazak
@@ -2001,13 +2063,18 @@ Tracksuit_Pants_02_02	Eşofman Altı
 Tracksuit_Pants_02_03	Eşofman Altı
 Tracksuit_Pants_02_04	Eşofman Altı
 Tracksuit_Pants_02_05	Eşofman Altı
-Shimoro_Pants	Eşofman Altı - Shimoro Pantolon
 Canned_Corn	tatlı mısır
 CantaloupeMelon_Seed_Bag	Tatlı Kavun Çekirdeği Torbası
 WeaponCharm_Sword	Kılıç Silah Charm'ı
 Syringe	Şırınga
 TC_Backpack	T0pCL4SS Sırt Çantası
 Baseball_Cap_13	T0pCL4SS Kapak
+Weapon_590A11	TEC01 490
+Weapon_Parts_590A11	TEC01 490 Silah Parçaları
+Weapon_M9	TEC01 M9
+Weapon_M9_Silver	TEC01 M9
+WeaponCharm_TEC1	TEC1 Silah Büyüsü
+TNT	TNT
 Tactical_Gloves_01_01	Taktik Eldivenler
 Tactical_Gloves_01_02	Taktik Eldivenler
 Tactical_Gloves_01_03	Taktik Eldivenler
@@ -2017,13 +2084,6 @@ Tactical_Gloves_01_06	Taktik Eldivenler
 Tactical_Gloves_01_07	Taktik Eldivenler
 Tactical_Gloves_01_08	Taktik Eldivenler
 Police_Handgun_Holster	Taktik Tabanca Kılıfı
-Tactical_Handgun_Holster_01	Taktik tabanca kılıfı
-Tactical_Handgun_Holster_02	Taktik tabanca kılıfı
-Tactical_Handgun_Holster_03	Taktik tabanca kılıfı
-Tactical_Handgun_Holster_04	Taktik tabanca kılıfı
-Tactical_Handgun_Holster_05	Taktik tabanca kılıfı
-Tactical_Handgun_Holster_06	Taktik tabanca kılıfı
-Tactical_Handgun_Holster_07	Taktik tabanca kılıfı
 Tactical_Jacket_01_01	Taktik Ceket
 Tactical_Jacket_01_02	Taktik Ceket
 Tactical_Jacket_01_03	Taktik Ceket
@@ -2050,6 +2110,13 @@ Tactical_Sweater_05	Taktik Kazak
 Tactical_Sweater_06	Taktik Kazak
 Tactical_Sweater_07	Taktik Kazak
 Tactical_Vest_01	Taktik Yelek
+Tactical_Handgun_Holster_01	Taktik tabanca kılıfı
+Tactical_Handgun_Holster_02	Taktik tabanca kılıfı
+Tactical_Handgun_Holster_03	Taktik tabanca kılıfı
+Tactical_Handgun_Holster_04	Taktik tabanca kılıfı
+Tactical_Handgun_Holster_05	Taktik tabanca kılıfı
+Tactical_Handgun_Holster_06	Taktik tabanca kılıfı
+Tactical_Handgun_Holster_07	Taktik tabanca kılıfı
 Takedown_Bow	Yayından Kaldırma Yayı
 2H_Tang_Dao	Tang Dao
 2H_Tang_Dao_Black_Dragon	Tang Dao Kara Ejderha
@@ -2069,11 +2136,6 @@ Tangerine_Seed_Bag	Mandalina Çekirdeği Torbası - Mandalina Çekirdeği Torbas
 Tangerine_Seeds	Mandalina Tohumları
 Tea_Pack	Çay Paketi
 TearGasGrenade	Göz yaşartıcı gaz bombası
-Weapon_590A11	TEC01 490
-Weapon_Parts_590A11	TEC01 490 Silah Parçaları
-Weapon_M9	TEC01 M9
-Weapon_M9_Silver	TEC01 M9
-WeaponCharm_TEC1	TEC1 Silah Büyüsü
 Tequila	Tekila
 The_Island_Special	Ada Özel
 Thermometer	Termometre
@@ -2082,7 +2144,6 @@ WeaponCharm_Tiger	Kaplan Silahı Charm'ı
 RH_Tights	Tayt
 Tinder	Çıra
 Tire_Repair_Kit	Lastik Tamir Takımı
-TNT	TNT
 Toaster_Pastries	Ekmek kızartma makinesi hamur işleri
 Toaster_Pastries2	Ekmek kızartma makinesi hamur işleri
 Tobacco	Tütün
@@ -2131,6 +2192,7 @@ Tractor_WheelArmorHeavy_Front_Item	Traktör Tekerleği Zırhı Ağır Ön
 HighTop_Shoes	Antrenör Ayakkabısı
 1H_Traynors_Axe	Traynor'un Baltası
 FishingHookPack4	Tiz Balık Kancası Paketi
+FishingHookPack4_SpecialistAngler	Üçlü İğne Paketi
 FishingHook3	Tiz Balıkçılık Kancası
 Tree_Bark	Ağaç Kabuğu
 Tree_Branches	Ağaç Dalı
@@ -2164,21 +2226,26 @@ Underpants_03	külot
 Underpants_04	külot
 Underpants_05	külot
 F_Bra_Supporter_01	Fanila
+Scum_Shirt_Event_Black	Fanila
+Scum_Shirt_Event_Orange	Fanila
+Scum_Shirt_Event_White	Fanila
 Scum_Shirt_Supporter_Pack_Black_01	Fanila
 Undershirt_01	Fanila
 Cereal_UpNGo	UpNGo Tahıl
 Utility_Belt_01	Yardımcı Kemer
 WeaponSights_V3_Holographic	Holografik nişangâh — V3
-WeaponScope_Vampyr	Dürbün — Vampyr
-VegetableOil	Bitkisel Yağ
-ColorCan_VelvetBrown	Kadife Kahverengi Boya Kutusu
-2H_Katana1	Vhendya'nın Katanası
 Weapon_VHS2_Rail	VHS 2
 Weapon_VHS2	VHS 2 CT
 Weapon_VHS_BG	VHS BG
 Weapon_Parts_VHSBG	VHS BG Silah Parçaları
 Magazine_VHS2	Şarjör — VHS
 Weapon_Parts_VHS	VHS2 Silah Parçaları
+Weapon_VSS_VZ	VSS VZ
+Weapon_Parts_VSS_VZ	VSS VZ Silah Parçaları
+WeaponScope_Vampyr	Dürbün — Vampyr
+VegetableOil	Bitkisel Yağ
+ColorCan_VelvetBrown	Kadife Kahverengi Boya Kutusu
+2H_Katana1	Vhendya'nın Katanası
 Vinegar	Sirke
 Hazmat_Suit_Vintage	Vintage Tehlikeli Madde Elbisesi
 Vintage_Jail_Cap_01	Vintage Hapishane Şapkası
@@ -2191,8 +2258,43 @@ Geek_Goggels	Görüş Camları
 Vitamins_01	Vitamin Hapları - Blister
 Vitamins_02	Vitamin Hapları - Kutu
 Vitamins_03	Vitamin Hapları - Kavanoz
-Weapon_VSS_VZ	VSS VZ
-Weapon_Parts_VSS_VZ	VSS VZ Silah Parçaları
+WW_Engine_Alternator_Item	WW Alternatör
+WW_Bumper_Back_Item	WW Arka Tampon
+WW_Body_Back	WW Vücut Sırtı
+WW_Body_Front	WW Gövde Önü
+WW_Body_Left	WW Gövde Sol
+WW_Body_Right	WW Gövde Sağ
+WW_Body_Top	WW Body Üstü
+WW_Bumper_Armor_Back_Item	WW Tampon Zırhı Sırtı
+WW_Door_ArmorHeavy_BackLeft_Item	WW Kapı Zırhı Ağır Arka Sol
+WW_Door_ArmorHeavy_BackRight_Item	WW Kapı Zırhı Ağır Arka Sağ
+WW_Door_ArmorHeavy_FrontLeft_Item	WW Kapı Zırhı Ağır Ön Sol
+WW_Door_ArmorHeavy_FrontRight_Item	WW Kapı Zırhı Ağır Ön Sağ
+WW_Door_ArmorLight_BackLeft_Item	WW Kapı Zırh Işığı Arka Sol
+WW_Door_ArmorLight_BackRight_Item	WW Kapı Zırh Işığı Arka Sağ
+WW_Door_ArmorLight_FrontLeft_Item	WW Kapı Zırh Işığı Ön Sol
+WW_Door_ArmorLight_FrontRight_Item	WW Kapı Zırh Işığı Ön Sağ
+WW_Door_BackLeft_Item	WW Kapı Arka Sol
+WW_Door_BackRight_Item	WW Kapı Arka Sağ
+WW_Door_FrontLeft_Item	WW Kapı Ön Sol
+WW_Door_FrontRight_Item	WW Kapı Ön Sağ
+WW_Bumper_Front_Item	WW Ön Tampon
+WW_Body_ArmorHeavy_Top_Item	WW Ağır Zırh Üstü
+WW_DoorHood_Item	WW Başlık
+WW_Lights_FrontLeft	WW Işıklar Ön Sol
+WW_Lights_FrontRight	WW Işıklar Ön Sağ
+WW_Lights_RearLeft	WW Arka Sol Işıklar
+WW_Lights_RearRight	WW Arka Sağ Işıklar
+WW_Seat_BackLeft_Item	WW Koltuk Arkası Sol
+WW_Seat_BackRight_Item	WW Koltuk Arkası Sağ
+WW_Seat_FrontLeft_Item	WW Koltuk Ön Sol
+WW_Seat_FrontRight_Item	WW Koltuk Ön Sağ
+WW_DoorTrunk_Item	WW Gövde
+WW_DoorTrunk_ArmorHeavy_Item	WW Ağır Gövde Zırhı
+WW_DoorTrunk_ArmorLight_Item	WW Gövde Zırhı Işığı
+WW_Wheel_ArmorLight_FrontLeft_Item	WW Tekerlek Zırhı Ön Sol
+WW_Wheel_ArmorLight_FrontRight_Item	WW Tekerlek Zırhı Ön Sağ
+WW2_German_Helmet_01	WW2 Alman Kaskı
 Waist_Bag_Small_01	Bel Çantası
 Waist_Bag_Small_02	Bel Çantası
 Waist_Bag_Small_03	Bel Çantası
@@ -2260,7 +2362,17 @@ Wooden_Log_02	Ahşap Kütük
 Wooden_Plank	Ahşap Kalas
 Wooden_Spoon	Tahta Kaşık
 2H_Wooden_Sword	Tahta Kılıç
+T_Banner_WFP	Orman Sancağı
+Hunt_Hearth	Orman Ocağı
+WoodlandHunter_AntlerBackpack_01	Orman Avcısı Sırt Çantası
 Penobscot_Bow_40	Woodland Hunter Yay
+WoodlandHunter_Hat_01	Orman Avcısı Şapkası
+WoodlandHunter_Facemask	Orman Avcısı Maskesi
+WoodlandHunter_Poncho_01	Orman Avcısı Pançosu
+WoodlandHunter_Quiver_01	Orman Avcısı Sadağı
+1H_SkinningKnife	Orman Avcısı Yüzme Bıçağı
+Bench_WFP_01	Orman Kürk Kaplı Bank
+Chair_WFP_01	Orman Minderli Sandalye
 Wool_Gloves_01_01	Yün Eldiven
 Wool_Gloves_01_02	Yün Eldiven
 Wool_Gloves_01_03	Yün Eldiven
@@ -2275,43 +2387,6 @@ Working_Helmet_04	İş Kaskı
 FishingBait_Worm	Solucan Balık Yemi
 Wushu_Spear_Metal	Wushu Mızrak Metal
 Wushu_Spear_Wooden	Wushu Mızrak Metal - Wushu Mızrak Ahşap
-WW_Engine_Alternator_Item	WW Alternatör
-WW_Bumper_Back_Item	WW Arka Tampon
-WW_Body_Back	WW Vücut Sırtı
-WW_Body_Front	WW Gövde Önü
-WW_Body_Left	WW Gövde Sol
-WW_Body_Right	WW Gövde Sağ
-WW_Body_Top	WW Body Üstü
-WW_Bumper_Armor_Back_Item	WW Tampon Zırhı Sırtı
-WW_Door_ArmorHeavy_BackLeft_Item	WW Kapı Zırhı Ağır Arka Sol
-WW_Door_ArmorHeavy_BackRight_Item	WW Kapı Zırhı Ağır Arka Sağ
-WW_Door_ArmorHeavy_FrontLeft_Item	WW Kapı Zırhı Ağır Ön Sol
-WW_Door_ArmorHeavy_FrontRight_Item	WW Kapı Zırhı Ağır Ön Sağ
-WW_Door_ArmorLight_BackLeft_Item	WW Kapı Zırh Işığı Arka Sol
-WW_Door_ArmorLight_BackRight_Item	WW Kapı Zırh Işığı Arka Sağ
-WW_Door_ArmorLight_FrontLeft_Item	WW Kapı Zırh Işığı Ön Sol
-WW_Door_ArmorLight_FrontRight_Item	WW Kapı Zırh Işığı Ön Sağ
-WW_Door_BackLeft_Item	WW Kapı Arka Sol
-WW_Door_BackRight_Item	WW Kapı Arka Sağ
-WW_Door_FrontLeft_Item	WW Kapı Ön Sol
-WW_Door_FrontRight_Item	WW Kapı Ön Sağ
-WW_Bumper_Front_Item	WW Ön Tampon
-WW_Body_ArmorHeavy_Top_Item	WW Ağır Zırh Üstü
-WW_DoorHood_Item	WW Başlık
-WW_Lights_FrontLeft	WW Işıklar Ön Sol
-WW_Lights_FrontRight	WW Işıklar Ön Sağ
-WW_Lights_RearLeft	WW Arka Sol Işıklar
-WW_Lights_RearRight	WW Arka Sağ Işıklar
-WW_Seat_BackLeft_Item	WW Koltuk Arkası Sol
-WW_Seat_BackRight_Item	WW Koltuk Arkası Sağ
-WW_Seat_FrontLeft_Item	WW Koltuk Ön Sol
-WW_Seat_FrontRight_Item	WW Koltuk Ön Sağ
-WW_DoorTrunk_Item	WW Gövde
-WW_DoorTrunk_ArmorHeavy_Item	WW Ağır Gövde Zırhı
-WW_DoorTrunk_ArmorLight_Item	WW Gövde Zırhı Işığı
-WW_Wheel_ArmorLight_FrontLeft_Item	WW Tekerlek Zırhı Ön Sol
-WW_Wheel_ArmorLight_FrontRight_Item	WW Tekerlek Zırhı Ön Sağ
-WW2_German_Helmet_01	WW2 Alman Kaskı
 WeaponSights_XPS300_Holographic	Holografik nişangâh — XPS
 Yeast	Maya
 Snowballs_02	Sarı Kartopu

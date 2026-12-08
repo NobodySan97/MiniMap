@@ -116,6 +116,34 @@ namespace ScumMiniMap {
         // Layered windows pass fully transparent pixels to the game before WPF
         // hit testing runs. One alpha step keeps the tactical map clickable at 0%.
         static readonly Brush tacticalHitSurface=WpfFieldTheme.ColorBrush("#01000000");
+        static readonly Brush deathInk=WpfFieldTheme.ColorBrush("#FF654F");
+        static readonly Pen groundPen2=FrozenPen(WpfFieldTheme.Ground,2),groundPen15=FrozenPen(WpfFieldTheme.Ground,1.5),cyanPen2=FrozenPen(WpfFieldTheme.Cyan,2),inkPen1=FrozenPen(WpfFieldTheme.Ink,1),deathPen2=FrozenPen(deathInk,2);
+        static readonly StreamGeometry playerArrowGeometry=BuildPlayerArrowGeometry();
+        static readonly Dictionary<long,Pen> routePenCache=new Dictionary<long,Pen>();
+        static Pen FrozenPen(Brush brush,double thickness,DashStyle dash=null) {
+            var pen=new Pen(brush,thickness) { StartLineCap=PenLineCap.Round,EndLineCap=PenLineCap.Round };
+            if(dash!=null)pen.DashStyle=dash;
+            pen.Freeze();return pen;
+        }
+        internal static Pen RoutePen(Brush brush,double thickness,bool verified,bool dotted=false) {
+            var solid=brush as SolidColorBrush;
+            if(solid==null)return FrozenPen(brush,thickness,dotted?DashStyles.Dot:verified?null:DashStyles.Dash);
+            var c=solid.Color;
+            long key=((long)(uint)((c.A<<24)|(c.R<<16)|(c.G<<8)|c.B)<<16)|((long)Math.Round(thickness*10)<<2)|(dotted?2L:verified?0L:1L);
+            Pen pen;
+            if(!routePenCache.TryGetValue(key,out pen)) {
+                if(routePenCache.Count>=128)routePenCache.Clear();
+                var frozenBrush=solid.IsFrozen?solid:(SolidColorBrush)new SolidColorBrush(c).GetAsFrozen();
+                pen=FrozenPen(frozenBrush,thickness,dotted?DashStyles.Dot:verified?null:DashStyles.Dash);
+                routePenCache.Add(key,pen);
+            }
+            return pen;
+        }
+        static StreamGeometry BuildPlayerArrowGeometry() {
+            var arrow=new StreamGeometry();
+            using(var context=arrow.Open()) { context.BeginFigure(new Point(0,-13),true,true);context.LineTo(new Point(9,10),true,false);context.LineTo(new Point(0,5),true,false);context.LineTo(new Point(-9,10),true,false); }
+            arrow.Freeze();return arrow;
+        }
         static readonly System.Runtime.CompilerServices.ConditionalWeakTable<DrawingPoint[],StreamGeometry> zoneGeometryCache=new System.Runtime.CompilerServices.ConditionalWeakTable<DrawingPoint[],StreamGeometry>();
         static readonly System.Runtime.CompilerServices.ConditionalWeakTable<DrawingPoint[][],StreamGeometry> habitatGeometryCache=new System.Runtime.CompilerServices.ConditionalWeakTable<DrawingPoint[][],StreamGeometry>();
         sealed class GeometryBounds { internal Rect Value;internal GeometryBounds(StreamGeometry geometry) { Value=geometry.Bounds; } }
@@ -134,13 +162,14 @@ namespace ScumMiniMap {
         string terrainLayerKey,annotationLayerKey,trailLayerKey,terrainDrawingKey,queuedTerrainKey;
         DrawingGroup terrainDrawing,trailDrawing,annotationDrawing,staticDrawing;
         CameraScene presentedCameraScene;
+        CompactWorldScene compactWorldScene;
         bool layersDrawn,layersCameraRasterized;
         internal int TerrainRevision,TerrainLayerBuilds,AnnotationLayerBuilds,LiveLayerBuilds;
         protected override int VisualChildrenCount { get { return mapLayers==null?0:mapLayers.Count; } }
         protected override Visual GetVisualChild(int index) { return mapLayers[index]; }
         void ClearTacticalLayers() {
             if(!layersDrawn)return;foreach(DrawingVisual layer in mapLayers)using(layer.RenderOpen()) { }
-            layersDrawn=layersCameraRasterized=false;sharedLayerKey=terrainLayerKey=annotationLayerKey=trailLayerKey=terrainDrawingKey=queuedTerrainKey=null;terrainDrawing=trailDrawing=annotationDrawing=staticDrawing=null;presentedCameraScene=null;
+            layersDrawn=layersCameraRasterized=false;sharedLayerKey=terrainLayerKey=annotationLayerKey=trailLayerKey=terrainDrawingKey=queuedTerrainKey=null;terrainDrawing=trailDrawing=annotationDrawing=staticDrawing=null;presentedCameraScene=null;compactWorldScene=null;
         }
         internal void PublishState(WpfMapState state) {
             Dispatcher.VerifyAccess();State=state;
@@ -175,7 +204,7 @@ namespace ScumMiniMap {
             if(terrainDrawing==null||terrainDrawingKey!=terrainKey) {
                 terrainDrawing=new DrawingGroup();using(var dc=terrainDrawing.Open())DrawMapPass(dc,MapPass.Terrain);terrainDrawing.Freeze();terrainDrawingKey=terrainKey;TerrainLayerBuilds++;
             }
-            string trailKey=camera+"|"+State.History+"|"+State.HistoryColor+"|"+Identity(State.Trail);
+            string trailKey=(Compact&&!DirectTerrain&&ShouldUseCompactWorldScene(State))?"compact-baked":camera+"|"+State.History+"|"+State.HistoryColor+"|"+Identity(State.Trail);
             bool trailChanged=trailLayerKey!=trailKey;
             if(trailChanged) { trailDrawing=new DrawingGroup();using(var dc=trailDrawing.Open())DrawMapPass(dc,MapPass.Trail);trailDrawing.Freeze();trailLayerKey=trailKey; }
             string annotation=string.Join("|",new object[]{camera,store,State.Zones,State.Waypoints,State.Labels,State.PoiClustering,State.LabelSize,State.ZoneRevision,Identity(State.Saved),Localization.CurrentCode,CameraInteracting});
@@ -323,7 +352,7 @@ namespace ScumMiniMap {
             }
             string key=string.Join("|",new object[]{width,height,Compact,MapSide(State,width,height,Compact),centre.X,centre.Y,Rotation(State,Compact),State.Labels,State.LabelSize,State.Zones,State.Waypoints,State.PoiClustering,State.Store==null?"":State.Store.GetFilterHashKey(),Localization.CurrentCode});
             if(labelLayout==null||labelLayoutKey!=key||labelLayoutZones!=State.Saved||labelLayoutStore!=State.Store) {
-                labelLayout=SelectLabels(State,width,height,Compact);labelLayoutKey=key;labelLayoutZones=State.Saved;labelLayoutStore=State.Store;labelLayoutSide=MapSide(State,width,height,Compact);labelLayoutCentre=centre;labelLayoutWidth=width;labelLayoutHeight=height;LabelLayoutBuilds++;
+                labelLayout=SelectLabelsScaled(State,width,height,Compact,renderPixelsPerDip);labelLayoutKey=key;labelLayoutZones=State.Saved;labelLayoutStore=State.Store;labelLayoutSide=MapSide(State,width,height,Compact);labelLayoutCentre=centre;labelLayoutWidth=width;labelLayoutHeight=height;LabelLayoutBuilds++;
             }
             return labelLayout;
         }
@@ -388,7 +417,7 @@ namespace ScumMiniMap {
         string hoverText;
         internal string HoverDetails(DrawingPoint at) {
             if(State==null)return null;
-            var store=State.Store;var parts=new List<string>();double side=MapSide(State,ActualWidth,ActualHeight,Compact);
+            var store=State.Store;var parts=new List<string>();double side=MapSide(State,ActualWidth,ActualHeight,Compact);if(side<=0)return null;
             foreach(var shared in State.SharedMarkers.Where(sharedItem=>MarkerDistance(new DrawingPoint((float)sharedItem.X,(float)sharedItem.Y),at)<=14/side))parts.Add(SharedMarkerLabel(shared));
             if(store==null||!store.MasterEnabled)return parts.Count==0?null:string.Join(Environment.NewLine,parts);
             double hit=18/side;var cluster=Index(PoiClusters(State,ActualWidth,ActualHeight,Compact)).Query(new Rect(at.X-hit,at.Y-hit,hit*2,hit*2)).Where(c=>MarkerDistance(c.Point,at)<=(c.Radius+3)/side).OrderBy(c=>MarkerDistance(c.Point,at)).FirstOrDefault();
@@ -402,42 +431,114 @@ namespace ScumMiniMap {
             return parts.Count==0?null:string.Join(Environment.NewLine,parts.Distinct());
         }
         internal static void DrawPlayer(DrawingContext dc,Point p,double yaw,Brush ink,bool heading) {
-            dc.PushTransform(new RotateTransform(yaw-90,p.X,p.Y));
-            var arrow=new StreamGeometry();using(var context=arrow.Open()) { context.BeginFigure(new Point(p.X,p.Y-13),true,true);context.LineTo(new Point(p.X+9,p.Y+10),true,false);context.LineTo(new Point(p.X,p.Y+5),true,false);context.LineTo(new Point(p.X-9,p.Y+10),true,false); }
-            if(heading)dc.DrawGeometry(ink,new Pen(WpfFieldTheme.Ground,2),arrow);else dc.DrawEllipse(ink,new Pen(WpfFieldTheme.Ground,2),p,7,7);dc.Pop();
+            if(heading) {
+                var transform=new Matrix();transform.Rotate(yaw-90);transform.Translate(p.X,p.Y);
+                dc.PushTransform(new MatrixTransform(transform));
+                dc.DrawGeometry(ink,groundPen2,playerArrowGeometry);
+                dc.Pop();
+            } else {
+                dc.DrawEllipse(ink,groundPen2,p,7,7);
+            }
         }
         internal const double RouteThickness=4;
-        internal static string PaletteSeed(int index) {
-            if(index<0||index>=16)throw new ArgumentOutOfRangeException("index");
-            // Pick evenly spaced existing identity hues. Old clients render the
-            // same selected colour without a new protocol or extra map markers.
-            uint target=(uint)(index*225);
-            for(uint value=0;value<1000000;value++) {
-                string seed=value.ToString("x8",CultureInfo.InvariantCulture);uint hash=2166136261;
-                unchecked { foreach(char c in seed)hash=(hash^c)*16777619; }
-                if(hash%3600==target)return seed;
+        internal const int MemberPaletteCount=24;
+        struct MemberSwatch { internal readonly string Seed;internal readonly byte R,G,B;internal MemberSwatch(string seed,byte r,byte g,byte b) { Seed=seed;R=r;G=g;B=b; } }
+        static readonly MemberSwatch[] memberPalette=new[]{
+            new MemberSwatch("000008e0",255,36,36),   // Vivid Red
+            new MemberSwatch("00000641",41,121,255),  // Royal Blue
+            new MemberSwatch("0000034b",56,255,20),   // Neon Lime
+            new MemberSwatch("00001cf3",255,235,0),   // Pure Yellow
+            new MemberSwatch("00000ad6",0,229,255),   // Electric Cyan
+            new MemberSwatch("000027aa",255,40,220),  // Hot Magenta
+            new MemberSwatch("00000492",255,105,0),   // Vivid Orange
+            new MemberSwatch("0000014f",255,255,255), // Pure White
+            new MemberSwatch("00001e8a",0,200,95),    // Emerald
+            new MemberSwatch("00000018",150,70,255),  // Vivid Violet
+            new MemberSwatch("00003c4e",255,130,130), // Salmon
+            new MemberSwatch("00000373",255,172,0),   // Rich Amber
+            new MemberSwatch("0000176c",0,64,200),    // Deep Cobalt
+            new MemberSwatch("00001d51",0,170,150),   // Deep Teal
+            new MemberSwatch("00001df4",176,18,58),   // Burgundy
+            new MemberSwatch("0000147c",198,255,0),   // Chartreuse
+            new MemberSwatch("00000a59",110,212,255), // Sky Blue
+            new MemberSwatch("00000083",255,20,136),  // Hot Pink
+            new MemberSwatch("000000c0",28,130,60),   // Forest Green
+            new MemberSwatch("000011af",205,155,255), // Lavender
+            new MemberSwatch("00000a86",255,220,150), // Warm Cream
+            new MemberSwatch("000006ab",128,255,184), // Mint
+            new MemberSwatch("00000771",176,192,208), // Cool Silver
+            new MemberSwatch("000003df",196,84,34)    // Copper
+        };
+        static readonly Dictionary<string,Brush> paletteBrushBySeed=BuildPaletteBrushMap();
+        static Dictionary<string,Brush> BuildPaletteBrushMap() {
+            var map=new Dictionary<string,Brush>(memberPalette.Length,StringComparer.OrdinalIgnoreCase);
+            foreach(var swatch in memberPalette) {
+                var ink=new SolidColorBrush(Color.FromRgb(swatch.R,swatch.G,swatch.B));
+                ink.Freeze();
+                map[swatch.Seed]=ink;
             }
-            throw new InvalidOperationException("Member palette unavailable");
+            return map;
+        }
+        internal static string PaletteSeed(int index) {
+            if(index<0||index>=memberPalette.Length)throw new ArgumentOutOfRangeException("index");
+            // Each seed matches the nearest identity hue on older clients while
+            // rendering crisp high-contrast colours on updated clients.
+            return memberPalette[index].Seed;
+        }
+        static readonly Dictionary<string,Brush> memberInkCache=new Dictionary<string,Brush>(StringComparer.Ordinal);
+        static readonly Dictionary<int,Brush> argbBrushCache=new Dictionary<int,Brush>();
+        static readonly object inkCacheLock=new object();
+        static readonly StreamGeometry sharedDiamondGeometry=BuildDiamondGeometry();
+        static StreamGeometry BuildDiamondGeometry() {
+            var g=new StreamGeometry();
+            using(var shape=g.Open()) { shape.BeginFigure(new Point(0,-8),true,true);shape.LineTo(new Point(7,0),true,false);shape.LineTo(new Point(0,8),true,false);shape.LineTo(new Point(-7,0),true,false); }
+            g.Freeze();return g;
+        }
+        static Brush FrozenBrush(int argb) {
+            lock(inkCacheLock) {
+                Brush b;
+                if(argbBrushCache.TryGetValue(argb,out b))return b;
+                if(argbBrushCache.Count>=512)argbBrushCache.Clear();
+                var created=new SolidColorBrush(Color.FromArgb((byte)(argb>>24),(byte)(argb>>16),(byte)(argb>>8),(byte)argb));
+                created.Freeze();argbBrushCache[argb]=created;return created;
+            }
         }
         internal static Brush MemberInk(string ownerId) {
             if(string.IsNullOrEmpty(ownerId))return WpfFieldTheme.Amber;
+            lock(inkCacheLock) {
+                Brush cached;
+                if(memberInkCache.TryGetValue(ownerId,out cached))return cached;
+            }
             // Relay rosters prefix the transport identity with the group ID.
             // Hash only the member so every viewer uses the same color.
             string member=ownerId.Substring(ownerId.LastIndexOf(':')+1);
             if(member.Length==32&&member.All(Uri.IsHexDigit))member=member.Substring(0,8).ToLowerInvariant();
+            Brush paletteInk;
+            if(paletteBrushBySeed.TryGetValue(member,out paletteInk)) {
+                lock(inkCacheLock) {
+                    if(memberInkCache.Count>=512)memberInkCache.Clear();
+                    memberInkCache[ownerId]=paletteInk;
+                }
+                return paletteInk;
+            }
             uint hash=2166136261;unchecked { foreach(char c in member)hash=(hash^c)*16777619; }
             double hue=(hash%3600)/600.0,chroma=.68,x=chroma*(1-Math.Abs(hue%2-1)),m=.30;
             double r=0,g=0,b=0;
             if(hue<1) { r=chroma;g=x; }else if(hue<2) { r=x;g=chroma; }else if(hue<3) { g=chroma;b=x; }else if(hue<4) { g=x;b=chroma; }else if(hue<5) { r=x;b=chroma; }else { r=chroma;b=x; }
-            var ink=new SolidColorBrush(Color.FromRgb((byte)((r+m)*255),(byte)((g+m)*255),(byte)((b+m)*255)));ink.Freeze();return ink;
+            var ink=new SolidColorBrush(Color.FromRgb((byte)((r+m)*255),(byte)((g+m)*255),(byte)((b+m)*255)));ink.Freeze();
+            lock(inkCacheLock) {
+                if(memberInkCache.Count>=512)memberInkCache.Clear();
+                memberInkCache[ownerId]=ink;
+            }
+            return ink;
         }
-        Brush OwnerInk(string ownerId) { return string.IsNullOrEmpty(ownerId)?(string.IsNullOrEmpty(State.LocalPeerId)?new SolidColorBrush(Color.FromArgb((byte)(State.RouteColor>>24),(byte)(State.RouteColor>>16),(byte)(State.RouteColor>>8),(byte)State.RouteColor)):MemberInk(State.LocalPeerId)):MemberInk(ownerId); }
+        Brush OwnerInk(string ownerId) { return string.IsNullOrEmpty(ownerId)?(string.IsNullOrEmpty(State.LocalPeerId)?FrozenBrush(State.RouteColor):MemberInk(State.LocalPeerId)):MemberInk(ownerId); }
         Brush RouteInk(string key) { return OwnerInk(string.IsNullOrEmpty(key)?null:key.Substring(0,key.LastIndexOf(':'))); }
         void DrawRoutePlan(DrawingContext dc,SquadRoutePlan plan,Brush ink,Func<DrawingPoint,Point> point) {
             for(int i=0;i<plan.Legs.Length;i++)DrawStreamedRoute(dc,plan.Legs[i],ink,plan.Verified[i],point);
         }
         static string SharedMarkerLabel(SharedMapMarker marker) { int kind;string name=SquadState.IsPing(marker)&&int.TryParse(marker.Id.Substring(8,2),NumberStyles.HexNumber,CultureInfo.InvariantCulture,out kind)&&kind<3?Localization.Get(new[]{"PingDanger","PingLoot","PingPickup"}[kind]):marker.Death?Localization.Get("DeathName"):marker.Name;return (SquadState.IsStop(marker)?Localization.Get(SquadState.IsShared(marker)?"SquadRoute":"SoloRoute")+" · ":marker.Id==SharedMapMarker.GpsId?Localization.Get("SoloRoute")+" · ":"")+marker.Owner+" · "+(SquadState.IsStop(marker)?(SquadState.StopIndex(marker)+1)+". ":"")+name; }
-        SharedMapMarker SharedMarkerAt(DrawingPoint at) { return State==null?null:State.SharedMarkers.Where(marker=>MarkerDistance(new DrawingPoint((float)marker.X,(float)marker.Y),at)<=14/MapSide(State,ActualWidth,ActualHeight,Compact)).OrderBy(marker=>MarkerDistance(new DrawingPoint((float)marker.X,(float)marker.Y),at)).FirstOrDefault(); }
+        SharedMapMarker SharedMarkerAt(DrawingPoint at) { double side=State==null?0:MapSide(State,ActualWidth,ActualHeight,Compact);if(side<=0)return null;return State.SharedMarkers.Where(marker=>MarkerDistance(new DrawingPoint((float)marker.X,(float)marker.Y),at)<=14/side).OrderBy(marker=>MarkerDistance(new DrawingPoint((float)marker.X,(float)marker.Y),at)).FirstOrDefault(); }
         MapZone SharedDestination(DrawingPoint at) { var marker=SharedMarkerAt(at);return marker==null?null:new MapZone { Name=SharedMarkerLabel(marker),Category=ZoneCategory.Custom,Layer="Shared markers",Points=new[]{new DrawingPoint((float)marker.X,(float)marker.Y)},Argb=System.Drawing.Color.Cyan.ToArgb() }; }
         void NavigateTo(DrawingPoint at) {
             var destination=SharedDestination(at);
@@ -451,9 +552,11 @@ namespace ScumMiniMap {
             ToolTip=text==null?null:new ToolTip { Content=new TextBlock { Text=text,TextWrapping=TextWrapping.Wrap,MaxWidth=380 },Background=WpfFieldTheme.Panel,Foreground=WpfFieldTheme.Ink,BorderBrush=WpfFieldTheme.Line,Padding=new Thickness(12) };
             if(HoverChanged!=null)HoverChanged(text);
         }
-        internal bool HitsDestination(DrawingPoint point) { if(State==null||State.Target==null)return false;return MarkerDistance(point,State.Target.Centroid)<=12/MapSide(State,ActualWidth,ActualHeight,Compact); }
+        internal bool HitsDestination(DrawingPoint point) { if(State==null||State.Target==null)return false;double side=MapSide(State,ActualWidth,ActualHeight,Compact);return side>0&&MarkerDistance(point,State.Target.Centroid)<=12/side; }
         static double MarkerDistance(DrawingPoint a,DrawingPoint b) { return Math.Sqrt((a.X-b.X)*(a.X-b.X)+(a.Y-b.Y)*(a.Y-b.Y)); }
         internal ContextMenu BuildContextMenu(DrawingPoint target) {
+            double side=State==null?0:MapSide(State,ActualWidth,ActualHeight,Compact);
+            double hitDistance=side>0?14/side:0;
             var menu=new ContextMenu { Background=WpfFieldTheme.Panel,Foreground=WpfFieldTheme.Ink };
             menu.Items.Add(new MenuItem { Header=DestinationSearch.Sector(target),IsEnabled=false });
             var navigate=new MenuItem { Header=Localization.Get("MapGpsDestination"),ToolTip=Localization.Get("MapGpsSavedHelp") };navigate.Click+=(s,e)=>NavigateTo(target);menu.Items.Add(navigate);
@@ -461,7 +564,7 @@ namespace ScumMiniMap {
             if(RouteStopAt!=null&&State!=null) {
                 var routeMenu=new MenuItem { Header=Localization.Get("RouteList") };
                 var stop=new MenuItem { Header=Localization.Get("SquadAddStop"),IsEnabled=State.LocalRoute.Length<SquadState.MaximumStops,ToolTip=Localization.Get("MapGpsSavedHelp") };stop.Click+=(s,e)=> { var destination=SharedDestination(target);if(destination!=null&&RouteDestination!=null)RouteDestination(destination);else RouteStopAt(target); };menu.Items.Insert(1,stop);
-                var clicked=State.SharedMarkers.Where(m=>SquadState.IsStop(m)&&MarkerDistance(new DrawingPoint((float)m.X,(float)m.Y),target)<=14/MapSide(State,ActualWidth,ActualHeight,Compact)).FirstOrDefault();var chosen=clicked!=null?SquadState.Routes(State.SharedMarkers).FirstOrDefault(r=>SquadState.RouteKey(r[0])==SquadState.RouteKey(clicked)):State.LocalRoute;
+                var clicked=hitDistance>0?State.SharedMarkers.Where(m=>SquadState.IsStop(m)&&MarkerDistance(new DrawingPoint((float)m.X,(float)m.Y),target)<=hitDistance).FirstOrDefault():null;var chosen=clicked!=null?SquadState.Routes(State.SharedMarkers).FirstOrDefault(r=>SquadState.RouteKey(r[0])==SquadState.RouteKey(clicked)):State.LocalRoute;
                 var start=new MenuItem { Header=Localization.Get("SquadStartRoute"),IsEnabled=chosen!=null&&chosen.Length>0 };start.Click+=(s,e)=> { if(RouteNavigate!=null)RouteNavigate(chosen); };routeMenu.Items.Add(start);
                 if(clicked!=null&&clicked.OwnerId==null&&State.LocalRoute.Any(m=>m.Id==clicked.Id)) { var remove=new MenuItem { Header=Localization.Get("SquadDelete")+": "+clicked.Name };remove.Click+=(s,e)=> { if(RouteRemove!=null)RouteRemove(clicked.Id); };routeMenu.Items.Add(remove); }
                 var ownMenu=new MenuItem { Header=Localization.Get("OwnRoute") };foreach(bool shared in new[]{false,true}) { bool kind=shared;var mode=new MenuItem { Header=Localization.Get(shared?"SquadRoute":"SoloRoute"),IsCheckable=true,IsChecked=State.LocalRoute.Length>0&&SquadState.IsShared(State.LocalRoute[0])==shared };mode.Click+=(s,e)=> { if(RouteKind!=null)RouteKind(kind); };ownMenu.Items.Add(mode); }routeMenu.Items.Add(ownMenu);
@@ -470,11 +573,11 @@ namespace ScumMiniMap {
                 var end=new MenuItem { Header=Localization.Get("SquadStopNav"),IsEnabled=State.SquadNavigating||State.Target!=null };end.Click+=(s,e)=> { if(StopNavigationRequested!=null)StopNavigationRequested(); };routeMenu.Items.Add(end);
                 var manage=new MenuItem { Header=Localization.Get("RouteList")+"…" };manage.Click+=(s,e)=> { if(RoutesRequested!=null)RoutesRequested(); };routeMenu.Items.Add(manage);menu.Items.Add(routeMenu);
             }
-            if(NavigatePeer!=null&&State!=null)foreach(var peer in State.Peers.Where(p=>MarkerDistance(MapWindow.ToMap(p.Position),target)<=14/MapSide(State,ActualWidth,ActualHeight,Compact))) { string id=peer.Id;var follow=new MenuItem { Header=Localization.Get("SquadFollow")+": "+peer.Name };follow.Click+=(s,e)=>NavigatePeer(id);menu.Items.Add(follow); }
+            if(NavigatePeer!=null&&State!=null&&hitDistance>0)foreach(var peer in State.Peers.Where(p=>p.Position!=null&&MarkerDistance(MapWindow.ToMap(p.Position),target)<=hitDistance)) { string id=peer.Id;var follow=new MenuItem { Header=Localization.Get("SquadFollow")+": "+peer.Name };follow.Click+=(s,e)=>NavigatePeer(id);menu.Items.Add(follow); }
             if(PingAt!=null)for(int i=0;i<3;i++) { int kind=i;var ping=new MenuItem { Header=Localization.Get(new[]{"PingDanger","PingLoot","PingPickup"}[i]),IsEnabled=PingAvailable==null||PingAvailable(),ToolTip=Localization.Get("SquadPingHelp") };ping.Click+=(s,e)=>PingAt(kind,target);menu.Items.Add(ping); }
             menu.Items.Add(new Separator());var clear=new MenuItem { Header=Localization.Get("WpfClearRoute"),IsEnabled=State!=null&&(State.Target!=null||State.LocalRoute.Length>0) };clear.Click+=(s,e)=> { if(ClearRouteRequested!=null)ClearRouteRequested(); };menu.Items.Add(clear);
-            var saved=State==null||State.Saved==null?null:State.Saved.Where(z=>z.Points!=null&&z.Points.Length==1&&MarkerDistance(target,z.Centroid)<=14/MapSide(State,ActualWidth,ActualHeight,Compact)).OrderByDescending(z=>z.IsDeathMarker).ThenBy(z=>MarkerDistance(target,z.Centroid)).FirstOrDefault();
-            if(saved!=null&&MarkerDistance(target,saved.Centroid)<=14/MapSide(State,ActualWidth,ActualHeight,Compact)) { var delete=new MenuItem { Header=Localization.T("DeleteWaypointNamed",saved.DisplayName) };delete.Click+=(s,e)=> { if(DeleteWaypointRequested!=null)DeleteWaypointRequested(saved); };menu.Items.Add(delete); }
+            var saved=State==null||State.Saved==null||hitDistance<=0?null:State.Saved.Where(z=>z.Points!=null&&z.Points.Length==1&&MarkerDistance(target,z.Centroid)<=hitDistance).OrderByDescending(z=>z.IsDeathMarker).ThenBy(z=>MarkerDistance(target,z.Centroid)).FirstOrDefault();
+            if(saved!=null&&MarkerDistance(target,saved.Centroid)<=hitDistance) { var delete=new MenuItem { Header=Localization.T("DeleteWaypointNamed",saved.DisplayName) };delete.Click+=(s,e)=> { if(DeleteWaypointRequested!=null)DeleteWaypointRequested(saved); };menu.Items.Add(delete); }
             if(AdminMenuAt!=null) { var admin=AdminMenuAt(target);if(admin!=null) { menu.Items.Add(new Separator());menu.Items.Add(admin); } }
             return menu;
         }
@@ -610,55 +713,133 @@ namespace ScumMiniMap {
         void DrawMap(DrawingContext dc) {
             DrawMapPass(dc,MapPass.All);
         }
+        sealed class CompactWorldScene { internal string Key;internal BitmapSource Image;internal DrawingPoint Centre;internal double Span,Side,Pad; }
+        static bool ShouldUseCompactWorldScene(WpfMapState state) {
+            return state!=null&&(state.Opacity>0||state.Grid||(state.Store!=null&&state.Store.MasterEnabled)||(state.History&&state.Trail!=null&&state.Trail.Length>1)||(state.Zones&&state.Saved!=null&&state.Saved.Length>0));
+        }
+        string CompactWorldKey(double width,double height,double side,double dpi) {
+            string store=Identity(State.Store)+"|"+(State.Store==null?"":State.Store.GetFilterHashKey()+"|"+State.Store.MasterEnabled);
+            return string.Join("|",new object[]{width,height,side,State.Opacity,State.Grid,State.GridOpacity,State.History,State.HistoryColor,Identity(State.Trail),State.Zones,State.ZoneRevision,Identity(State.Saved),store,TerrainRevision,Identity(Terrain),Identity(BaseMap),dpi});
+        }
+        void DrawTerrainLayer(DrawingContext dc,double width,double height,double left,double top,double side,double dpi,double overscan) {
+            if(State.Opacity<=0)return;
+            dc.PushOpacity(State.Opacity/100.0);
+            if(Terrain!=null)Terrain.DrawRotated(dc,width,height,left,top,side,dpi,overscan);
+            else if(BaseMap!=null) { dc.PushTransform(new TranslateTransform(left,top));dc.PushTransform(new ScaleTransform(side/1024,side/1024));dc.DrawDrawing(BaseMap);dc.Pop();dc.Pop(); }
+            dc.Pop();
+        }
+        void DrawGridLines(DrawingContext dc,double left,double top,double side,Rect viewport) {
+            for(int i=1;i<5;i++) {
+                double x=left+i*side/5,y=top+i*side/5;
+                if(x>=viewport.Left-1&&x<=viewport.Right+1)dc.DrawLine(inkPen1,new Point(x,Math.Max(top,viewport.Top-1)),new Point(x,Math.Min(top+side,viewport.Bottom+1)));
+                if(y>=viewport.Top-1&&y<=viewport.Bottom+1)dc.DrawLine(inkPen1,new Point(Math.Max(left,viewport.Left-1),y),new Point(Math.Min(left+side,viewport.Right+1),y));
+            }
+        }
+        void DrawGridLabels(DrawingContext dc,double left,double top,double side) {
+            for(int row=0;row<5;row++)for(int col=0;col<5;col++)Label(dc,""+"DCBAZ"[row]+(4-col),new Point(left+col*side/5+8,top+row*side/5+8),WpfFieldTheme.Ink,Math.Max(9,State.LabelSize));
+        }
+        void DrawHabitats(DrawingContext dc,double left,double top,double side,Rect viewport) {
+            if(State.Store==null||!State.Store.MasterEnabled)return;
+            foreach(var habitat in State.Store.Habitats.AsEnumerable().Reverse().Where(State.Store.IsHabitatEnabled)) {
+                if(habitat.Rings==null)continue;
+                var geometry=habitatGeometryCache.GetValue(habitat.Rings,WorldGeometry);
+                var bounds=geometryBoundsCache.GetValue(geometry,g=>new GeometryBounds(g)).Value;
+                bounds.Transform(new Matrix(side,0,0,side,left,top));
+                if(!bounds.IntersectsWith(viewport))continue;
+                int rgb=habitat.Color&0xFFFFFF;
+                dc.PushTransform(new MatrixTransform(side,0,0,side,left,top));
+                dc.DrawGeometry(FrozenBrush((12<<24)|rgb),new Pen(FrozenBrush((100<<24)|rgb),.8/side),geometry);
+                dc.Pop();
+            }
+        }
+        void DrawZonePolygons(DrawingContext dc,double left,double top,double side,Rect viewport) {
+            foreach(var zone in State.Saved.Where(z=>z.Points!=null&&z.Points.Length>2)) {
+                int fillArgb=zone.FillArgb??(((zone.IsFaction||zone.Category==ZoneCategory.Faction?75:40)<<24)|(zone.Argb&0xFFFFFF));
+                var geometry=zoneGeometryCache.GetValue(zone.Points,points=>WorldGeometry(new[]{points}));
+                var bounds=geometryBoundsCache.GetValue(geometry,g=>new GeometryBounds(g)).Value;
+                bounds.Transform(new Matrix(side,0,0,side,left,top));
+                if(!bounds.IntersectsWith(viewport))continue;
+                dc.PushTransform(new MatrixTransform(side,0,0,side,left,top));
+                dc.DrawGeometry(FrozenBrush(fillArgb),new Pen(FrozenBrush(zone.Argb),1.8/side),geometry);
+                dc.Pop();
+            }
+        }
+        CompactWorldScene EnsureCompactWorldScene(double width,double height,double side,DrawingPoint centre,double dpi) {
+            string key=CompactWorldKey(width,height,side,dpi);
+            if(compactWorldScene!=null&&compactWorldScene.Key==key&&compactWorldScene.Side==side
+                &&Math.Abs(centre.X-compactWorldScene.Centre.X)*side<=compactWorldScene.Pad
+                &&Math.Abs(centre.Y-compactWorldScene.Centre.Y)*side<=compactWorldScene.Pad) {
+                return compactWorldScene;
+            }
+            double rotRadius=Math.Ceiling(Math.Sqrt(width*width+height*height)/2)+4;
+            double maxPad=Math.Max(0,Math.Floor(1024/dpi)-rotRadius);
+            double movePad=Math.Min(maxPad,Math.Max(24,Math.Min(96,Math.Round(rotRadius*.3))));
+            int px=Math.Max(1,(int)Math.Ceiling(2*(rotRadius+movePad)*dpi));
+            double span=px/dpi;
+            double worldLeft=span/2-side*centre.X,worldTop=span/2-side*centre.Y;
+            var viewport=new Rect(0,0,span,span);
+            var visual=new DrawingVisual();
+            using(var dc=visual.RenderOpen()) {
+                var worldClip=new Rect(worldLeft,worldTop,side,side);worldClip.Intersect(viewport);
+                dc.PushClip(new RectangleGeometry(worldClip));
+                DrawTerrainLayer(dc,span,span,worldLeft,worldTop,side,dpi,0);
+                if(State.GridOpacity>0&&State.Grid) { dc.PushOpacity(State.GridOpacity/100.0);DrawGridLines(dc,worldLeft,worldTop,side,viewport);dc.Pop(); }
+                DrawHabitats(dc,worldLeft,worldTop,side,viewport);
+                if(State.History&&State.Trail!=null&&State.Trail.Length>1) {
+                    DrawLine(dc,State.Trail.Select(p=>new Point(worldLeft+p.X*side,worldTop+p.Y*side)),RoutePen(FrozenBrush(State.HistoryColor),2,true));
+                }
+                if(State.Zones&&State.Saved!=null)DrawZonePolygons(dc,worldLeft,worldTop,side,viewport);
+                dc.Pop();
+            }
+            var bitmap=new RenderTargetBitmap(px,px,96*dpi,96*dpi,PixelFormats.Pbgra32);
+            bitmap.Render(visual);bitmap.Freeze();
+            compactWorldScene=new CompactWorldScene { Key=key,Image=bitmap,Centre=centre,Span=span,Side=side,Pad=movePad };
+            return compactWorldScene;
+        }
         void DrawMapPass(DrawingContext dc,MapPass pass) {
-            base.OnRender(dc);double w=ActualWidth,h=ActualHeight;if(w<1||h<1)return;
+            double w=ActualWidth,h=ActualHeight;if(w<1||h<1)return;
+            renderPixelsPerDip=VisualTreeHelper.GetDpi(this).PixelsPerDip;
+            double dpiScale=VisualTreeHelper.GetDpi(this).DpiScaleX;
             if(Compact&&State!=null&&State.Shape=="Circle")dc.PushClip(new EllipseGeometry(new Point(w/2,h/2),Math.Min(w,h)/2,Math.Min(w,h)/2));else dc.PushClip(new RectangleGeometry(new Rect(0,0,w,h),Compact?10:0,Compact?10:0));
             if(pass==MapPass.All||pass==MapPass.Terrain)dc.DrawRectangle(Compact?Brushes.Transparent:tacticalHitSurface,null,new Rect(0,0,w,h));
             if(State==null) { dc.Pop();return; }
-            var routeInk=new SolidColorBrush(Color.FromArgb((byte)(State.RouteColor>>24),(byte)(State.RouteColor>>16),(byte)(State.RouteColor>>8),(byte)State.RouteColor));
-            var playerInk=new SolidColorBrush(Color.FromArgb((byte)(State.PlayerColor>>24),(byte)(State.PlayerColor>>16),(byte)(State.PlayerColor>>8),(byte)State.PlayerColor));
+            Brush routeInk=WpfFieldTheme.Amber;
+            Brush playerInk=FrozenBrush(State.PlayerColor);
             double side=MapSide(State,w,h,Compact);DrawingPoint centre=CameraCentre(State,w,h,Compact);
             double left=w/2-side*centre.X,top=h/2-side*centre.Y;
             double rotation=renderRotation=Rotation(State,Compact);
             double overscan=rotation==0?0:Math.Max(w,h);
             var layerViewport=new Rect(-overscan,-overscan,w+2*overscan,h+2*overscan);
-            dc.PushTransform(new RotateTransform(rotation,w/2,h/2));
+            bool rotated=rotation!=0;
+            bool useCompactScene=Compact&&!DirectTerrain&&ShouldUseCompactWorldScene(State);
+            if(rotated)dc.PushTransform(new RotateTransform(rotation,w/2,h/2));
             var visibleWorld=new Rect(left,top,side,side);visibleWorld.Intersect(layerViewport);dc.PushClip(new RectangleGeometry(visibleWorld));
             Func<DrawingPoint,Point> point=p=>new Point(left+p.X*side,top+p.Y*side);
             if(pass==MapPass.All||pass==MapPass.Terrain) {
-            if(State.Opacity>0) {
-                dc.PushOpacity(State.Opacity/100.0);
-                if(Terrain!=null)Terrain.DrawRotated(dc,w,h,left,top,side,VisualTreeHelper.GetDpi(this).DpiScaleX,rotation==0?0:Math.Max(w,h));
-                else { dc.PushTransform(new TranslateTransform(left,top));dc.PushTransform(new ScaleTransform(side/1024,side/1024));if(BaseMap!=null)dc.DrawDrawing(BaseMap);dc.Pop();dc.Pop(); }
-                dc.Pop();
-            }
-            if(State.GridOpacity>0&&(State.Grid||State.GridLabels)) {
-                dc.PushOpacity(State.GridOpacity/100.0);
-                if(State.Grid)for(int i=1;i<5;i++) {
-                    var pen=new Pen(WpfFieldTheme.Ink,1);double x=left+i*side/5,y=top+i*side/5;
-                    if(x>=layerViewport.Left-1&&x<=layerViewport.Right+1)dc.DrawLine(pen,new Point(x,Math.Max(top,layerViewport.Top-1)),new Point(x,Math.Min(top+side,layerViewport.Bottom+1)));
-                    if(y>=layerViewport.Top-1&&y<=layerViewport.Bottom+1)dc.DrawLine(pen,new Point(Math.Max(left,layerViewport.Left-1),y),new Point(Math.Min(left+side,layerViewport.Right+1),y));
+            if(useCompactScene) {
+                var scene=EnsureCompactWorldScene(w,h,side,centre,dpiScale);
+                dc.DrawImage(scene.Image,new Rect(w/2+(scene.Centre.X-centre.X)*side-scene.Span/2,h/2+(scene.Centre.Y-centre.Y)*side-scene.Span/2,scene.Span,scene.Span));
+                if(State.GridOpacity>0&&State.GridLabels) {
+                    dc.PushOpacity(State.GridOpacity/100.0);DrawGridLabels(dc,left,top,side);dc.Pop();
                 }
-                if(State.GridLabels)for(int row=0;row<5;row++)for(int col=0;col<5;col++)Label(dc,""+"DCBAZ"[row]+(4-col),new Point(left+col*side/5+8,top+row*side/5+8),WpfFieldTheme.Ink,Math.Max(9,State.LabelSize));
-                dc.Pop();
+            } else {
+                DrawTerrainLayer(dc,w,h,left,top,side,dpiScale,overscan);
+                if(State.GridOpacity>0&&(State.Grid||State.GridLabels)) {
+                    dc.PushOpacity(State.GridOpacity/100.0);
+                    if(State.Grid)DrawGridLines(dc,left,top,side,layerViewport);
+                    if(State.GridLabels)DrawGridLabels(dc,left,top,side);
+                    dc.Pop();
+                }
+                DrawHabitats(dc,left,top,side,layerViewport);
             }
-            if(State.Store!=null&&State.Store.MasterEnabled)foreach(var habitat in State.Store.Habitats.AsEnumerable().Reverse().Where(State.Store.IsHabitatEnabled)) {
-                if(habitat.Rings==null)continue;var geometry=habitatGeometryCache.GetValue(habitat.Rings,WorldGeometry);var bounds=geometryBoundsCache.GetValue(geometry,g=>new GeometryBounds(g)).Value;bounds.Transform(new Matrix(side,0,0,side,left,top));if(!bounds.IntersectsWith(layerViewport))continue;
-                var color=Color.FromRgb((byte)(habitat.Color>>16),(byte)(habitat.Color>>8),(byte)habitat.Color);
-                dc.PushTransform(new MatrixTransform(side,0,0,side,left,top));dc.DrawGeometry(new SolidColorBrush(Color.FromArgb(12,color.R,color.G,color.B)),new Pen(new SolidColorBrush(Color.FromArgb(100,color.R,color.G,color.B)),.8/side),geometry);dc.Pop();
             }
-            }
-            if((pass==MapPass.All||pass==MapPass.Trail)&&State.History&&State.Trail.Length>1)DrawLine(dc,State.Trail.Select(point),new Pen(new SolidColorBrush(Color.FromArgb((byte)(State.HistoryColor>>24),(byte)(State.HistoryColor>>16),(byte)(State.HistoryColor>>8),(byte)State.HistoryColor)),2));
+            if((pass==MapPass.All||pass==MapPass.Trail)&&!useCompactScene&&State.History&&State.Trail.Length>1)DrawLine(dc,State.Trail.Select(point),RoutePen(FrozenBrush(State.HistoryColor),2,true));
             if(pass==MapPass.All||pass==MapPass.Annotations) {
-            if(State.Zones)foreach(var zone in State.Saved.Where(z=>z.Points!=null&&z.Points.Length>2)) {
-                var outline=Color.FromArgb((byte)(zone.Argb>>24),(byte)(zone.Argb>>16),(byte)(zone.Argb>>8),(byte)zone.Argb);int fillArgb=zone.FillArgb??(((zone.IsFaction||zone.Category==ZoneCategory.Faction?75:40)<<24)|(zone.Argb&0xFFFFFF));
-                var geometry=zoneGeometryCache.GetValue(zone.Points,points=>WorldGeometry(new[]{points}));var bounds=geometryBoundsCache.GetValue(geometry,g=>new GeometryBounds(g)).Value;bounds.Transform(new Matrix(side,0,0,side,left,top));if(!bounds.IntersectsWith(layerViewport))continue;
-                dc.PushTransform(new MatrixTransform(side,0,0,side,left,top));dc.DrawGeometry(new SolidColorBrush(Color.FromArgb((byte)(fillArgb>>24),(byte)(fillArgb>>16),(byte)(fillArgb>>8),(byte)fillArgb)),new Pen(new SolidColorBrush(outline),1.8/side),geometry);dc.Pop();
-            }
+            if(State.Zones&&!useCompactScene)DrawZonePolygons(dc,left,top,side,layerViewport);
             if(State.Zones)foreach(var zone in State.Saved.Where(z=>MapWindow.WpfCustomZone(z)&&z.Points.Length<3)) {
-                var at=point(zone.Points[0]);if(!VisibleMarker(at,w,h,rotation))continue;var color=Color.FromArgb((byte)(zone.Argb>>24),(byte)(zone.Argb>>16),(byte)(zone.Argb>>8),(byte)zone.Argb);dc.DrawEllipse(new SolidColorBrush(color),new Pen(WpfFieldTheme.Ground,1.5),at,6,6);
+                var at=point(zone.Points[0]);if(!VisibleMarker(at,w,h,rotation))continue;dc.DrawEllipse(FrozenBrush(zone.Argb),groundPen15,at,6,6);
             }
-            if(State.Waypoints)foreach(var zone in State.Saved.Where(z=>z.Points!=null&&z.Points.Length==1&&!MapWindow.WpfCustomZone(z)&&!z.IsDeathMarker)) { var at=point(zone.Centroid);if(VisibleMarker(at,w,h,rotation))dc.DrawEllipse(null,new Pen(WpfFieldTheme.Cyan,2),at,5,5); }
+            if(State.Waypoints)foreach(var zone in State.Saved.Where(z=>z.Points!=null&&z.Points.Length==1&&!MapWindow.WpfCustomZone(z)&&!z.IsDeathMarker)) { var at=point(zone.Centroid);if(VisibleMarker(at,w,h,rotation))dc.DrawEllipse(null,cyanPen2,at,5,5); }
             if(State.Store!=null&&State.Store.MasterEnabled) {
                 if(!Compact)DrawRetainedPois(dc,side,left,top,w,h);
                 else foreach(var cluster in VisiblePoiClusters(State,w,h,Compact)) {
@@ -671,13 +852,13 @@ namespace ScumMiniMap {
             foreach(var label in RetainedLabels(w,h))Label(dc,label.Text,RotatePoint(label.At,-rotation,w,h),label.Major?WpfFieldTheme.Ink:WpfFieldTheme.Muted,Math.Max(6,State.LabelSize)+(label.Major?2:0));
             }
             if(pass==MapPass.All||pass==MapPass.Live) {
-            routeInk=(SolidColorBrush)RouteInk(State.ActiveSquadRoute);
+            routeInk=RouteInk(State.ActiveSquadRoute);
             if(State.Route!=null&&State.Route.Success&&State.Position!=null) {
                 var path=State.Route.Polyline;
-                if(path!=null&&path.Length>0)DrawLine(dc,new[]{point(MapWindow.ToMap(State.Position)),point(path[0])},new Pen(routeInk,RouteThickness));
-                else if(State.Target!=null)DrawLine(dc,new[]{point(MapWindow.ToMap(State.Position)),point(State.Target.Centroid)},new Pen(routeInk,RouteThickness));
+                if(path!=null&&path.Length>0)dc.DrawLine(RoutePen(routeInk,RouteThickness,true),point(MapWindow.ToMap(State.Position)),point(path[0]));
+                else if(State.Target!=null)dc.DrawLine(RoutePen(routeInk,RouteThickness,true),point(MapWindow.ToMap(State.Position)),point(State.Target.Centroid));
             }
-            if(State.Target!=null) { var p=point(State.Target.Centroid);dc.DrawEllipse(null,new Pen(routeInk,3),p,9,9);if(!Compact)Label(dc,State.Target.DisplayName,p+new Vector(12,-30),routeInk,13); }
+            if(State.Target!=null) { var p=point(State.Target.Centroid);dc.DrawEllipse(null,RoutePen(routeInk,3,true),p,9,9);if(!Compact)Label(dc,State.Target.DisplayName,p+new Vector(12,-30),routeInk,13); }
             if(State.Position!=null) {
                 DrawPlayer(dc,point(MapWindow.ToMap(State.Position)),State.Position.Yaw,string.IsNullOrEmpty(State.LocalPeerId)?playerInk:MemberInk(State.LocalPeerId),State.Heading);
             }
@@ -691,7 +872,7 @@ namespace ScumMiniMap {
             RouteVerticesDrawn=0;
             if(State.Route!=null&&State.Route.Success&&State.Position!=null&&State.Route.Polyline!=null&&State.Route.Polyline.Length>0) {
                 var path=State.Route.Polyline;var ink=RouteInk(State.ActiveSquadRoute);DrawStreamedRoute(dc,path,ink,true,point);
-                if(State.Target!=null)DrawLine(dc,new[]{point(path[path.Length-1]),point(State.Target.Centroid)},new Pen(ink,RouteThickness));
+                if(State.Target!=null)dc.DrawLine(RoutePen(ink,RouteThickness,true),point(path[path.Length-1]),point(State.Target.Centroid));
             }
             string ownKey=State.LocalRoute.Length>0?SquadState.RouteKey(State.LocalRoute[0]):null;
             if(State.OwnRoutePlan!=null&&ownKey!=State.ActiveSquadRoute)DrawRoutePlan(dc,State.OwnRoutePlan,OwnerInk(null),point);
@@ -699,25 +880,26 @@ namespace ScumMiniMap {
             foreach(var plan in State.OtherRoutePlans.Where(p=>p.Key!=State.ActiveSquadRoute))DrawRoutePlan(dc,plan.Plan,RouteInk(plan.Key),point);
             foreach(var route in SquadState.Routes(State.SharedMarkers)) {
                 string key=SquadState.RouteKey(route[0]);bool ready=key==ownKey&&State.OwnRoutePlan!=null||key==State.ActiveSquadRoute&&State.SquadPlan!=null||State.OtherRoutePlans.Any(p=>p.Key==key);
-                if(!ready)for(int i=1;i<route.Length;i++) { var pen=new Pen(OwnerInk(route[0].OwnerId),RouteThickness) { DashStyle=DashStyles.Dot };dc.DrawLine(pen,point(new DrawingPoint((float)route[i-1].X,(float)route[i-1].Y)),point(new DrawingPoint((float)route[i].X,(float)route[i].Y))); }
+                if(!ready) { var dotPen=RoutePen(OwnerInk(route[0].OwnerId),RouteThickness,false,true);for(int i=1;i<route.Length;i++)dc.DrawLine(dotPen,point(new DrawingPoint((float)route[i-1].X,(float)route[i-1].Y)),point(new DrawingPoint((float)route[i].X,(float)route[i].Y))); }
             }
             foreach(var marker in State.SharedMarkers) {
-                var at=point(new DrawingPoint((float)marker.X,(float)marker.Y));if(!VisibleMarker(at,w,h,rotation))continue;var ink=marker.Death?WpfFieldTheme.ColorBrush("#FF654F"):OwnerInk(marker.OwnerId);
-                if(SquadState.IsPing(marker))ink=marker.Id.Substring(8,2)=="00"?WpfFieldTheme.ColorBrush("#FF654F"):marker.Id.Substring(8,2)=="01"?WpfFieldTheme.Amber:WpfFieldTheme.Cyan;
-                if(marker.Death) { dc.DrawRoundedRectangle(WpfFieldTheme.Ground,new Pen(ink,2),new Rect(at.X-7,at.Y-10,14,19),3,3);dc.DrawLine(new Pen(ink,2),at+new Vector(0,-5),at+new Vector(0,4));dc.DrawLine(new Pen(ink,2),at+new Vector(-4,-1),at+new Vector(4,-1)); }
-                else { var diamond=new StreamGeometry();using(var shape=diamond.Open()) { shape.BeginFigure(at+new Vector(0,-8),true,true);shape.LineTo(at+new Vector(7,0),true,false);shape.LineTo(at+new Vector(0,8),true,false);shape.LineTo(at+new Vector(-7,0),true,false); }dc.DrawGeometry(WpfFieldTheme.Ground,new Pen(ink,2),diamond); }
+                var at=point(new DrawingPoint((float)marker.X,(float)marker.Y));if(!VisibleMarker(at,w,h,rotation))continue;var ink=marker.Death?deathInk:OwnerInk(marker.OwnerId);
+                if(SquadState.IsPing(marker))ink=marker.Id.Substring(8,2)=="00"?deathInk:marker.Id.Substring(8,2)=="01"?WpfFieldTheme.Amber:WpfFieldTheme.Cyan;
+                var markerPen=RoutePen(ink,2,true);
+                if(marker.Death) { dc.DrawRoundedRectangle(WpfFieldTheme.Ground,markerPen,new Rect(at.X-7,at.Y-10,14,19),3,3);dc.DrawLine(markerPen,at+new Vector(0,-5),at+new Vector(0,4));dc.DrawLine(markerPen,at+new Vector(-4,-1),at+new Vector(4,-1)); }
+                else { dc.PushTransform(new TranslateTransform(at.X,at.Y));dc.DrawGeometry(WpfFieldTheme.Ground,markerPen,sharedDiamondGeometry);dc.Pop(); }
                 // Route names belong on the tactical map; the HUD keeps their symbols and guidance.
                 if(!Compact||!SquadState.IsStop(marker)&&marker.Id!=SharedMapMarker.GpsId)Label(dc,SharedMarkerLabel(marker),at+new Vector(11,-19),ink,12);
             }
             foreach(var death in State.Saved.Where(z=>z.IsDeathMarker&&z.Points!=null&&z.Points.Length==1)) {
-                var p=point(death.Centroid);if(!VisibleMarker(p,w,h,rotation))continue;var ink=WpfFieldTheme.ColorBrush("#FF654F");dc.DrawRoundedRectangle(WpfFieldTheme.Ground,new Pen(ink,2),new Rect(p.X-8,p.Y-11,16,20),4,4);
-                dc.DrawLine(new Pen(ink,2),new Point(p.X,p.Y-6),new Point(p.X,p.Y+4));dc.DrawLine(new Pen(ink,2),new Point(p.X-4,p.Y-2),new Point(p.X+4,p.Y-2));
-                Label(dc,death.DisplayName,p+new Vector(12,-21),ink,Compact?11:13);
+                var p=point(death.Centroid);if(!VisibleMarker(p,w,h,rotation))continue;dc.DrawRoundedRectangle(WpfFieldTheme.Ground,deathPen2,new Rect(p.X-8,p.Y-11,16,20),4,4);
+                dc.DrawLine(deathPen2,new Point(p.X,p.Y-6),new Point(p.X,p.Y+4));dc.DrawLine(deathPen2,new Point(p.X-4,p.Y-2),new Point(p.X+4,p.Y-2));
+                Label(dc,death.DisplayName,p+new Vector(12,-21),deathInk,Compact?11:13);
             }
             }
             if((pass==MapPass.All||pass==MapPass.Live)&&Compact&&State.Compass)Label(dc,"N",new Point(w/2-7,h/2-Math.Min(w,h)/2+10),WpfFieldTheme.Ink,11);
             dc.Pop(); // Map bounds: edge guidance belongs to the viewport, including transparent margins.
-            dc.Pop(); // Map rotation.
+            if(rotated)dc.Pop(); // Map rotation.
             if(pass==MapPass.All||pass==MapPass.Live) {
                 DrawDestinationEdge(dc,w,h,p=>RotatePoint(point(p),rotation,w,h),routeInk);
                 DrawPeerEdges(dc,w,h,p=>RotatePoint(point(p),rotation,w,h));
@@ -743,16 +925,18 @@ namespace ScumMiniMap {
             if(!MapWindow.TryDestinationEdge(bounds,circle,new DrawingPoint((float)(width/2),(float)(height/2)),new DrawingPoint((float)destination.X,(float)destination.Y),out tip,out direction))return;
             var rear=new Point(tip.X-direction.X*13,tip.Y-direction.Y*13);var arrow=new StreamGeometry();
             using(var context=arrow.Open()) { context.BeginFigure(new Point(tip.X,tip.Y),true,true);context.LineTo(rear+new Vector(-direction.Y*6,direction.X*6),true,false);context.LineTo(rear+new Vector(direction.Y*6,-direction.X*6),true,false); }
-            dc.DrawGeometry(ink,new Pen(WpfFieldTheme.Ground,2),arrow);
+            arrow.Freeze();
+            dc.DrawGeometry(ink,groundPen2,arrow);
             if(name!=null) {
-                var text=new FormattedText(name,CultureInfo.CurrentCulture,FlowDirection.LeftToRight,new Typeface("Barlow Semi Condensed, Segoe UI"),12,ink,1.0) { MaxTextWidth=Math.Max(1,Math.Min(180,width-40)),MaxLineCount=1,Trimming=TextTrimming.CharacterEllipsis };
+                var text=FormatLabelText(name,12,ink,Math.Max(1,Math.Min(180,width-40)),renderPixelsPerDip);
                 double x=direction.X>.3?tip.X-22-text.Width:direction.X<-.3?tip.X+22:tip.X-text.Width/2;
                 double y=direction.Y>.3?tip.Y-22-text.Height:direction.Y<-.3?tip.Y+22:tip.Y-text.Height/2;
                 var at=new Point(Math.Max(10,Math.Min(width-text.Width-10,x)),Math.Max(10,Math.Min(height-text.Height-10,y)));
                 dc.DrawRoundedRectangle(WpfFieldTheme.Ground,null,new Rect(at.X-4,at.Y-1,text.Width+8,text.Height+2),3,3);dc.DrawText(text,at);
             }
         }
-        internal static WpfMapLabel[] SelectLabels(WpfMapState state,double width,double height,bool compact) {
+        internal static WpfMapLabel[] SelectLabels(WpfMapState state,double width,double height,bool compact) { return SelectLabelsScaled(state,width,height,compact,1.0); }
+        internal static WpfMapLabel[] SelectLabelsScaled(WpfMapState state,double width,double height,bool compact,double pixelsPerDip) {
             if(state==null||!state.Labels||width<=0||height<=0)return new WpfMapLabel[0];
             double side=MapSide(state,width,height,compact);DrawingPoint centre=CameraCentre(state,width,height,compact);
             Func<DrawingPoint,Point> screen=p=>RotatePoint(new Point(width/2+(p.X-centre.X)*side,height/2+(p.Y-centre.Y)*side),Rotation(state,compact),width,height);
@@ -764,57 +948,84 @@ namespace ScumMiniMap {
                 candidates.Add(new WpfMapLabel { Text=zone.DisplayName,At=screen(MapWindow.WpfZoneCentre(zone)),Major=zone.Points.Length>1 });
             }
             if(state.Store!=null&&state.Store.MasterEnabled)foreach(var cluster in VisiblePoiClusters(state,width,height,compact)) {
-                var marker=cluster.Members.FirstOrDefault(m=>m.CategoryId==27||m.CategoryId==26||m.CategoryId==80)??cluster.Members[0];
+                ScumMapMarker marker=cluster.Members[0];
+                for(int i=0;i<cluster.Members.Count;i++) { int cid=cluster.Members[i].CategoryId;if(cid==27||cid==26||cid==80) { marker=cluster.Members[i];break; } }
                 var at=screen(marker.Point);if(at.X<0||at.Y<0||at.X>width||at.Y>height)continue;
                 string name=PoiLabel(state,marker,compact);if(string.IsNullOrWhiteSpace(name))continue;
-                candidates.Add(new WpfMapLabel { Text=name,At=at,Major=marker.CategoryId==27||marker.CategoryId==26||marker.CategoryId==80 });
+                int mcid=marker.CategoryId;
+                candidates.Add(new WpfMapLabel { Text=name,At=at,Major=mcid==27||mcid==26||mcid==80 });
             }
             var result=new List<WpfMapLabel>();var occupied=new List<Rect>();var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach(var item in candidates.Where(c=>c.At.X>=0&&c.At.Y>=0&&c.At.X<=width&&c.At.Y<=height).OrderByDescending(c=>c.Major).ThenBy(c=>(c.At-new Point(width/2,height/2)).LengthSquared)) {
                 if(names.Contains(item.Text))continue;
                 double size=state.LabelSize>0?state.LabelSize:12;
-                var text=LabelText(item.Text,item.Major?size+2:size,WpfFieldTheme.Ink);
+                var text=FormatLabelText(item.Text,item.Major?size+2:size,WpfFieldTheme.Ink,220,pixelsPerDip);
                 double labelWidth=Math.Min(220,text.Width)+8,labelHeight=text.Height+4;
-                foreach(var offset in new[]{new Vector(9,-labelHeight),new Vector(9,8),new Vector(-labelWidth-9,-labelHeight),new Vector(-labelWidth-9,8)}) {
-                    var at=item.At+offset;var box=new Rect(at.X-4,at.Y-1,labelWidth,labelHeight);
-                    if(box.Left<0||box.Top<0||box.Right>width||box.Bottom>height||occupied.Any(r=>r.IntersectsWith(box)))continue;
-                    result.Add(new WpfMapLabel { Text=item.Text,At=at,Major=item.Major });occupied.Add(box);names.Add(item.Text);break;
+                var box1=new Rect(item.At.X+9-4,item.At.Y-labelHeight-1,labelWidth,labelHeight);
+                var box2=new Rect(item.At.X+9-4,item.At.Y+8-1,labelWidth,labelHeight);
+                var box3=new Rect(item.At.X-labelWidth-9-4,item.At.Y-labelHeight-1,labelWidth,labelHeight);
+                var box4=new Rect(item.At.X-labelWidth-9-4,item.At.Y+8-1,labelWidth,labelHeight);
+                foreach(var pair in new[]{Tuple.Create(new Point(item.At.X+9,item.At.Y-labelHeight),box1),Tuple.Create(new Point(item.At.X+9,item.At.Y+8),box2),Tuple.Create(new Point(item.At.X-labelWidth-9,item.At.Y-labelHeight),box3),Tuple.Create(new Point(item.At.X-labelWidth-9,item.At.Y+8),box4)}) {
+                    var box=pair.Item2;
+                    if(box.Left<0||box.Top<0||box.Right>width||box.Bottom>height)continue;
+                    bool overlaps=false;for(int oi=0;oi<occupied.Count;oi++)if(occupied[oi].IntersectsWith(box)) { overlaps=true;break; }
+                    if(overlaps)continue;
+                    result.Add(new WpfMapLabel { Text=item.Text,At=pair.Item1,Major=item.Major });occupied.Add(box);names.Add(item.Text);break;
                 }
                 if(result.Count>=Math.Max(2,Math.Min(compact?3:60,(int)(width*height/(compact?24000:14000)))))break;
             }
             return result.ToArray();
         }
-        static void DrawLine(DrawingContext dc,IEnumerable<Point> points,Pen pen) { var all=points.ToArray();if(all.Length<2)return;var geometry=new StreamGeometry();using(var c=geometry.Open()) { c.BeginFigure(all[0],false,false);c.PolyLineTo(all.Skip(1).ToArray(),true,false); }geometry.Freeze();pen.StartLineCap=pen.EndLineCap=PenLineCap.Round;dc.DrawGeometry(null,pen,geometry); }
+        static void DrawLine(DrawingContext dc,IEnumerable<Point> points,Pen pen) {
+            using(var e=points.GetEnumerator()) {
+                if(!e.MoveNext())return;
+                var first=e.Current;
+                if(!e.MoveNext())return;
+                var geometry=new StreamGeometry();
+                using(var c=geometry.Open()) {
+                    c.BeginFigure(first,false,false);
+                    do { c.LineTo(e.Current,true,false); } while(e.MoveNext());
+                }
+                geometry.Freeze();
+                dc.DrawGeometry(null,pen,geometry);
+            }
+        }
         static string PoiLabel(WpfMapState state,ScumMapMarker marker,bool compact) {
             var cache=poiCaches.GetValue(state.Store,store=>new[]{new WpfPoiCache(),new WpfPoiCache()})[compact?0:1];
             if(cache.Labels==null||cache.LabelLanguage!=Localization.CurrentCode) { cache.Labels=new Dictionary<ScumMapMarker,string>();cache.LabelLanguage=Localization.CurrentCode; }
             string result;if(!cache.Labels.TryGetValue(marker,out result)) { result=Localization.GetMapObjectName(state.Store.GetMarkerDisplayName(marker));cache.Labels.Add(marker,result); }return result;
         }
         struct LabelKey:IEquatable<LabelKey> {
-            internal string Text;internal double Size;internal Color Color;
-            public bool Equals(LabelKey other) { return Text==other.Text&&Size==other.Size&&Color==other.Color; }
+            internal string Text;internal double Size,MaxWidth,PixelsPerDip;internal Color Color;
+            public bool Equals(LabelKey other) { return Text==other.Text&&Size==other.Size&&MaxWidth==other.MaxWidth&&PixelsPerDip==other.PixelsPerDip&&Color==other.Color; }
             public override bool Equals(object other) { return other is LabelKey&&Equals((LabelKey)other); }
-            public override int GetHashCode() { unchecked { return (Text.GetHashCode()*397^Size.GetHashCode())*397^Color.GetHashCode(); } }
+            public override int GetHashCode() { unchecked { int h=(Text==null?0:Text.GetHashCode());h=h*397^Size.GetHashCode();h=h*397^MaxWidth.GetHashCode();h=h*397^PixelsPerDip.GetHashCode();return h*397^Color.GetHashCode(); } }
         }
         static readonly Typeface labelTypeface=new Typeface("Barlow Semi Condensed, Segoe UI"),poiTypeface=new Typeface("Segoe UI");
         static readonly Dictionary<LabelKey,FormattedText> labelTexts=new Dictionary<LabelKey,FormattedText>();
         static readonly Queue<LabelKey> labelTextOrder=new Queue<LabelKey>();
         static string labelCulture;
-        static FormattedText LabelText(string text,double size,Brush ink) {
+        double renderPixelsPerDip=1.0;
+        static FormattedText LabelText(string text,double size,Brush ink) { return FormatLabelText(text,size,ink,220,1.0); }
+        static FormattedText FormatLabelText(string text,double size,Brush ink,double maxWidth,double pixelsPerDip) {
+            text=text??"";
             if(labelCulture!=CultureInfo.CurrentCulture.Name) { labelCulture=CultureInfo.CurrentCulture.Name;labelTexts.Clear();labelTextOrder.Clear(); }
-            var key=new LabelKey { Text=text,Size=size,Color=((SolidColorBrush)ink).Color };FormattedText result;
+            var key=new LabelKey { Text=text,Size=size,MaxWidth=maxWidth,PixelsPerDip=pixelsPerDip,Color=((SolidColorBrush)ink).Color };FormattedText result;
             if(labelTexts.TryGetValue(key,out result))return result;
-            result=new FormattedText(text,CultureInfo.CurrentCulture,FlowDirection.LeftToRight,labelTypeface,size,ink,1.0) { MaxTextWidth=220,MaxLineCount=1,Trimming=TextTrimming.CharacterEllipsis };
+            result=new FormattedText(text,CultureInfo.CurrentCulture,FlowDirection.LeftToRight,labelTypeface,size,ink,pixelsPerDip) { MaxTextWidth=maxWidth,MaxLineCount=1,Trimming=TextTrimming.CharacterEllipsis };
             if(labelTexts.Count>=1024)labelTexts.Remove(labelTextOrder.Dequeue());labelTexts.Add(key,result);labelTextOrder.Enqueue(key);return result;
         }
         void Label(DrawingContext dc,string text,Point at,Brush ink,double size) {
+            if(string.IsNullOrEmpty(text))return;
             var screen=RotatePoint(at,renderRotation,ActualWidth,ActualHeight);
             // Text backgrounds are capped at 228 DIPs. Reject distant labels
             // before formatting; retain labels that can cross a viewport edge.
             if(screen.X<-228||screen.X>ActualWidth+4||screen.Y<-size*3||screen.Y>ActualHeight+1)return;
-            var f=LabelText(text,size,ink);var bounds=new Rect(screen.X-4,screen.Y-1,Math.Min(220,f.Width)+8,f.Height+2);
+            var f=FormatLabelText(text,size,ink,220,renderPixelsPerDip);var bounds=new Rect(screen.X-4,screen.Y-1,Math.Min(220,f.Width)+8,f.Height+2);
             if(!bounds.IntersectsWith(new Rect(0,0,ActualWidth,ActualHeight)))return;
-            dc.PushTransform(new RotateTransform(-renderRotation,at.X,at.Y));dc.DrawRoundedRectangle(WpfFieldTheme.Ground,null,new Rect(at.X-4,at.Y-1,Math.Min(220,f.Width)+8,f.Height+2),3,3);dc.DrawText(f,at);dc.Pop();
+            if(renderRotation!=0)dc.PushTransform(new RotateTransform(-renderRotation,at.X,at.Y));
+            dc.DrawRoundedRectangle(WpfFieldTheme.Ground,null,new Rect(at.X-4,at.Y-1,Math.Min(220,f.Width)+8,f.Height+2),3,3);dc.DrawText(f,at);
+            if(renderRotation!=0)dc.Pop();
         }
         internal static string PoiSymbol(ScumMapCategory category) {
             string name=category==null?"":(category.Section+" "+category.Name).ToLowerInvariant();
@@ -1032,7 +1243,7 @@ namespace ScumMiniMap {
         Slider tacticalOpacity;
         TextBlock tacticalOpacityValue;
         bool syncingOpacity;
-        DispatcherTimer cameraSettle;
+        DispatcherTimer cameraSettle,hudMotionTimer;
         string filterIdentity,tacticalVisualIdentity,hudVisualIdentity;
         readonly Dictionary<int,CheckBox> poiCategoryControls=new Dictionary<int,CheckBox>();
         readonly Dictionary<string,CheckBox> poiSectionControls=new Dictionary<string,CheckBox>();
@@ -1089,7 +1300,7 @@ namespace ScumMiniMap {
             System.Threading.Interlocked.Exchange(ref inputTacticalHandle,tactical==null?IntPtr.Zero:new WindowInteropHelper(tactical).Handle);
             inputDialogHandles=dialogs.Concat(setupWindow==null?new Window[0]:new[]{setupWindow}).Select(w=>new WindowInteropHelper(w).Handle).Where(h=>h!=IntPtr.Zero).ToArray();
             var focused=Keyboard.FocusedElement as DependencyObject;var owner=focused==null?null:System.Windows.Window.GetWindow(focused);
-            inputEditingText=owner!=null&&owner.IsVisible&&EditingText(Keyboard.FocusedElement);
+            inputEditingText=owner!=null&&owner.IsVisible&&(diagnostic||owner.IsActive)&&EditingText(Keyboard.FocusedElement);
         }
         static void RefreshLocalizedChrome(DependencyObject root) {
             var element=root as FrameworkElement;string tag=element==null?null:element.Tag as string;
@@ -1101,21 +1312,37 @@ namespace ScumMiniMap {
             foreach(object child in LogicalTreeHelper.GetChildren(root)) { var dependency=child as DependencyObject;if(dependency!=null)RefreshLocalizedChrome(dependency); }
         }
         static string VisualIdentity(WpfMapState state) {
-            var key=new System.Text.StringBuilder();key.Append(Localization.Current);
-            foreach(var field in typeof(WpfMapState).GetFields(System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)) {
-                if(field.Name=="Updated")continue;var value=field.GetValue(state);
-                if(value==null) { key.Append("null|");continue; }
-                if(value is Position) { var p=(Position)value;key.Append(p.X).Append(',').Append(p.Y).Append(',').Append(p.Yaw); }
-                else if(value is ScumMapStore)key.Append(((ScumMapStore)value).GetFilterHashKey());
-                else if(value is PrivatePositions.Peer[])foreach(var peer in (PrivatePositions.Peer[])value)key.Append(peer.Id).Append('|').Append(peer.Name).Append(peer.Position.X).Append(peer.Position.Y).Append(peer.Position.Yaw);
-                else if(value is SquadRoutePlan)key.Append(((SquadRoutePlan)value).Revision);
-                else if(value is SquadRouteDrawing[])foreach(var route in (SquadRouteDrawing[])value)key.Append(route.Key).Append(route.Name).Append(route.Shared).Append(route.Plan.Revision);
-                else if(value is SharedMapMarker[])foreach(var marker in (SharedMapMarker[])value)key.Append('|').Append(marker.OwnerId).Append('|').Append(marker.Owner).Append('|').Append(marker.Id).Append('|').Append(marker.Name).Append('|').Append(marker.Death).Append('|').Append(marker.X).Append('|').Append(marker.Y);
-                else if(value is MapZone[]) { key.Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(value));foreach(var death in ((MapZone[])value).Where(zone=>zone.IsDeathMarker))key.Append('|').Append(death.DisplayName); }
-                else if(value is DrawingPoint[]||value is WpfZoneOption[])key.Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(value));
-                else key.Append(value);
-                key.Append('|');
+            var key=new System.Text.StringBuilder(256);key.Append(Localization.Current).Append('|');
+            if(state.Position!=null)key.Append(state.Position.X).Append(',').Append(state.Position.Y).Append(',').Append(state.Position.Yaw);else key.Append("null");
+            key.Append('|').Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(state.Target));
+            key.Append('|').Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(state.Route));
+            key.Append('|').Append(state.Calculating).Append('|').Append(state.Grid).Append('|').Append(state.Zones).Append('|').Append(state.Waypoints).Append('|').Append(state.History).Append('|').Append(state.Labels).Append('|').Append(state.Tracking).Append('|').Append(state.Heading).Append('|').Append(state.Compass).Append('|').Append(state.Status);
+            key.Append('|').Append(state.HudWidth).Append('|').Append(state.HudHeight).Append('|').Append(state.HudLeft).Append('|').Append(state.HudTop).Append('|').Append(state.PlayerColor).Append('|').Append(state.RouteColor).Append('|').Append(state.HistoryColor);
+            key.Append('|').Append(state.StatusAbove).Append('|').Append(state.RotateMap).Append('|').Append(state.PoiClustering);
+            if(state.Peers!=null)foreach(var peer in state.Peers) {
+                key.Append(peer.Id).Append('|').Append(peer.Name);
+                if(peer.Position!=null)key.Append(peer.Position.X).Append(peer.Position.Y).Append(peer.Position.Yaw);
             }
+            key.Append('|');
+            if(state.SharedMarkers!=null)foreach(var marker in state.SharedMarkers)key.Append('|').Append(marker.OwnerId).Append('|').Append(marker.Owner).Append('|').Append(marker.Id).Append('|').Append(marker.Name).Append('|').Append(marker.Death).Append('|').Append(marker.X).Append('|').Append(marker.Y);
+            key.Append('|').Append(state.SquadPlan!=null?state.SquadPlan.Revision.ToString(CultureInfo.InvariantCulture):"null");
+            key.Append('|').Append(state.OwnRoutePlan!=null?state.OwnRoutePlan.Revision.ToString(CultureInfo.InvariantCulture):"null");
+            key.Append('|');
+            if(state.OtherRoutePlans!=null)foreach(var route in state.OtherRoutePlans)key.Append(route.Key).Append(route.Name).Append(route.Shared).Append(route.Plan.Revision);
+            key.Append('|').Append(state.LocalRoute!=null?state.LocalRoute.Length:0);
+            if(state.LocalRoute!=null)foreach(var m in state.LocalRoute)key.Append(':').Append(m.Id).Append(':').Append(m.X).Append(':').Append(m.Y);
+            key.Append('|').Append(state.ActiveSquadRoute).Append('|').Append(state.OwnRouteSummary).Append('|').Append(state.LocalPeerId);
+            key.Append('|').Append(state.SquadPlanning).Append('|').Append(state.SquadNavigating).Append('|').Append(state.ActiveSquadShared);
+            key.Append('|').Append(state.GridLabels).Append('|').Append(state.SmartLabels).Append('|').Append(state.GridOpacity).Append('|').Append(state.LabelSize).Append('|').Append(state.ZoneRevision);
+            key.Append('|').Append(state.Store!=null?state.Store.GetFilterHashKey():"null");
+            key.Append('|').Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(state.Saved));
+            if(state.Saved!=null)foreach(var death in state.Saved.Where(zone=>zone.IsDeathMarker))key.Append('|').Append(death.DisplayName);
+            key.Append('|').Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(state.CustomZones)).Append('|').Append(state.CustomZonesExpanded);
+            key.Append('|').Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(state.Trail));
+            key.Append('|').Append(state.Location).Append('|').Append(state.Shape).Append('|').Append(state.RouteSummary).Append('|').Append(state.TrackingStatus).Append('|').Append(state.TrackingPaused);
+            key.Append('|').Append(state.Opacity).Append('|').Append(state.MapKey).Append('|').Append(state.MapScan).Append('|').Append(state.ChatKey).Append('|').Append(state.CopyKey).Append('|').Append(state.CopyModifier);
+            key.Append('|').Append(state.Zoom).Append('|').Append(state.Pan.X).Append(',').Append(state.Pan.Y);
+            if(state.Bindings!=null)foreach(var action in AppControlBindings.AllActions)key.Append(',').Append(state.Bindings.Key(action)).Append(':').Append(state.Bindings.ScanCode(action));
             return key.ToString();
         }
         [DllImport("user32.dll")]static extern bool SetWindowPos(IntPtr window,IntPtr after,int x,int y,int width,int height,uint flags);
@@ -1144,6 +1371,8 @@ namespace ScumMiniMap {
                 // DispatcherTimer does not schedule its next tick if its callback escapes.
                 try { Refresh(); }catch(Exception error) { if(refreshClock.ElapsedMilliseconds>=nextRefreshError) { nextRefreshError=refreshClock.ElapsedMilliseconds+10000;Program.LogException("WpfRefresh",error); } }
             };
+            hudMotionTimer=new DispatcherTimer(DispatcherPriority.Render,application.Dispatcher) { Interval=TimeSpan.FromMilliseconds(16) };
+            hudMotionTimer.Tick+=(s,e)=> { if(!disposed)TickHudMotion(); };
             if(!diagnostic) {
                 refresh.Start();
                 autoLaunch=new ScumAutoLaunch(()=>application.Dispatcher.BeginInvoke(new Action(RequestExit)));
@@ -1197,7 +1426,7 @@ namespace ScumMiniMap {
             if(message==0x21) {handled=true;return new IntPtr(3);}
             return IntPtr.Zero;
         }
-        internal void CloseTactical(bool closeGameMap=false) { tactical.Hide();tacticalMap.ClearHover();engine.WpfTactical(false);if(hudEnabled)hud.Show();if(closeGameMap&&!diagnostic&&gameMapWindow!=IntPtr.Zero) { var binding=engine.WpfSnapshot(false);if(!binding.TrackingPaused)Native.ReturnMapKey(gameMapWindow,binding.MapKey,binding.MapScan); }Refresh(); }
+        internal void CloseTactical(bool closeGameMap=false) { if(disposed||exitRequested)return;tactical.Hide();tacticalMap.ClearHover();engine.WpfTactical(false);if(hudEnabled)hud.Show();if(closeGameMap&&!diagnostic&&gameMapWindow!=IntPtr.Zero) { var binding=engine.WpfSnapshot(false);if(!binding.TrackingPaused)Native.ReturnMapKey(gameMapWindow,binding.MapKey,binding.MapScan); }lastRefresh=-1000;Refresh(); }
         internal System.Drawing.Rectangle LastMonitorBounds;
         System.Drawing.Rectangle lastTacticalBounds;
         internal static System.Drawing.Rectangle RecoverMapBounds(System.Drawing.Rectangle desired,System.Drawing.Rectangle[] monitors) {
@@ -1252,16 +1481,20 @@ namespace ScumMiniMap {
             }
         }
         bool TacticalVisible { get { return tactical.IsVisible&&tactical.WindowState!=WindowState.Minimized&&!IsIconic(new WindowInteropHelper(tactical).Handle); } }
-        void SyncHudVisibility(bool force=false) {
+        void SyncHudVisibility(bool force=false) { SyncHudVisibilityCore(force,null); }
+        void SyncHudVisibilityCore(bool force,WpfMapState snapshot) {
             bool show=ShouldShowHud(hudEnabled,TacticalVisible)&&!hudMoving;
             if(!show) { if(hud.IsVisible)hud.Hide();return; }
-            bool restore=!hud.IsVisible||hud.WindowState==WindowState.Minimized;
+            var handle=new WindowInteropHelper(hud).EnsureHandle();
+            bool restore=!hud.IsVisible||hud.WindowState==WindowState.Minimized||IsIconic(handle);
+            // Un-minimize via SW_SHOWNOACTIVATE before syncing WPF's WindowState so
+            // restoring a minimized HUD never sends SW_RESTORE and steals SCUM focus.
+            if(IsIconic(handle)) ShowNativeWindow(handle,4);
             if(hud.WindowState!=WindowState.Normal)hud.WindowState=WindowState.Normal;
             if(!hud.IsVisible)hud.Show();hud.Topmost=true;
-            var handle=new WindowInteropHelper(hud).EnsureHandle();if(IsIconic(handle)) { ShowNativeWindow(handle,4);restore=true; }
             if(force||restore) { hudVisualIdentity=null;hudMap.InvalidateVisual(); }
             if(diagnostic)return;
-            var state=engine.WpfSnapshot(false);hud.Width=state.HudWidth;hud.Height=state.HudHeight+(state.Status?60:0);
+            var state=snapshot??engine.WpfSnapshot(false);hud.Width=state.HudWidth;hud.Height=state.HudHeight+(state.Status?60:0);
             var source=HwndSource.FromHwnd(handle);if(source==null||source.CompositionTarget==null)return;
             var size=source.CompositionTarget.TransformToDevice.Transform(new Point(hud.Width,hud.Height));
             var bounds=RecoverHudBounds(new System.Drawing.Rectangle(state.HudLeft,state.HudTop,Math.Max(1,(int)Math.Ceiling(size.X)),Math.Max(1,(int)Math.Ceiling(size.Y))),System.Windows.Forms.Screen.AllScreens.Select(s=>s.WorkingArea).ToArray());
@@ -1281,7 +1514,9 @@ namespace ScumMiniMap {
             window.SourceInitialized+=(s,e)=>RefreshInputOwnership();
             // Placement-controlled map/HUD windows have their own physical-pixel recovery.
             window.Loaded+=(s,e)=> { if(window!=tactical&&window!=hud&&window.Tag as string!="hud-move"&&window.Tag as string!="map-placement-preview")FitToolWindow(window,!diagnostic); };
-            window.GotKeyboardFocus+=(s,e)=>RefreshInputOwnership();window.LostKeyboardFocus+=(s,e)=>inputEditingText=EditingText(e.NewFocus);
+            window.GotKeyboardFocus+=(s,e)=>RefreshInputOwnership();window.LostKeyboardFocus+=(s,e)=>RefreshInputOwnership();
+            window.Activated+=(s,e)=>RefreshInputOwnership();window.Deactivated+=(s,e)=> { inputEditingText=false;RefreshInputOwnership(); };
+            window.Closed+=(s,e)=> { inputEditingText=false;RefreshInputOwnership(); };
             window.PreviewKeyDown+=(s,e)=> {
                 if(e.Key!=Key.Escape)return;
                 // Dismiss the innermost interaction before its containing window.
@@ -1382,7 +1617,7 @@ namespace ScumMiniMap {
             sidebarToggle.Tag="tooltip:WpfCollapseSidebar";closeOverlay.Tag="tooltip:Close";
             sidebarToggle.Click+=(s,e)=> { bool open=scroller.Visibility==Visibility.Visible;sidebarToggle.Content=open?"›":"‹";sidebarToggle.Tag=open?"tooltip:WpfCollapseSidebar":"tooltip:WpfExpandSidebar";RefreshLocalizedChrome(sidebarToggle);sidebarToggle.Margin=new Thickness(12,54,open?332:12,0);closeOverlay.Margin=new Thickness(12,12,open?332:12,0);foreach(var button in new[]{settings,help,deathRemovalButton})button.Margin=new Thickness(12,button.Margin.Top,open?332:12,0); };
             RefreshLocalizedChrome(grid);
-            window.Closing+=(s,e)=> { if(!disposed&&!diagnostic) { e.Cancel=true;CloseTactical(true); } };
+            window.Closing+=(s,e)=> { if(!disposed&&!exitRequested&&!diagnostic) { e.Cancel=true;CloseTactical(true); } };
             return window;
         }
         Window BuildHud() {
@@ -1391,7 +1626,7 @@ namespace ScumMiniMap {
             hudMap=new WpfMapSurface { Compact=true,BaseMap=geography,Terrain=terrain };layout.Children.Add(hudMap);var text=new StackPanel();var locationRow=new DockPanel { Margin=new Thickness(0,0,0,3) };hudSector=WpfFieldTheme.Text("",13,WpfFieldTheme.Amber,true);hudSector.Margin=new Thickness(0,0,8,0);DockPanel.SetDock(hudSector,Dock.Left);locationRow.Children.Add(hudSector);hudLocation=WpfFieldTheme.Text("",14,null,true);locationRow.Children.Add(hudLocation);hudRoute=new WpfSatnavTicker();text.Children.Add(locationRow);text.Children.Add(hudRoute);
             var status=WpfFieldTheme.Card(text,new Thickness(12,5,12,5));status.Margin=new Thickness(0,6,0,0);Grid.SetRow(status,1);layout.Children.Add(status);hudLayout=layout;hudStatus=status;window.Content=layout;
             window.SourceInitialized+=(s,e)=> { IntPtr handle=new WindowInteropHelper(window).Handle;SetWindowLong(handle,-20,GetWindowLong(handle,-20)|0x08000000|0x20); };
-            window.Closing+=(s,e)=> { if(!disposed) { e.Cancel=true;window.Hide(); } };return window;
+            window.Closing+=(s,e)=> { if(!disposed&&!exitRequested) { e.Cancel=true;window.Hide(); } };return window;
         }
         void RebuildSidebar(WpfMapState state) {
             poiCategoryControls.Clear();poiSectionControls.Clear();poiSectionCounts.Clear();presentedPoiFilter=null;
@@ -1435,14 +1670,83 @@ namespace ScumMiniMap {
         void FilterAll(bool enabled) { var store=engine.WpfSnapshot(true).Store;if(store==null)return;store.SetAllEnabled(enabled);engine.WpfScheduleSave();RefreshInteraction(); }
         void FilterSection(string section,bool enabled) { var store=engine.WpfSnapshot(true).Store;if(store==null||!store.CategoriesBySection.ContainsKey(section))return;foreach(var category in store.CategoriesBySection[section])store.SetCategoryEnabled(category.Id,enabled);engine.WpfScheduleSave();RefreshInteraction(); }
         MapZone lastPresentedTarget;
+        long lastPresentedPositionRevision=-1;
+        WpfMapState baseHudState;
+        bool hudMotionInit,hudAnimating;
+        double hudStartX,hudStartY,hudStartZ,hudStartYaw,hudTargetX,hudTargetY,hudTargetZ,hudTargetYaw,hudCurrX,hudCurrY,hudCurrZ,hudCurrYaw,hudAnimStartSec,hudAnimDurationSec,hudLastSampleSec;
+        void StopHudMotion(bool reset=false) {
+            if(hudMotionTimer!=null)hudMotionTimer.Stop();
+            hudAnimating=false;
+            if(reset) { hudMotionInit=false;baseHudState=null; }
+        }
+        bool AdvanceHudMotion(double nowSec) {
+            if(!hudMotionInit||!hudAnimating)return false;
+            double t=hudAnimDurationSec<=1e-4?1.0:Math.Max(0.0,Math.Min(1.0,(nowSec-hudAnimStartSec)/hudAnimDurationSec));
+            hudCurrX=hudStartX+(hudTargetX-hudStartX)*t;
+            hudCurrY=hudStartY+(hudTargetY-hudStartY)*t;
+            hudCurrZ=hudStartZ+(hudTargetZ-hudStartZ)*t;
+            hudCurrYaw=hudStartYaw+(hudTargetYaw-hudStartYaw)*t;
+            if(t>=1.0)hudAnimating=false;
+            return true;
+        }
+        WpfMapState ObserveHudPosition(WpfMapState compact) {
+            if(diagnostic||compact==null||compact.Position==null) {
+                StopHudMotion(true);
+                return compact;
+            }
+            baseHudState=compact;
+            Position pos=compact.Position;
+            double nowSec=refreshClock.Elapsed.TotalSeconds;
+            AdvanceHudMotion(nowSec);
+            double dx=pos.X-hudTargetX,dy=pos.Y-hudTargetY;
+            double targetYawDelta=hudMotionInit?MapMotion.HeadingDelta(hudTargetYaw,pos.Yaw):0;
+            bool sampleMoved=!hudMotionInit||Math.Sqrt(dx*dx+dy*dy)>=0.5||Math.Abs(targetYawDelta)>=0.05;
+            if(sampleMoved) {
+                double interval=nowSec-hudLastSampleSec;
+                double jumpCm=hudMotionInit?Math.Sqrt((pos.X-hudCurrX)*(pos.X-hudCurrX)+(pos.Y-hudCurrY)*(pos.Y-hudCurrY)):0;
+                if(!hudMotionInit||interval>1.5||jumpCm>15000) {
+                    hudStartX=hudTargetX=hudCurrX=pos.X;
+                    hudStartY=hudTargetY=hudCurrY=pos.Y;
+                    hudStartZ=hudTargetZ=hudCurrZ=pos.Z;
+                    hudStartYaw=hudTargetYaw=hudCurrYaw=pos.Yaw;
+                    hudAnimating=false;
+                    if(hudMotionTimer!=null)hudMotionTimer.Stop();
+                } else {
+                    hudStartX=hudCurrX;hudStartY=hudCurrY;hudStartZ=hudCurrZ;hudStartYaw=hudCurrYaw;
+                    hudTargetX=pos.X;hudTargetY=pos.Y;hudTargetZ=pos.Z;
+                    hudTargetYaw=hudCurrYaw+MapMotion.HeadingDelta(hudCurrYaw,pos.Yaw);
+                    hudAnimStartSec=nowSec;
+                    hudAnimDurationSec=Math.Max(0.08,Math.Min(0.26,interval>0.04&&interval<0.6?interval*0.92:0.22));
+                    hudAnimating=true;
+                    if(hudMotionTimer!=null&&!TacticalVisible&&!hudMotionTimer.IsEnabled)hudMotionTimer.Start();
+                }
+                hudLastSampleSec=nowSec;
+                hudMotionInit=true;
+            }
+            return hudAnimating?compact.WithPosition(new Position { X=hudCurrX,Y=hudCurrY,Z=hudCurrZ,Yaw=hudCurrYaw }):compact;
+        }
+        void TickHudMotion() {
+            if(disposed||!hud.IsVisible||TacticalVisible||baseHudState==null||baseHudState.Position==null||!hudAnimating) {
+                StopHudMotion();
+                return;
+            }
+            AdvanceHudMotion(refreshClock.Elapsed.TotalSeconds);
+            var presented=hudAnimating?baseHudState.WithPosition(new Position { X=hudCurrX,Y=hudCurrY,Z=hudCurrZ,Yaw=hudCurrYaw }):baseHudState;
+            hudVisualIdentity=VisualIdentity(presented);
+            hudMap.State=presented;
+            hudMap.InvalidateVisual();
+            if(!hudAnimating&&hudMotionTimer!=null)hudMotionTimer.Stop();
+        }
         internal void Refresh() {
             application.Dispatcher.VerifyAccess();
             if(disposed)return;
             RefreshSetupPreview();
             // The native map window also requests refreshes. Coalesce those with the WPF timer.
             bool targetChanged=!object.ReferenceEquals(lastPresentedTarget,engine.WpfCurrentTarget);
-            if(!diagnostic&&!targetChanged&&refreshClock.ElapsedMilliseconds-lastRefresh<100)return;
+            bool positionChanged=lastPresentedPositionRevision!=engine.WpfPositionRevision;
+            if(!diagnostic&&!targetChanged&&!positionChanged&&refreshClock.ElapsedMilliseconds-lastRefresh<100)return;
             lastRefresh=refreshClock.ElapsedMilliseconds;
+            lastPresentedPositionRevision=engine.WpfPositionRevision;
             if(!diagnostic&&tactical.IsVisible) { var foreground=Native.GetForegroundWindow();SyncTacticalFocus(Native.IsGameWindow(foreground),Native.IsOurWindow(foreground)); }
             if(!diagnostic&&TacticalVisible) { var bounds=TacticalBounds();if(bounds!=lastTacticalBounds)ApplyTacticalBounds(bounds); }
             List<MapZone> refreshedZones;
@@ -1459,24 +1763,25 @@ namespace ScumMiniMap {
                 relayGroups.SynchronizeNames();
             }
             var sharingSessions=(relayGroups==null?new DirectPositions[0]:relayGroups.Sessions).Concat(privatePositions==null?new DirectPositions[0]:new[]{privatePositions}).ToArray();
+            WpfMapState compactSnapshot=null;
             if(sharingSessions.Length>0) {
-                var sample=engine.WpfSnapshot(false);var markers=OwnSquadPublication().Concat(engine.WpfSharedMarkers()).Take(128).ToArray();foreach(var session in sharingSessions) { session.Update(sample.Tracking&&!sample.TrackingPaused?sample.Position:null,sample.Updated);session.UpdateMarkers(relayGroups==null?markers:relayGroups.MarkersFor(session,markers)); }
+                compactSnapshot=engine.WpfSnapshot(false);var markers=OwnSquadPublication().Concat(engine.WpfSharedMarkers()).Take(128).ToArray();foreach(var session in sharingSessions) { session.Update(compactSnapshot.Tracking&&!compactSnapshot.TrackingPaused?compactSnapshot.Position:null,compactSnapshot.Updated);session.UpdateMarkers(relayGroups==null?markers:relayGroups.MarkersFor(session,markers)); }
             }
             UpdateSquad();UpdateRoutePreviews();foreach(var peer in playerRoster) { TextBlock label;if(playerStatusLabels.TryGetValue(peer.Id,out label))label.Text=PeerStatus(peer); }
             if(!diagnostic) {
-                SyncHudVisibility();
-                if(!TacticalVisible&&!hud.IsVisible)return;
+                SyncHudVisibilityCore(false,compactSnapshot);
+                if(!TacticalVisible&&!hud.IsVisible) { StopHudMotion();return; }
             }
             bool fullView=diagnostic||TacticalVisible;
-            var state=engine.WpfSnapshot(fullView);
+            var state=fullView?engine.WpfSnapshot(true):(compactSnapshot??engine.WpfSnapshot(false));
             targetChanged|=!object.ReferenceEquals(lastPresentedTarget,state.Target);
             lastPresentedTarget=state.Target;
             SyncCameraControls(state);
-            var compact=fullView?engine.WpfSnapshot(false):state;
+            var compact=fullView?(compactSnapshot??engine.WpfSnapshot(false)):state;
             PopulateSharedMapState(state,compact,sharingSessions);
             deathRemovalButton.IsEnabled=state.Saved.Any(marker=>marker.IsDeathMarker);if(chromeLanguage!=Localization.CurrentCode) { chromeLanguage=Localization.CurrentCode;RefreshLocalizedChrome(tactical);if(settingsWindow!=null)RefreshLocalizedChrome(settingsWindow); }
             if(diagnostic||TacticalVisible) { string key=VisualIdentity(state);if(key!=tacticalVisualIdentity) { tacticalVisualIdentity=key;tacticalMap.PublishState(state); } }
-            if(diagnostic||hud.IsVisible) { string key=VisualIdentity(compact);if(key!=hudVisualIdentity) { hudVisualIdentity=key;hudMap.State=compact;hudMap.InvalidateVisual(); } }
+            if(diagnostic||hud.IsVisible) { var presentedCompact=ObserveHudPosition(compact);string key=VisualIdentity(presentedCompact);if(key!=hudVisualIdentity) { hudVisualIdentity=key;hudMap.State=presentedCompact;hudMap.InvalidateVisual(); } }
             hud.Width=compact.HudWidth;hud.Height=compact.HudHeight+(compact.Status?60:0);
             hudLayout.RowDefinitions[0].Height=new GridLength(compact.StatusAbove&&compact.Status?60:compact.HudHeight);
             hudLayout.RowDefinitions[1].Height=new GridLength(compact.StatusAbove&&compact.Status?compact.HudHeight:compact.Status?60:0);
@@ -1514,7 +1819,7 @@ if(followButton!=null)followButton.Background=engine.WpfFollowing?WpfFieldTheme.
             }
             RefreshInteraction();
         }
-        bool exitRequested;
+        volatile bool exitRequested;
         internal void RequestExit() {
             if(exitRequested)return;exitRequested=true;
             // Native admin windows treat user Close as a request to hide. Mark
@@ -1531,11 +1836,22 @@ if(followButton!=null)followButton.Background=engine.WpfFollowing?WpfFieldTheme.
                 CloseTactical(forward);return;
             } else {
                 gameMapWindow=diagnostic?IntPtr.Zero:Native.AdminGameWindow();
+                StopHudMotion();
                 hud.Hide();engine.WpfTactical(true);engine.WpfFollow();tactical.WindowState=WindowState.Normal;tactical.Show();FitTacticalToMonitor();
             }
+            lastRefresh=-1000;
             Refresh();
         }
 
+        internal System.Windows.Forms.IWin32Window DialogOwner {
+            get {
+                if(diagnostic||disposed||exitRequested||application==null||!application.Dispatcher.CheckAccess())return null;
+                Window target=dialogs.LastOrDefault(w=>w!=null&&w.IsVisible)??(tactical!=null&&tactical.IsVisible?tactical:null);
+                if(target==null)return null;
+                var handle=new WindowInteropHelper(target).Handle;
+                return handle==IntPtr.Zero?null:new WpfWindowOwner(handle);
+            }
+        }
         internal bool OwnsForeground(IntPtr handle) {
             // Also called on the keyboard-hook thread. Only read published values.
             if(handle==IntPtr.Zero||inputEditingText)return false;
@@ -1569,7 +1885,7 @@ if(followButton!=null)followButton.Background=engine.WpfFollowing?WpfFieldTheme.
             try { window.ShowDialog(); }finally {
                 dialogs.Remove(window);UpdateSettingsToggle();SyncModalInput();engine.WpfSave();Refresh();
                 if(dialogs.Count>0)FocusInteractive(dialogs[dialogs.Count-1]);else if(setupWindow!=null) {if(setupHasFocus)FocusInteractive(setupWindow);}else if(tactical.IsVisible)RestoreGameplayFocus();
-                else if(!diagnostic&&Native.IsGameWindow(previousForeground))Native.SetForegroundWindow(previousForeground);
+                else if(!diagnostic&&Native.IsOurWindow(Native.GetForegroundWindow())&&Native.IsGameWindow(previousForeground))Native.SetForegroundWindow(previousForeground);
             }
         }
         void ShowSearch() { Modal(BuildSearch()); }
@@ -1707,9 +2023,9 @@ if(followButton!=null)followButton.Background=engine.WpfFollowing?WpfFieldTheme.
             var saveName=WpfFieldTheme.Button(Localization.Get("GroupSaveName"),()=> { try { relayGroups.SetName(name.Text);nameHelp.Visibility=Visibility.Visible;status.Text=""; }catch(Exception error) { status.Text=GroupFailure(error);name.Focus(); } });saveName.Tag="group-save-name";form.Children.Add(saveName);
             form.Children.Add(WpfFieldTheme.Text(Localization.Get("MemberColour"),16,null,true));var colourHelp=WpfFieldTheme.Text(Localization.Get("MemberColourHelp"),13,WpfFieldTheme.Muted);colourHelp.TextWrapping=TextWrapping.Wrap;colourHelp.TextTrimming=TextTrimming.None;form.Children.Add(colourHelp);
             var palette=new WrapPanel { Margin=new Thickness(0,8,0,12) };form.Children.Add(palette);
-            for(int i=0;i<16;i++) {
+            for(int i=0;i<WpfMapSurface.MemberPaletteCount;i++) {
                 string seed=WpfMapSurface.PaletteSeed(i);var ink=(SolidColorBrush)WpfMapSurface.MemberInk(seed+new string('0',24));string hex="#"+ink.Color.R.ToString("X2")+ink.Color.G.ToString("X2")+ink.Color.B.ToString("X2");
-                var choice=WpfFieldTheme.Button((seed==relayGroups.MemberColorSeed?"✓ ":"")+hex,()=> { RunColourChoice(palette,seed,status);Refresh(); });choice.Tag="member-colour:"+seed;choice.Background=ink;choice.Foreground=ColourButtonText(ink.Color);choice.Margin=new Thickness(0,0,6,6);choice.BorderThickness=new Thickness(seed==relayGroups.MemberColorSeed?3:1);System.Windows.Automation.AutomationProperties.SetName(choice,Localization.Get("MemberColour")+" "+hex);palette.Children.Add(choice);
+                var choice=WpfFieldTheme.Button((seed==relayGroups.MemberColorSeed?"✓ ":"")+hex,()=> { RunColourChoice(palette,seed,status);Refresh(); });choice.Tag="member-colour:"+seed;choice.Background=ink;choice.Foreground=ColourButtonText(ink.Color);choice.Margin=new Thickness(0,0,6,6);choice.Padding=new Thickness(11,6,11,6);choice.MinHeight=36;choice.FontSize=14;choice.BorderThickness=new Thickness(seed==relayGroups.MemberColorSeed?3:1);System.Windows.Automation.AutomationProperties.SetName(choice,Localization.Get("MemberColour")+" "+hex);palette.Children.Add(choice);
             }
             Action<string> copyCode=value=> { code.Password=value;try { System.Windows.Clipboard.SetText(value);status.Text=Localization.Get("AdminCopied"); }catch { status.Text=Localization.Get("ClipboardFailed"); } };
             Action<Func<RelayMembership>,bool> run=(action,copy)=> {
@@ -1824,7 +2140,7 @@ if(followButton!=null)followButton.Background=engine.WpfFollowing?WpfFieldTheme.
                 lookupInfo.Text=Localization.Get("PrivatePositionPublicIpHelp");if(hostMode&&string.IsNullOrWhiteSpace(address.Text))detect();
             };
             body.Children.Add(WpfFieldTheme.Text(Localization.Get("PrivatePositionKey")));var secret=new PasswordBox { Margin=new Thickness(0,4,0,12),FontSize=16,MaxLength=64,MinHeight=40,Background=WpfFieldTheme.Ground,Foreground=WpfFieldTheme.Ink,BorderBrush=WpfFieldTheme.Line,BorderThickness=new Thickness(1),Padding=new Thickness(12,9,12,9) };body.Children.Add(secret);
-            var generateKey=WpfFieldTheme.Button(Localization.Get("PrivatePositionNewKey"),()=> { secret.Password=PrivatePositions.NewKey();System.Windows.Clipboard.SetText(secret.Password); });body.Children.Add(generateKey);
+            var generateKey=WpfFieldTheme.Button(Localization.Get("PrivatePositionNewKey"),()=> { secret.Password=PrivatePositions.NewKey();try { System.Windows.Clipboard.SetText(secret.Password); }catch(System.Runtime.InteropServices.ExternalException) { } });body.Children.Add(generateKey);
             var status=new TextBlock { Foreground=WpfFieldTheme.Amber,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,8,0,8) };body.Children.Add(status);
             var enabled=new CheckBox { Content=Localization.Get("PrivatePositions"),IsChecked=privatePositions!=null,Margin=new Thickness(0,12,0,12) };body.Children.Add(enabled);
             if(privatePositions!=null) { if(privatePositions.Host)hostAddress=privatePositions.Address;else joinAddress=privatePositions.Address;name.Text=privatePositions.Name;mode.SelectedIndex=privatePositions.Host?0:1;address.Text=privatePositions.Address;port.Text=privatePositions.Port.ToString(CultureInfo.InvariantCulture); }
@@ -1875,7 +2191,7 @@ if(followButton!=null)followButton.Background=engine.WpfFollowing?WpfFieldTheme.
             var body=new StackPanel { Margin=new Thickness(20,0,4,0) };var scroll=new ScrollViewer {Content=body,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};Grid.SetColumn(scroll,1);workspace.Children.Add(scroll);
             int[] order={0,2,3,1,4,5};string[] keys={"FieldGeneral","FieldShortcuts","FieldAppearance","SettingsTracking","SettingsGroups","SettingsTools"};var items=new Dictionary<int,ListBoxItem>();
             foreach(int index in order) { var text=WpfFieldTheme.Text("",15,null,true);text.TextWrapping=TextWrapping.Wrap;text.TextTrimming=TextTrimming.None;var item=new ListBoxItem {Content=text,Padding=new Thickness(10,12,10,12),Margin=new Thickness(0,2,0,2),Tag="settings-category:"+index};items.Add(index,item);nav.Items.Add(item); }
-            int currentPage=-1,settingsRevision=-1;bool selecting=false;var expanded=new Dictionary<string,bool>();Action<int> page=null;
+            int currentPage=-1,settingsRevision=-1;bool selecting=false;var expanded=new Dictionary<string,bool>();Action<int> page=null;WpfMapSurface localPreview=null;
             Action<string,StackPanel,bool> section=(key,panel,open)=> {
                 if(panel.Children.Count==0)return;bool saved;if(expanded.TryGetValue(key,out saved))open=saved;
                 var title=WpfFieldTheme.Text(Localization.Get(key),18,null,true);title.TextWrapping=TextWrapping.Wrap;title.TextTrimming=TextTrimming.None;
@@ -1886,7 +2202,7 @@ if(followButton!=null)followButton.Background=engine.WpfFollowing?WpfFieldTheme.
             page=index=> {
                 if(!items.ContainsKey(index))index=0;
                 if(currentPage>=0&&index!=currentPage&&!ValidateNumericFields(window)) {selecting=true;nav.SelectedItem=items[currentPage];selecting=false;return;}
-                currentPage=index;settingsRevision=engine.WpfSettingsRevision;settingsPreview=null;
+                currentPage=index;settingsRevision=engine.WpfSettingsRevision;if(localPreview!=null&&object.ReferenceEquals(settingsPreview,localPreview))settingsPreview=null;localPreview=null;
                 window.Title=Localization.Get("Settings");((TextBlock)heading.Children[1]).Text=window.Title;version.Text="v"+MapWindow.VersionString+(Program.IsTestBuild?" "+Localization.Get("WpfTestBuild"):"");
                 foreach(var pair in items) {((TextBlock)pair.Value.Content).Text=(pair.Key==index?"✓ ":"")+Localization.Get(keys[pair.Key]);((TextBlock)pair.Value.Content).Foreground=pair.Key==index?WpfFieldTheme.Amber:WpfFieldTheme.Ink;System.Windows.Automation.AutomationProperties.SetName(pair.Value,Localization.Get(keys[pair.Key]));}
                 selecting=true;nav.SelectedItem=items[index];selecting=false;done.Content=Localization.Get("Done");
@@ -1916,8 +2232,14 @@ if(followButton!=null)followButton.Background=engine.WpfFollowing?WpfFieldTheme.
                             if(diagnostic)return;
                             bool enable=auto.IsChecked==true;auto.IsEnabled=false;
                             try { await System.Threading.Tasks.Task.Run(()=>ScumAutoLaunch.SetEnabled(enable)); }
-                            catch(Exception error) { Program.LogException("ScumAutoLaunchSettings",error);MessageBox.Show(window,error.Message,"SCUM MiniMap",MessageBoxButton.OK,MessageBoxImage.Error); }
-                            auto.IsChecked=ScumAutoLaunch.Enabled;auto.IsEnabled=true;
+                            catch(Exception error) {
+                                Program.LogException("ScumAutoLaunchSettings",error);
+                                if(!disposed&&!exitRequested) {
+                                    if(window.IsVisible)MessageBox.Show(window,error.Message,"SCUM MiniMap",MessageBoxButton.OK,MessageBoxImage.Error);
+                                    else MessageBox.Show(error.Message,"SCUM MiniMap",MessageBoxButton.OK,MessageBoxImage.Error);
+                                }
+                            }
+                            if(!disposed&&!exitRequested) { auto.IsChecked=ScumAutoLaunch.Enabled;auto.IsEnabled=true; }
                         };
                         startup.Children.Add(auto);
                         var autoHelp=WpfFieldTheme.Text(ScumAutoLaunch.Help,14,WpfFieldTheme.Muted);autoHelp.TextWrapping=TextWrapping.Wrap;startup.Children.Add(autoHelp);
@@ -1926,7 +2248,7 @@ if(followButton!=null)followButton.Background=engine.WpfFollowing?WpfFieldTheme.
                 } else if(index==2) {
                     var positioning=new StackPanel();var placement=WpfFieldTheme.Button(Localization.Get("MapPlacement"),()=>Modal(BuildMapPlacement()));placement.Tag="text:MapPlacement";positioning.Children.Add(placement);var move=WpfFieldTheme.Button(Localization.Get("WpfMoveMinimap"),ShowMoveHud);move.Tag="text:WpfMoveMinimap";positioning.Children.Add(move);section("SettingsPositioning",positioning,true);
                     var compact=new StackPanel();AddAppearanceControls(compact,state);var cluster=compact.Children.OfType<CheckBox>().Single(c=>c.Tag as string=="poi-clustering");compact.Children.Remove(cluster);
-                    settingsPreview=new WpfMapSurface {Compact=true,BaseMap=geography,Terrain=terrain,Width=210,Height=210,HorizontalAlignment=HorizontalAlignment.Left,Tag="settings-preview"};compact.Children.Insert(0,settingsPreview);
+                    settingsPreview=localPreview=new WpfMapSurface {Compact=true,BaseMap=geography,Terrain=terrain,Width=210,Height=210,HorizontalAlignment=HorizontalAlignment.Left,Tag="settings-preview"};compact.Children.Insert(0,settingsPreview);
                     foreach(var setting in settings.Where(item=>item.GroupKey=="SecAppearance"))addNative(compact,setting);section("SecAppearance",compact,true);
                     var layers=new StackPanel();layers.Children.Add(cluster);var markers=new StackPanel();var zones=new StackPanel();
                     string[] markerKeys={"HistoryEnabled","HistoryHover","HistoryDuration","HistoryClear","ShowCustomWaypoints","CustomWaypointsDescription","RouteGuidanceColor","PlayerMarkerColor","RouteHistoryColor"};
@@ -1942,14 +2264,14 @@ if(followButton!=null)followButton.Background=engine.WpfFollowing?WpfFieldTheme.
                 } else {
                     var admin=new StackPanel();var tools=new StackPanel();var recovery=new StackPanel();
                     foreach(var setting in settings)addNative(setting.Control.Name=="AdminToolsToggle"?admin:SettingHasKey(setting,"ResetDefaultMap")?recovery:tools,setting);
-                    var data=WpfFieldTheme.Button(Localization.Get("OpenDataFolder"),()=>System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe","\""+engine.WpfDataFolder+"\"") {UseShellExecute=true}));data.Tag="text:OpenDataFolder";tools.Children.Add(data);
+                    var data=WpfFieldTheme.Button(Localization.Get("OpenDataFolder"),()=> { try { Directory.CreateDirectory(engine.WpfDataFolder);System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe","\""+engine.WpfDataFolder+"\"") {UseShellExecute=true}); }catch(Exception error) { Program.LogException("OpenDataFolder",error); } });data.Tag="text:OpenDataFolder";tools.Children.Add(data);
                     section("ControlAdminCommands",admin,true);section("SettingsTools",tools,true);section("SettingsRecovery",recovery,false);
                 }
             };
             nav.SelectionChanged+=(sender,e)=> {if(!selecting&&nav.SelectedItem!=null)page(int.Parse(((string)((ListBoxItem)nav.SelectedItem).Tag).Substring(18),CultureInfo.InvariantCulture));};
             window.SizeChanged+=(sender,e)=>workspace.ColumnDefinitions[0].Width=new GridLength(window.ActualWidth<650?140:190);
             window.PreviewKeyDown+=(sender,e)=> {if(e.Key==Key.Tab&&(Keyboard.Modifiers&ModifierKeys.Control)!=0) {int position=Array.IndexOf(order,currentPage);int requested=order[(position+((Keyboard.Modifiers&ModifierKeys.Shift)!=0?order.Length-1:1))%order.Length];page(requested);if(currentPage==requested)items[currentPage].Focus();e.Handled=true;} };
-            page(initial);window.Activated+=(sender,e)=> {if(settingsRevision!=engine.WpfSettingsRevision)page(currentPage);};window.Closed+=(sender,e)=>settingsPreview=null;window.Content=root;return window;
+            page(initial);window.Activated+=(sender,e)=> {if(settingsRevision!=engine.WpfSettingsRevision)page(currentPage);};window.Closed+=(sender,e)=> { if(localPreview!=null&&object.ReferenceEquals(settingsPreview,localPreview))settingsPreview=null; };window.Content=root;return window;
         }
         void AddAppearanceControls(StackPanel body,WpfMapState state) {
                         var rotate=new CheckBox { Content=Localization.Get("RotateMinimap"),IsChecked=state.RotateMap,Margin=new Thickness(0,8,0,8),Tag="rotate-minimap" };
@@ -2183,7 +2505,13 @@ if(followButton!=null)followButton.Background=engine.WpfFollowing?WpfFieldTheme.
             }finally { syncing=false; } };
             timer.Tick+=(s,e)=>sync();editor.FormClosed+=(s,e)=> { if(window.IsVisible)window.Close(); };
             window.PreviewKeyDown+=(s,e)=> { if(e.Key==Key.Z&&Keyboard.Modifiers==ModifierKeys.Control&&!(Keyboard.FocusedElement is TextBox)) { editor.WpfClick(editor.WpfAction("ZeUndoPoint"));redraw();e.Handled=true; } };
-            window.Loaded+=async(s,e)=> { timer.Start();if(!string.IsNullOrEmpty(file))await editor.ImportAutomatic(file); };
+            window.Loaded+=async(s,e)=> {
+                timer.Start();
+                if(!string.IsNullOrEmpty(file)) {
+                    try { if(window.IsLoaded && !editor.IsDisposed)await editor.ImportAutomatic(file); }
+                    catch(Exception ex) { Program.LogException("ZoneWizardImport",ex); }
+                }
+            };
             window.Closing+=(s,e)=> { if(editor.WpfBusy)e.Cancel=true; };
             window.Closed+=(s,e)=> { timer.Stop();editor.Close();editor.Dispose();Refresh(); };window.Content=root;sync();return window;
         }
@@ -2421,7 +2749,7 @@ if(followButton!=null)followButton.Background=engine.WpfFollowing?WpfFieldTheme.
             application.Dispatcher.VerifyAccess();if(disposed)return;disposed=true;
             if(autoLaunch!=null)autoLaunch.Dispose();
             if(zoneOpenRead!=null)zoneOpenRead.ContinueWith(task=>Program.LogException("ZoneOpenQueue",task.Exception),System.Threading.Tasks.TaskContinuationOptions.OnlyOnFaulted);
-            DisposeRoutePreviews();if(privatePositions!=null)privatePositions.Dispose();if(relayGroups!=null)relayGroups.Dispose();refresh.Stop();if(cameraSettle!=null)cameraSettle.Stop();if(setupWindow!=null)setupWindow.Close();hudMap.ResetPoiStream();tacticalMap.ResetPoiStream();hud.Close();tactical.Close();engine.WpfSave();engine.Dispose();terrain.Dispose();
+            DisposeRoutePreviews();if(privatePositions!=null)privatePositions.Dispose();if(relayGroups!=null)relayGroups.Dispose();refresh.Stop();StopHudMotion(true);if(cameraSettle!=null)cameraSettle.Stop();if(setupWindow!=null)setupWindow.Close();hudMap.ResetPoiStream();tacticalMap.ResetPoiStream();hud.Close();tactical.Close();engine.WpfSave();engine.Dispose();terrain.Dispose();
         }
     }
 }

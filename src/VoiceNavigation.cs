@@ -45,7 +45,7 @@ namespace ScumMiniMap {
                 if(parts.Length!=3 || parts[1]!=Path.GetFileName(parts[1]) || !IsClip(parts[2])) continue;
                 string directory=Path.Combine(root,parts[1]); Directory.CreateDirectory(directory);
                 string path=Path.Combine(directory,parts[2]);
-                if(File.Exists(path)) continue;
+                if(File.Exists(path) && new FileInfo(path).Length>0) continue;
                 using(Stream source=assembly.GetManifestResourceStream(resource))
                 using(FileStream destination=File.Create(path)) source.CopyTo(destination);
             }
@@ -83,9 +83,11 @@ namespace ScumMiniMap {
         }
         bool Cancelled(int version) { lock(gate) return disposed || generation!=version; }
         internal void Speak(string directory,IEnumerable<string> clips) {
-            string[] names=VoicePacks.Compose(Path.GetFileName(directory),clips);
+            if(string.IsNullOrWhiteSpace(directory)) return;
+            string cleanDir=directory.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar);
+            string[] names=VoicePacks.Compose(Path.GetFileName(cleanDir),clips);
             if(names.Any(name=>!VoicePacks.IsClip(name))) return;
-            string[] paths=names.Select(name=>Path.Combine(directory,name)).ToArray();
+            string[] paths=names.Select(name=>Path.Combine(cleanDir,name)).ToArray();
             lock(gate) {
                 if(disposed) return;
                 generation++; pending=paths; pendingVolume=Volume; lastError=null; busy=paths.Length>0;
@@ -142,6 +144,7 @@ namespace ScumMiniMap {
         }
         public void Dispose() {
             lock(gate) { if(disposed) return; disposed=true; generation++; pending=null; busy=false; wake.Set(); }
+            if(System.Threading.Thread.CurrentThread!=worker) worker.Join(1500);
         }
     }
     internal sealed class VoiceCue {
@@ -209,6 +212,7 @@ namespace ScumMiniMap {
             }
             return path[path.Length-1];
         }
+        double[] segmentDistances=new double[0],segmentT=new double[0];
         internal VoiceCue NextCue(RoadRoute current,PointF player) {
             NeedsReroute=false; CurrentCue=null; outsideCorridor=false;
             if(current==null || !current.Success || current.Polyline==null || current.Polyline.Length<2) return null;
@@ -227,16 +231,21 @@ namespace ScumMiniMap {
                 distances=new double[path.Length];
                 for(int i=1;i<path.Length;i++) distances[i]=distances[i-1]+RoadRouter.DistanceMeters(path[i-1],path[i]);
             }
+            if(segmentDistances.Length<path.Length) {
+                segmentDistances=new double[path.Length];
+                segmentT=new double[path.Length];
+            }
             nearest=double.MaxValue; along=0; nearestSegment=1;
             double bestContinuity=double.MaxValue;
             bool continuous=hasProjection && RoadRouter.DistanceMeters(projectedPlayer,player)<100;
             double closest=double.MaxValue;
             for(int i=1;i<path.Length;i++) {
                 double t,d=SegmentProjection(player,path[i-1],path[i],out t);
+                segmentDistances[i]=d; segmentT[i]=t;
                 if(d<closest) closest=d;
             }
             for(int i=1;i<path.Length;i++) {
-                double t,d=SegmentProjection(player,path[i-1],path[i],out t);
+                double d=segmentDistances[i], t=segmentT[i];
                 double candidateAlong=distances[i-1]+t*(distances[i]-distances[i-1]);
                 double continuity=continuous?Math.Abs(candidateAlong-previousAlong):0;
                 // At crossings and parallel roads, near-equal projections should stay on the

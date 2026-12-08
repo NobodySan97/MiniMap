@@ -160,7 +160,7 @@ namespace ScumMiniMap {
                 case 3:
                     if (key == 0x08 || key == 0x2E) {
                         copyModKey = 0;
-                    } else if (PhysicalKeyCapture.IsModifierKey(key)) {
+                    } else if (key == 0x10 || key == 0xA0 || key == 0xA1 || key == 0x11 || key == 0xA2 || key == 0xA3) {
                         copyModKey = key;
                     } else {
                         if(captureStatusLabel!=null) captureStatusLabel.Text=Localization.Get("WizardPressKeyPrompt");
@@ -647,7 +647,7 @@ namespace ScumMiniMap {
                 Text = labelText,
                 Font = OverlayTheme.UiFont(12),
                 ForeColor = TextWhite,
-                Width = 320,
+                Width = 300,
                 Location = new Point(16, 13),
                 AutoSize = false
             };
@@ -689,17 +689,21 @@ namespace ScumMiniMap {
         }
 
         void UpdateKeybindValues() {
+            string prompt = Localization.Get("WizardPressKeyPrompt"), cap = Localization.Get("WizardBtnCapture");
             if (mapValLabel != null) mapValLabel.Text = PhysicalKeyCapture.KeyName(mapKey);
             if (chatValLabel != null) chatValLabel.Text = PhysicalKeyCapture.KeyName(chatKey);
             if (modValLabel != null) modValLabel.Text = PhysicalKeyCapture.KeyName(copyModKey);
             if (copyValLabel != null) copyValLabel.Text = PhysicalKeyCapture.KeyName(copyKey);
+            if (mapCapBtn != null) mapCapBtn.Text = captureTarget == 1 ? prompt : cap;
+            if (chatCapBtn != null) chatCapBtn.Text = captureTarget == 2 ? prompt : cap;
+            if (modCapBtn != null) modCapBtn.Text = captureTarget == 3 ? prompt : cap;
+            if (copyCapBtn != null) copyCapBtn.Text = captureTarget == 4 ? prompt : cap;
             if (chkNoMod != null && chkNoMod.Checked != (copyModKey == 0)) chkNoMod.Checked = (copyModKey == 0);
             if (modCapBtn != null) modCapBtn.Enabled = (copyModKey != 0);
             foreach(AppControlAction action in AppControlBindings.AllActions) {
                 int index = (int)action;
                 if(appValLabels[index] != null) appValLabels[index].Text = PhysicalKeyCapture.KeyName(appControls.Key(action));
-                if(appCapButtons[index] != null) appCapButtons[index].Text = captureTarget == 10 + index
-                    ? Localization.Get("WizardPressKeyPrompt") : Localization.Get("WizardBtnCapture");
+                if(appCapButtons[index] != null) appCapButtons[index].Text = captureTarget == 10 + index ? prompt : cap;
             }
         }
 

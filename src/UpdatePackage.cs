@@ -20,15 +20,21 @@ namespace ScumMiniMap {
             string directory=AssetDirectory(staged);
             if(File.Exists(staged))File.Delete(staged);
             if(Directory.Exists(directory)) {
-                foreach(string name in InstallationAssets.Names)File.Delete(Path.Combine(directory,name));
-                Directory.Delete(directory,false);
+                foreach(string name in InstallationAssets.Names) {
+                    string asset=Path.Combine(directory,name);
+                    if(File.Exists(asset))File.Delete(asset);
+                }
+                try { Directory.Delete(directory,false); }catch(IOException){}catch(UnauthorizedAccessException){}
             }
         }
         internal static void Extract(byte[] bytes,string staged,UpdateRelease release) {
+            using(var memory=new MemoryStream(bytes,false))Extract(memory,staged,release);
+        }
+        internal static void Extract(Stream packageStream,string staged,UpdateRelease release) {
             if(File.Exists(staged) || Directory.Exists(AssetDirectory(staged)))throw new IOException("Update staging already exists.");
             bool complete=false;
             try {
-                using(var memory=new MemoryStream(bytes,false))using(var zip=new ZipArchive(memory,ZipArchiveMode.Read)) {
+                using(var zip=new ZipArchive(packageStream,ZipArchiveMode.Read,true)) {
                     var allowed=new HashSet<string>(new[]{"SkynettMiniMap.exe","package.txt","README.md","CHANGELOG.md","ATTRIBUTION.md","detect_zones.py","requirements.txt","Start-MiniMap.cmd","Update-MiniMap.cmd","keyboard-setup.png","assets/","assets/map-tiles.bin","assets/roads.bin"},StringComparer.Ordinal);
                     var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);long total=0;
                     foreach(var entry in zip.Entries) {
@@ -94,12 +100,14 @@ namespace ScumMiniMap {
                 UpdateInstaller.ReplaceAndLaunch(staged,installed,hash,launch);
             }catch {
                 foreach(string destination in Enumerable.Reverse(changed)) {
-                    string backup;if(backups.TryGetValue(destination,out backup))File.Replace(backup,destination,null);else File.Delete(destination);
+                    try {
+                        string backup;if(backups.TryGetValue(destination,out backup))File.Replace(backup,destination,null);else File.Delete(destination);
+                    }catch(IOException) {}catch(UnauthorizedAccessException) {}
                 }
                 throw;
             }
             foreach(string backup in backups.Values)try { File.Delete(backup); }catch(IOException){}catch(UnauthorizedAccessException){}
-            try { Directory.Delete(AssetDirectory(staged),false); }catch(IOException){}
+            try { Directory.Delete(AssetDirectory(staged),false); }catch(IOException){}catch(UnauthorizedAccessException){}
         }
     }
 }

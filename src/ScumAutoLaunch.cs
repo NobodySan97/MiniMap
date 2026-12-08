@@ -25,7 +25,7 @@ namespace ScumMiniMap {
         internal static string Help { get { return Localization.Get("ScumAutoLaunchHelp"); } }
         static string Folder { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),Program.DataFolderName,"auto-launch"); } }
         static string EnabledFile { get { return Path.Combine(Folder,"enabled.txt"); } }
-        static string TaskName { get { return "SCUM MiniMap Auto Launch"+(Program.IsTestBuild?" Test":"")+" "+WindowsIdentity.GetCurrent().User.Value; } }
+        static string TaskName { get { using(var id=WindowsIdentity.GetCurrent()) return "SCUM MiniMap Auto Launch"+(Program.IsTestBuild?" Test":"")+" "+id.User.Value; } }
         internal static bool Enabled { get { return File.Exists(EnabledFile); } }
         readonly Timer timer;
         readonly ScumSessionLifetime lifetime=new ScumSessionLifetime(Array.IndexOf(Environment.GetCommandLineArgs(),"--auto-scum")>=0);
@@ -42,14 +42,26 @@ namespace ScumMiniMap {
                 finally { Volatile.Write(ref busy,0); }
             },null,2000,2000);
         }
+        static int knownGamePid;
         internal static bool? GameRunning() {
             try {
                 int session;using(var own=Process.GetCurrentProcess())session=own.SessionId;
+                int cached=Volatile.Read(ref knownGamePid);
+                if(cached>0) {
+                    try {
+                        using(var process=Process.GetProcessById(cached)) {
+                            if(!process.HasExited&&process.SessionId==session&&
+                                (process.ProcessName.Equals("SCUM",StringComparison.OrdinalIgnoreCase)||process.ProcessName.Equals("SCUM-Win64-Shipping",StringComparison.OrdinalIgnoreCase)))
+                                return true;
+                        }
+                    }catch(ArgumentException) { }catch(InvalidOperationException) { }catch(System.ComponentModel.Win32Exception) { Interlocked.CompareExchange(ref knownGamePid,0,cached);return null; }
+                    Interlocked.CompareExchange(ref knownGamePid,0,cached);
+                }
                 foreach(string name in new[]{"SCUM","SCUM-Win64-Shipping"}) {
                     var processes=Process.GetProcessesByName(name);
                     bool found=false,unknown=false;
                     foreach(var process in processes)using(process) {
-                        try { if(!process.HasExited&&process.SessionId==session)found=true; }
+                        try { if(!process.HasExited&&process.SessionId==session) { found=true;Volatile.Write(ref knownGamePid,process.Id); } }
                         catch(InvalidOperationException) { }
                         catch(System.ComponentModel.Win32Exception) { unknown=true; }
                     }
@@ -59,14 +71,19 @@ namespace ScumMiniMap {
                 return false;
             }catch { return null; }
         }
-        static void Scheduler(string arguments) {
+        static int RunScheduler(string arguments,out string message) {
             using(var process=Process.Start(new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),"schtasks.exe"),arguments) {
                 UseShellExecute=false,CreateNoWindow=true,RedirectStandardError=true,RedirectStandardOutput=true
             })) {
                 var output=process.StandardOutput.ReadToEndAsync();var error=process.StandardError.ReadToEndAsync();
                 if(!process.WaitForExit(15000)) { process.Kill();throw new IOException("Windows Task Scheduler did not respond."); }
-                if(process.ExitCode!=0)throw new IOException("Windows Task Scheduler: "+output.Result+error.Result);
+                message=output.Result+error.Result;
+                return process.ExitCode;
             }
+        }
+        static void Scheduler(string arguments) {
+            string message;
+            if(RunScheduler(arguments,out message)!=0)throw new IOException("Windows Task Scheduler: "+message);
         }
         internal static string TaskXml(string sid,string script) {
             Func<string,string> escape=value=>SecurityElement.Escape(value);
@@ -74,22 +91,25 @@ namespace ScumMiniMap {
             return "<?xml version=\"1.0\" encoding=\"utf-16\"?><Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"><Triggers><LogonTrigger><Enabled>true</Enabled><UserId>"+escape(sid)+"</UserId></LogonTrigger></Triggers><Principals><Principal id=\"User\"><UserId>"+escape(sid)+"</UserId><LogonType>InteractiveToken</LogonType><RunLevel>HighestAvailable</RunLevel></Principal></Principals><Settings><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy><DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries><StopIfGoingOnBatteries>false</StopIfGoingOnBatteries><ExecutionTimeLimit>PT0S</ExecutionTimeLimit></Settings><Actions Context=\"User\"><Exec><Command>"+escape(powershell)+"</Command><Arguments>"+escape("-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \""+script+"\"")+"</Arguments></Exec></Actions></Task>";
         }
         internal static void SetEnabled(bool enabled) {
+            string task=TaskName;
             if(!enabled) {
                 if(File.Exists(EnabledFile))File.Delete(EnabledFile);
-                Scheduler("/Delete /TN \""+TaskName+"\" /F");return;
+                string ignored;
+                if(RunScheduler("/Query /TN \""+task+"\"",out ignored)==0)Scheduler("/Delete /TN \""+task+"\" /F");
+                return;
             }
             string exe=System.Reflection.Assembly.GetExecutingAssembly().Location;
             InstallationAssets.Validate();Directory.CreateDirectory(Folder);
             string script=Path.Combine(Folder,"watch-scum.ps1"),xml=Path.Combine(Folder,"task.xml");
             File.WriteAllText(script,WatcherScript,new UTF8Encoding(true));
-            File.WriteAllText(xml,TaskXml(WindowsIdentity.GetCurrent().User.Value,script),Encoding.Unicode);
-            Scheduler("/Create /TN \""+TaskName+"\" /XML \""+xml+"\" /F");
+            using(var id=WindowsIdentity.GetCurrent())File.WriteAllText(xml,TaskXml(id.User.Value,script),Encoding.Unicode);
+            Scheduler("/Create /TN \""+task+"\" /XML \""+xml+"\" /F");
             try {
                 File.WriteAllText(EnabledFile,exe,new UTF8Encoding(false));
-                Scheduler("/Run /TN \""+TaskName+"\"");
+                Scheduler("/Run /TN \""+task+"\"");
             }catch {
                 if(File.Exists(EnabledFile))File.Delete(EnabledFile);
-                try { Scheduler("/Delete /TN \""+TaskName+"\" /F"); }catch { }
+                try { Scheduler("/Delete /TN \""+task+"\" /F"); }catch { }
                 throw;
             }
         }
@@ -143,7 +163,7 @@ try {
         try {
             $exe=[IO.File]::ReadAllText($enabled).Trim()
             Invoke-ScumWatchCycle $state (Get-ScumRunning) ([DateTime]::UtcNow) $exe
-        }catch { Add-Content -LiteralPath (Join-Path $PSScriptRoot 'watcher.log') -Value ($_.Exception.Message);break }
+        }catch { try { Add-Content -LiteralPath (Join-Path $PSScriptRoot 'watcher.log') -Value ($_.Exception.Message) } catch {} }
         Start-Sleep -Seconds 2
     }
 }finally {$mutex.ReleaseMutex();$mutex.Dispose()}

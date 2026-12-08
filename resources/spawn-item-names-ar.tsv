@@ -1,164 +1,150 @@
 # Offline translation draft; native terminology review pending. Canonical identities retained.
+Weapon_DT11B_Sawed_Off	"The Mule" DT11B قصير
 Cal_22	ذخيرة — .22
 Cal_22_Ammobox	.22 صندوق الذخيرة
 Cal_22_Crafted	ذخيرة مصنّعة يدويًا — .22
 Cal_22_TR	ذخيرة خطاطة — .22
 Cal_22_Ammobox_TR	.22 صندوق ذخيرة التتبع
-Cal_30-06	ذخيرة — .30-06
-Cal_30-06_Ammobox	.30-06 صندوق الذخيرة
 Cal_30-06_AP	ذخيرة خارقة للدروع — .30-06 (AP)
 Cal_30-06_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — .30-06 (AP)
+Cal_30-06	ذخيرة — .30-06
+Cal_30-06_Ammobox	.30-06 صندوق الذخيرة
 Cal_30-06_Ammobox_AP	.30-06 صندوق ذخيرة خارق للدروع
 Cal_30-06_Crafted	ذخيرة مصنّعة يدويًا — .30-06
 Cal_30-06_TR	ذخيرة خطاطة — .30-06
 Cal_30-06_Ammobox_TR	.30-06 صندوق ذخيرة التتبع
-Cal_308	ذخيرة — .308
-Cal_308_Ammobox	.308 صندوق الذخيرة
 Cal_308_AP	ذخيرة خارقة للدروع — .308 (AP)
 Cal_308_Ammobox_AP	.308 AP صندوق الذخيرة
 Cal_308_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — .308 (AP)
+Cal_308	ذخيرة — .308
+Cal_308_Ammobox	.308 صندوق الذخيرة
 Cal_308_Crafted	ذخيرة مصنّعة يدويًا — .308
 WeaponSuppressor_308_Black	كاتم صوت — .308
 Cal_308_TR	ذخيرة خطاطة — .308 (TR)
 Cal_308_Ammobox_TR	.308 TR صندوق الذخيرة
-Cal_338	ذخيرة — .338
-Cal_338_Ammobox	.338 صندوق الذخيرة
 Cal_338_AP	ذخيرة خارقة للدروع — .338 (AP)
 Cal_338_Ammobox_AP	.338 AP صندوق الذخيرة
 Cal_338_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — .338 (AP)
+Cal_338	ذخيرة — .338
+Cal_338_Ammobox	.338 صندوق الذخيرة
 Cal_338_Crafted	ذخيرة مصنّعة يدويًا — .338
 WeaponSuppressor_338_Black	كاتم صوت — .338
 WeaponSuppressor_338_Green	.338 القامع الأخضر
 WeaponSuppressor_338_Tan	.338 القامع تان
 Cal_338_TR	ذخيرة خطاطة — .338 (TR)
 Cal_338_Ammobox_TR	.338 صندوق ذخيرة التتبع
-Cal_357_Viper	ذخيرة — .357
-Cal_357_Ammobox	.357 صندوق الذخيرة
 Cal_357_Viper_AP	ذخيرة خارقة للدروع — .357 (AP)
 Cal_357_Viper_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — .357 (AP)
+Cal_357_Viper	ذخيرة — .357
+Cal_357_Ammobox	.357 صندوق الذخيرة
 Cal_357_Ammobox_AP	.357 صندوق ذخيرة خارق للدروع
 Cal_357_Viper_Crafted	ذخيرة مصنّعة يدويًا — .357
 Cal_357_Viper_TR	ذخيرة خطاطة — .357
 Cal_357_Ammobox_TR	.357 صندوق ذخيرة التتبع
+Cal_38_AP	ذخيرة خارقة للدروع — .38 (AP)
+Cal_38_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — .38 (AP)
 Cal_38	ذخيرة — .38
 Cal_38_Ammobox	.38 صندوق الذخيرة
 Cal_38_Ammobox_AP	.38 طلقات خارقة للدروع لصندوق الذخيرة
 Cal_38_Ammobox_TR	.38 طلقات تتبع صندوق الذخيرة
-Cal_38_AP	ذخيرة خارقة للدروع — .38 (AP)
-Cal_38_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — .38 (AP)
 Cal_38_Crafted	ذخيرة مصنّعة يدويًا — .38
 Cal_38_TR	ذخيرة خطاطة — .38 (TR)
+Cal_44_Viper_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — .44 (AP)
 Cal_44_Viper	ذخيرة — .44
 Cal_44_Viper_Ammobox	.44 صندوق الذخيرة
-Cal_44_Viper_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — .44 (AP)
 Cal_44_Viper_Ammobox_AP	.44 صندوق ذخيرة خارق للدروع
 Cal_44_Viper_AP	ذخيرة خارقة للدروع — .44
 Cal_44_Viper_Crafted	ذخيرة مصنّعة يدويًا — .44
 Cal_44_Viper_TR	ذخيرة خطاطة — .44
 Cal_44_Viper_Ammobox_TR	.44 صندوق ذخيرة التتبع
+Cal_45_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — .45 ACP (AP)
 Cal_45	ذخيرة — .45 ACP
 Cal_45_Ammobox	.45 ACP صندوق الذخيرة
-Cal_45_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — .45 ACP (AP)
 Cal_45_AP	ذخيرة خارقة للدروع — .45 ACP
 Cal_45_AP_Ammobox	.45 ACP صندوق ذخيرة خارق للدروع
 Cal_45_Crafted	ذخيرة مصنّعة يدويًا — .45 ACP
 WeaponSuppressor_45ACP	كاتم صوت — .45 ACP
 Cal_45_TR	ذخيرة خطاطة — .45 ACP
 Cal_45_Ammobox_TR	.45 ACP صندوق ذخيرة الراسم
-Cal_50_AE	ذخيرة — .50 AE
-Cal_50_AE_Ammobox	.50 AE صندوق الذخيرة
 Cal_50_AE_AP	ذخيرة خارقة للدروع — .50 AE (AP)
 Cal_50_AE_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — .50 AE (AP)
+Cal_50_AE	ذخيرة — .50 AE
+Cal_50_AE_Ammobox	.50 AE صندوق الذخيرة
 Cal_50_AE_AP_Ammobox	.50 AE صندوق ذخيرة خارق للدروع
 Cal_50_AE_Crafted	ذخيرة مصنّعة يدويًا — .50 AE
 Cal_50_AE_TR	ذخيرة خطاطة — .50 AE
 Cal_50_AE_Ammobox_TR	.50 AE صندوق ذخيرة الراسم
+Cal_50BMG_AP	ذخيرة خارقة للدروع — .50 BMG (AP)
 Cal_50BMG	ذخيرة — .50 BMG
 Cal_50BMG_Ammobox	.50 BMG صندوق الذخيرة
-Cal_50BMG_AP	ذخيرة خارقة للدروع — .50 BMG (AP)
 Cal_50BMG_AP_Ammobox	.50 BMG صندوق ذخيرة خارق للدروع
 Cal_50BMG_Crafted	ذخيرة مصنّعة يدويًا — .50 BMG
 Cal_50BMG_TR	ذخيرة خطاطة — .50 BMG
 Cal_50BMG_Ammobox_TR	.50 BMG صندوق ذخيرة الراسم
-Weapon_DT11B_Sawed_Off	"The Mule" DT11B قصير
-12_Gauge_Birdshot	12 خرطوشة طلقة الطيور بقياس 0⟧
+12_Gauge_BirdShot	12 خرطوشة طلقة الطيور بقياس 0⟧
 12_Gauge_Buckshot	12 خرطوشة رصاص قياس
 12_Gauge_Buckshot_Crafted	12 خرطوشة قياس الرصاص المرتجلة
 12_Gauge_Slug	12 خرطوشة طلقة سبيكة قياس
 WeaponSuppressor_12_Gauge	12  قياس المكثف
 Cal_40x46	40x46 قنبلة يدوية
-Cal_5_45x39mm	ذخيرة — 5.45x39mm
-Cal_5_45x39mm_Ammobox	5.45x39mm صندوق الذخيرة
 Cal_5_45x39mm_AP	ذخيرة خارقة للدروع — 5.45x39mm (AP)
 Cal_5_45x39mm_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — 5.45x39mm (AP)
+Cal_5_45x39mm	ذخيرة — 5.45x39mm
+Cal_5_45x39mm_Ammobox	5.45x39mm صندوق الذخيرة
 Cal_5_45x39mm_AP_Ammobox	5.45x39mm صندوق ذخيرة خارقة للدروع
 Cal_5_45x39mm_Crafted	ذخيرة مصنّعة يدويًا — 5.45x39mm
 WeaponSuppressor_5_45x39	كاتم صوت — 5.45x39mm
 Cal_5_45x39mm_TR	ذخيرة خطاطة — 5.45x39mm
 Cal_5_45x39mm_Ammobox_TR	5.45x39mm صندوق ذخيرة التتبع
-Cal_5_56x45mm	ذخيرة — 5.56x45mm
-Cal_5_56x45mm_Ammobox	5.56x45mm صندوق الذخيرة
 Cal_5_56x45mm_AP	ذخيرة خارقة للدروع — 5.56x45mm (AP)
 Cal_5_56x45mm_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — 5.56x45mm (AP)
+Cal_5_56x45mm	ذخيرة — 5.56x45mm
+Cal_5_56x45mm_Ammobox	5.56x45mm صندوق الذخيرة
 Cal_5_56x45mm_AP_Ammobox	5.56x45mm صندوق ذخيرة خارقة للدروع
 Cal_5_56x45mm_Crafted	ذخيرة مصنّعة يدويًا — 5.56x45mm
 Cal_5_56x45mm_TR	ذخيرة خطاطة — 5.56x45mm
 Cal_5_56x45mm_Ammobox_TR	5.56x45mm صندوق ذخيرة التتبع
-Cal_7_62x39mm	ذخيرة — 7.62x39mm
-Cal_7_62x39mm_Ammobox	7.62x39mm صندوق الذخيرة
 Cal_7_62x39mm_AP	ذخيرة خارقة للدروع — 7.62x39mm (AP)
 Cal_7_62x39mm_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — 7.62x39mm (AP)
+Cal_7_62x39mm	ذخيرة — 7.62x39mm
+Cal_7_62x39mm_Ammobox	7.62x39mm صندوق الذخيرة
 Cal_7_62x39mm_AP_Ammobox	7.62x39mm صندوق ذخيرة خارقة للدروع
 Cal_7_62x39mm_Crafted	ذخيرة مصنّعة يدويًا — 7.62x39mm
 Cal_7_62x39mm_TR	ذخيرة خطاطة — 7.62x39mm
 Cal_7_62x39mm_Ammobox_TR	7.62x39mm صندوق ذخيرة التتبع
-Cal_7_62x54mmR	ذخيرة — 7.62x54mmR
-Cal_7_62x54mmR_Ammobox	7.62x54mmR صندوق الذخيرة
 Cal_7_62x54mmR_AP	ذخيرة خارقة للدروع — 7.62x54mmR (AP)
 Cal_7_62x54mmR_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — 7.62x54mmR (AP)
+Cal_7_62x54mmR	ذخيرة — 7.62x54mmR
+Cal_7_62x54mmR_Ammobox	7.62x54mmR صندوق الذخيرة
 Cal_7_62x54mmR_AP_Ammobox	7.62x54mmR صندوق ذخيرة خارقة للدروع
 Cal_7_62x54mmR_Crafted	ذخيرة مصنّعة يدويًا — 7.62x54mmR
 Cal_7_62x54mmR_TR	ذخيرة خطاطة — 7.62x54mmR
 Cal_7_62x54mmR_Ammobox_TR	7.62x54mmR صندوق ذخيرة التتبع
-Cal_7_92x57mm	ذخيرة — 7.92x57mm
-Cal_7_92x57mm_Ammobox	7.92x57mm صندوق الذخيرة
 Cal_7_92x57mm_AP	ذخيرة خارقة للدروع — 7.92x57mm (AP)
 Cal_7_92x57mm_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — 7.92x57mm (AP)
+Cal_7_92x57mm	ذخيرة — 7.92x57mm
+Cal_7_92x57mm_Ammobox	7.92x57mm صندوق الذخيرة
 Cal_7_92x57mm_AP_Ammobox	7.92x57mm صندوق ذخيرة خارقة للدروع
 Cal_7_92x57mm_Crafted	ذخيرة مصنّعة يدويًا — 7.92x57mm
 Cal_7_92x57mm_TR	ذخيرة خطاطة — 7.92x57mm
 Cal_7_92x57mm_Ammobox_TR	7.92x57mm صندوق ذخيرة التتبع
-Cal_9mm	ذخيرة — 9mm
-Cal_9mm_Ammobox	9mm صندوق الذخيرة
 Cal_9mm_AP	ذخيرة خارقة للدروع — 9mm (AP)
 Cal_9mm_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — 9mm (AP)
+Cal_9mm	ذخيرة — 9mm
+Cal_9mm_Ammobox	9mm صندوق الذخيرة
 Cal_9mm_AP_Ammobox	9mm صندوق ذخيرة خارق للدروع
 Cal_9mm_Crafted	ذخيرة مصنّعة يدويًا — 9mm
 Cal_9mm_TR	ذخيرة خطاطة — 9mm
 Cal_9mm_Ammobox_TR	9mm صندوق ذخيرة الراسم
-Cal_9x39mm	ذخيرة — 9x39mm
-Cal_9x39mm_Ammobox	9x39mm صندوق الذخيرة
 Cal_9x39mm_AP	ذخيرة خارقة للدروع — 9x39mm (AP)
 Cal_9x39mm_AP_CR	ذخيرة خارقة للدروع مصنّعة يدويًا — 9x39mm (AP)
+Cal_9x39mm	ذخيرة — 9x39mm
+Cal_9x39mm_Ammobox	9x39mm صندوق الذخيرة
 Cal_9x39mm_AP_Ammobox	9x39mm صندوق ذخيرة خارق للدروع
 Cal_9x39mm_Crafted	ذخيرة مصنّعة يدويًا — 9x39mm
 Cal_9x39mm_TR	ذخيرة خطاطة — 9x39mm
 Cal_9x39mm_Ammobox_TR	9x39mm صندوق ذخيرة الراسم
-Absinthe	Absinthe Father
 WeaponScope_ACOG_01	ACOG
-ActivatedCharcoal_01	الفحم المنشط - نفطة
-ActivatedCharcoal_02	الفحم المنشط - علبة
-ActivatedCharcoal_03	الفحم المنشط - جرة
-Compass_Advanced	بوصلة متقدمة
-Lock_Security_Lvl3	حماية القفل المتقدمة
-Lockpick_Advanced_Item	قفل متقدم
-Aeroplane_Repair_Kit	طقم إصلاح الطائرة
-African_Biltong	بيلتونج الأفريقية
-Agaricus_Augustus	Agaricus Augustus
-Agaricus_Campestris	Agaricus Campestris
-Aloe_Vera	نبات الصبار
-WeaponSights_AimPRO	منظار النقطة الحمراء — AimPRO
-Air_Pump	مضخة هواء
 Weapon_AK15	AK-15
 Weapon_AK47	AK-47
 Magazine_AK15	مخزن ذخيرة — AK15
@@ -172,6 +158,37 @@ Weapon_Parts_AKM	AKM أجزاء السلاح
 Weapon_Parts_AKS_74U	AKS أجزاء سلاح 74U
 Weapon_AKS_74U	AKS-74U
 Magazine_AKS_74U	مخزن ذخيرة — AKS-74U
+Weapon_AS_Val	AS فال
+Weapon_Parts_AS_Val	AS أجزاء سلاح فال
+WeaponFlashlight_AS_Val	AS فال/VSS مصباح يدوي
+Magazine_AS_Val	AS فال/VSS مجلة
+Weapon_AT4_HEAT	AT4 HEAT
+Weapon_AWM	AWM
+Weapon_AWM_Desert	AWM الصحراء
+Weapon_AWM_Green	AWM أخضر
+Magazine_AWM	مخزن ذخيرة — AWM
+Weapon_AWM_Snake	AWM ثعبان
+Weapon_Parts_AWM	AWM أجزاء السلاح
+Weapon_AWP	AWP
+Weapon_AWP_Desert	AWP الصحراء
+Weapon_AWP_Green	AWP أخضر
+Magazine_AWP	مخزن ذخيرة — AWP
+Weapon_AWP_Snake	AWP ثعبان
+Weapon_Parts_AWP	AWP أجزاء السلاح
+Absinthe	Absinthe Father
+ActivatedCharcoal_01	الفحم المنشط - نفطة
+ActivatedCharcoal_02	الفحم المنشط - علبة
+ActivatedCharcoal_03	الفحم المنشط - جرة
+Compass_Advanced	بوصلة متقدمة
+Lock_Security_Lvl3	حماية القفل المتقدمة
+Lockpick_Advanced_Item	قفل متقدم
+Aeroplane_Repair_Kit	طقم إصلاح الطائرة
+African_Biltong	بيلتونج الأفريقية
+Agaricus_Augustus	Agaricus Augustus
+Agaricus_Campestris	Agaricus Campestris
+Aloe_Vera	نبات الصبار
+WeaponSights_AimPRO	منظار النقطة الحمراء — AimPRO
+Air_Pump	مضخة هواء
 Bag_of_Almonds	اللوز
 Amanita_Muscaria	Amanita Muscaria
 Amanita_Pantherina	Amanita Pantherina
@@ -199,6 +216,13 @@ Antibiotic_Pill_Single	المضادات الحيوية - 1000mg
 Antibiotics_01	المضادات الحيوية - نفطة - 1000mg
 Antibiotics_02	مضادات حيوية - علبة - 1000mg
 Antibiotics_03	مضاد حيوي - برطمان - 1000mg
+Apex_Gauntlers_01_02	قفازات عظم المفترس الأعلى
+Bone_Spear	رمح عظم المفترس الأعلى
+ApexBoots_01	أحذية المفترس الأعلى
+Weapon_Hunter85_Ivory	Hunter 85 عاجي للمفترس الأعلى
+Apex_Jacket_01	سترة المفترس الأعلى
+1H_Apex_Knife	سكين المفترس الأعلى
+Apex_Trousers_01	بنطال المفترس الأعلى
 Apple	أبل
 Apple_2	أبل
 Crab_Apple	أبل
@@ -212,10 +236,6 @@ Armor_Tactical_Vest_01_02	سترة تكتيكية مدرعة
 Armor_Tactical_Vest_01_03	سترة تكتيكية مدرعة
 Armor_Tactical_Vest_01_04	سترة تكتيكية مدرعة
 Armor_Tactical_Vest_01_05	سترة تكتيكية مدرعة
-Weapon_AS_Val	AS فال
-Weapon_Parts_AS_Val	AS أجزاء سلاح فال
-WeaponFlashlight_AS_Val	AS فال/VSS مصباح يدوي
-Magazine_AS_Val	AS فال/VSS مجلة
 Aspirin	الأسبرين
 Military_Backpack_01_01	حقيبة الظهر الاعتداء
 Military_Backpack_01_02	حقيبة الظهر الاعتداء
@@ -226,22 +246,13 @@ Military_Backpack_01_06	حقيبة الظهر الاعتداء
 Military_Backpack_01_07	حقيبة الظهر الاعتداء
 Military_Backpack_01_08	حقيبة الظهر الاعتداء
 Military_Backpack_01_09	حقيبة الظهر الاعتداء
-Weapon_AT4_HEAT	AT4 HEAT
 AtropineInjection	حقن الأتروبين
-Weapon_AWM	AWM
-Weapon_AWM_Desert	AWM الصحراء
-Weapon_AWM_Green	AWM أخضر
-Magazine_AWM	مخزن ذخيرة — AWM
-Weapon_AWM_Snake	AWM ثعبان
-Weapon_Parts_AWM	AWM أجزاء السلاح
-Weapon_AWP	AWP
-Weapon_AWP_Desert	AWP الصحراء
-Weapon_AWP_Green	AWP أخضر
-Magazine_AWP	مخزن ذخيرة — AWP
-Weapon_AWP_Snake	AWP ثعبان
-Weapon_Parts_AWP	AWP أجزاء السلاح
 2H_Axe	الفأس
 WeaponCharm_Axe	سحر سلاح الفأس
+Book_Cooking_BBQ	BBQ كتاب الطبخ
+BCU_Chip	BCU رقاقة
+BCULock_Item	BCU قفل
+WeaponCharm_BCU	BCU سحر السلاح
 BabyFood	أغذية الأطفال
 Backpack_02_01	حقيبة الظهر
 Backpack_02_02	حقيبة الظهر
@@ -297,10 +308,6 @@ Bass_Fillet	باس فيليه
 1H_Police_Baton	باتون
 Batteries	البطاريات
 Weapon_BayRifferBlock21	Bay Riffer Block21
-Book_Cooking_BBQ	BBQ كتاب الطبخ
-BCU_Chip	BCU رقاقة
-BCULock_Item	BCU قفل
-WeaponCharm_BCU	BCU سحر السلاح
 1H_Beam_Dildo	Beamasaurus دسار
 Dish_Sandwich_Beans	ساندويتش الفول
 Beenie_01	قبعة صغيرة
@@ -332,6 +339,7 @@ Bear_Steak	بير ستيك
 Bear_Torso	الدب الجذع
 Bear_Left_Torso_Half	نصف جذع الدب
 Bear_Right_Torso_Half	نصف جذع الدب
+WeaponCharm_BearTrap	تعليقة فخ الدببة
 Bedroll	سرير
 BeefRavioli	رافيولي لحم البقر
 BeefStew	يخنة لحم البقر
@@ -370,12 +378,12 @@ Christmas_Present_Kar98_01	هدية عيد الميلاد الكبيرة
 Christmas_Present_Kar98_02	هدية عيد الميلاد الكبيرة
 Christmas_Present_Laika_Alternator	هدية عيد الميلاد الكبيرة
 Christmas_Present_M1	هدية عيد الميلاد الكبيرة
-Christmas_Present_M1_01	هدية عيد الميلاد الكبيرة
-Christmas_Present_M1_02	هدية عيد الميلاد الكبيرة
 Christmas_Present_M16A4	هدية عيد الميلاد الكبيرة
 Christmas_Present_M16A4_01	هدية عيد الميلاد الكبيرة
 Christmas_Present_M16A4_02	هدية عيد الميلاد الكبيرة
 Christmas_Present_M1887	هدية عيد الميلاد الكبيرة
+Christmas_Present_M1_01	هدية عيد الميلاد الكبيرة
+Christmas_Present_M1_02	هدية عيد الميلاد الكبيرة
 Christmas_Present_M249	هدية عيد الميلاد الكبيرة
 Christmas_Present_M82A1	هدية عيد الميلاد الكبيرة
 Christmas_Present_M82A1_01	هدية عيد الميلاد الكبيرة
@@ -389,10 +397,10 @@ Christmas_Present_MK18_02	هدية عيد الميلاد الكبيرة
 Christmas_Present_MP5	هدية عيد الميلاد الكبيرة
 Christmas_Present_MP5_01	هدية عيد الميلاد الكبيرة
 Christmas_Present_MP5_02	هدية عيد الميلاد الكبيرة
-Christmas_Present_Rager_Alternator	هدية عيد الميلاد الكبيرة
 Christmas_Present_RPK	هدية عيد الميلاد الكبيرة
 Christmas_Present_RPK_01	هدية عيد الميلاد الكبيرة
 Christmas_Present_RPK_02	هدية عيد الميلاد الكبيرة
+Christmas_Present_Rager_Alternator	هدية عيد الميلاد الكبيرة
 Christmas_Present_SCAR_DMR	هدية عيد الميلاد الكبيرة
 Christmas_Present_SCAR_L	هدية عيد الميلاد الكبيرة
 Christmas_Present_SCAR_L_01	هدية عيد الميلاد الكبيرة
@@ -417,8 +425,8 @@ Ghillie_Suit_Jacket_02	بدلة غيلي سوداء أعلى
 BlackOlives	زيتون اسود
 ColorCan_Black	علبة الطلاء الأسود
 BlackPepper	فلفل اسود
-Blackberry	بلاك بيري
 Recurve_Bow_90	بلاك هوك 90#
+Blackberry	بلاك بيري
 Weapon_BlackHawk_Crossbow	Blackhawk القوس والنشاب
 BlankSign	علامة فارغة
 Blast_Cap	كاب الانفجار
@@ -452,6 +460,9 @@ Bow_MicroStabilizer	مثبت القوس
 Bolts_Package_Box	صندوق البراغي
 Nails_Package_Box	علبة الأظافر
 Boxer_Briefs_01	ملخصات الملاكم
+BP_Base_Cauldron	مخطط: قدر القاعدة
+BP_Base_Hanging_JackOLantern	مخطط: فانوس يقطين معلق
+BP_Bed_Coffin	مخطط: سرير تابوت
 F_Undershirt_Bra_01	حمالة صدر
 F_Undershirt_Bra_02	حمالة صدر
 F_Undershirt_Bra_03	حمالة صدر
@@ -469,6 +480,7 @@ Broccoli	القرنبيط
 Broccoli_Seed_Bag	كيس بذور البروكلي - كيس بذور البروكلي
 Broccoli_Seeds	بذور البروكلي
 Kilt_Brogue_Shoe_01	حذاء بروغ
+WeaponCharm_Compass_Charm	تعليقة بوصلة مكسورة
 Can03	Bubbles
 Buck_Head	باك هيد
 Buck_Left_Back_Leg	باك الساق
@@ -483,11 +495,11 @@ Bulletproof_Vest_01_02	سترة مضادة للرصاص
 Bulletproof_Vest_01_03	سترة مضادة للرصاص
 Bulletproof_Vest_01_04	سترة مضادة للرصاص
 Bulletproof_Vest_01_05	سترة مضادة للرصاص
-Bundle_Of_Bobby_Pins	مجموعة من دبابيس بوبي
 Bundle_Of_Bricks	حزمة من الطوب
+Bundle_Rag_Stripes	مجموعة من شرائط خرقة
+Bundle_Of_Bobby_Pins	مجموعة من دبابيس بوبي
 Bundle_Of_Improvised_Lockpicks	مجموعة من Lockpicks المرتجلة
 Bundle_Of_Lockpicks	مجموعة من Lockpicks
-Bundle_Rag_Stripes	مجموعة من شرائط خرقة
 Bundle_Of_Rags	حزمة من الخرق
 Bundle_Of_Safety_Pins	مجموعة من دبابيس الأمان
 Bundle_Wooden_Plank	مجموعة من الألواح الخشبية
@@ -502,6 +514,7 @@ C4	C4 قنبلة
 C4_Detonator	مفجر C4
 C4_Keypad	لوحة دوائر لوحة المفاتيح C4
 C4_CircuitBoard	لوحة دائرة الموقت C4
+CD_Player	CD لاعب
 Cabbage	الملفوف
 Cabbage_Seed_Bag	كيس بذور الملفوف - كيس بذور الملفوف
 Cabbage_Seeds	بذور الكرنب
@@ -521,6 +534,8 @@ Camouflage_Jacket_02	سترة التمويه
 Camouflage_Jacket_03	سترة التمويه
 CanOpener	فتاحة العلب
 Candle_01	شمعة
+Candleholder_Multiple	شمعدان متعدد
+Candleholder_Single	شمعدان فردي
 Candy_Bob	Candy Bob
 WeaponCharm_Candy_Cane	سحر سلاح قصب الحلوى
 CandyCorn_01	حلوى الذرة
@@ -544,10 +559,11 @@ PETBottle01	صودا الكراميل
 PETBottle02	صودا الكراميل
 Carbon_Arrow	سهم الكربون
 Ammo_Crossbow_Bolt_Carbon	الترباس القوس والنشاب الكربون
-Weapon_CarbonHunter	هنتر الكربون
 Weapon_CarbonBear	صائد الكربون Ironpaw
+Weapon_CarbonHunter	هنتر الكربون
 Magazine_CarbonHunter	مجلة الكربون هنتر
 Weapon_Parts_Carbon_Hunter	أجزاء سلاح كاربون هنتر
+Aromatic_Bait_Paste_Lure	قالب طعم آكلات اللحوم
 Fish_Carp	الكارب
 Carp_Fillet	فيليه الكارب
 Carp_Head	رأس الكارب
@@ -562,8 +578,8 @@ CannedCatfood	طعام القطط
 Fish_Catfish	سمك السلور
 Catfish_Fillet	فيليه سمك السلور
 Catfish_Head	رأس سمك السلور
+Cauldron	قدر
 Cauliflower	القرنبيط
-CD_Player	CD لاعب
 Celery	الكرفس
 CementBag	كيس الاسمنت
 Chainsaw	المنشار
@@ -622,14 +638,19 @@ Cocoa_Powder	مسحوق الكاكاو
 Coconut	جوز الهند
 Coffee	قهوة
 Coffee_Cup	فنجان قهوة
+Coffin_Bed	سرير تابوت
 Can04	الكولا
 ColorCan_ColdCyan	علبة طلاء سماوي بارد
 ColorCan_ColdGrey	علبة الطلاء الرمادي البارد
 CombatBoots	الأحذية القتالية
 Combat_Helmet_01	خوذة القتال
+Combat_Helmet_01_Event	خوذة القتال
 Combat_Helmet_02	خوذة القتال
+Combat_Helmet_02_Event	خوذة القتال
 Combat_Helmet_03	خوذة القتال
+Combat_Helmet_03_Event	خوذة القتال
 Combat_Helmet_04	خوذة القتال
+Combat_Helmet_04_Event	خوذة القتال
 M1_Vietnam_Helmet	خوذة القتال
 RH_Jacket	سترة مجتمعة
 Compound_Bow	القوس المركب
@@ -655,10 +676,11 @@ Pot1	وعاء الطبخ
 Copper_Coins	عملات نحاسية
 Coprinus_Comatus	Coprinus Comatus
 Corn	الذرة
-Corn_flakes	رقائق الذرة
 FishingBait_Corn	طعم أسماك الذرة
+Corn_flakes	رقائق الذرة
 Corn_Seed_Bag	كيس بذور الذرة - كيس بذور الذرة
 Corn_Seeds	بذور الذرة
+Dish_Soup_CrowStew	حساء الجيف
 ColorCan_CottonCandy	علبة طلاء حلوى القطن
 Hoodie_01	هوديي قطن
 Hoodie_02	هوديي قطن
@@ -677,6 +699,8 @@ Crackers	المفرقعات
 Cream	كريم
 Cricket	لعبة الكريكيت
 FishingBait_Cricket	طعم سمكة الكريكيت
+CrowCorpse	جثة غراب
+Crow_Meat	لحم غراب
 1H_Crowbar	المخل
 Fish_CrucianCarp	الكارب الصليبي
 Cruiser_Brakelight_Item	ضوء الفرامل كروزر
@@ -695,12 +719,6 @@ Currant	الكشمش
 Zombie_Impersonator_Suit	بدلة الدمية الملعونة
 WeaponCharm_Ear	قطع سحر سلاح الأذن
 WeaponCharm_Finger	قطع سحر سلاح الإصبع
-Dentex_Fillet	دانتكس فيليه
-ColorCan_DarkBrown	علبة طلاء بني غامق
-ColorCan_DarkGreen	علبة الطلاء باللون الأخضر الداكن
-ColorCan_DarkGrey	علبة طلاء باللون الرمادي الداكن
-ColorCan_DarkUrban	علبة الطلاء الحضري الداكن
-Date	التاريخ
 Weapon_Deagle_357	DEagle .357
 Magazine_DEagle_357	مخزن ذخيرة — DEagle .357
 Magazine_DEagle_50	مخزن ذخيرة — DEagle .50
@@ -708,6 +726,14 @@ Weapon_Parts_Deagle_357	DEagle 357 أجزاء الأسلحة
 Weapon_DEagle_50	DEagle 50
 Weapon_DEagle_50Gold	DEagle 50
 Weapon_Parts_DEagle_50	DEagle 50 أجزاء الأسلحة
+Weapon_DT11B	DT11B
+Weapon_Parts_DT11b	DT11B أجزاء السلاح
+Dentex_Fillet	دانتكس فيليه
+ColorCan_DarkBrown	علبة طلاء بني غامق
+ColorCan_DarkGreen	علبة الطلاء باللون الأخضر الداكن
+ColorCan_DarkGrey	علبة طلاء باللون الرمادي الداكن
+ColorCan_DarkUrban	علبة الطلاء الحضري الداكن
+Date	التاريخ
 Christmas_Paper_01	ورق الديكور
 Christmas_Paper_02	ورق الديكور
 Christmas_Paper_03	ورق الديكور
@@ -755,6 +781,7 @@ Donkey_Steak	شريحة لحم الحمار
 Donkey_Torso	جذع الحمار
 FishingHook2	خطاف صيد مزدوج
 FishingHookPack3	حزمة خطاف صيد مزدوج
+FishingHookPack3_SpecialistAngler	حزمة خطاطيف مزدوجة
 Double_Bang_Firecracker	مفرقعة نارية مزدوجة الانفجار
 Christmas_tree	دوغلاس التنوب
 Baseball_Cap_11	Dreamreaper كاب
@@ -764,9 +791,10 @@ Driving_Gloves_01_01	قفازات القيادة
 Driving_Gloves_01_02	قفازات القيادة
 Driving_Gloves_01_03	قفازات القيادة
 Driving_Gloves_01_04	قفازات القيادة
-Weapon_DT11B	DT11B
-Weapon_Parts_DT11B	DT11B أجزاء السلاح
+WeaponCharm_Duck	تعليقة هدف البطة
 Duct_Tape	شريط لاصق
+EMP_Grenade	EMP قنبلة يدوية
+1H_EMpossible_Knife	EMpossible سكين
 2_pieces_Ear_Necklace	قلادة الأذن
 4_pieces_Ear_Necklace	قلادة الأذن
 6_pieces_Ear_Necklace	قلادة الأذن
@@ -788,8 +816,6 @@ Emergency_bandage	ضمادة الطوارئ
 Emergency_bandage_Deluxe	ضمادة الطوارئ
 Emergency_bandage_Big	حزمة ضمادة الطوارئ
 Emergency_bandage_Big_Deluxe	حزمة ضمادة الطوارئ
-EMP_Grenade	EMP قنبلة يدوية
-1H_EMpossible_Knife	EMpossible سكين
 EmptyBag	حقيبة فارغة
 Christmas_Box	صندوق فارغ
 Lock_Item_Advanced	القفل القسري
@@ -824,8 +850,8 @@ Work_Jacket_03	سترة رجال الاطفاء
 Working_pants_01_01	سروال رجال الاطفاء
 Working_pants_01_02	سروال رجال الاطفاء
 Working_pants_01_03	سروال رجال الاطفاء
-Fireworks_Small	الألعاب النارية الصغيرة
 Fireworks_Big	الألعاب النارية الصغيرة - الألعاب النارية الكبيرة
+Fireworks_Small	الألعاب النارية الصغيرة
 Fish	السمك
 FishingHook	خطاف السمك
 FishItem	عنصر السمك
@@ -834,7 +860,9 @@ WeaponCharm_Fish_Bowl	سحر سلاح حوض السمك
 FishingFloater	عوامة الصيد
 FishingFloater1	عوامة الصيد
 FishingFloaterPack1	حزمة عوامات الصيد
+FishingFloaterPack1_SpecialistAngler	حزمة عوامات صيد
 FishingFloaterPack2	حزمة عوامات الصيد
+FishingFloaterPack2_SpecialistAngler	حزمة عوامات صيد 2
 Boonie_Hat_01	قبعة الصيد
 Boonie_Hat_02	قبعة الصيد
 Boonie_Hat_03	قبعة الصيد
@@ -926,6 +954,12 @@ Guitar	جيتار
 Gun_Powder	مسحوق البندقية
 Zombie_guts	الشجاعة
 Halloween_Anonymous_Mask_01	Guy Fawkes قناع
+Weapon_SF19	HS SF19
+Magazine_SF19	مخزن ذخيرة — HS SF19
+Weapon_Parts_SF19	HS SF19 أجزاء السلاح
+Weapon_HS9	HS-9
+Weapon_Parts_HS9	HS-9 أجزاء السلاح
+Magazine_HS9	مخزن ذخيرة — HS9
 Halloween_Mask_BabyDoll_02	قناع الهالوين
 Halloween_Mask_Clown_03	قناع الهالوين
 Halloween_Mask_Greek	قناع الهالوين
@@ -939,12 +973,14 @@ Halloween_Mask_Wooden_09	قناع الهالوين
 Hand_Drill	مثقاب يدوي
 Hand_Fan_01	مروحة يدوية
 WeaponSuppressor_Handgun	القامع مسدس
+Hanging_JackOLantern	فانوس يقطين معلق
 WeaponCharm_Happy_Emoji	سحر سلاح الرموز التعبيرية السعيدة
 Harmonica	هارمونيكا
 Hazelnuts	عسلي
 ColorCan_HazyPurple	علبة الطلاء الأرجواني الضبابي
 Head_Bags_01	كيس الرأس
 Hemostatic_Dressing	خلع الملابس مرقئ
+Animal_Lure	خليط طعم آكلات الأعشاب
 HH_Shoes_03_01	أحذية عالية الكعب في الكاحل
 HH_Shoes_03_02	أحذية عالية الكعب في الكاحل
 HH_Shoes_03_03	أحذية عالية الكعب في الكاحل
@@ -995,16 +1031,9 @@ WeaponCharm_Horseshoe	سحر سلاح حدوة الحصان
 Hose	خرطوم
 Hospital_Pants	سروال المستشفى
 Hospital_Shirt_01	قميص المستشفى
-Weapon_SF19	HS SF19
-Magazine_SF19	مخزن ذخيرة — HS SF19
-Weapon_Parts_SF19	HS SF19 أجزاء السلاح
-Weapon_HS9	HS-9
-Weapon_Parts_HS9	HS-9 أجزاء السلاح
-Magazine_HS9	مخزن ذخيرة — HS9
 Prisoner_Left_Arm	ذراع الإنسان
 Prisoner_Right_Arm	ذراع الإنسان
 Human_Ears	آذان الإنسان
-Prisoner_Left_Foot	قدم الإنسان
 Prisoner_Right_Foot	قدم الإنسان
 Human_guts	الشجاعة البشرية
 Prisoner_Head	رأس الإنسان
@@ -1015,11 +1044,13 @@ Human_Skin	جلد الإنسان
 Human_Steak	شريحة لحم بشرية
 Human_Teeth	أسنان الإنسان
 Prisoner_Torso	الجذع البشري
+Prisoner_Left_Foot	قدم الإنسان
 1H_Hunter	هنتر
 Weapon_Hunter85_V2	Hunter 85
 Magazine_Hunter85_V2	مخزن ذخيرة — Hunter 85
 Weapon_Parts_Hunter85	أجزاء الأسلحة Hunter 85
 WeaponSuppressor_Hunter	كاتم صوت — Hunter
+HuntersBlind_WoodlandHunter	مخبأ الصياد
 WeaponScope_HuntingScope	منظار تصويب — صيد
 Icing_Sugar	سكر مثلج
 ImprovisedCal50Turret	مرتجلة .50 Cal برج
@@ -1074,6 +1105,7 @@ WeaponSuppressor_ImprovisedOilCan_01	علبة الزيت المرتجلة الق
 PaintSprayer	بخاخ الطلاء المرتجل
 Dish_Pasta_Improvised	طبق المعكرونة المرتجلة
 Weapon_Parts_Impro_Pistol	أجزاء سلاح المسدس المرتجلة
+Improvised_Quiver_02_Event	جعبة مرتجلة
 Improvised_Quiver_02_Rags	جعبة مرتجلة
 Raincoat_Improvised	معطف واق من المطر مرتجل
 Dish_Rice_Improvised	طبق الأرز المرتجل
@@ -1111,6 +1143,7 @@ IntEA_Level2	مستوى أمبولة تعزيز الذكاء 2
 IntEA_Level3	مستوى أمبولة تعزيز الذكاء 3
 Lock_Item_Basic	قفل حديد
 Isopropyl_alcohol	كحول الأيزوبروبيل
+Baseball_Cap_12	JW كاب
 Jack_o_Lantern_01	جاك فانوس
 Jack_o_Lantern_02	جاك فانوس
 Jack_o_Lantern_03	جاك فانوس
@@ -1143,7 +1176,6 @@ Jock_Jacket_04	سترة جوك
 Joint01	مشترك
 Weapon_Judge44	القاضي 44
 Weapon_Parts_Judge44	القاضي 44  أجزاء السلاح
-Baseball_Cap_12	JW كاب
 K6-3_Helmet	K6-3 خوذة
 Weapon_98k_Karabiner	Kar98
 Kar98_Bayonet	حربة Kar98
@@ -1185,6 +1217,7 @@ Weapon_Krueger	Krueger
 Magazine_Krueger	مخزن ذخيرة — Krueger
 Weapon_Parts_Krueger	Krueger أجزاء السلاح
 1H_Kunai	كوناي
+WeaponCharm_Emoji	LMAO سحر سلاح الرموز التعبيرية
 Laika_Engine_Alternator_Item	Laika المولد
 Laika_Body_ArmorHeavy_Left	Laika درع للجسم ثقيل على اليسار
 Laika_Body_ArmorHeavy_Right	Laika درع للجسم ثقيل اليمين
@@ -1246,12 +1279,11 @@ GlassBottle03	عصير الليمون
 PETBottle03	صودا الليمون
 PETBottle04	صودا الليمون
 Ganoderma_Lucidum	فطر لينجزي
-WeaponCharm_Emoji	LMAO سحر سلاح الرموز التعبيرية
 Lockpick_Item	قفل
 LockpickingBoard	مجلس القفل
 ImprovisedRail_Long	السكك الحديدية المرتجلة الطويلة
-Long_Paddle	مجداف طويل
 Long_wooden_stick	عصا خشبية طويلة
+Long_Paddle	مجداف طويل
 Vest_01	قميص طويل الأكمام
 Vest_02	قميص طويل الأكمام
 Vest_03	قميص طويل الأكمام
@@ -1313,6 +1345,20 @@ Weapon_MAC10	MAC-10
 Magazine_MAC10	مخزن ذخيرة — MAC-10
 WeaponSuppressor_MAC10	كاتم صوت — MAC-10
 Weapon_Parts_MAC10	MAC-10 أجزاء السلاح
+Weapon_MK18	MK18
+WeaponSuppressor_MK18	كاتم صوت — MK18
+Weapon_Parts_MK18	MK18 أجزاء السلاح
+1H_MK5000_Black	MK5000
+1H_MK5000_Metal	MK5000
+MMA_Glove_01	MMA قفازات
+Weapon_MP5	MP5
+Weapon_MP5_K	MP5 K
+Magazine_MP5	مخزن ذخيرة — MP5
+Weapon_MP5_SD	MP5 SD
+WeaponSuppressor_MP5	كاتم صوت — MP5
+Weapon_Parts_MP5	MP5 أجزاء السلاح
+MP5_Rail_Short	MP5 السكك الحديدية
+WeaponSights_MRO_Red_Dot	منظار النقطة الحمراء — MRO
 Magnifying_Glass1	عدسة مكبرة
 Vodka	Majestic Bear الفودكا
 Manchu_Bow_50	Manchu القوس
@@ -1325,6 +1371,7 @@ Marine_Cap_05	كاب البحرية
 Marine_Cap_06	كاب البحرية
 Marine_Cap_07	كاب البحرية
 Marine_Cap_08	كاب البحرية
+Ultimate_QuestReward_Boots	أحذية الصياد الخبير
 Matches	مباريات
 Mayonnaise	مايونيز
 FishingBait_Meat	لحم السمك الطعم
@@ -1334,6 +1381,7 @@ Medical_Glove_01	القفازات الطبية
 1H_Medieval_Sword	سيف القرون الوسطى
 Battery_Charger_Medium	شاحن بطارية متوسط
 FishingHookPack2	حزمة هوك متوسطة
+FishingHookPack2_SpecialistAngler	حزمة خطاطيف متوسطة
 Lock_Security_Lvl2	حماية القفل المتوسط
 Medium_Vehicle_StorageRack	رف تخزين المركبات المتوسطة
 FishingHook1	خطاف صيد متوسط الحجم
@@ -1358,6 +1406,10 @@ Bundle_Of_Metal_Tips	نصائح معدنية
 HH_Shoes_05_01	صنادل بكعب متوسط
 HH_Shoes_05_02	صنادل بكعب متوسط
 HH_Shoes_05_03	صنادل بكعب متوسط
+Bulletproof_Vest_01_Event	سترة عسكرية واقية من الرصاص (فعالية)
+Bulletproof_Vest_02_Event	سترة عسكرية واقية من الرصاص (فعالية)
+Bulletproof_Vest_03_Event	سترة عسكرية واقية من الرصاص (فعالية)
+Bulletproof_Vest_04_Event	سترة عسكرية واقية من الرصاص (فعالية)
 MilitaryBoots_JNA	الأحذية العسكرية
 MilitaryBoots_Peace	الأحذية العسكرية
 Military_Cap_01	كاب عسكري
@@ -1402,20 +1454,11 @@ Military_Shirt_08	القميص العسكري
 1H_Military_Tomahawk	توماهوك العسكري
 Milk	الحليب
 Leather_Shoes	Mirdas أحذية
-Weapon_MK18	MK18
-WeaponSuppressor_MK18	كاتم صوت — MK18
-Weapon_Parts_MK18	MK18 أجزاء السلاح
-1H_MK5000_Black	MK5000
-1H_MK5000_Metal	MK5000
-MMA_Glove_01	MMA قفازات
 Mobile_Phone	الهاتف المحمول
 Hazmat_Suit_Modern	بدلة المواد الخطرة الحديثة
 Recurve_Bow_80	موهوك 80#
 Sensor_Detonator	جهاز استشعار الحركة المفجر
 Motorbike_Battery	بطارية دراجة نارية
-Motorcycle_Boots_01	أحذية دراجة نارية
-Motorcycle_Boots_02	أحذية دراجة نارية
-Motorcycle_Boots_03	أحذية دراجة نارية
 Motorcycle_Glasses_01	نظارات للدراجات النارية
 Motorcycle_Glasses_02	نظارات للدراجات النارية
 Motorcycle_Jacket_01	سترة دراجة نارية
@@ -1426,22 +1469,24 @@ Motorcycle_Mask_02	قناع دراجة نارية
 Motorcycle_Pants_01	سروال دراجة نارية
 Motorcycle_Pants_02	سروال دراجة نارية
 Motorcycle_Pants_03	سروال دراجة نارية
-Weapon_MP5	MP5
-Weapon_MP5_K	MP5 K
-Magazine_MP5	مخزن ذخيرة — MP5
-MP5_Rail_Short	MP5 السكك الحديدية
-Weapon_MP5_SD	MP5 SD
-WeaponSuppressor_MP5	كاتم صوت — MP5
-Weapon_Parts_MP5	MP5 أجزاء السلاح
-WeaponSights_MRO_Red_Dot	منظار النقطة الحمراء — MRO
+Motorcycle_Boots_01	أحذية دراجة نارية
+Motorcycle_Boots_02	أحذية دراجة نارية
+Motorcycle_Boots_03	أحذية دراجة نارية
 Mulberry	التوت
 Mustard	الخردل
 Mutant_Animal_Skin	جلد الحيوان المتحول - جلد الحيوان المتحول
+Mutant_Bear_Hat_01	قبعة دب متحول
 Bear_Head_Mutant	رأس الدب المتحول
 Mutant_Bear_Steak	شريحة لحم الدب المتحولة - شريحة لحم الدب المتحولة
+Mutant_Boar_Hat_01	قبعة خنزير بري متحول
 Boar_Head_Mutant	رأس خنزير متحول
 Buck_Head_Mutant	رأس باك متحولة
+Mutant_Deer_Hat_01	قبعة غزال متحول
 Mutant_Buck_Steak	شريحة لحم الغزلان المتحولة
+Mutant_Pork_Steak	شريحة لحم الخنزير - شريحة لحم الخنزير المتحولة
+Mutant_Jacket	سترة جلد متحول
+Mutant_Pants	بنطال جلد متحول
+Mutant_Wolf_Hat_01	قبعة ذئب متحول
 Wolf_Head_Mutant	رأس الذئب المتحول
 Mutant_Wolf_Steak	شريحة لحم الذئب المتحولة - شريحة لحم الذئب المتحولة
 1H_N9_Black	حربة N9
@@ -1451,19 +1496,23 @@ ColorCan_NavyBlue	علبة طلاء باللون الأزرق الداكن
 ColorCan_NavyGrey	علبة طلاء باللون الرمادي الداكن
 Needle	إبرة
 Night_Vision_Goggles_01	نظارات الرؤية الليلية
-FishingLine_2	خط نايلون متوسط 0.18 mm
 FishingLinePiece_2	خط نايلون متوسط 0.18 mm
-FishingLine_3	خط نايلون سميك 0.25 mm
+FishingLine_2	خط نايلون متوسط 0.18 mm
+FishingLine_2_SpecialistAngler	خيط نايلون متوسط، 0.18 مم
 FishingLinePiece_3	خط نايلون سميك 0.25 mm
-FishingLine_4	خط نايلون سميك 0.5 mm
+FishingLine_3	خط نايلون سميك 0.25 mm
+FishingLine_3_SpecialistAngler	خيط نايلون سميك، 0.25 مم
 FishingLinePiece_4	خط نايلون سميك 0.5 mm
-FishingLine_1	خط نايلون رفيع 0.12 mm
+FishingLine_4	خط نايلون سميك 0.5 mm
+FishingLine_4_SpecialistAngler	خيط نايلون سميك، 0.5 مم
 FishingLinePiece_1	خط نايلون رفيع 0.12 mm
-Oak_Nuts	جوز البلوط
+FishingLine_1	خط نايلون رفيع 0.12 mm
+FishingLine_1_SpecialistAngler	خيط نايلون رفيع، 0.12 مم
 Cal_40_OG-7V	OG-7V
+WeaponSights_OKP-7_Holographic	منظار هولوغرافي — OKP
+Oak_Nuts	جوز البلوط
 WeaponCharm_Ogre	سحر سلاح الغول
 Oil_Filter	فلتر الزيت
-WeaponSights_OKP-7_Holographic	منظار هولوغرافي — OKP
 Olives	زيتون
 Onion	بصل
 Chips3	حلقات البصل
@@ -1475,16 +1524,20 @@ Open_Finger_Gloves_05	فتح قفازات الاصبع
 Open_Finger_Gloves_06	فتح قفازات الاصبع
 Opuntia_Fig	بونتيا الشكل
 Orange	برتقالي
-Can02	عصير برتقال
 GlassBottle04	عصير برتقال
 Orange_Seed_Bag	كيس بذور البرتقال - كيس بذور البرتقال
 Orange_Seeds	بذور البرتقال
+Can02	عصير برتقال
 Fish_Orata	الدنيس
 Orata_Fillet	أوراتا فيليه
 Organic_Fertilizer	الأسمدة العضوية
 HH_Boots_01	فوق أحذية الركبة
 WeaponScope_Dragunov	منظار تصويب — P-223
 P17_Bayonet	حربة P17
+Cal_40_PG-7M	PG-7M
+WeaponScope_POSP	POSP 4x24V
+PromTrap	PROM-1 خاصتي
+WeaponScope_PU	منظار تصويب — PU
 C4_Pack	معبأة C4
 Padlock	قفل
 Painkillers_01	مسكنات الألم - نفطة
@@ -1493,10 +1546,10 @@ PainKillers_03	مسكنات الألم - برطمان
 Pajama_Pants	سروال بيجامة
 Pajama_Shirt_01	قميص بيجامة
 Pan	عموم
-Inmate_pants	السراويل
 Inmate_Pants_01_Forest_DigitalDeluxe	السراويل
 Inmate_Pants_01_Snow_DigitalDeluxe	السراويل
 Inmate_Pants_01_South_DigitalDeluxe	السراويل
+Inmate_pants	السراويل
 Pantyhose_01	جوارب طويلة
 Paper	ورق
 Parachute	المظلة
@@ -1507,7 +1560,7 @@ Party_Glasses_02	نظارات الحفلات
 Pasta	المعكرونة
 Book_Cooking_Pasta	كتاب طبخ المعكرونة
 Weapon_PeaceKeeper38	حارس السلام 38
-Weapon_Parts_PeaceKeeper38	حارس السلام 38 أجزاء
+Weapon_Parts_Peacekeeper38	حارس السلام 38 أجزاء
 Peach	خوخ
 CannedPeach	كومبوت الخوخ
 Peach_Seed_Bag	كيس بذور الخوخ - كيس بذور الخوخ
@@ -1521,7 +1574,6 @@ Penicillin01	البنسلين
 Peppers_Seeds	بذور الفلفل
 Peppers_Seed_Bag	كيس بذور الفلفل - كيس بذور الفلفل
 Pesticide	المبيدات الحشرية
-Cal_40_PG-7M	PG-7M
 2H_Pickaxe	معول
 Rubber_sheet	قطعة من المطاط
 Pike_Fillet	بايك فيليه
@@ -1563,8 +1615,6 @@ Police_Shirt_01	قميص الشرطة
 pOLICE_Sweater_01	سترة الشرطة
 Armor_Police_Vest_01	سترة الشرطة التكتيكية
 Pork_Steak	شريحة لحم الخنزير
-Mutant_Pork_Steak	شريحة لحم الخنزير - شريحة لحم الخنزير المتحولة
-WeaponScope_POSP	POSP 4x24V
 PotassiumIodide_Pills_01	حبوب يوديد البوتاسيوم - نفطة
 PotassiumIodide_Pills_02	حبوب يوديد البوتاسيوم – علبة
 PotassiumIodide_Pills_03	حبوب يوديد البوتاسيوم - جرة
@@ -1580,10 +1630,8 @@ Car_Lamp_Ceiling	مصباح كهربائي ممتاز
 PressureCookerBomb	قنبلة طنجرة الضغط
 Pressure_Dressing	تلبيس الضغط
 Compass_Primitive	البوصلة البدائية
-PromTrap	PROM-1 خاصتي
 Fish_PrussianCarp	المبروك الفضي
 Psilocybe_Cyanescens	Psilocybe Cyanescens
-WeaponScope_PU	منظار تصويب — PU
 Pumpkin	اليقطين
 Pumpkin_Seed_Bag	كيس بذور اليقطين - كيس بذور اليقطين
 Pumpkin_Seeds	بذور اليقطين
@@ -1611,6 +1659,22 @@ HH_Wedge_Heels_01_03	أحذية تشيباو
 HH_Wedge_Heels_01_04	أحذية تشيباو
 HH_Wedge_Heels_01_05	أحذية تشيباو
 HH_Wedge_Heels_01_06	أحذية تشيباو
+ScopeRail_AK47	RIS محول
+RIS_Armor_Military_Front_Item	RIS الجبهة العسكرية المدرعة
+RIS_Body_Military_Item	RIS الجسم العسكري
+RIS_BrakeLight_Center_Item	RIS مركز ضوء الفرامل
+RIS_BrakeLight_Left_Item	RIS ضوء الفرامل يسار
+RIS_BrakeLight_Right_Item	RIS ضوء الفرامل يمين
+RIS_Headlight_Left_Item	RIS المصباح الأيسر
+RIS_Headlight_Right_Item	RIS المصباح الأيمن
+RIS_Plow_Civilian	RIS حرث مدني
+RIS_Spikes_Military	RIS مسامير عسكرية
+RIS_Wheel_Armor_Item	RIS درع العجلة
+Weapon_Parts_RPG	RPG أجزاء السلاح
+Weapon_RPG7	RPG7
+Weapon_RPK-74	RPK
+Magazine_RPK	مخزن ذخيرة — RPK
+Weapon_Parts_RPK-74	RPK أجزاء السلاح
 Rabbit_Left_Front	أرنب الربع الأمامي الأيسر
 Rabbit_Left_Back	الأرنب الخلفي الأيسر
 RabbitLeg	ساق الأرنب
@@ -1696,26 +1760,10 @@ Rider_Helmet_01	خوذة رايدر
 Rider_Helmet_02	خوذة رايدر
 Rider_Helmet_03	خوذة رايدر
 Riot_Helmet_02	خوذة مكافحة الشغب
-ScopeRail_AK47	RIS محول
-RIS_Armor_Military_Front_Item	RIS الجبهة العسكرية المدرعة
-RIS_Body_Military_Item	RIS الجسم العسكري
-RIS_BrakeLight_Center_Item	RIS مركز ضوء الفرامل
-RIS_BrakeLight_Left_Item	RIS ضوء الفرامل يسار
-RIS_BrakeLight_Right_Item	RIS ضوء الفرامل يمين
-RIS_Headlight_Left_Item	RIS المصباح الأيسر
-RIS_Headlight_Right_Item	RIS المصباح الأيمن
-RIS_Plow_Civilian	RIS حرث مدني
-RIS_Spikes_Military	RIS مسامير عسكرية
-RIS_Wheel_Armor_Item	RIS درع العجلة
 Tobacco_Rolled	التبغ الملفوف
 WeaponCharm_Roller_Skate	سحر سلاح التزلج على الجليد
 Rope1	حبل 5 م
 Dog_Rose	روز الورك
-Weapon_Parts_RPG	RPG أجزاء السلاح
-Weapon_RPG7	RPG7
-Weapon_RPK-74	RPK
-Magazine_RPK	مخزن ذخيرة — RPK
-Weapon_Parts_RPK-74	RPK أجزاء السلاح
 Rubber_band	الفرقة المطاطية
 Fish_Ruffe	الروف
 Ruffe_Fillet	روف فيليه
@@ -1726,6 +1774,24 @@ Skirt_02_04	تنورة كشكش
 Skirt_02_05	تنورة كشكش
 Skirt_02_06	تنورة كشكش
 Skirt_02_07	تنورة كشكش
+Weapon_Parts_SCAR_L	SCAR L أجزاء السلاح
+Weapon_SCAR_DMR	SCAR-DMR
+Magazine_SCAR_DMR	مخزن ذخيرة — SCAR-DMR
+Weapon_Parts_SCAR_DMR	SCAR-DMR أجزاء السلاح
+Weapon_SCAR_L	SCAR-L
+Scum_Sunrise	SCUM Sunrise
+SCUMkin_Spice_Latte	SCUMkin Spice Latter
+Weapon_SDASS	SDASS 12M
+Weapon_Parts_SDASS	SDASS أجزاء السلاح
+Weapon_SKS	SKS
+SKS_Bayonet	SKS حربة
+Magazine_Clip_SKS	مشبك ذخيرة — SKS
+Weapon_Parts_SKS	SKS أجزاء السلاح
+Spon	SPON
+Weapon_SVD_Dragunov	SVD
+Magazine_SVD_Dragunov	مخزن ذخيرة — SVD
+WeaponSuppressor_SVD	كاتم صوت — SVD
+Weapon_Parts_SVD	SVD أجزاء السلاح
 Safety_Goggles	نظارات السلامة
 Safety_pin	دبوس الأمان
 Salsify_roots	سلسفي - جذور
@@ -1740,11 +1806,6 @@ CannedSardine_Deluxe	السردين
 Sardine_Fillet	فيليه السردين
 FishingBait_Sardine	طعم سمك السردين
 1H_Scalpel	مشرط
-Weapon_Parts_SCAR_L	SCAR L أجزاء السلاح
-Weapon_SCAR_DMR	SCAR-DMR
-Magazine_SCAR_DMR	مخزن ذخيرة — SCAR-DMR
-Weapon_Parts_SCAR_DMR	SCAR-DMR أجزاء السلاح
-Weapon_SCAR_L	SCAR-L
 Rabbit_Mask_01	قناع أرنب مخيف
 School_Backpack_01	حقيبة الظهر المدرسية
 School_Backpack_Boy_02	حقيبة الظهر المدرسية
@@ -1757,12 +1818,11 @@ Recurve_Bow	العقرب 40#
 1H_Scout_Black	Scout
 1H_Scout_White	Scout
 Screwdriver	مفك البراغي
-Scum_Sunrise	SCUM Sunrise
-SCUMkin_Spice_Latte	SCUMkin Spice Latter
-Weapon_SDASS	SDASS 12M
-Weapon_Parts_SDASS	SDASS أجزاء السلاح
 SeaSalt_01	ملح البحر
 SeaSalt_02	ملح البحر
+SeagullCorpse	جثة نورس
+Seagull_Meat	لحم نورس
+1H_Hunters_Skinning_Knife_01	سكين سلخ الصياد المتمرس
 WeaponSights_Sentry_RDRS	الحارس RDRS
 WeaponCharm_Sentry	سحر سلاح الحراسة
 Weapon_Serpent357	الثعبان 357
@@ -1784,13 +1844,12 @@ Shemagh_Scarf_05	وشاح شماغ
 Shemagh_Scarf_06	وشاح شماغ
 Shemagh_Scarf_07	وشاح شماغ
 Shemagh_Scarf_08	وشاح شماغ
+Shimoro_Pants	بنطال رياضي - Shimoro بنطال
 Shimoro_Vest	Shimoro سترة
-Inmate_shirt_01	قميص
 Inmate_Shirt_01_Forest_DigitalDeluxe	قميص
 Inmate_Shirt_01_South_DigitalDeluxe	قميص
+Inmate_shirt_01	قميص
 ImprovisedRail_Short	السكك الحديدية المرتجلة القصيرة
-Short_Paddle_A	مجداف قصير
-Short_Paddle_B	مجداف قصير
 Shorts_Pants_01_01	السراويل القصيرة
 Shorts_Pants_01_02	السراويل القصيرة
 Shorts_Pants_01_03	السراويل القصيرة
@@ -1806,6 +1865,8 @@ Short_Trousers_01_02	سراويل قصيرة
 Short_Trousers_01_03	سراويل قصيرة
 Short_Trousers_01_04	سراويل قصيرة
 Short_Trousers_01_05	سراويل قصيرة
+Short_Paddle_A	مجداف قصير
+Short_Paddle_B	مجداف قصير
 2H_Shovel_02	مجرفة
 1H_Shuriken	شوريكين
 SidecarBike_Brakelight_Item	ضوء فرامل الدراجة الجانبية
@@ -1827,7 +1888,7 @@ Bear_Skinned	الدب ذو الجلد
 Boar_Skinned	خنزير مسلوق
 Buck_Skinned	باك الجلد
 Doe_Skinned	ظبية الجلد
-Donkey_skinned	الحمار المسلوق
+Donkey_Skinned	الحمار المسلوق
 Goat_Skinned	الماعز المسلوق
 Horse_Skinned	حصان مسلوق
 Rabbit_Skinned	أرنب مسلوق
@@ -1836,10 +1897,6 @@ Skirt_01_01	تنورة
 Skirt_01_02	تنورة
 Skirt_01_03	تنورة
 Skirt_02_08	تنورة
-Weapon_SKS	SKS
-SKS_Bayonet	SKS حربة
-Magazine_Clip_SKS	مشبك ذخيرة — SKS
-Weapon_Parts_SKS	SKS أجزاء السلاح
 Halloween_Mask_Scream	قناع الجمجمة
 WeaponCharm_Skull	سحر سلاح الجمجمة
 Slav_Reviver	Slav Reviver
@@ -1865,12 +1922,12 @@ Slouch_Hat_01	قبعة ترهل
 Slouch_Hat_02	قبعة ترهل
 12_Gauge_Slug_Ammobox	صندوق ذخيرة بندقية الرخويات
 Small_Animal_guts	أحشاء الحيوانات الصغيرة
-Mine_02	لغم صغير مضاد للأفراد
 1H_Small_Axe	فأس صغير
 Battery_Charger_Small	شاحن بطارية صغير
 WeaponCharm_SmallBullet	سحر سلاح رصاصة صغيرة
 Christmas_Present_01	هدية عيد الميلاد الصغيرة
 FishingHookPack1	حزمة خطاف السمك الصغيرة
+FishingHookPack1_SpecialistAngler	حزمة خطاطيف صغيرة
 Gasoline_Canister_Small	علبة بنزين صغيرة
 Improvised_Bag_Small_02	حقيبة ظهر صغيرة مرتجلة
 LogShed_2	سقيفة خشبية صغيرة
@@ -1885,6 +1942,7 @@ Wooden_Log_Small_01	سجل خشبي صغير
 Wooden_Log_Small_02	سجل خشبي صغير
 Wooden_Log_Small_03	سجل خشبي صغير
 Wooden_Stick	عصا خشبية صغيرة
+Mine_02	لغم صغير مضاد للأفراد
 Smartphone_Battery	بطارية الهاتف الذكي
 Smoke_Grenade	قنبلة دخان
 Smoke_Grenade_Green	قنبلة دخان
@@ -1912,7 +1970,14 @@ Book_Cooking_Soup	كتاب طبخ الحساء
 SoySauce	صلصة الصويا
 2H_Shovel_01	مجرفة بأسمائها الحقيقية
 CannedSpaghetti	سباجيتي مع كرات اللحم
+Specialist_Angler_Backpack_01_01	حقيبة الصياد المتخصص
+Specialist_Angler_Boots	أحذية الصياد المتخصص
+Specialist_Angler_Waders	سروال صيد متخصص
+StoneTippedArrow	سهم رامي السهام المتخصص
 Snake_Skin_Bow	Specialist Archer القوس
+Animal_Skin_Quiver_01	جعبة رامي السهام المتخصص
+Utility_Belt_Hunter	حزام الكشاف المتخصص
+Monocular	منظار أحادي للكشاف المتخصص
 WeaponScope_Spektral_DR	SpektralDR
 SpicesMix_01	خليط التوابل
 SpicesMix_02	خليط التوابل
@@ -1933,7 +1998,6 @@ MA1_Spitfire_02	سترة سبيتفاير
 MA1_Spitfire_03	سترة سبيتفاير
 MA1_Spitfire_04	سترة سبيتفاير
 Spliff	سبليف
-Spon	SPON
 Dish_Sandwich_Spon	ساندويتش سبون
 Spoon	ملعقة
 Scottish_Sporran_Bag_01	حقيبة سبوران
@@ -1958,6 +2022,7 @@ Stabproof_Vest_01_06	سترة مضادة للطعن
 Stabproof_Vest_01_07	سترة مضادة للطعن
 Stabproof_Vest_01_08	سترة مضادة للطعن
 Stabproof_Vest_01_09	سترة مضادة للطعن
+SpecialistStalker_Tomahawk	فأس المتعقب
 Credit_Card_Starter	بطاقة بنك البداية
 Book_Cooking_Stew	كتاب الطبخ الحساء
 Stinging_Nettle	نبات القراص لاذع
@@ -1970,6 +2035,7 @@ Stockings_06	جوارب
 Stockings_07	جوارب
 Stockings_08	جوارب
 Stone	حجر
+WeaponCharm_StoneArrowhead	تعليقة رأس سهم حجري
 1H_Stone_Axe	الفأس الحجري
 1H_ImprovisedKnife	سكين الحجر
 Ammo_Crossbow_Bolt_WoodenStoneTip	مسمار القوس والنشاب ذو الرأس الحجري
@@ -1982,10 +2048,6 @@ SugarBeet	بنجر السكر
 Round_Sunglasses	النظارات الشمسية
 WeaponCharm_Sunglasses_Emoji	النظارات الشمسية سحر سلاح تعبيري
 Super_Glue	سوبر الغراء
-Weapon_SVD_Dragunov	SVD
-Magazine_SVD_Dragunov	مخزن ذخيرة — SVD
-WeaponSuppressor_SVD	كاتم صوت — SVD
-Weapon_Parts_SVD	SVD أجزاء السلاح
 Sweater_01	سترة
 Sweater_02	سترة
 Sweater_03	سترة
@@ -2001,13 +2063,18 @@ Tracksuit_Pants_02_02	بنطال رياضي
 Tracksuit_Pants_02_03	بنطال رياضي
 Tracksuit_Pants_02_04	بنطال رياضي
 Tracksuit_Pants_02_05	بنطال رياضي
-Shimoro_Pants	بنطال رياضي - Shimoro بنطال
 Canned_Corn	الذرة الحلوة
 CantaloupeMelon_Seed_Bag	كيس بذور البطيخ الحلو
 WeaponCharm_Sword	سحر سلاح السيف
 Syringe	حقنة
 TC_Backpack	T0pCL4SS حقيبة ظهر
 Baseball_Cap_13	T0pCL4SS كاب
+Weapon_590A11	TEC01 490
+Weapon_Parts_590A11	TEC01 490 أجزاء الأسلحة
+Weapon_M9	TEC01 M9
+Weapon_M9_Silver	TEC01 M9
+WeaponCharm_TEC1	TEC1 سحر السلاح
+TNT	TNT
 Tactical_Gloves_01_01	القفازات التكتيكية
 Tactical_Gloves_01_02	القفازات التكتيكية
 Tactical_Gloves_01_03	القفازات التكتيكية
@@ -2017,13 +2084,6 @@ Tactical_Gloves_01_06	القفازات التكتيكية
 Tactical_Gloves_01_07	القفازات التكتيكية
 Tactical_Gloves_01_08	القفازات التكتيكية
 Police_Handgun_Holster	حافظة المسدس التكتيكي
-Tactical_Handgun_Holster_01	حافظة المسدس التكتيكي
-Tactical_Handgun_Holster_02	حافظة المسدس التكتيكي
-Tactical_Handgun_Holster_03	حافظة المسدس التكتيكي
-Tactical_Handgun_Holster_04	حافظة المسدس التكتيكي
-Tactical_Handgun_Holster_05	حافظة المسدس التكتيكي
-Tactical_Handgun_Holster_06	حافظة المسدس التكتيكي
-Tactical_Handgun_Holster_07	حافظة المسدس التكتيكي
 Tactical_Jacket_01_01	سترة تكتيكية
 Tactical_Jacket_01_02	سترة تكتيكية
 Tactical_Jacket_01_03	سترة تكتيكية
@@ -2050,6 +2110,13 @@ Tactical_Sweater_05	سترة تكتيكية
 Tactical_Sweater_06	سترة تكتيكية
 Tactical_Sweater_07	سترة تكتيكية
 Tactical_Vest_01	سترة تكتيكية
+Tactical_Handgun_Holster_01	حافظة المسدس التكتيكي
+Tactical_Handgun_Holster_02	حافظة المسدس التكتيكي
+Tactical_Handgun_Holster_03	حافظة المسدس التكتيكي
+Tactical_Handgun_Holster_04	حافظة المسدس التكتيكي
+Tactical_Handgun_Holster_05	حافظة المسدس التكتيكي
+Tactical_Handgun_Holster_06	حافظة المسدس التكتيكي
+Tactical_Handgun_Holster_07	حافظة المسدس التكتيكي
 Takedown_Bow	القوس انهاء الخدمة
 2H_Tang_Dao	Tang Dao
 2H_Tang_Dao_Black_Dragon	Tang Dao التنين الأسود
@@ -2069,11 +2136,6 @@ Tangerine_Seed_Bag	كيس بذور اليوسفي - كيس بذور اليوسف
 Tangerine_Seeds	بذور اليوسفي
 Tea_Pack	حزمة الشاي
 TearGasGrenade	قنبلة الغاز المسيل للدموع
-Weapon_590A11	TEC01 490
-Weapon_Parts_590A11	TEC01 490 أجزاء الأسلحة
-Weapon_M9	TEC01 M9
-Weapon_M9_Silver	TEC01 M9
-WeaponCharm_TEC1	TEC1 سحر السلاح
 Tequila	تيكيلا
 The_Island_Special	الجزيرة الخاصة
 Thermometer	ميزان الحرارة
@@ -2082,7 +2144,6 @@ WeaponCharm_Tiger	سحر سلاح النمر
 RH_Tights	الجوارب
 Tinder	تيندر
 Tire_Repair_Kit	طقم إصلاح الإطارات
-TNT	TNT
 Toaster_Pastries	معجنات محمصة
 Toaster_Pastries2	معجنات محمصة
 Tobacco	التبغ
@@ -2131,6 +2192,7 @@ Tractor_WheelArmorHeavy_Front_Item	جرار عجلة درع الجبهة الث�
 HighTop_Shoes	أحذية المدرب
 1H_Traynors_Axe	فأس ترينور
 FishingHookPack4	حزمة خطاف السمك الثلاثي
+FishingHookPack4_SpecialistAngler	حزمة خطاطيف ثلاثية
 FishingHook3	خطاف صيد ثلاثي
 Tree_Bark	لحاء الشجرة
 Tree_Branches	فرع الشجرة
@@ -2164,21 +2226,26 @@ Underpants_03	الملابس الداخلية
 Underpants_04	الملابس الداخلية
 Underpants_05	الملابس الداخلية
 F_Bra_Supporter_01	قميص داخلي
+Scum_Shirt_Event_Black	قميص داخلي
+Scum_Shirt_Event_Orange	قميص داخلي
+Scum_Shirt_Event_White	قميص داخلي
 Scum_Shirt_Supporter_Pack_Black_01	قميص داخلي
 Undershirt_01	قميص داخلي
 Cereal_UpNGo	UpNGo الحبوب
 Utility_Belt_01	حزام المرافق
 WeaponSights_V3_Holographic	منظار هولوغرافي — V3
-WeaponScope_Vampyr	منظار تصويب — Vampyr
-VegetableOil	زيت نباتي
-ColorCan_VelvetBrown	علبة طلاء بني مخملي
-2H_Katana1	كاتانا فينديا
 Weapon_VHS2_Rail	VHS 2
 Weapon_VHS2	VHS 2 CT
 Weapon_VHS_BG	VHS BG
 Weapon_Parts_VHSBG	VHS BG أجزاء السلاح
 Magazine_VHS2	مخزن ذخيرة — VHS
 Weapon_Parts_VHS	VHS2 أجزاء سلاح
+Weapon_VSS_VZ	VSS VZ
+Weapon_Parts_VSS_VZ	VSS VZ أجزاء السلاح
+WeaponScope_Vampyr	منظار تصويب — Vampyr
+VegetableOil	زيت نباتي
+ColorCan_VelvetBrown	علبة طلاء بني مخملي
+2H_Katana1	كاتانا فينديا
 Vinegar	الخل
 Hazmat_Suit_Vintage	بدلة المواد الخطرة خمر
 Vintage_Jail_Cap_01	قبعة السجن خمر
@@ -2191,8 +2258,43 @@ Geek_Goggels	نظارات الرؤية
 Vitamins_01	حبوب فيتامين - نفطة
 Vitamins_02	حبوب فيتامين - علبة
 Vitamins_03	حبوب فيتامين - برطمان
-Weapon_VSS_VZ	VSS VZ
-Weapon_Parts_VSS_VZ	VSS VZ أجزاء السلاح
+WW_Engine_Alternator_Item	WW المولد
+WW_Bumper_Back_Item	WW المصد الخلفي
+WW_Body_Back	WW ظهر الجسم
+WW_Body_Front	WW واجهة الجسم
+WW_Body_Left	WW الجسم الأيسر
+WW_Body_Right	WW حق الجسم
+WW_Body_Top	WW قمة الجسم
+WW_Bumper_Armor_Back_Item	WW درع خلفي ممتص للصدمات
+WW_Door_ArmorHeavy_BackLeft_Item	WW درع الباب خلفي ثقيل يسار
+WW_Door_ArmorHeavy_BackRight_Item	WW درع الباب ثقيل من الخلف يمين
+WW_Door_ArmorHeavy_FrontLeft_Item	WW درع الباب ثقيل امامي يسار
+WW_Door_ArmorHeavy_FrontRight_Item	WW درع الباب ثقيل امامي يمين
+WW_Door_ArmorLight_BackLeft_Item	WW ضوء دراع الباب خلفي يسار
+WW_Door_ArmorLight_BackRight_Item	WW ضوء دراع الباب خلفي يمين
+WW_Door_ArmorLight_FrontLeft_Item	WW ضوء درع الباب أمامي يسار
+WW_Door_ArmorLight_FrontRight_Item	WW ضوء دراع الباب أمامي يمين
+WW_Door_BackLeft_Item	WW الباب الخلفي يسار
+WW_Door_BackRight_Item	WW الباب الخلفي يمين
+WW_Door_FrontLeft_Item	WW الباب الأمامي الأيسر
+WW_Door_FrontRight_Item	WW باب أمامي يمين
+WW_Bumper_Front_Item	WW المصد الأمامي
+WW_Body_ArmorHeavy_Top_Item	WW قمة الدرع الثقيل
+WW_DoorHood_Item	WW غطاء محرك السيارة
+WW_Lights_FrontLeft	WW أضواء أمامية يسار
+WW_Lights_FrontRight	WW أضواء أمامية يمين
+WW_Lights_RearLeft	WW اضواء خلفي يسار
+WW_Lights_RearRight	WW اضواء خلفي يمين
+WW_Seat_BackLeft_Item	WW ظهر المقعد يسارًا
+WW_Seat_BackRight_Item	WW ظهر المقعد الأيمن
+WW_Seat_FrontLeft_Item	WW المقعد الأمامي الأيسر
+WW_Seat_FrontRight_Item	WW المقعد الأمامي الأيمن
+WW_DoorTrunk_Item	WW الجذع
+WW_DoorTrunk_ArmorHeavy_Item	WW درع الجذع ثقيل
+WW_DoorTrunk_ArmorLight_Item	WW ضوء درع الجذع
+WW_Wheel_ArmorLight_FrontLeft_Item	WW درع العجلة الأمامية اليسرى
+WW_Wheel_ArmorLight_FrontRight_Item	WW درع العجلة الأمامية اليمنى
+WW2_German_Helmet_01	WW2 خوذة ألمانية
 Waist_Bag_Small_01	حقيبة الخصر
 Waist_Bag_Small_02	حقيبة الخصر
 Waist_Bag_Small_03	حقيبة الخصر
@@ -2260,7 +2362,17 @@ Wooden_Log_02	سجل خشبي
 Wooden_Plank	لوح خشبي
 Wooden_Spoon	ملعقة خشبية
 2H_Wooden_Sword	سيف خشبي
+T_Banner_WFP	راية الغابة
+Hunt_Hearth	موقد الغابة
+WoodlandHunter_AntlerBackpack_01	حقيبة صياد الغابة
 Penobscot_Bow_40	Woodland Hunter القوس
+WoodlandHunter_Hat_01	قبعة صياد الغابة
+WoodlandHunter_Facemask	قناع صياد الغابة
+WoodlandHunter_Poncho_01	عباءة صياد الغابة
+WoodlandHunter_Quiver_01	جعبة صياد الغابة
+1H_SkinningKnife	سكين سلخ صياد الغابة
+Bench_WFP_01	مقعد الغابة المكسو بالفراء
+Chair_WFP_01	كرسي الغابة بوسادة
 Wool_Gloves_01_01	قفازات صوف
 Wool_Gloves_01_02	قفازات صوف
 Wool_Gloves_01_03	قفازات صوف
@@ -2275,43 +2387,6 @@ Working_Helmet_04	خوذة العمل
 FishingBait_Worm	طعم السمك الدودي
 Wushu_Spear_Metal	الووشو الرمح المعدني
 Wushu_Spear_Wooden	الووشو الرمح المعدني - الووشو الرمح الخشبي
-WW_Engine_Alternator_Item	WW المولد
-WW_Bumper_Back_Item	WW المصد الخلفي
-WW_Body_Back	WW ظهر الجسم
-WW_Body_Front	WW واجهة الجسم
-WW_Body_Left	WW الجسم الأيسر
-WW_Body_Right	WW حق الجسم
-WW_Body_Top	WW قمة الجسم
-WW_Bumper_Armor_Back_Item	WW درع خلفي ممتص للصدمات
-WW_Door_ArmorHeavy_BackLeft_Item	WW درع الباب خلفي ثقيل يسار
-WW_Door_ArmorHeavy_BackRight_Item	WW درع الباب ثقيل من الخلف يمين
-WW_Door_ArmorHeavy_FrontLeft_Item	WW درع الباب ثقيل امامي يسار
-WW_Door_ArmorHeavy_FrontRight_Item	WW درع الباب ثقيل امامي يمين
-WW_Door_ArmorLight_BackLeft_Item	WW ضوء دراع الباب خلفي يسار
-WW_Door_ArmorLight_BackRight_Item	WW ضوء دراع الباب خلفي يمين
-WW_Door_ArmorLight_FrontLeft_Item	WW ضوء درع الباب أمامي يسار
-WW_Door_ArmorLight_FrontRight_Item	WW ضوء دراع الباب أمامي يمين
-WW_Door_BackLeft_Item	WW الباب الخلفي يسار
-WW_Door_BackRight_Item	WW الباب الخلفي يمين
-WW_Door_FrontLeft_Item	WW الباب الأمامي الأيسر
-WW_Door_FrontRight_Item	WW باب أمامي يمين
-WW_Bumper_Front_Item	WW المصد الأمامي
-WW_Body_ArmorHeavy_Top_Item	WW قمة الدرع الثقيل
-WW_DoorHood_Item	WW غطاء محرك السيارة
-WW_Lights_FrontLeft	WW أضواء أمامية يسار
-WW_Lights_FrontRight	WW أضواء أمامية يمين
-WW_Lights_RearLeft	WW اضواء خلفي يسار
-WW_Lights_RearRight	WW اضواء خلفي يمين
-WW_Seat_BackLeft_Item	WW ظهر المقعد يسارًا
-WW_Seat_BackRight_Item	WW ظهر المقعد الأيمن
-WW_Seat_FrontLeft_Item	WW المقعد الأمامي الأيسر
-WW_Seat_FrontRight_Item	WW المقعد الأمامي الأيمن
-WW_DoorTrunk_Item	WW الجذع
-WW_DoorTrunk_ArmorHeavy_Item	WW درع الجذع ثقيل
-WW_DoorTrunk_ArmorLight_Item	WW ضوء درع الجذع
-WW_Wheel_ArmorLight_FrontLeft_Item	WW درع العجلة الأمامية اليسرى
-WW_Wheel_ArmorLight_FrontRight_Item	WW درع العجلة الأمامية اليمنى
-WW2_German_Helmet_01	WW2 خوذة ألمانية
 WeaponSights_XPS300_Holographic	منظار هولوغرافي — XPS
 Yeast	الخميرة
 Snowballs_02	كرة الثلج الصفراء

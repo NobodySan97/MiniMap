@@ -50,17 +50,20 @@ namespace ScumMiniMap {
             internal Point Key;internal Rect Bounds;internal DrawingGroup Drawing;internal int Pixels;internal long Used;
         }
         readonly Dictionary<Point,StreamedPoiTile> streamedPoiTiles=new Dictionary<Point,StreamedPoiTile>(poiCellComparer);
+        readonly HashSet<Point> emptyPoiCells=new HashSet<Point>(poiCellComparer);
         bool poiBatchRunning;
         long poiUse;
+        int poiCachedPixels;
         double streamedPoiDpi,streamedPoiSpan;
         internal int PoiTilesBuilt,PoiStreamResets;
         internal bool PoiViewportReady;
         internal int PoiCachedTiles { get { return streamedPoiTiles.Count; } }
-        internal int PoiCachedPixels { get { return streamedPoiTiles.Values.Sum(tile=>tile.Pixels); } }
+        internal int PoiCachedPixels { get { return poiCachedPixels; } }
         internal void ResetPoiStream() {
-            if(poiBuild!=null) { poiBuild.Cancel();poiBuild=null; }
+            var previous=System.Threading.Interlocked.Exchange(ref poiBuild,null);
+            if(previous!=null)try { previous.Cancel(); }catch(ObjectDisposedException) { }
             System.Threading.Interlocked.Increment(ref poiGeneration);poiBatchRunning=false;
-            requestedPoiLayout=drawnPoiLayout=null;streamedPoiTiles.Clear();poiSceneTiles=null;PoiViewportReady=false;PoiStreamResets++;
+            requestedPoiLayout=drawnPoiLayout=null;streamedPoiTiles.Clear();emptyPoiCells.Clear();poiCachedPixels=0;poiSceneTiles=null;PoiViewportReady=false;PoiStreamResets++;
         }
         void StreamPois(DrawingContext dc,double side,double left,double top,double width,double height) {
             Dispatcher.VerifyAccess();PoiTilesDrawn=0;
@@ -70,32 +73,49 @@ namespace ScumMiniMap {
                 ResetPoiStream();requestedPoiLayout=layout;requestedPoiSide=drawnPoiSide=side;streamedPoiDpi=dpi;streamedPoiSpan=span;
             }
             var bounds=new Rect((-left-24)/side,(-top-24)/side,(width+48)/side,(height+48)/side);
-            var wanted=Index(layout).Query(bounds).GroupBy(cluster=>new Point(Math.Floor(cluster.Point.X*side/span),Math.Floor(cluster.Point.Y*side/span))).OrderBy(cell=>cell.Key.Y).ThenBy(cell=>cell.Key.X).ToArray();
-            var missing=new List<IGrouping<Point,WpfPoiCluster>>();
-            foreach(var cell in wanted) {
-                StreamedPoiTile tile;if(streamedPoiTiles.TryGetValue(cell.Key,out tile)) { tile.Used=++poiUse;dc.PushTransform(new TranslateTransform(left,top));dc.DrawDrawing(tile.Drawing);dc.Pop();PoiTilesDrawn++; }
-                else missing.Add(cell);
+            int minTx=(int)Math.Floor(Math.Max(0,bounds.Left)*side/span);
+            int maxTx=(int)Math.Floor(Math.Min(1,bounds.Right)*side/span);
+            int minTy=(int)Math.Floor(Math.Max(0,bounds.Top)*side/span);
+            int maxTy=(int)Math.Floor(Math.Min(1,bounds.Bottom)*side/span);
+            bool anyMissing=false;
+            dc.PushTransform(new TranslateTransform(left,top));
+            for(int ty=minTy;ty<=maxTy;ty++)for(int tx=minTx;tx<=maxTx;tx++) {
+                var pt=new Point(tx,ty);
+                StreamedPoiTile tile;
+                if(streamedPoiTiles.TryGetValue(pt,out tile)) {
+                    tile.Used=++poiUse;dc.DrawDrawing(tile.Drawing);PoiTilesDrawn++;
+                } else if(!emptyPoiCells.Contains(pt)) anyMissing=true;
             }
-            PoiViewportReady=missing.Count==0;
-            if(PoiViewportReady)drawnPoiLayout=layout;
+            dc.Pop();
+            if(!anyMissing) { PoiViewportReady=true;drawnPoiLayout=layout;return; }
+            if(poiBatchRunning) { PoiViewportReady=false;return; }
+            if(emptyPoiCells.Count>4096)emptyPoiCells.Clear();
+            var missingKeys=new List<Point>();
+            for(int ty=minTy;ty<=maxTy;ty++)for(int tx=minTx;tx<=maxTx;tx++) {
+                var key=new Point(tx,ty);
+                if(!streamedPoiTiles.ContainsKey(key)&&!emptyPoiCells.Contains(key))missingKeys.Add(key);
+            }
+            var index=Index(layout);
+            var batch=new List<Tuple<StreamedPoiTile,PoiStamp[]>>();
+            foreach(var key in missingKeys.OrderBy(k=>Math.Abs((k.X+.5)*span+left-width/2)+Math.Abs((k.Y+.5)*span+top-height/2))) {
+                var cellBounds=new Rect(key.X*span/side,key.Y*span/side,span/side,span/side);cellBounds.Inflate(1e-7,1e-7);
+                var stamps=new List<PoiStamp>();
+                // Complete each cell across its full bounds so panning within it cannot omit edge icons.
+                foreach(var cluster in index.Query(cellBounds)) {
+                    if(Math.Floor(cluster.Point.X*side/span)!=key.X||Math.Floor(cluster.Point.Y*side/span)!=key.Y)continue;
+                    ScumMapCategory category;State.Store.CategoryById.TryGetValue(cluster.Members[0].CategoryId,out category);EnsurePoiAssets(category,cluster);
+                    stamps.Add(new PoiStamp { At=new Point(cluster.Point.X*side,cluster.Point.Y*side),Radius=cluster.Radius,Scale=(cluster.Members.Count>1?11:cluster.Radius*1.45)/12,Icon=cluster.Icon,Outline=cluster.Outline });
+                }
+                if(stamps.Count==0) { emptyPoiCells.Add(key);continue; }
+                var tile=new StreamedPoiTile { Key=key,Bounds=new Rect(key.X*span-24,key.Y*span-24,span+48,span+48) };
+                batch.Add(Tuple.Create(tile,stamps.ToArray()));
+                if(batch.Count>=4)break;
+            }
+            if(batch.Count==0) { PoiViewportReady=true;drawnPoiLayout=layout;return; }
+            PoiViewportReady=false;
             // There is one small batch in flight. The next frame requests the
             // latest viewport, never a backlog of cells from earlier camera positions.
-            if(!poiBatchRunning&&missing.Count>0) {
-                var batch=new List<Tuple<StreamedPoiTile,PoiStamp[]>>();
-                foreach(var cell in missing.OrderBy(cell=>Math.Abs((cell.Key.X+.5)*span+left-width/2)+Math.Abs((cell.Key.Y+.5)*span+top-height/2)).Take(4)) {
-                    var tile=new StreamedPoiTile { Key=cell.Key,Bounds=new Rect(cell.Key.X*span-24,cell.Key.Y*span-24,span+48,span+48) };
-                    var cellBounds=new Rect(cell.Key.X*span/side,cell.Key.Y*span/side,span/side,span/side);cellBounds.Inflate(1e-7,1e-7);
-                    var stamps=new List<PoiStamp>();
-                    // Complete each cell so panning within it cannot omit icons.
-                    foreach(var cluster in Index(layout).Query(cellBounds)) {
-                        if(Math.Floor(cluster.Point.X*side/span)!=cell.Key.X||Math.Floor(cluster.Point.Y*side/span)!=cell.Key.Y)continue;
-                        ScumMapCategory category;State.Store.CategoryById.TryGetValue(cluster.Members[0].CategoryId,out category);EnsurePoiAssets(category,cluster);
-                        stamps.Add(new PoiStamp { At=new Point(cluster.Point.X*side,cluster.Point.Y*side),Radius=cluster.Radius,Scale=(cluster.Members.Count>1?11:cluster.Radius*1.45)/12,Icon=cluster.Icon,Outline=cluster.Outline });
-                    }
-                    batch.Add(Tuple.Create(tile,stamps.ToArray()));
-                }
-                QueuePoiBatch(batch,layout,side,dpi);
-            }
+            QueuePoiBatch(batch,layout,side,dpi);
         }
         void QueuePoiBatch(List<Tuple<StreamedPoiTile,PoiStamp[]>> batch,WpfPoiCluster[] layout,double side,double dpi) {
             poiBatchRunning=true;var cancel=new System.Threading.CancellationTokenSource();poiBuild=cancel;long generation=poiGeneration;var dispatcher=Dispatcher;
@@ -103,28 +123,47 @@ namespace ScumMiniMap {
                 bool entered=false;
                 try {
                     await poiBuildSlots.WaitAsync(cancel.Token);entered=true;
-                    foreach(var item in batch) {
-                        cancel.Token.ThrowIfCancellationRequested();var tile=item.Item1;var drawing=RecordPois(item.Item2,cancel.Token);
-                        if(side*dpi<=4096) {
-                            int pixels=(int)Math.Ceiling(tile.Bounds.Width*dpi);var visual=new DrawingVisual();
-                            double scale=pixels/tile.Bounds.Width;
-                            using(var context=visual.RenderOpen()) { context.PushTransform(new MatrixTransform(scale,0,0,scale,-tile.Bounds.X*scale,-tile.Bounds.Y*scale));context.DrawDrawing(drawing);context.Pop(); }
-                            var image=new RenderTargetBitmap(pixels,pixels,96,96,PixelFormats.Pbgra32);image.Render(visual);image.Freeze();
-                            drawing=new DrawingGroup();using(var context=drawing.Open())context.DrawImage(image,tile.Bounds);drawing.Freeze();tile.Pixels=pixels*pixels;
+                    var thread=System.Threading.Thread.CurrentThread;var priority=thread.Priority;
+                    try {
+                        thread.Priority=System.Threading.ThreadPriority.BelowNormal;
+                        foreach(var item in batch) {
+                            cancel.Token.ThrowIfCancellationRequested();var tile=item.Item1;var drawing=RecordPois(item.Item2,cancel.Token);
+                            if(side*dpi<=4096) {
+                                int pixels=(int)Math.Ceiling(tile.Bounds.Width*dpi);var visual=new DrawingVisual();
+                                double scale=pixels/tile.Bounds.Width;
+                                using(var context=visual.RenderOpen()) { context.PushTransform(new MatrixTransform(scale,0,0,scale,-tile.Bounds.X*scale,-tile.Bounds.Y*scale));context.DrawDrawing(drawing);context.Pop(); }
+                                var image=new RenderTargetBitmap(pixels,pixels,96,96,PixelFormats.Pbgra32);image.Render(visual);image.Freeze();
+                                drawing=new DrawingGroup();using(var context=drawing.Open())context.DrawImage(image,tile.Bounds);drawing.Freeze();tile.Pixels=pixels*pixels;
+                            }
+                            tile.Drawing=drawing;
                         }
-                        tile.Drawing=drawing;
-                    }
+                    } finally { thread.Priority=priority; }
                     cancel.Token.ThrowIfCancellationRequested();
                     PostPoiScene(dispatcher,()=> {
                         if(generation!=poiGeneration)return;
-                        foreach(var item in batch) { var tile=item.Item1;tile.Used=++poiUse;streamedPoiTiles[tile.Key]=tile;PoiTilesBuilt++; }
-                        while(streamedPoiTiles.Count>48||PoiCachedPixels>16*1024*1024)streamedPoiTiles.Remove(streamedPoiTiles.Values.OrderBy(tile=>tile.Used).First().Key);
+                        foreach(var item in batch) {
+                            var tile=item.Item1;tile.Used=++poiUse;
+                            StreamedPoiTile old;
+                            if(streamedPoiTiles.TryGetValue(tile.Key,out old)) poiCachedPixels-=old.Pixels;
+                            streamedPoiTiles[tile.Key]=tile;poiCachedPixels+=tile.Pixels;PoiTilesBuilt++;
+                        }
+                        if(streamedPoiTiles.Count>48||poiCachedPixels>16*1024*1024) {
+                            foreach(var oldest in streamedPoiTiles.Values.OrderBy(t=>t.Used).ToArray()) {
+                                if(streamedPoiTiles.Count<=48&&poiCachedPixels<=16*1024*1024)break;
+                                streamedPoiTiles.Remove(oldest.Key);poiCachedPixels-=oldest.Pixels;
+                            }
+                        }
                         poiSceneTiles=streamedPoiTiles.Values.Select(tile=>new PoiSceneTile { Bounds=tile.Bounds,Drawing=tile.Drawing }).ToArray();
                         PoiSceneRasterized=side*dpi<=4096;drawnPoiLayout=layout;drawnPoiSide=side;PoiSceneBuilds++;poiBatchRunning=false;poiBuild=null;RequestRedraw();
                     });
                 }catch(OperationCanceledException) { }
                 catch(Exception error) { Program.LogException("PoiStream",error);PostPoiScene(dispatcher,()=> { if(generation==poiGeneration) { poiBatchRunning=false;poiBuild=null; } }); }
-                finally { if(entered)poiBuildSlots.Release();PostPoiScene(dispatcher,()=> { if(object.ReferenceEquals(poiBuild,cancel))poiBuild=null;cancel.Dispose(); }); }
+                finally {
+                    if(entered)poiBuildSlots.Release();
+                    System.Threading.Interlocked.CompareExchange(ref poiBuild,null,cancel);
+                    if(dispatcher.HasShutdownStarted)cancel.Dispose();
+                    else PostPoiScene(dispatcher,()=>cancel.Dispose());
+                }
             });
         }
         internal static double PoiRasterDensity(double width,double height,double dpi) { return Math.Min(dpi,Math.Min(2,1600/Math.Max(width,height))); }
@@ -145,9 +184,21 @@ namespace ScumMiniMap {
         void DrawStreamedRoute(DrawingContext dc,System.Drawing.PointF[] points,Brush ink,bool verified,Func<System.Drawing.PointF,Point> point) {
             if(points==null||points.Length<2)return;
             var viewport=ViewBounds(State,ActualWidth,ActualHeight,Compact,8);int first=-1,last=-1;
+            var pen=RoutePen(ink,RouteThickness,verified);
             Action flush=()=> {
-                if(first<0)return;var pen=new Pen(ink,RouteThickness);if(!verified)pen.DashStyle=DashStyles.Dash;
-                RouteVerticesDrawn+=last-first+1;DrawLine(dc,Enumerable.Range(first,last-first+1).Select(i=>point(points[i])),pen);first=-1;
+                if(first<0)return;
+                int count=last-first+1;
+                if(count>=2) {
+                    RouteVerticesDrawn+=count;
+                    var geometry=new StreamGeometry();
+                    using(var c=geometry.Open()) {
+                        c.BeginFigure(point(points[first]),false,false);
+                        for(int i=first+1;i<=last;i++)c.LineTo(point(points[i]),true,false);
+                    }
+                    geometry.Freeze();
+                    dc.DrawGeometry(null,pen,geometry);
+                }
+                first=-1;
             };
             // Contiguous visible chunks stay in one figure, preserving joins.
             // Segments crossing the viewport survive even if both ends are outside.

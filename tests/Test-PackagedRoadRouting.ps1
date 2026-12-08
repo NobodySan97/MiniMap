@@ -8,7 +8,7 @@ $routerType.GetMethod('InitializeFromResource').Invoke($router, @()) | Out-Null
 if (-not $routerType.GetProperty('IsLoaded').GetValue($router, $null)) {
     throw 'Packaged router could not verify and load its installation road asset.'
 }
-$find = $routerType.GetMethod('FindRoute')
+$find = $routerType.GetMethod('FindRoute', [Type[]]@([Drawing.PointF],[Drawing.PointF]))
 foreach ($start in @(@(.40960548,.39800242),@(.50006073,.40556735),@(.57332342,.39900682))) {
     foreach ($destination in @(@(.10288965,.89523792),@(.30588488,.90629353),@(.50756363,.91399520),@(.69947680,.90420452),@(.89309654,.90364377))) {
         $from = [Drawing.PointF]::new($start[0],$start[1])

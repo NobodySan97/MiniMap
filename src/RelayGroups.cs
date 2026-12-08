@@ -12,7 +12,7 @@ namespace ScumMiniMap {
     internal sealed class RelayMembership {
         internal string Id,Key,Owner,Pending,Name,NameStamp="";
         internal DirectPositions Session;
-        internal bool AutoConnect;internal string MemberToken=Guid.NewGuid().ToString("N")+Guid.NewGuid().ToString("N");
+        internal bool AutoConnect,OperationInFlight;internal string MemberToken=Guid.NewGuid().ToString("N")+Guid.NewGuid().ToString("N");
         internal DateTime RetryAt,NextRosterAt;internal int RetryCount;internal RelayGroupStore.Member[] Roster=new RelayGroupStore.Member[0];
         internal string Code { get { return "MM1-"+Id+"-"+Key.TrimEnd('=').Replace('+','-').Replace('/','_'); } }
         internal bool IsOwner { get { return !string.IsNullOrEmpty(Owner); } }
@@ -33,7 +33,7 @@ namespace ScumMiniMap {
         }
     }
     internal sealed class RelayGroupStore:IDisposable {
-        readonly object gate=new object(),operations=new object();readonly string file,address,certificate;readonly int port;
+        readonly object gate=new object(),operations=new object(),maintenanceLock=new object();readonly string file,address,certificate;readonly int port;
         readonly Random retryRandom=new Random();readonly Action<string,byte[]> persist;readonly Timer maintenance;
         int nameRevision,savedNameRevision;bool nameSaveWorker;DateTime nextNameSave;volatile string persistenceError;
         internal string PersistenceError { get { return persistenceError; } }
@@ -47,6 +47,7 @@ namespace ScumMiniMap {
                 try { persist(Path.Combine(Path.GetDirectoryName(file),"private-member-color.dat"),Protect(Encoding.UTF8.GetBytes(seed.ToLowerInvariant()),true)); }
                 catch(Exception error) { throw new RelayStorageException(error); }
                 lock(gate) {
+                    if(disposed)return;
                     MemberColorSeed=seed.ToLowerInvariant();
                     // A colour choice must not override Leave or host Disconnect.
                     foreach(var group in groups.Where(g=>g.AutoConnect&&g.Pending==""&&g.Session!=null&&!g.Session.ReconnectBlocked))OpenSession(group);
@@ -81,12 +82,21 @@ namespace ScumMiniMap {
             foreach(var group in groups.Where(g=>g.AutoConnect&&g.Pending==""))OpenSession(group);
             maintenance=new Timer(Maintain,null,500,500);
         }
-        static string Text(string value) { return new UTF8Encoding(false,true).GetString(Convert.FromBase64String(value)); }
+        static readonly UTF8Encoding Utf8Strict=new UTF8Encoding(false,true);
+        static string Text(string value) { return Utf8Strict.GetString(Convert.FromBase64String(value)); }
         static string Base(string value) { return Convert.ToBase64String(Encoding.UTF8.GetBytes(value??"")); }
-        static byte[] Protect(byte[] bytes,bool encrypt) {
+        static readonly byte[] Entropy=Encoding.UTF8.GetBytes("SCUM MiniMap private groups v1");
+        static readonly System.Reflection.MethodInfo ProtectMethod,UnprotectMethod;
+        static readonly object LocalUserScope;
+        static RelayGroupStore() {
             var type=Type.GetType("System.Security.Cryptography.ProtectedData, System.Security, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",true);
             var scope=type.Assembly.GetType("System.Security.Cryptography.DataProtectionScope",true);
-            return (byte[])type.GetMethod(encrypt?"Protect":"Unprotect").Invoke(null,new object[]{bytes,Encoding.UTF8.GetBytes("SCUM MiniMap private groups v1"),Enum.ToObject(scope,0)});
+            ProtectMethod=type.GetMethod("Protect");
+            UnprotectMethod=type.GetMethod("Unprotect");
+            LocalUserScope=Enum.ToObject(scope,0);
+        }
+        static byte[] Protect(byte[] bytes,bool encrypt) {
+            return (byte[])(encrypt?ProtectMethod:UnprotectMethod).Invoke(null,new object[]{bytes,Entropy,LocalUserScope});
         }
         static void ValidateName(string name) { if(string.IsNullOrWhiteSpace(name)||name.Length>32||name.Any(char.IsControl))throw new ArgumentException(); }
         void Save() { PersistGroups(null); }
@@ -141,9 +151,12 @@ namespace ScumMiniMap {
         }
         internal void Connect(RelayMembership group) {
             lock(operations) {
-                bool previous;lock(gate) { if(disposed||!groups.Contains(group))throw new InvalidOperationException();previous=group.AutoConnect;group.AutoConnect=true;group.RetryCount=0; }
-                try { Save(); }catch { lock(gate)group.AutoConnect=previous;throw; }if(group.Pending!="") { Complete(group);return; }
-                lock(gate)OpenSession(group);
+                bool previous;lock(gate) { if(disposed||!groups.Contains(group))throw new InvalidOperationException();previous=group.AutoConnect;group.AutoConnect=true;group.RetryCount=0;group.OperationInFlight=true; }
+                try {
+                    try { Save(); }catch { lock(gate)group.AutoConnect=previous;throw; }
+                    if(group.Pending!="") { Complete(group);return; }
+                    lock(gate)if(!disposed)OpenSession(group);
+                } finally { lock(gate)group.OperationInFlight=false; }
             }
         }
         void OpenSession(RelayMembership group) {
@@ -161,11 +174,11 @@ namespace ScumMiniMap {
         }
         internal volatile bool RosterVisible;
         void Maintain(object unused) {
-            if(!Monitor.TryEnter(operations))return;
+            if(!Monitor.TryEnter(maintenanceLock))return;
             try {
                 foreach(var group in Groups) {
                     lock(gate) {
-                        if(disposed)return;if(!group.AutoConnect||group.Pending!="")continue;
+                        if(disposed)return;if(!group.AutoConnect||group.Pending!=""||group.OperationInFlight)continue;
                         if(group.Session!=null&&group.Session.Error!=null&&!group.Session.ReconnectBlocked&&group.RetryAt==DateTime.MaxValue) {
                             double seconds=Math.Min(30,Math.Pow(2,Math.Min(group.RetryCount++,5)));group.RetryAt=DateTime.UtcNow.AddSeconds(seconds+retryRandom.NextDouble());
                         }
@@ -177,7 +190,7 @@ namespace ScumMiniMap {
                     try { var roster=MemberControl(group,"ROSTER",new string('0',64),true);lock(gate)if(!disposed)group.Roster=roster.Items; }
                     catch { /* Keep known names offline while the relay is unavailable. */ }
                 }
-            }finally { Monitor.Exit(operations); }
+            }finally { Monitor.Exit(maintenanceLock); }
         }
         internal void Rename(RelayMembership group,string name) { lock(operations) { string previous,stamp;lock(gate) { if(disposed||!groups.Contains(group))throw new InvalidOperationException();previous=group.Name;stamp=group.NameStamp;group.Rename(name); }try { Save(); }catch { lock(gate) { group.Name=previous;group.NameStamp=stamp; }throw; } } }
         internal void SynchronizeNames() {
@@ -224,12 +237,20 @@ namespace ScumMiniMap {
             string action=group.Pending;
             Manage(action,group.Id,DirectPositions.RelayRoom(Convert.FromBase64String(group.Key)),group.Owner);
             if(action=="DELETE") { int index;lock(gate) { index=groups.IndexOf(group);groups.Remove(group); }try { Save(); }catch { lock(gate)if(index>=0)groups.Insert(index,group);throw; }return; }
-            lock(gate) { if(disposed)return;group.Pending=""; }Save();
+            lock(gate) { if(disposed)return; }
+            string previousPending;
+            lock(gate) { previousPending=group.Pending;group.Pending=""; }
+            try { Save(); }catch { lock(gate)group.Pending=previousPending;throw; }
             Connect(group);
         }
         void Manage(string action,string id,string room,string owner) {
             using(var client=new System.Net.Sockets.TcpClient()) {
-                var task=client.ConnectAsync(address,port);if(!task.Wait(5000))throw new TimeoutException();client.ReceiveTimeout=client.SendTimeout=5000;
+                var task=client.ConnectAsync(address,port);
+                if(!task.Wait(5000)) {
+                    task.ContinueWith(t=> { var unused=t.Exception; },System.Threading.Tasks.TaskContinuationOptions.OnlyOnFaulted);
+                    throw new TimeoutException();
+                }
+                client.ReceiveTimeout=client.SendTimeout=5000;
                 using(var stream=new System.Net.Security.SslStream(client.GetStream(),false,(sender,cert,chain,errors)=> {
                     if(cert==null)return false;using(var sha=SHA256.Create())return string.Equals(BitConverter.ToString(sha.ComputeHash(cert.GetRawCertData())).Replace("-",""),certificate,StringComparison.OrdinalIgnoreCase);
                 })) {
@@ -257,47 +278,90 @@ namespace ScumMiniMap {
         }
         internal void DisconnectMember(RelayMembership group,string id) { MemberControl(group,"KICK",id); }
         Members MemberControl(RelayMembership group,string action,string id,bool closeWhenDone=false) {
-            lock(operations) {
-                lock(gate)if(disposed||!groups.Contains(group)||action!="ROSTER"&&!group.IsOwner||group.Pending!=""||id==null||id.Length!=64||!id.All(Uri.IsHexDigit))throw new InvalidOperationException();
+            if(closeWhenDone) return MemberControlCore(group,action,id,true);
+            lock(operations) return MemberControlCore(group,action,id,false);
+        }
+        Members MemberControlCore(RelayMembership group,string action,string id,bool transient) {
+            string groupKeySnapshot,groupIdSnapshot,ownerSnapshot;
+            lock(gate) {
+                if(disposed||!groups.Contains(group)||action!="ROSTER"&&!group.IsOwner||group.Pending!=""||id==null||id.Length!=64||!id.All(Uri.IsHexDigit))throw new InvalidOperationException();
+                groupKeySnapshot=group.Key;groupIdSnapshot=group.Id;ownerSnapshot=group.Owner;
+            }
+            for(int attempt=0;attempt<2;attempt++) {
+                MemberLink link=null;
+                bool opened=true;
                 try {
-                    MemberLink link;
-                    bool opened=!memberLinks.TryGetValue(group.Id,out link);
-                    if(opened) {
-                        link=new MemberLink();
-                        try {
-                            lock(gate) { if(disposed)throw new ObjectDisposedException("RelayGroupStore");memberLinks[group.Id]=link; }
-                            if(!link.Client.ConnectAsync(address,port).Wait(5000))throw new TimeoutException();link.Client.ReceiveTimeout=link.Client.SendTimeout=5000;
-                            link.Stream=new System.Net.Security.SslStream(link.Client.GetStream(),false,(sender,cert,chain,errors)=> {
-                                if(cert==null)return false;using(var sha=SHA256.Create())return string.Equals(BitConverter.ToString(sha.ComputeHash(cert.GetRawCertData())).Replace("-",""),certificate,StringComparison.OrdinalIgnoreCase);
-                            });
-                            link.Stream.AuthenticateAsClient("minimap-relay",null,System.Security.Authentication.SslProtocols.Tls12,false);
-                            lock(gate) { MemberLink current;if(disposed||!memberLinks.TryGetValue(group.Id,out current)||current!=link)throw new ObjectDisposedException("Member management"); }
-                        }catch { link.Dispose();throw; }
+                    if(transient) {
+                        link=OpenMemberLink();
+                    } else {
+                        opened=!memberLinks.TryGetValue(groupIdSnapshot,out link);
+                        if(opened) {
+                            link=OpenMemberLink();
+                            lock(gate) { if(disposed) { link.Dispose();throw new ObjectDisposedException("RelayGroupStore"); }memberLinks[groupIdSnapshot]=link; }
+                        }
                     }
                     var stream=link.Stream;
-                        byte[] request=Encoding.ASCII.GetBytes((action=="ROSTER"?"SCUMROSTER3 "+group.Id+" "+DirectPositions.RelayRoom(Convert.FromBase64String(group.Key)):"SCUMMEMBERS2 "+action+" "+group.Id+" "+DirectPositions.RelayRoom(Convert.FromBase64String(group.Key))+" "+group.Owner+" "+id.ToLowerInvariant())+"\n");stream.Write(request,0,request.Length);Array.Clear(request,0,request.Length);
-                        string response=ReadLine(stream);
-                        if(action!="LIST"&&action!="ROSTER") { if(response!="OK")throw new IOException();return null; }
-                        if(response!="OK")throw new IOException();var members=new List<Member>();
-                        while(true) {
-                            string row=ReadLine(stream);if(row=="END")break;if(members.Count>=(action=="ROSTER"?64:9))throw new InvalidDataException();var parts=row.Split(' ');
-                            bool roster=action=="ROSTER";if(parts.Length!=(roster?4:3)||roster&&parts[2]!="0"&&parts[2]!="1"||parts[0].Length!=64||!parts[0].All(Uri.IsHexDigit)||(parts[1]!="0"&&parts[1]!="1"))throw new InvalidDataException();
-                            string label=Localization.Get("GroupOlderClient")+" · "+parts[0].Substring(0,8);
-                            string encrypted=parts[roster?3:2],peerId=null;
-                            if(encrypted!="-")try {
-                                string decoded=PrivatePositions.Open(Convert.FromBase64String(group.Key),Convert.FromBase64String(encrypted));
-                                if(decoded.StartsWith("member-name-v2:",StringComparison.Ordinal)) { peerId=decoded.Substring(15,32);if(peerId.Length!=32||!peerId.All(Uri.IsHexDigit)||decoded[47]!=':')throw new InvalidDataException();decoded=decoded.Substring(48); }
-                                else if(decoded.StartsWith("member-name-v1:",StringComparison.Ordinal))decoded=decoded.Substring(15);else throw new InvalidDataException();
-                                ValidateName(decoded);label=decoded;
-                            }catch { label=Localization.Get("PrivateGroupSurvivor")+" · "+parts[0].Substring(0,8);peerId=null; }
-                            members.Add(new Member { Id=parts[0],Name=label,PeerId=peerId,IsOwner=parts[1]=="1",Online=!roster||parts[2]=="1" });
-                        }
-                        if(closeWhenDone&&opened)CloseMemberManagement(group);
-                        return new Members { Items=members.ToArray() };
-                }catch { CloseMemberManagement(group);throw; }
+                    byte[] request=Encoding.ASCII.GetBytes((action=="ROSTER"?"SCUMROSTER3 "+groupIdSnapshot+" "+DirectPositions.RelayRoom(Convert.FromBase64String(groupKeySnapshot)):"SCUMMEMBERS2 "+action+" "+groupIdSnapshot+" "+DirectPositions.RelayRoom(Convert.FromBase64String(groupKeySnapshot))+" "+ownerSnapshot+" "+id.ToLowerInvariant())+"\n");
+                    stream.Write(request,0,request.Length);Array.Clear(request,0,request.Length);
+                    var reader=new LineReader(stream);
+                    string response=reader.ReadLine();
+                    if(action!="LIST"&&action!="ROSTER") { if(response!="OK")throw new IOException();if(transient)link.Dispose();return null; }
+                    if(response!="OK")throw new IOException();var members=new List<Member>();
+                    while(true) {
+                        string row=reader.ReadLine();if(row=="END")break;if(members.Count>=(action=="ROSTER"?64:9))throw new InvalidDataException();var parts=row.Split(' ');
+                        bool roster=action=="ROSTER";if(parts.Length!=(roster?4:3)||roster&&parts[2]!="0"&&parts[2]!="1"||parts[0].Length!=64||!parts[0].All(Uri.IsHexDigit)||(parts[1]!="0"&&parts[1]!="1"))throw new InvalidDataException();
+                        string label=Localization.Get("GroupOlderClient")+" · "+parts[0].Substring(0,8);
+                        string encrypted=parts[roster?3:2],peerId=null;
+                        if(encrypted!="-")try {
+                            string decoded=PrivatePositions.Open(Convert.FromBase64String(groupKeySnapshot),Convert.FromBase64String(encrypted));
+                            if(decoded.StartsWith("member-name-v2:",StringComparison.Ordinal)) { peerId=decoded.Substring(15,32);if(peerId.Length!=32||!peerId.All(Uri.IsHexDigit)||decoded[47]!=':')throw new InvalidDataException();decoded=decoded.Substring(48); }
+                            else if(decoded.StartsWith("member-name-v1:",StringComparison.Ordinal))decoded=decoded.Substring(15);else throw new InvalidDataException();
+                            ValidateName(decoded);label=decoded;
+                        }catch { label=Localization.Get("PrivateGroupSurvivor")+" · "+parts[0].Substring(0,8);peerId=null; }
+                        members.Add(new Member { Id=parts[0],Name=label,PeerId=peerId,IsOwner=parts[1]=="1",Online=!roster||parts[2]=="1" });
+                    }
+                    if(transient)link.Dispose();
+                    return new Members { Items=members.ToArray() };
+                }catch(Exception ex) {
+                    if(transient) { if(link!=null)link.Dispose();throw; }
+                    CloseMemberManagement(group);
+                    if(!opened && attempt==0 && (ex is IOException || ex is ObjectDisposedException)) continue;
+                    throw;
+                }
+            }
+            throw new IOException();
+        }
+        MemberLink OpenMemberLink() {
+            var link=new MemberLink();
+            try {
+                var task=link.Client.ConnectAsync(address,port);
+                if(!task.Wait(5000)) {
+                    task.ContinueWith(t=> { var unused=t.Exception; },System.Threading.Tasks.TaskContinuationOptions.OnlyOnFaulted);
+                    throw new TimeoutException();
+                }
+                link.Client.ReceiveTimeout=link.Client.SendTimeout=5000;
+                link.Stream=new System.Net.Security.SslStream(link.Client.GetStream(),false,(sender,cert,chain,errors)=> {
+                    if(cert==null)return false;using(var sha=SHA256.Create())return string.Equals(BitConverter.ToString(sha.ComputeHash(cert.GetRawCertData())).Replace("-",""),certificate,StringComparison.OrdinalIgnoreCase);
+                });
+                link.Stream.AuthenticateAsClient("minimap-relay",null,System.Security.Authentication.SslProtocols.Tls12,false);
+                return link;
+            }catch { link.Dispose();throw; }
+        }
+        sealed class LineReader {
+            readonly Stream stream;readonly byte[] buffer=new byte[1024];int offset,count;
+            internal LineReader(Stream stream) { this.stream=stream; }
+            internal string ReadLine() {
+                var text=new StringBuilder();
+                for(int total=0;total<1024;total++) {
+                    if(offset>=count) { count=stream.Read(buffer,0,buffer.Length);offset=0;if(count==0)throw new EndOfStreamException(); }
+                    int value=buffer[offset++];
+                    if(value==10)return text.ToString();
+                    if(value<32||value>126)throw new InvalidDataException();
+                    text.Append((char)value);
+                }
+                throw new InvalidDataException();
             }
         }
-        static string ReadLine(Stream stream) { var text=new StringBuilder();for(int i=0;i<1024;i++) { int value=stream.ReadByte();if(value<0)throw new EndOfStreamException();if(value==10)return text.ToString();if(value<32||value>126)throw new InvalidDataException();text.Append((char)value); }throw new InvalidDataException(); }
         internal PrivatePositions.Peer[] Roster(bool positionsOnly=false) {
             lock(gate)return groups.Where(g=>g.Session!=null).SelectMany(g=> {
                 var live=(positionsOnly?g.Session.Snapshot():g.Session.Roster()).Where(p=>!g.Roster.Any(m=>m.PeerId==p.Id&&!m.Online)).ToArray();

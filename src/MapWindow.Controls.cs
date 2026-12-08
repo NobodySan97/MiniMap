@@ -125,6 +125,14 @@ namespace ScumMiniMap {
             return false;
         }
 
+        static bool IsSessionWindow(IntPtr window) {
+            return Native.IsGameWindow(window) || Native.IsOurWindow(window);
+        }
+
+        internal static bool FocusStillInSession(IntPtr origin,IntPtr foreground) {
+            return foreground==origin || (origin!=IntPtr.Zero && foreground!=IntPtr.Zero && IsSessionWindow(origin) && IsSessionWindow(foreground));
+        }
+
         bool AppShortcutWindowFocused(bool settingsShortcut=false) {
             IntPtr foreground=Native.GetForegroundWindow();
             return Native.GameFocused()

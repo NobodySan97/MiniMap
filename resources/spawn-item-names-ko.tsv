@@ -1,164 +1,150 @@
 # Offline translation draft; native terminology review pending. Canonical identities retained.
+Weapon_DT11B_Sawed_Off	"The Mule" DT11B 짧음
 Cal_22	탄약 — .22
 Cal_22_Ammobox	.22 탄약 상자
 Cal_22_Crafted	수제 탄약 — .22
 Cal_22_TR	예광탄 — .22
 Cal_22_Ammobox_TR	.22 추적자 탄약 상자
-Cal_30-06	탄약 — .30-06
-Cal_30-06_Ammobox	.30-06 탄약 상자
 Cal_30-06_AP	철갑탄 — .30-06 (AP)
 Cal_30-06_AP_CR	수제 철갑탄 — .30-06 (AP)
+Cal_30-06	탄약 — .30-06
+Cal_30-06_Ammobox	.30-06 탄약 상자
 Cal_30-06_Ammobox_AP	.30-06 갑옷 관통 탄약 상자
 Cal_30-06_Crafted	수제 탄약 — .30-06
 Cal_30-06_TR	예광탄 — .30-06
 Cal_30-06_Ammobox_TR	.30-06 추적자 탄약 상자
-Cal_308	탄약 — .308
-Cal_308_Ammobox	.308 탄약 상자
 Cal_308_AP	철갑탄 — .308 (AP)
 Cal_308_Ammobox_AP	.308 AP 탄약 상자
 Cal_308_AP_CR	수제 철갑탄 — .308 (AP)
+Cal_308	탄약 — .308
+Cal_308_Ammobox	.308 탄약 상자
 Cal_308_Crafted	수제 탄약 — .308
 WeaponSuppressor_308_Black	소음기 — .308
 Cal_308_TR	예광탄 — .308 (TR)
 Cal_308_Ammobox_TR	.308 TR 탄약 상자
-Cal_338	탄약 — .338
-Cal_338_Ammobox	.338 탄약 상자
 Cal_338_AP	철갑탄 — .338 (AP)
 Cal_338_Ammobox_AP	.338 AP 탄약 상자
 Cal_338_AP_CR	수제 철갑탄 — .338 (AP)
+Cal_338	탄약 — .338
+Cal_338_Ammobox	.338 탄약 상자
 Cal_338_Crafted	수제 탄약 — .338
 WeaponSuppressor_338_Black	소음기 — .338
 WeaponSuppressor_338_Green	.338 억제기 녹색
 WeaponSuppressor_338_Tan	.338 억압기 탄
 Cal_338_TR	예광탄 — .338 (TR)
 Cal_338_Ammobox_TR	.338 추적자 탄약 상자
-Cal_357_Viper	탄약 — .357
-Cal_357_Ammobox	.357 탄약 상자
 Cal_357_Viper_AP	철갑탄 — .357 (AP)
 Cal_357_Viper_AP_CR	수제 철갑탄 — .357 (AP)
+Cal_357_Viper	탄약 — .357
+Cal_357_Ammobox	.357 탄약 상자
 Cal_357_Ammobox_AP	.357 갑옷 관통 탄약 상자
 Cal_357_Viper_Crafted	수제 탄약 — .357
 Cal_357_Viper_TR	예광탄 — .357
 Cal_357_Ammobox_TR	.357 추적자 탄약 상자
+Cal_38_AP	철갑탄 — .38 (AP)
+Cal_38_AP_CR	수제 철갑탄 — .38 (AP)
 Cal_38	탄약 — .38
 Cal_38_Ammobox	.38 탄약 상자
 Cal_38_Ammobox_AP	.38 탄약 상자 방어구 관통탄
 Cal_38_Ammobox_TR	.38 탄약 상자 추적탄
-Cal_38_AP	철갑탄 — .38 (AP)
-Cal_38_AP_CR	수제 철갑탄 — .38 (AP)
 Cal_38_Crafted	수제 탄약 — .38
 Cal_38_TR	예광탄 — .38 (TR)
+Cal_44_Viper_AP_CR	수제 철갑탄 — .44 (AP)
 Cal_44_Viper	탄약 — .44
 Cal_44_Viper_Ammobox	.44 탄약 상자
-Cal_44_Viper_AP_CR	수제 철갑탄 — .44 (AP)
 Cal_44_Viper_Ammobox_AP	.44 갑옷 관통 탄약 상자
 Cal_44_Viper_AP	철갑탄 — .44
 Cal_44_Viper_Crafted	수제 탄약 — .44
 Cal_44_Viper_TR	예광탄 — .44
 Cal_44_Viper_Ammobox_TR	.44 추적자 탄약 상자
+Cal_45_AP_CR	수제 철갑탄 — .45 ACP (AP)
 Cal_45	탄약 — .45 ACP
 Cal_45_Ammobox	.45 ACP 탄약 상자
-Cal_45_AP_CR	수제 철갑탄 — .45 ACP (AP)
 Cal_45_AP	철갑탄 — .45 ACP
 Cal_45_AP_Ammobox	.45 ACP 방어구 관통 탄약 상자
 Cal_45_Crafted	수제 탄약 — .45 ACP
 WeaponSuppressor_45ACP	소음기 — .45 ACP
 Cal_45_TR	예광탄 — .45 ACP
 Cal_45_Ammobox_TR	.45 ACP 추적자 탄약 상자
-Cal_50_AE	탄약 — .50 AE
-Cal_50_AE_Ammobox	.50 AE 탄약 상자
 Cal_50_AE_AP	철갑탄 — .50 AE (AP)
 Cal_50_AE_AP_CR	수제 철갑탄 — .50 AE (AP)
+Cal_50_AE	탄약 — .50 AE
+Cal_50_AE_Ammobox	.50 AE 탄약 상자
 Cal_50_AE_AP_Ammobox	.50 AE 방어구 관통 탄약 상자
 Cal_50_AE_Crafted	수제 탄약 — .50 AE
 Cal_50_AE_TR	예광탄 — .50 AE
 Cal_50_AE_Ammobox_TR	.50 AE 추적자 탄약 상자
+Cal_50BMG_AP	철갑탄 — .50 BMG (AP)
 Cal_50BMG	탄약 — .50 BMG
 Cal_50BMG_Ammobox	.50 BMG 탄약 상자
-Cal_50BMG_AP	철갑탄 — .50 BMG (AP)
 Cal_50BMG_AP_Ammobox	.50 BMG 방어구 관통 탄약 상자
 Cal_50BMG_Crafted	수제 탄약 — .50 BMG
 Cal_50BMG_TR	예광탄 — .50 BMG
 Cal_50BMG_Ammobox_TR	.50 BMG 추적자 탄약 상자
-Weapon_DT11B_Sawed_Off	"The Mule" DT11B 짧음
-12_Gauge_Birdshot	12 게이지 버드샷 카트리지
+12_Gauge_BirdShot	12 게이지 버드샷 카트리지
 12_Gauge_Buckshot	12 게이지 벅샷 카트리지
 12_Gauge_Buckshot_Crafted	12 게이지 벅샷 급조 카트리지
 12_Gauge_Slug	12 게이지 슬러그 샷 카트리지
 WeaponSuppressor_12_Gauge	12 게이지 억제기
 Cal_40x46	40x46 수류탄
-Cal_5_45x39mm	탄약 — 5.45x39mm
-Cal_5_45x39mm_Ammobox	5.45x39mm 탄약 상자
 Cal_5_45x39mm_AP	철갑탄 — 5.45x39mm (AP)
 Cal_5_45x39mm_AP_CR	수제 철갑탄 — 5.45x39mm (AP)
+Cal_5_45x39mm	탄약 — 5.45x39mm
+Cal_5_45x39mm_Ammobox	5.45x39mm 탄약 상자
 Cal_5_45x39mm_AP_Ammobox	5.45x39mm 갑옷 관통 탄약 상자
 Cal_5_45x39mm_Crafted	수제 탄약 — 5.45x39mm
 WeaponSuppressor_5_45x39	소음기 — 5.45x39mm
 Cal_5_45x39mm_TR	예광탄 — 5.45x39mm
 Cal_5_45x39mm_Ammobox_TR	5.45x39mm 예광탄 탄약 상자
-Cal_5_56x45mm	탄약 — 5.56x45mm
-Cal_5_56x45mm_Ammobox	5.56x45mm 탄약 상자
 Cal_5_56x45mm_AP	철갑탄 — 5.56x45mm (AP)
 Cal_5_56x45mm_AP_CR	수제 철갑탄 — 5.56x45mm (AP)
+Cal_5_56x45mm	탄약 — 5.56x45mm
+Cal_5_56x45mm_Ammobox	5.56x45mm 탄약 상자
 Cal_5_56x45mm_AP_Ammobox	5.56x45mm 갑옷 관통 탄약 상자
 Cal_5_56x45mm_Crafted	수제 탄약 — 5.56x45mm
 Cal_5_56x45mm_TR	예광탄 — 5.56x45mm
 Cal_5_56x45mm_Ammobox_TR	5.56x45mm 예광탄 탄약 상자
-Cal_7_62x39mm	탄약 — 7.62x39mm
-Cal_7_62x39mm_Ammobox	7.62x39mm 탄약 상자
 Cal_7_62x39mm_AP	철갑탄 — 7.62x39mm (AP)
 Cal_7_62x39mm_AP_CR	수제 철갑탄 — 7.62x39mm (AP)
+Cal_7_62x39mm	탄약 — 7.62x39mm
+Cal_7_62x39mm_Ammobox	7.62x39mm 탄약 상자
 Cal_7_62x39mm_AP_Ammobox	7.62x39mm 갑옷 관통 탄약 상자
 Cal_7_62x39mm_Crafted	수제 탄약 — 7.62x39mm
 Cal_7_62x39mm_TR	예광탄 — 7.62x39mm
 Cal_7_62x39mm_Ammobox_TR	7.62x39mm 예광탄 탄약 상자
-Cal_7_62x54mmR	탄약 — 7.62x54mmR
-Cal_7_62x54mmR_Ammobox	7.62x54mmR 탄약 상자
 Cal_7_62x54mmR_AP	철갑탄 — 7.62x54mmR (AP)
 Cal_7_62x54mmR_AP_CR	수제 철갑탄 — 7.62x54mmR (AP)
+Cal_7_62x54mmR	탄약 — 7.62x54mmR
+Cal_7_62x54mmR_Ammobox	7.62x54mmR 탄약 상자
 Cal_7_62x54mmR_AP_Ammobox	7.62x54mmR 갑옷 관통 탄약 상자
 Cal_7_62x54mmR_Crafted	수제 탄약 — 7.62x54mmR
 Cal_7_62x54mmR_TR	예광탄 — 7.62x54mmR
 Cal_7_62x54mmR_Ammobox_TR	7.62x54mmR 예광탄 탄약 상자
-Cal_7_92x57mm	탄약 — 7.92x57mm
-Cal_7_92x57mm_Ammobox	7.92x57mm 탄약 상자
 Cal_7_92x57mm_AP	철갑탄 — 7.92x57mm (AP)
 Cal_7_92x57mm_AP_CR	수제 철갑탄 — 7.92x57mm (AP)
+Cal_7_92x57mm	탄약 — 7.92x57mm
+Cal_7_92x57mm_Ammobox	7.92x57mm 탄약 상자
 Cal_7_92x57mm_AP_Ammobox	7.92x57mm 갑옷 관통 탄약 상자
 Cal_7_92x57mm_Crafted	수제 탄약 — 7.92x57mm
 Cal_7_92x57mm_TR	예광탄 — 7.92x57mm
 Cal_7_92x57mm_Ammobox_TR	7.92x57mm 예광탄 탄약 상자
-Cal_9mm	탄약 — 9mm
-Cal_9mm_Ammobox	9mm 탄약 상자
 Cal_9mm_AP	철갑탄 — 9mm (AP)
 Cal_9mm_AP_CR	수제 철갑탄 — 9mm (AP)
+Cal_9mm	탄약 — 9mm
+Cal_9mm_Ammobox	9mm 탄약 상자
 Cal_9mm_AP_Ammobox	9mm 갑옷 관통 탄약 상자
 Cal_9mm_Crafted	수제 탄약 — 9mm
 Cal_9mm_TR	예광탄 — 9mm
 Cal_9mm_Ammobox_TR	9mm 추적자 탄약 상자
-Cal_9x39mm	탄약 — 9x39mm
-Cal_9x39mm_Ammobox	9x39mm 탄약 상자
 Cal_9x39mm_AP	철갑탄 — 9x39mm (AP)
 Cal_9x39mm_AP_CR	수제 철갑탄 — 9x39mm (AP)
+Cal_9x39mm	탄약 — 9x39mm
+Cal_9x39mm_Ammobox	9x39mm 탄약 상자
 Cal_9x39mm_AP_Ammobox	9x39mm 갑옷 피어싱 탄약 상자
 Cal_9x39mm_Crafted	수제 탄약 — 9x39mm
 Cal_9x39mm_TR	예광탄 — 9x39mm
 Cal_9x39mm_Ammobox_TR	9x39mm 트레이서 탄약 상자
-Absinthe	Absinthe Father
 WeaponScope_ACOG_01	ACOG
-ActivatedCharcoal_01	활성탄 - 물집
-ActivatedCharcoal_02	활성탄 - 상자
-ActivatedCharcoal_03	활성탄 - 항아리
-Compass_Advanced	고급 나침반
-Lock_Security_Lvl3	고급 잠금 보호
-Lockpick_Advanced_Item	고급 자물쇠 따기
-Aeroplane_Repair_Kit	비행기 수리 키트
-African_Biltong	아프리카 빌통
-Agaricus_Augustus	Agaricus Augustus
-Agaricus_Campestris	Agaricus Campestris
-Aloe_Vera	용설란 잎
-WeaponSights_AimPRO	도트 조준기 — AimPRO
-Air_Pump	에어펌프
 Weapon_AK15	AK-15
 Weapon_AK47	AK-47
 Magazine_AK15	탄창 — AK15
@@ -172,6 +158,37 @@ Weapon_Parts_AKM	AKM 무기 부품
 Weapon_Parts_AKS_74U	AKS 74U 무기 부품
 Weapon_AKS_74U	AKS-74U
 Magazine_AKS_74U	탄창 — AKS-74U
+Weapon_AS_Val	AS 발
+Weapon_Parts_AS_Val	AS 발 무기 부품
+WeaponFlashlight_AS_Val	AS 발/VSS 손전등
+Magazine_AS_Val	AS 발/VSS 매거진
+Weapon_AT4_HEAT	AT4 HEAT
+Weapon_AWM	AWM
+Weapon_AWM_Desert	AWM 사막
+Weapon_AWM_Green	AWM 녹색
+Magazine_AWM	탄창 — AWM
+Weapon_AWM_Snake	AWM 뱀
+Weapon_Parts_AWM	AWM 무기 부품
+Weapon_AWP	AWP
+Weapon_AWP_Desert	AWP 사막
+Weapon_AWP_Green	AWP 녹색
+Magazine_AWP	탄창 — AWP
+Weapon_AWP_Snake	AWP 뱀
+Weapon_Parts_AWP	AWP 무기 부품
+Absinthe	Absinthe Father
+ActivatedCharcoal_01	활성탄 - 물집
+ActivatedCharcoal_02	활성탄 - 상자
+ActivatedCharcoal_03	활성탄 - 항아리
+Compass_Advanced	고급 나침반
+Lock_Security_Lvl3	고급 잠금 보호
+Lockpick_Advanced_Item	고급 자물쇠 따기
+Aeroplane_Repair_Kit	비행기 수리 키트
+African_Biltong	아프리카 빌통
+Agaricus_Augustus	Agaricus Augustus
+Agaricus_Campestris	Agaricus Campestris
+Aloe_Vera	용설란 잎
+WeaponSights_AimPRO	도트 조준기 — AimPRO
+Air_Pump	에어펌프
 Bag_of_Almonds	아몬드
 Amanita_Muscaria	Amanita Muscaria
 Amanita_Pantherina	Amanita Pantherina
@@ -199,6 +216,13 @@ Antibiotic_Pill_Single	항생제 - 1000mg
 Antibiotics_01	항생제 - 물집 - 1000mg
 Antibiotics_02	항생제 - 상자 - 1000mg
 Antibiotics_03	항생제 - 병 - 1000mg
+Apex_Gauntlers_01_02	최상위 포식자 뼈 건틀릿
+Bone_Spear	최상위 포식자 뼈 창
+ApexBoots_01	최상위 포식자 부츠
+Weapon_Hunter85_Ivory	최상위 포식자 아이보리 Hunter 85
+Apex_Jacket_01	최상위 포식자 재킷
+1H_Apex_Knife	최상위 포식자 나이프
+Apex_Trousers_01	최상위 포식자 바지
 Apple	사과
 Apple_2	사과
 Crab_Apple	사과
@@ -212,10 +236,6 @@ Armor_Tactical_Vest_01_02	갑옷 전술 조끼
 Armor_Tactical_Vest_01_03	갑옷 전술 조끼
 Armor_Tactical_Vest_01_04	갑옷 전술 조끼
 Armor_Tactical_Vest_01_05	갑옷 전술 조끼
-Weapon_AS_Val	AS 발
-Weapon_Parts_AS_Val	AS 발 무기 부품
-WeaponFlashlight_AS_Val	AS 발/VSS 손전등
-Magazine_AS_Val	AS 발/VSS 매거진
 Aspirin	아스피린
 Military_Backpack_01_01	폭행 배낭
 Military_Backpack_01_02	폭행 배낭
@@ -226,22 +246,13 @@ Military_Backpack_01_06	폭행 배낭
 Military_Backpack_01_07	폭행 배낭
 Military_Backpack_01_08	폭행 배낭
 Military_Backpack_01_09	폭행 배낭
-Weapon_AT4_HEAT	AT4 HEAT
 AtropineInjection	아트로핀 주사
-Weapon_AWM	AWM
-Weapon_AWM_Desert	AWM 사막
-Weapon_AWM_Green	AWM 녹색
-Magazine_AWM	탄창 — AWM
-Weapon_AWM_Snake	AWM 뱀
-Weapon_Parts_AWM	AWM 무기 부품
-Weapon_AWP	AWP
-Weapon_AWP_Desert	AWP 사막
-Weapon_AWP_Green	AWP 녹색
-Magazine_AWP	탄창 — AWP
-Weapon_AWP_Snake	AWP 뱀
-Weapon_Parts_AWP	AWP 무기 부품
 2H_Axe	도끼
 WeaponCharm_Axe	도끼 무기 부적
+Book_Cooking_BBQ	BBQ 요리책
+BCU_Chip	BCU 칩
+BCULock_Item	BCU 잠금
+WeaponCharm_BCU	BCU 무기 부적
 BabyFood	이유식
 Backpack_02_01	배낭
 Backpack_02_02	배낭
@@ -297,10 +308,6 @@ Bass_Fillet	베이스 필레
 1H_Police_Baton	배턴
 Batteries	배터리
 Weapon_BayRifferBlock21	Bay Riffer Block21
-Book_Cooking_BBQ	BBQ 요리책
-BCU_Chip	BCU 칩
-BCULock_Item	BCU 잠금
-WeaponCharm_BCU	BCU 무기 부적
 1H_Beam_Dildo	Beamasaurus 딜도
 Dish_Sandwich_Beans	콩샌드위치
 Beenie_01	비니
@@ -332,6 +339,7 @@ Bear_Steak	베어 스테이크
 Bear_Torso	곰 몸통
 Bear_Left_Torso_Half	곰 몸통 절반
 Bear_Right_Torso_Half	곰 몸통 절반
+WeaponCharm_BearTrap	곰 덫 참 장식
 Bedroll	침낭
 BeefRavioli	쇠고기 라비올리
 BeefStew	쇠고기 스튜
@@ -370,12 +378,12 @@ Christmas_Present_Kar98_01	큰 크리스마스 선물
 Christmas_Present_Kar98_02	큰 크리스마스 선물
 Christmas_Present_Laika_Alternator	큰 크리스마스 선물
 Christmas_Present_M1	큰 크리스마스 선물
-Christmas_Present_M1_01	큰 크리스마스 선물
-Christmas_Present_M1_02	큰 크리스마스 선물
 Christmas_Present_M16A4	큰 크리스마스 선물
 Christmas_Present_M16A4_01	큰 크리스마스 선물
 Christmas_Present_M16A4_02	큰 크리스마스 선물
 Christmas_Present_M1887	큰 크리스마스 선물
+Christmas_Present_M1_01	큰 크리스마스 선물
+Christmas_Present_M1_02	큰 크리스마스 선물
 Christmas_Present_M249	큰 크리스마스 선물
 Christmas_Present_M82A1	큰 크리스마스 선물
 Christmas_Present_M82A1_01	큰 크리스마스 선물
@@ -389,10 +397,10 @@ Christmas_Present_MK18_02	큰 크리스마스 선물
 Christmas_Present_MP5	큰 크리스마스 선물
 Christmas_Present_MP5_01	큰 크리스마스 선물
 Christmas_Present_MP5_02	큰 크리스마스 선물
-Christmas_Present_Rager_Alternator	큰 크리스마스 선물
 Christmas_Present_RPK	큰 크리스마스 선물
 Christmas_Present_RPK_01	큰 크리스마스 선물
 Christmas_Present_RPK_02	큰 크리스마스 선물
+Christmas_Present_Rager_Alternator	큰 크리스마스 선물
 Christmas_Present_SCAR_DMR	큰 크리스마스 선물
 Christmas_Present_SCAR_L	큰 크리스마스 선물
 Christmas_Present_SCAR_L_01	큰 크리스마스 선물
@@ -417,8 +425,8 @@ Ghillie_Suit_Jacket_02	블랙 길리 수트 탑
 BlackOlives	블랙 올리브
 ColorCan_Black	검정색 페인트 캔
 BlackPepper	흑후추
-Blackberry	블랙베리
 Recurve_Bow_90	블랙호크 90#
+Blackberry	블랙베리
 Weapon_BlackHawk_Crossbow	Blackhawk 석궁
 BlankSign	공백 표시
 Blast_Cap	블래스트 캡
@@ -452,6 +460,9 @@ Bow_MicroStabilizer	활 안정 장치
 Bolts_Package_Box	볼트 상자
 Nails_Package_Box	못 상자
 Boxer_Briefs_01	복서 브리프
+BP_Base_Cauldron	설계도: 기지 가마솥
+BP_Base_Hanging_JackOLantern	설계도: 매달린 잭오랜턴
+BP_Bed_Coffin	설계도: 관 침대
 F_Undershirt_Bra_01	브라
 F_Undershirt_Bra_02	브라
 F_Undershirt_Bra_03	브라
@@ -469,6 +480,7 @@ Broccoli	브로콜리
 Broccoli_Seed_Bag	브로콜리 씨앗 가방 - 브로콜리 씨앗 가방
 Broccoli_Seeds	브로콜리 씨앗
 Kilt_Brogue_Shoe_01	브로그 슈즈
+WeaponCharm_Compass_Charm	부서진 나침반 참 장식
 Can03	Bubbles
 Buck_Head	벅 헤드
 Buck_Left_Back_Leg	벅 레그
@@ -483,11 +495,11 @@ Bulletproof_Vest_01_02	방탄조끼
 Bulletproof_Vest_01_03	방탄조끼
 Bulletproof_Vest_01_04	방탄조끼
 Bulletproof_Vest_01_05	방탄조끼
-Bundle_Of_Bobby_Pins	바비 핀 묶음
 Bundle_Of_Bricks	벽돌 묶음
+Bundle_Rag_Stripes	걸레 조각 묶음
+Bundle_Of_Bobby_Pins	바비 핀 묶음
 Bundle_Of_Improvised_Lockpicks	즉석 자물쇠 따기 묶음
 Bundle_Of_Lockpicks	자물쇠 따기 묶음
-Bundle_Rag_Stripes	걸레 조각 묶음
 Bundle_Of_Rags	누더기 묶음
 Bundle_Of_Safety_Pins	안전핀 묶음
 Bundle_Wooden_Plank	나무 판자 묶음
@@ -502,6 +514,7 @@ C4	C4 폭탄
 C4_Detonator	C4 기폭 장치
 C4_Keypad	C4 키패드 회로 기판
 C4_CircuitBoard	C4 타이머 회로 기판
+CD_Player	CD 플레이어
 Cabbage	양배추
 Cabbage_Seed_Bag	양배추 씨앗 가방 - 양배추 씨앗 가방
 Cabbage_Seeds	양배추 씨앗
@@ -521,6 +534,8 @@ Camouflage_Jacket_02	위장 재킷
 Camouflage_Jacket_03	위장 재킷
 CanOpener	캔따개
 Candle_01	양초
+Candleholder_Multiple	다구 촛대
+Candleholder_Single	단일 촛대
 Candy_Bob	Candy Bob
 WeaponCharm_Candy_Cane	지팡이 사탕 무기 부적
 CandyCorn_01	캔디콘
@@ -544,10 +559,11 @@ PETBottle01	카라멜 소다
 PETBottle02	카라멜 소다
 Carbon_Arrow	탄소 화살
 Ammo_Crossbow_Bolt_Carbon	탄소 석궁 볼트
-Weapon_CarbonHunter	카본헌터
 Weapon_CarbonBear	카본헌터 Ironpaw
+Weapon_CarbonHunter	카본헌터
 Magazine_CarbonHunter	카본 헌터 매거진
 Weapon_Parts_Carbon_Hunter	카본 헌터 무기 부품
+Aromatic_Bait_Paste_Lure	육식동물 미끼 블록
 Fish_Carp	잉어
 Carp_Fillet	잉어 필레
 Carp_Head	잉어 머리
@@ -562,8 +578,8 @@ CannedCatfood	고양이 먹이
 Fish_Catfish	메기
 Catfish_Fillet	메기 필레
 Catfish_Head	메기 머리
+Cauldron	가마솥
 Cauliflower	콜리플라워
-CD_Player	CD 플레이어
 Celery	셀러리
 CementBag	시멘트 가방
 Chainsaw	전기톱
@@ -622,14 +638,19 @@ Cocoa_Powder	코코아 가루
 Coconut	코코넛
 Coffee	커피
 Coffee_Cup	커피잔
+Coffin_Bed	관 침대
 Can04	콜라
 ColorCan_ColdCyan	차가운 청록색 페인트 캔
 ColorCan_ColdGrey	차가운 회색 페인트 캔
 CombatBoots	전투화
 Combat_Helmet_01	전투 헬멧
+Combat_Helmet_01_Event	전투 헬멧
 Combat_Helmet_02	전투 헬멧
+Combat_Helmet_02_Event	전투 헬멧
 Combat_Helmet_03	전투 헬멧
+Combat_Helmet_03_Event	전투 헬멧
 Combat_Helmet_04	전투 헬멧
+Combat_Helmet_04_Event	전투 헬멧
 M1_Vietnam_Helmet	전투 헬멧
 RH_Jacket	결합된 재킷
 Compound_Bow	컴파운드 보우
@@ -655,10 +676,11 @@ Pot1	요리 냄비
 Copper_Coins	구리 동전
 Coprinus_Comatus	Coprinus Comatus
 Corn	옥수수
-Corn_flakes	콘플레이크
 FishingBait_Corn	옥수수 물고기 미끼
+Corn_flakes	콘플레이크
 Corn_Seed_Bag	옥수수 씨앗 가방 - 옥수수 씨앗 가방
 Corn_Seeds	옥수수 씨앗
+Dish_Soup_CrowStew	시체 수프
 ColorCan_CottonCandy	솜사탕 페인트 캔
 Hoodie_01	코튼 후디
 Hoodie_02	코튼 후디
@@ -677,6 +699,8 @@ Crackers	크래커
 Cream	크림
 Cricket	크리켓
 FishingBait_Cricket	크리켓 물고기 미끼
+CrowCorpse	까마귀 사체
+Crow_Meat	까마귀 고기
 1H_Crowbar	크로우바
 Fish_CrucianCarp	붕어
 Cruiser_Brakelight_Item	크루저 브레이크 라이트
@@ -695,12 +719,6 @@ Currant	건포도
 Zombie_Impersonator_Suit	저주받은 인형옷
 WeaponCharm_Ear	절단된 귀 무기 부적
 WeaponCharm_Finger	컷오프 핑거 무기 부적
-Dentex_Fillet	단텍스 필렛
-ColorCan_DarkBrown	진한 갈색 페인트 캔
-ColorCan_DarkGreen	진한 녹색 페인트 캔
-ColorCan_DarkGrey	진한 회색 페인트 캔
-ColorCan_DarkUrban	어두운 도시 페인트 캔
-Date	날짜
 Weapon_Deagle_357	DEagle .357
 Magazine_DEagle_357	탄창 — DEagle .357
 Magazine_DEagle_50	탄창 — DEagle .50
@@ -708,6 +726,14 @@ Weapon_Parts_Deagle_357	DEagle 357 무기 부품
 Weapon_DEagle_50	DEagle 50
 Weapon_DEagle_50Gold	DEagle 50
 Weapon_Parts_DEagle_50	DEagle 50 무기 부품
+Weapon_DT11B	DT11B
+Weapon_Parts_DT11b	DT11B 무기 부품
+Dentex_Fillet	단텍스 필렛
+ColorCan_DarkBrown	진한 갈색 페인트 캔
+ColorCan_DarkGreen	진한 녹색 페인트 캔
+ColorCan_DarkGrey	진한 회색 페인트 캔
+ColorCan_DarkUrban	어두운 도시 페인트 캔
+Date	날짜
 Christmas_Paper_01	장식 종이
 Christmas_Paper_02	장식 종이
 Christmas_Paper_03	장식 종이
@@ -755,6 +781,7 @@ Donkey_Steak	당나귀 스테이크
 Donkey_Torso	당나귀 몸통
 FishingHook2	더블 피시훅
 FishingHookPack3	더블 피시훅 팩
+FishingHookPack3_SpecialistAngler	더블 낚시바늘 팩
 Double_Bang_Firecracker	더블뱅 폭죽
 Christmas_tree	더글러스 전나무
 Baseball_Cap_11	Dreamreaper 모자
@@ -764,9 +791,10 @@ Driving_Gloves_01_01	운전 장갑
 Driving_Gloves_01_02	운전 장갑
 Driving_Gloves_01_03	운전 장갑
 Driving_Gloves_01_04	운전 장갑
-Weapon_DT11B	DT11B
-Weapon_Parts_DT11B	DT11B 무기 부품
+WeaponCharm_Duck	오리 표적 참 장식
 Duct_Tape	덕트 테이프
+EMP_Grenade	EMP 수류탄
+1H_EMpossible_Knife	EMpossible 칼
 2_pieces_Ear_Necklace	귀 목걸이
 4_pieces_Ear_Necklace	귀 목걸이
 6_pieces_Ear_Necklace	귀 목걸이
@@ -788,8 +816,6 @@ Emergency_bandage	응급 붕대
 Emergency_bandage_Deluxe	응급 붕대
 Emergency_bandage_Big	응급 붕대 팩
 Emergency_bandage_Big_Deluxe	응급 붕대 팩
-EMP_Grenade	EMP 수류탄
-1H_EMpossible_Knife	EMpossible 칼
 EmptyBag	빈 가방
 Christmas_Box	빈 상자
 Lock_Item_Advanced	강제 잠금
@@ -824,8 +850,8 @@ Work_Jacket_03	소방관 재킷
 Working_pants_01_01	소방관 바지
 Working_pants_01_02	소방관 바지
 Working_pants_01_03	소방관 바지
-Fireworks_Small	작은 불꽃놀이
 Fireworks_Big	작은 불꽃놀이 - 큰 불꽃놀이
+Fireworks_Small	작은 불꽃놀이
 Fish	물고기
 FishingHook	낚시 바늘
 FishItem	생선 아이템
@@ -834,7 +860,9 @@ WeaponCharm_Fish_Bowl	어항 무기 부적
 FishingFloater	낚시 플로터
 FishingFloater1	낚시 플로터
 FishingFloaterPack1	낚시 플로터 팩
+FishingFloaterPack1_SpecialistAngler	낚시 찌 팩
 FishingFloaterPack2	낚시 플로터 팩
+FishingFloaterPack2_SpecialistAngler	낚시 찌 팩 2
 Boonie_Hat_01	낚시 모자
 Boonie_Hat_02	낚시 모자
 Boonie_Hat_03	낚시 모자
@@ -926,6 +954,12 @@ Guitar	기타
 Gun_Powder	총 가루
 Zombie_guts	용기
 Halloween_Anonymous_Mask_01	Guy Fawkes 마스크
+Weapon_SF19	HS SF19
+Magazine_SF19	탄창 — HS SF19
+Weapon_Parts_SF19	HS SF19 무기 부품
+Weapon_HS9	HS-9
+Weapon_Parts_HS9	HS-9 무기 부품
+Magazine_HS9	탄창 — HS9
 Halloween_Mask_BabyDoll_02	할로윈 마스크
 Halloween_Mask_Clown_03	할로윈 마스크
 Halloween_Mask_Greek	할로윈 마스크
@@ -939,12 +973,14 @@ Halloween_Mask_Wooden_09	할로윈 마스크
 Hand_Drill	핸드 드릴
 Hand_Fan_01	손 부채
 WeaponSuppressor_Handgun	권총 억 제기
+Hanging_JackOLantern	매달린 잭오랜턴
 WeaponCharm_Happy_Emoji	해피 이모지 무기 부적
 Harmonica	하모니카
 Hazelnuts	헤이즐
 ColorCan_HazyPurple	흐릿한 보라색 페인트 캔
 Head_Bags_01	머리 자루
 Hemostatic_Dressing	지혈드레싱
+Animal_Lure	초식동물 미끼 혼합물
 HH_Shoes_03_01	하이힐 앵클부츠
 HH_Shoes_03_02	하이힐 앵클부츠
 HH_Shoes_03_03	하이힐 앵클부츠
@@ -995,16 +1031,9 @@ WeaponCharm_Horseshoe	말굽 무기 부적
 Hose	호스
 Hospital_Pants	병원 바지
 Hospital_Shirt_01	병원 셔츠
-Weapon_SF19	HS SF19
-Magazine_SF19	탄창 — HS SF19
-Weapon_Parts_SF19	HS SF19 무기 부품
-Weapon_HS9	HS-9
-Weapon_Parts_HS9	HS-9 무기 부품
-Magazine_HS9	탄창 — HS9
 Prisoner_Left_Arm	인간의 팔
 Prisoner_Right_Arm	인간의 팔
 Human_Ears	인간의 귀
-Prisoner_Left_Foot	인간의 발
 Prisoner_Right_Foot	인간의 발
 Human_guts	인간의 내장
 Prisoner_Head	인간의 머리
@@ -1015,11 +1044,13 @@ Human_Skin	인간의 피부
 Human_Steak	휴먼 스테이크
 Human_Teeth	인간의 치아
 Prisoner_Torso	인간 몸통
+Prisoner_Left_Foot	인간의 발
 1H_Hunter	헌터
 Weapon_Hunter85_V2	Hunter 85
 Magazine_Hunter85_V2	탄창 — Hunter 85
 Weapon_Parts_Hunter85	Hunter 85 무기 부품
 WeaponSuppressor_Hunter	소음기 — Hunter
+HuntersBlind_WoodlandHunter	사냥꾼 은신처
 WeaponScope_HuntingScope	조준경 — 사냥
 Icing_Sugar	착빙 설탕
 ImprovisedCal50Turret	즉흥적으로 .50 칼 포탑
@@ -1074,6 +1105,7 @@ WeaponSuppressor_ImprovisedOilCan_01	즉석에서 만든 기름통 억제기
 PaintSprayer	즉석 페인트 분무기
 Dish_Pasta_Improvised	즉석 파스타 요리
 Weapon_Parts_Impro_Pistol	즉석 권총 무기 부품
+Improvised_Quiver_02_Event	즉석 화살통
 Improvised_Quiver_02_Rags	즉석 화살통
 Raincoat_Improvised	즉석 비옷
 Dish_Rice_Improvised	즉석 쌀 요리
@@ -1111,6 +1143,7 @@ IntEA_Level2	지능 강화 앰플 레벨 2
 IntEA_Level3	지능 강화 앰플 레벨 3
 Lock_Item_Basic	철제 자물쇠
 Isopropyl_alcohol	이소프로필알코올
+Baseball_Cap_12	JW 모자
 Jack_o_Lantern_01	잭오랜턴
 Jack_o_Lantern_02	잭오랜턴
 Jack_o_Lantern_03	잭오랜턴
@@ -1143,7 +1176,6 @@ Jock_Jacket_04	조크 재킷
 Joint01	조인트
 Weapon_Judge44	판사 44
 Weapon_Parts_Judge44	심사위원 44 무기 부품
-Baseball_Cap_12	JW 모자
 K6-3_Helmet	K6-3 헬멧
 Weapon_98k_Karabiner	Kar98
 Kar98_Bayonet	Kar98 총검
@@ -1185,6 +1217,7 @@ Weapon_Krueger	Krueger
 Magazine_Krueger	탄창 — Krueger
 Weapon_Parts_Krueger	Krueger 무기 부품
 1H_Kunai	쿠나이
+WeaponCharm_Emoji	LMAO 이모티콘 무기 부적
 Laika_Engine_Alternator_Item	Laika 발전기
 Laika_Body_ArmorHeavy_Left	Laika 방탄복 중장비 왼쪽
 Laika_Body_ArmorHeavy_Right	Laika 방탄복 헤비 오른쪽
@@ -1246,12 +1279,11 @@ GlassBottle03	라임 주스
 PETBottle03	라임소다
 PETBottle04	라임소다
 Ganoderma_Lucidum	영지버섯
-WeaponCharm_Emoji	LMAO 이모티콘 무기 부적
 Lockpick_Item	자물쇠 따기
 LockpickingBoard	자물쇠 따기 보드
 ImprovisedRail_Long	긴 즉석 레일
-Long_Paddle	롱 패들
 Long_wooden_stick	긴 나무 막대기
+Long_Paddle	롱 패들
 Vest_01	긴소매 셔츠
 Vest_02	긴소매 셔츠
 Vest_03	긴소매 셔츠
@@ -1313,6 +1345,20 @@ Weapon_MAC10	MAC-10
 Magazine_MAC10	탄창 — MAC-10
 WeaponSuppressor_MAC10	소음기 — MAC-10
 Weapon_Parts_MAC10	MAC-10 무기 부품
+Weapon_MK18	MK18
+WeaponSuppressor_MK18	소음기 — MK18
+Weapon_Parts_MK18	MK18 무기 부품
+1H_MK5000_Black	MK5000
+1H_MK5000_Metal	MK5000
+MMA_Glove_01	MMA 장갑
+Weapon_MP5	MP5
+Weapon_MP5_K	MP5 K
+Magazine_MP5	탄창 — MP5
+Weapon_MP5_SD	MP5 SD
+WeaponSuppressor_MP5	소음기 — MP5
+Weapon_Parts_MP5	MP5 무기 부품
+MP5_Rail_Short	MP5 레일
+WeaponSights_MRO_Red_Dot	도트 조준기 — MRO
 Magnifying_Glass1	돋보기
 Vodka	Majestic Bear 보드카
 Manchu_Bow_50	Manchu 활
@@ -1325,6 +1371,7 @@ Marine_Cap_05	마린 캡
 Marine_Cap_06	마린 캡
 Marine_Cap_07	마린 캡
 Marine_Cap_08	마린 캡
+Ultimate_QuestReward_Boots	마스터 사냥꾼 부츠
 Matches	경기
 Mayonnaise	마요네즈
 FishingBait_Meat	고기 생선 미끼
@@ -1334,6 +1381,7 @@ Medical_Glove_01	의료용 장갑
 1H_Medieval_Sword	중세 검
 Battery_Charger_Medium	중형 배터리 충전기
 FishingHookPack2	중간 후크 팩
+FishingHookPack2_SpecialistAngler	중형 낚시바늘 팩
 Lock_Security_Lvl2	중간 잠금 보호
 Medium_Vehicle_StorageRack	중형 차량 보관함
 FishingHook1	중형 낚시바늘
@@ -1358,6 +1406,10 @@ Bundle_Of_Metal_Tips	금속 팁
 HH_Shoes_05_01	미드 힐 샌들
 HH_Shoes_05_02	미드 힐 샌들
 HH_Shoes_05_03	미드 힐 샌들
+Bulletproof_Vest_01_Event	군용 방탄 조끼 (이벤트)
+Bulletproof_Vest_02_Event	군용 방탄 조끼 (이벤트)
+Bulletproof_Vest_03_Event	군용 방탄 조끼 (이벤트)
+Bulletproof_Vest_04_Event	군용 방탄 조끼 (이벤트)
 MilitaryBoots_JNA	군용 부츠
 MilitaryBoots_Peace	군용 부츠
 Military_Cap_01	군용 모자
@@ -1402,20 +1454,11 @@ Military_Shirt_08	밀리터리 셔츠
 1H_Military_Tomahawk	군용 토마호크
 Milk	우유
 Leather_Shoes	Mirdas 신발
-Weapon_MK18	MK18
-WeaponSuppressor_MK18	소음기 — MK18
-Weapon_Parts_MK18	MK18 무기 부품
-1H_MK5000_Black	MK5000
-1H_MK5000_Metal	MK5000
-MMA_Glove_01	MMA 장갑
 Mobile_Phone	휴대전화
 Hazmat_Suit_Modern	현대 방호복
 Recurve_Bow_80	모히칸 80#
 Sensor_Detonator	모션 센서 기폭 장치
 Motorbike_Battery	오토바이 배터리
-Motorcycle_Boots_01	오토바이 부츠
-Motorcycle_Boots_02	오토바이 부츠
-Motorcycle_Boots_03	오토바이 부츠
 Motorcycle_Glasses_01	오토바이 안경
 Motorcycle_Glasses_02	오토바이 안경
 Motorcycle_Jacket_01	오토바이 재킷
@@ -1426,22 +1469,24 @@ Motorcycle_Mask_02	오토바이 마스크
 Motorcycle_Pants_01	오토바이 바지
 Motorcycle_Pants_02	오토바이 바지
 Motorcycle_Pants_03	오토바이 바지
-Weapon_MP5	MP5
-Weapon_MP5_K	MP5 K
-Magazine_MP5	탄창 — MP5
-MP5_Rail_Short	MP5 레일
-Weapon_MP5_SD	MP5 SD
-WeaponSuppressor_MP5	소음기 — MP5
-Weapon_Parts_MP5	MP5 무기 부품
-WeaponSights_MRO_Red_Dot	도트 조준기 — MRO
+Motorcycle_Boots_01	오토바이 부츠
+Motorcycle_Boots_02	오토바이 부츠
+Motorcycle_Boots_03	오토바이 부츠
 Mulberry	멀베리
 Mustard	머스타드
 Mutant_Animal_Skin	돌연변이 동물 가죽 - 돌연변이 동물 가죽
+Mutant_Bear_Hat_01	돌연변이 곰 모자
 Bear_Head_Mutant	돌연변이 곰 머리
 Mutant_Bear_Steak	돌연변이 곰 스테이크 - 돌연변이 곰 스테이크
+Mutant_Boar_Hat_01	돌연변이 멧돼지 모자
 Boar_Head_Mutant	돌연변이 멧돼지 머리
 Buck_Head_Mutant	돌연변이 벅 헤드
+Mutant_Deer_Hat_01	돌연변이 사슴 모자
 Mutant_Buck_Steak	돌연변이 사슴 스테이크
+Mutant_Pork_Steak	돼지고기 스테이크 - 돌연변이 돼지고기 스테이크
+Mutant_Jacket	돌연변이 가죽 재킷
+Mutant_Pants	돌연변이 가죽 바지
+Mutant_Wolf_Hat_01	돌연변이 늑대 모자
 Wolf_Head_Mutant	돌연변이 늑대 머리
 Mutant_Wolf_Steak	돌연변이 늑대 스테이크 - 돌연변이 늑대 스테이크
 1H_N9_Black	N9 총검
@@ -1451,19 +1496,23 @@ ColorCan_NavyBlue	네이비 블루 페인트 캔
 ColorCan_NavyGrey	네이비 그레이 페인트 캔
 Needle	바늘
 Night_Vision_Goggles_01	야간투시경 고글
-FishingLine_2	나일론 라인, 미디엄, 0.18 mm
 FishingLinePiece_2	나일론 라인, 미디엄, 0.18 mm
-FishingLine_3	나일론 라인, 굵은, 0.25 mm
+FishingLine_2	나일론 라인, 미디엄, 0.18 mm
+FishingLine_2_SpecialistAngler	나일론 낚싯줄 중간, 0.18 mm
 FishingLinePiece_3	나일론 라인, 굵은, 0.25 mm
-FishingLine_4	나일론 라인, 굵은, 0.5 mm
+FishingLine_3	나일론 라인, 굵은, 0.25 mm
+FishingLine_3_SpecialistAngler	나일론 낚싯줄 두꺼움, 0.25 mm
 FishingLinePiece_4	나일론 라인, 굵은, 0.5 mm
-FishingLine_1	나일론 라인, 얇은, 0.12 mm
+FishingLine_4	나일론 라인, 굵은, 0.5 mm
+FishingLine_4_SpecialistAngler	나일론 낚싯줄 두꺼움, 0.5 mm
 FishingLinePiece_1	나일론 라인, 얇은, 0.12 mm
-Oak_Nuts	오크넛
+FishingLine_1	나일론 라인, 얇은, 0.12 mm
+FishingLine_1_SpecialistAngler	나일론 낚싯줄 얇음, 0.12 mm
 Cal_40_OG-7V	OG-7V
+WeaponSights_OKP-7_Holographic	홀로그램 조준기 — OKP
+Oak_Nuts	오크넛
 WeaponCharm_Ogre	오우거 무기 부적
 Oil_Filter	오일 필터
-WeaponSights_OKP-7_Holographic	홀로그램 조준기 — OKP
 Olives	올리브
 Onion	양파
 Chips3	양파링
@@ -1475,16 +1524,20 @@ Open_Finger_Gloves_05	오픈 핑거 장갑
 Open_Finger_Gloves_06	오픈 핑거 장갑
 Opuntia_Fig	부채 무화과
 Orange	오렌지
-Can02	오렌지 주스
 GlassBottle04	오렌지 주스
 Orange_Seed_Bag	오렌지 씨앗 가방 - 오렌지 씨앗 가방
 Orange_Seeds	오렌지 씨앗
+Can02	오렌지 주스
 Fish_Orata	금줄도미
 Orata_Fillet	오라타 필렛
 Organic_Fertilizer	유기 비료
 HH_Boots_01	오버 니 부츠
 WeaponScope_Dragunov	조준경 — P-223
 P17_Bayonet	P17 총검
+Cal_40_PG-7M	PG-7M
+WeaponScope_POSP	POSP 4x24V
+PromTrap	PROM-1 내꺼야
+WeaponScope_PU	조준경 — PU
 C4_Pack	포장된 C4
 Padlock	자물쇠
 Painkillers_01	진통제 - 물집
@@ -1493,10 +1546,10 @@ PainKillers_03	진통제 - 항아리
 Pajama_Pants	파자마 바지
 Pajama_Shirt_01	파자마 셔츠
 Pan	팬
-Inmate_pants	바지
 Inmate_Pants_01_Forest_DigitalDeluxe	바지
 Inmate_Pants_01_Snow_DigitalDeluxe	바지
 Inmate_Pants_01_South_DigitalDeluxe	바지
+Inmate_pants	바지
 Pantyhose_01	팬티스타킹
 Paper	종이
 Parachute	낙하산
@@ -1507,7 +1560,7 @@ Party_Glasses_02	파티 안경
 Pasta	파스타
 Book_Cooking_Pasta	파스타 요리책
 Weapon_PeaceKeeper38	평화유지군 38
-Weapon_Parts_PeaceKeeper38	피스키퍼 38 부품
+Weapon_Parts_Peacekeeper38	피스키퍼 38 부품
 Peach	복숭아
 CannedPeach	복숭아 설탕에 절인 과일
 Peach_Seed_Bag	복숭아씨주머니 - 복숭아씨주머니
@@ -1521,7 +1574,6 @@ Penicillin01	페니실린
 Peppers_Seeds	고추 씨앗
 Peppers_Seed_Bag	고추 씨앗 가방 - 고추 씨앗 가방
 Pesticide	농약
-Cal_40_PG-7M	PG-7M
 2H_Pickaxe	곡괭이
 Rubber_sheet	고무 조각
 Pike_Fillet	파이크 필렛
@@ -1563,8 +1615,6 @@ Police_Shirt_01	경찰 셔츠
 pOLICE_Sweater_01	경찰 스웨터
 Armor_Police_Vest_01	경찰 전술 조끼
 Pork_Steak	돼지고기 스테이크
-Mutant_Pork_Steak	돼지고기 스테이크 - 돌연변이 돼지고기 스테이크
-WeaponScope_POSP	POSP 4x24V
 PotassiumIodide_Pills_01	요오드화 칼륨 알약 - 물집
 PotassiumIodide_Pills_02	요오드화 칼륨 알약 - 상자
 PotassiumIodide_Pills_03	요오드화 칼륨 알약 - 항아리
@@ -1580,10 +1630,8 @@ Car_Lamp_Ceiling	프리미엄 전기램프
 PressureCookerBomb	압력솥 폭탄
 Pressure_Dressing	압력드레싱
 Compass_Primitive	원시 나침반
-PromTrap	PROM-1 내꺼야
 Fish_PrussianCarp	은붕어
 Psilocybe_Cyanescens	Psilocybe Cyanescens
-WeaponScope_PU	조준경 — PU
 Pumpkin	호박
 Pumpkin_Seed_Bag	호박씨 가방 - 호박씨 가방
 Pumpkin_Seeds	호박씨
@@ -1611,6 +1659,22 @@ HH_Wedge_Heels_01_03	치파오 신발
 HH_Wedge_Heels_01_04	치파오 신발
 HH_Wedge_Heels_01_05	치파오 신발
 HH_Wedge_Heels_01_06	치파오 신발
+ScopeRail_AK47	RIS 어댑터
+RIS_Armor_Military_Front_Item	RIS 갑옷 군사 전선
+RIS_Body_Military_Item	RIS 신체군
+RIS_BrakeLight_Center_Item	RIS 브레이크등 센터
+RIS_BrakeLight_Left_Item	RIS 브레이크등 좌측
+RIS_BrakeLight_Right_Item	RIS 브레이크등 오른쪽
+RIS_Headlight_Left_Item	RIS 헤드라이트 왼쪽
+RIS_Headlight_Right_Item	RIS 헤드라이트 오른쪽
+RIS_Plow_Civilian	RIS 쟁기 민간인
+RIS_Spikes_Military	RIS 스파이크 밀리터리
+RIS_Wheel_Armor_Item	RIS 바퀴 갑옷
+Weapon_Parts_RPG	RPG 무기 부품
+Weapon_RPG7	RPG7
+Weapon_RPK-74	RPK
+Magazine_RPK	탄창 — RPK
+Weapon_Parts_RPK-74	RPK 무기 부품
 Rabbit_Left_Front	토끼 왼쪽 앞부분
 Rabbit_Left_Back	토끼 왼쪽 뒷부분
 RabbitLeg	토끼 다리
@@ -1696,26 +1760,10 @@ Rider_Helmet_01	라이더 헬멧
 Rider_Helmet_02	라이더 헬멧
 Rider_Helmet_03	라이더 헬멧
 Riot_Helmet_02	폭동 헬멧
-ScopeRail_AK47	RIS 어댑터
-RIS_Armor_Military_Front_Item	RIS 갑옷 군사 전선
-RIS_Body_Military_Item	RIS 신체군
-RIS_BrakeLight_Center_Item	RIS 브레이크등 센터
-RIS_BrakeLight_Left_Item	RIS 브레이크등 좌측
-RIS_BrakeLight_Right_Item	RIS 브레이크등 오른쪽
-RIS_Headlight_Left_Item	RIS 헤드라이트 왼쪽
-RIS_Headlight_Right_Item	RIS 헤드라이트 오른쪽
-RIS_Plow_Civilian	RIS 쟁기 민간인
-RIS_Spikes_Military	RIS 스파이크 밀리터리
-RIS_Wheel_Armor_Item	RIS 바퀴 갑옷
 Tobacco_Rolled	압연 담배
 WeaponCharm_Roller_Skate	롤러 스케이트 무기 부적
 Rope1	로프 5m
 Dog_Rose	로즈힙
-Weapon_Parts_RPG	RPG 무기 부품
-Weapon_RPG7	RPG7
-Weapon_RPK-74	RPK
-Magazine_RPK	탄창 — RPK
-Weapon_Parts_RPK-74	RPK 무기 부품
 Rubber_band	고무줄
 Fish_Ruffe	러프
 Ruffe_Fillet	러프 필렛
@@ -1726,6 +1774,24 @@ Skirt_02_04	러플 스커트
 Skirt_02_05	러플 스커트
 Skirt_02_06	러플 스커트
 Skirt_02_07	러플 스커트
+Weapon_Parts_SCAR_L	SCAR L 무기 부품
+Weapon_SCAR_DMR	SCAR-DMR
+Magazine_SCAR_DMR	탄창 — SCAR-DMR
+Weapon_Parts_SCAR_DMR	SCAR-DMR 무기 부품
+Weapon_SCAR_L	SCAR-L
+Scum_Sunrise	SCUM Sunrise
+SCUMkin_Spice_Latte	SCUMkin Spice Latter
+Weapon_SDASS	SDASS 12M
+Weapon_Parts_SDASS	SDASS 무기 부품
+Weapon_SKS	SKS
+SKS_Bayonet	SKS 총검
+Magazine_Clip_SKS	장전 클립 — SKS
+Weapon_Parts_SKS	SKS 무기 부품
+Spon	SPON
+Weapon_SVD_Dragunov	SVD
+Magazine_SVD_Dragunov	탄창 — SVD
+WeaponSuppressor_SVD	소음기 — SVD
+Weapon_Parts_SVD	SVD 무기 부품
 Safety_Goggles	안전 고글
 Safety_pin	안전핀
 Salsify_roots	Salsify - 뿌리
@@ -1740,11 +1806,6 @@ CannedSardine_Deluxe	정어리
 Sardine_Fillet	정어리 필레
 FishingBait_Sardine	정어리 물고기 미끼
 1H_Scalpel	메스
-Weapon_Parts_SCAR_L	SCAR L 무기 부품
-Weapon_SCAR_DMR	SCAR-DMR
-Magazine_SCAR_DMR	탄창 — SCAR-DMR
-Weapon_Parts_SCAR_DMR	SCAR-DMR 무기 부품
-Weapon_SCAR_L	SCAR-L
 Rabbit_Mask_01	무서운 토끼 가면
 School_Backpack_01	학교 배낭
 School_Backpack_Boy_02	학교 배낭
@@ -1757,12 +1818,11 @@ Recurve_Bow	전갈 40#
 1H_Scout_Black	Scout
 1H_Scout_White	Scout
 Screwdriver	드라이버
-Scum_Sunrise	SCUM Sunrise
-SCUMkin_Spice_Latte	SCUMkin Spice Latter
-Weapon_SDASS	SDASS 12M
-Weapon_Parts_SDASS	SDASS 무기 부품
 SeaSalt_01	바다 소금
 SeaSalt_02	바다 소금
+SeagullCorpse	갈매기 사체
+Seagull_Meat	갈매기 고기
+1H_Hunters_Skinning_Knife_01	노련한 사냥꾼 가죽 벗기기 칼
 WeaponSights_Sentry_RDRS	보초 RDRS
 WeaponCharm_Sentry	센트리 무기 부적
 Weapon_Serpent357	뱀 357
@@ -1784,13 +1844,12 @@ Shemagh_Scarf_05	쉐마 스카프
 Shemagh_Scarf_06	쉐마 스카프
 Shemagh_Scarf_07	쉐마 스카프
 Shemagh_Scarf_08	쉐마 스카프
+Shimoro_Pants	스웨트팬츠 - Shimoro 바지
 Shimoro_Vest	Shimoro 조끼
-Inmate_shirt_01	셔츠
 Inmate_Shirt_01_Forest_DigitalDeluxe	셔츠
 Inmate_Shirt_01_South_DigitalDeluxe	셔츠
+Inmate_shirt_01	셔츠
 ImprovisedRail_Short	짧은 즉석 레일
-Short_Paddle_A	짧은 패들
-Short_Paddle_B	짧은 패들
 Shorts_Pants_01_01	짧은 바지
 Shorts_Pants_01_02	짧은 바지
 Shorts_Pants_01_03	짧은 바지
@@ -1806,6 +1865,8 @@ Short_Trousers_01_02	짧은 바지
 Short_Trousers_01_03	짧은 바지
 Short_Trousers_01_04	짧은 바지
 Short_Trousers_01_05	짧은 바지
+Short_Paddle_A	짧은 패들
+Short_Paddle_B	짧은 패들
 2H_Shovel_02	삽
 1H_Shuriken	수리검
 SidecarBike_Brakelight_Item	사이드카 자전거 브레이크 라이트
@@ -1827,7 +1888,7 @@ Bear_Skinned	껍질 벗긴 곰
 Boar_Skinned	껍질 벗긴 멧돼지
 Buck_Skinned	껍질 벗긴 벅
 Doe_Skinned	껍질 벗긴 사슴
-Donkey_skinned	껍질 벗긴 당나귀
+Donkey_Skinned	껍질 벗긴 당나귀
 Goat_Skinned	껍질 벗긴 염소
 Horse_Skinned	가죽이 벗겨진 말
 Rabbit_Skinned	껍질 벗긴 토끼
@@ -1836,10 +1897,6 @@ Skirt_01_01	스커트
 Skirt_01_02	스커트
 Skirt_01_03	스커트
 Skirt_02_08	스커트
-Weapon_SKS	SKS
-SKS_Bayonet	SKS 총검
-Magazine_Clip_SKS	장전 클립 — SKS
-Weapon_Parts_SKS	SKS 무기 부품
 Halloween_Mask_Scream	해골 가면
 WeaponCharm_Skull	해골 무기 부적
 Slav_Reviver	Slav Reviver
@@ -1865,12 +1922,12 @@ Slouch_Hat_01	슬라우치 모자
 Slouch_Hat_02	슬라우치 모자
 12_Gauge_Slug_Ammobox	슬러그 산탄총 탄약 상자
 Small_Animal_guts	작은 동물의 내장
-Mine_02	소형 대인 지뢰
 1H_Small_Axe	작은 도끼
 Battery_Charger_Small	소형 배터리 충전기
 WeaponCharm_SmallBullet	소형 총알 무기 부적
 Christmas_Present_01	작은 크리스마스 선물
 FishingHookPack1	작은 낚시 바늘 팩
+FishingHookPack1_SpecialistAngler	소형 낚시바늘 팩
 Gasoline_Canister_Small	소형 가솔린 용기
 Improvised_Bag_Small_02	작은 즉석 배낭
 LogShed_2	작은 통나무 창고
@@ -1885,6 +1942,7 @@ Wooden_Log_Small_01	작은 나무 통나무
 Wooden_Log_Small_02	작은 나무 통나무
 Wooden_Log_Small_03	작은 나무 통나무
 Wooden_Stick	작은 나무 막대기
+Mine_02	소형 대인 지뢰
 Smartphone_Battery	스마트폰 배터리
 Smoke_Grenade	연막탄
 Smoke_Grenade_Green	연막탄
@@ -1912,7 +1970,14 @@ Book_Cooking_Soup	수프 요리책
 SoySauce	간장
 2H_Shovel_01	스페이드 삽
 CannedSpaghetti	미트볼 스파게티
+Specialist_Angler_Backpack_01_01	전문 낚시꾼 배낭
+Specialist_Angler_Boots	전문 낚시꾼 부츠
+Specialist_Angler_Waders	전문 낚시꾼 웨이더
+StoneTippedArrow	전문 궁수 화살
 Snake_Skin_Bow	Specialist Archer 활
+Animal_Skin_Quiver_01	전문 궁수 화살통
+Utility_Belt_Hunter	전문 정찰병 벨트
+Monocular	전문 정찰병 단안경
 WeaponScope_Spektral_DR	SpektralDR
 SpicesMix_01	향신료 믹스
 SpicesMix_02	향신료 믹스
@@ -1933,7 +1998,6 @@ MA1_Spitfire_02	스핏파이어 재킷
 MA1_Spitfire_03	스핏파이어 재킷
 MA1_Spitfire_04	스핏파이어 재킷
 Spliff	스플리프
-Spon	SPON
 Dish_Sandwich_Spon	스폰샌드위치
 Spoon	숟가락
 Scottish_Sporran_Bag_01	스포란 가방
@@ -1958,6 +2022,7 @@ Stabproof_Vest_01_06	찌르기 방지 조끼
 Stabproof_Vest_01_07	찌르기 방지 조끼
 Stabproof_Vest_01_08	찌르기 방지 조끼
 Stabproof_Vest_01_09	찌르기 방지 조끼
+SpecialistStalker_Tomahawk	추적자 토마호크
 Credit_Card_Starter	스타터 은행 카드
 Book_Cooking_Stew	스튜 요리책
 Stinging_Nettle	쏘는 쐐기풀
@@ -1970,6 +2035,7 @@ Stockings_06	스타킹
 Stockings_07	스타킹
 Stockings_08	스타킹
 Stone	스톤
+WeaponCharm_StoneArrowhead	돌 화살촉 참 장식
 1H_Stone_Axe	돌도끼
 1H_ImprovisedKnife	스톤 나이프
 Ammo_Crossbow_Bolt_WoodenStoneTip	스톤 팁 석궁 볼트
@@ -1982,10 +2048,6 @@ SugarBeet	사탕무
 Round_Sunglasses	선글라스
 WeaponCharm_Sunglasses_Emoji	선글라스 이모티콘 무기 부적
 Super_Glue	슈퍼 접착제
-Weapon_SVD_Dragunov	SVD
-Magazine_SVD_Dragunov	탄창 — SVD
-WeaponSuppressor_SVD	소음기 — SVD
-Weapon_Parts_SVD	SVD 무기 부품
 Sweater_01	스웨터
 Sweater_02	스웨터
 Sweater_03	스웨터
@@ -2001,13 +2063,18 @@ Tracksuit_Pants_02_02	스웨트팬츠
 Tracksuit_Pants_02_03	스웨트팬츠
 Tracksuit_Pants_02_04	스웨트팬츠
 Tracksuit_Pants_02_05	스웨트팬츠
-Shimoro_Pants	스웨트팬츠 - Shimoro 바지
 Canned_Corn	달콤한 옥수수
 CantaloupeMelon_Seed_Bag	스위트 멜론 씨앗 가방
 WeaponCharm_Sword	검 무기 부적
 Syringe	주사기
 TC_Backpack	T0pCL4SS 배낭
 Baseball_Cap_13	T0pCL4SS 모자
+Weapon_590A11	TEC01 490
+Weapon_Parts_590A11	TEC01 490 무기 부품
+Weapon_M9	TEC01 M9
+Weapon_M9_Silver	TEC01 M9
+WeaponCharm_TEC1	TEC1 무기 부적
+TNT	TNT
 Tactical_Gloves_01_01	전술 장갑
 Tactical_Gloves_01_02	전술 장갑
 Tactical_Gloves_01_03	전술 장갑
@@ -2017,13 +2084,6 @@ Tactical_Gloves_01_06	전술 장갑
 Tactical_Gloves_01_07	전술 장갑
 Tactical_Gloves_01_08	전술 장갑
 Police_Handgun_Holster	전술 권총 홀스터
-Tactical_Handgun_Holster_01	전술 권총 홀스터
-Tactical_Handgun_Holster_02	전술 권총 홀스터
-Tactical_Handgun_Holster_03	전술 권총 홀스터
-Tactical_Handgun_Holster_04	전술 권총 홀스터
-Tactical_Handgun_Holster_05	전술 권총 홀스터
-Tactical_Handgun_Holster_06	전술 권총 홀스터
-Tactical_Handgun_Holster_07	전술 권총 홀스터
 Tactical_Jacket_01_01	전술 재킷
 Tactical_Jacket_01_02	전술 재킷
 Tactical_Jacket_01_03	전술 재킷
@@ -2050,6 +2110,13 @@ Tactical_Sweater_05	전술 스웨터
 Tactical_Sweater_06	전술 스웨터
 Tactical_Sweater_07	전술 스웨터
 Tactical_Vest_01	전술 조끼
+Tactical_Handgun_Holster_01	전술 권총 홀스터
+Tactical_Handgun_Holster_02	전술 권총 홀스터
+Tactical_Handgun_Holster_03	전술 권총 홀스터
+Tactical_Handgun_Holster_04	전술 권총 홀스터
+Tactical_Handgun_Holster_05	전술 권총 홀스터
+Tactical_Handgun_Holster_06	전술 권총 홀스터
+Tactical_Handgun_Holster_07	전술 권총 홀스터
 Takedown_Bow	테이크다운 활
 2H_Tang_Dao	Tang Dao
 2H_Tang_Dao_Black_Dragon	Tang Dao 블랙 드래곤
@@ -2069,11 +2136,6 @@ Tangerine_Seed_Bag	감귤씨주머니 - 감귤씨주머니
 Tangerine_Seeds	귤 씨앗
 Tea_Pack	티팩
 TearGasGrenade	최루가스 수류탄
-Weapon_590A11	TEC01 490
-Weapon_Parts_590A11	TEC01 490 무기 부품
-Weapon_M9	TEC01 M9
-Weapon_M9_Silver	TEC01 M9
-WeaponCharm_TEC1	TEC1 무기 부적
 Tequila	데킬라
 The_Island_Special	아일랜드 스페셜
 Thermometer	온도계
@@ -2082,7 +2144,6 @@ WeaponCharm_Tiger	호랑이 무기 부적
 RH_Tights	스타킹
 Tinder	틴더
 Tire_Repair_Kit	타이어 수리 키트
-TNT	TNT
 Toaster_Pastries	토스터 페이스트리
 Toaster_Pastries2	토스터 페이스트리
 Tobacco	담배
@@ -2131,6 +2192,7 @@ Tractor_WheelArmorHeavy_Front_Item	트랙터 휠 아머 헤비 프론트
 HighTop_Shoes	트레이너 신발
 1H_Traynors_Axe	트레이너의 도끼
 FishingHookPack4	트레블 피시훅 팩
+FishingHookPack4_SpecialistAngler	삼중 낚시바늘 팩
 FishingHook3	트레블 낚시 바늘
 Tree_Bark	나무껍질
 Tree_Branches	나뭇가지
@@ -2164,21 +2226,26 @@ Underpants_03	팬티
 Underpants_04	팬티
 Underpants_05	팬티
 F_Bra_Supporter_01	언더셔츠
+Scum_Shirt_Event_Black	언더셔츠
+Scum_Shirt_Event_Orange	언더셔츠
+Scum_Shirt_Event_White	언더셔츠
 Scum_Shirt_Supporter_Pack_Black_01	언더셔츠
 Undershirt_01	언더셔츠
 Cereal_UpNGo	UpNGo 시리얼
 Utility_Belt_01	유틸리티 벨트
 WeaponSights_V3_Holographic	홀로그램 조준기 — V3
-WeaponScope_Vampyr	조준경 — Vampyr
-VegetableOil	식물성 기름
-ColorCan_VelvetBrown	벨벳 브라운 페인트 캔
-2H_Katana1	벤디아의 카타나
 Weapon_VHS2_Rail	VHS 2
 Weapon_VHS2	VHS 2 CT
 Weapon_VHS_BG	VHS BG
 Weapon_Parts_VHSBG	VHS BG 무기 부품
 Magazine_VHS2	탄창 — VHS
 Weapon_Parts_VHS	VHS2 무기 부품
+Weapon_VSS_VZ	VSS VZ
+Weapon_Parts_VSS_VZ	VSS VZ 무기 부품
+WeaponScope_Vampyr	조준경 — Vampyr
+VegetableOil	식물성 기름
+ColorCan_VelvetBrown	벨벳 브라운 페인트 캔
+2H_Katana1	벤디아의 카타나
 Vinegar	식초
 Hazmat_Suit_Vintage	빈티지 방호복
 Vintage_Jail_Cap_01	빈티지 감옥 모자
@@ -2191,8 +2258,43 @@ Geek_Goggels	비전 안경
 Vitamins_01	비타민 알약 - 물집
 Vitamins_02	비타민 알약 - 상자
 Vitamins_03	비타민 알약 - 항아리
-Weapon_VSS_VZ	VSS VZ
-Weapon_Parts_VSS_VZ	VSS VZ 무기 부품
+WW_Engine_Alternator_Item	WW 발전기
+WW_Bumper_Back_Item	WW 뒷범퍼
+WW_Body_Back	WW 몸 뒤로
+WW_Body_Front	WW 몸 앞
+WW_Body_Left	WW 본체 왼쪽
+WW_Body_Right	WW 몸 오른쪽
+WW_Body_Top	WW 바디탑
+WW_Bumper_Armor_Back_Item	WW 범퍼 갑옷 등
+WW_Door_ArmorHeavy_BackLeft_Item	WW 도어 아머 헤비 등 왼쪽
+WW_Door_ArmorHeavy_BackRight_Item	WW 도어 아머 헤비 등 오른쪽
+WW_Door_ArmorHeavy_FrontLeft_Item	WW 도어 아머 헤비 전면 왼쪽
+WW_Door_ArmorHeavy_FrontRight_Item	WW 도어 아머 헤비 전면 오른쪽
+WW_Door_ArmorLight_BackLeft_Item	WW 도어 아머 라이트 뒤 왼쪽
+WW_Door_ArmorLight_BackRight_Item	WW 도어 아머 라이트 뒤 오른쪽
+WW_Door_ArmorLight_FrontLeft_Item	WW 도어 아머 라이트 전면 좌측
+WW_Door_ArmorLight_FrontRight_Item	WW 도어 아머 라이트 앞 우측
+WW_Door_BackLeft_Item	WW 문 뒤 왼쪽
+WW_Door_BackRight_Item	WW 문 뒤 오른쪽
+WW_Door_FrontLeft_Item	WW 문 앞 좌측
+WW_Door_FrontRight_Item	WW 문 앞 오른쪽
+WW_Bumper_Front_Item	WW 앞범퍼
+WW_Body_ArmorHeavy_Top_Item	WW 중갑 상의
+WW_DoorHood_Item	WW 후드
+WW_Lights_FrontLeft	WW 조명 전면 왼쪽
+WW_Lights_FrontRight	WW 조명 앞 오른쪽
+WW_Lights_RearLeft	WW 조명 후방 좌측
+WW_Lights_RearRight	WW 조명 뒤 오른쪽
+WW_Seat_BackLeft_Item	WW 좌석 등받이 왼쪽
+WW_Seat_BackRight_Item	WW 좌석 등받이 오른쪽
+WW_Seat_FrontLeft_Item	WW 좌석 앞 좌측
+WW_Seat_FrontRight_Item	WW 좌석 앞 우측
+WW_DoorTrunk_Item	WW 트렁크
+WW_DoorTrunk_ArmorHeavy_Item	WW 트렁크 아머 헤비
+WW_DoorTrunk_ArmorLight_Item	WW 트렁크 아머 라이트
+WW_Wheel_ArmorLight_FrontLeft_Item	WW 휠 아머 앞 좌측
+WW_Wheel_ArmorLight_FrontRight_Item	WW 휠 아머 앞 우측
+WW2_German_Helmet_01	WW2 독일 헬멧
 Waist_Bag_Small_01	허리 가방
 Waist_Bag_Small_02	허리 가방
 Waist_Bag_Small_03	허리 가방
@@ -2260,7 +2362,17 @@ Wooden_Log_02	나무 통나무
 Wooden_Plank	나무 판자
 Wooden_Spoon	나무 숟가락
 2H_Wooden_Sword	나무검
+T_Banner_WFP	숲 사냥꾼 깃발
+Hunt_Hearth	숲 화덕
+WoodlandHunter_AntlerBackpack_01	숲 사냥꾼 배낭
 Penobscot_Bow_40	Woodland Hunter 활
+WoodlandHunter_Hat_01	숲 사냥꾼 모자
+WoodlandHunter_Facemask	숲 사냥꾼 마스크
+WoodlandHunter_Poncho_01	숲 사냥꾼 판초
+WoodlandHunter_Quiver_01	숲 사냥꾼 화살통
+1H_SkinningKnife	숲 사냥꾼 가죽 벗기기 칼
+Bench_WFP_01	숲 모피 벤치
+Chair_WFP_01	숲 쿠션 의자
 Wool_Gloves_01_01	양모 장갑
 Wool_Gloves_01_02	양모 장갑
 Wool_Gloves_01_03	양모 장갑
@@ -2275,43 +2387,6 @@ Working_Helmet_04	작업용 헬멧
 FishingBait_Worm	벌레 물고기 미끼
 Wushu_Spear_Metal	우슈 스피어 메탈
 Wushu_Spear_Wooden	무술 창 금속 - 무술 창 나무
-WW_Engine_Alternator_Item	WW 발전기
-WW_Bumper_Back_Item	WW 뒷범퍼
-WW_Body_Back	WW 몸 뒤로
-WW_Body_Front	WW 몸 앞
-WW_Body_Left	WW 본체 왼쪽
-WW_Body_Right	WW 몸 오른쪽
-WW_Body_Top	WW 바디탑
-WW_Bumper_Armor_Back_Item	WW 범퍼 갑옷 등
-WW_Door_ArmorHeavy_BackLeft_Item	WW 도어 아머 헤비 등 왼쪽
-WW_Door_ArmorHeavy_BackRight_Item	WW 도어 아머 헤비 등 오른쪽
-WW_Door_ArmorHeavy_FrontLeft_Item	WW 도어 아머 헤비 전면 왼쪽
-WW_Door_ArmorHeavy_FrontRight_Item	WW 도어 아머 헤비 전면 오른쪽
-WW_Door_ArmorLight_BackLeft_Item	WW 도어 아머 라이트 뒤 왼쪽
-WW_Door_ArmorLight_BackRight_Item	WW 도어 아머 라이트 뒤 오른쪽
-WW_Door_ArmorLight_FrontLeft_Item	WW 도어 아머 라이트 전면 좌측
-WW_Door_ArmorLight_FrontRight_Item	WW 도어 아머 라이트 앞 우측
-WW_Door_BackLeft_Item	WW 문 뒤 왼쪽
-WW_Door_BackRight_Item	WW 문 뒤 오른쪽
-WW_Door_FrontLeft_Item	WW 문 앞 좌측
-WW_Door_FrontRight_Item	WW 문 앞 오른쪽
-WW_Bumper_Front_Item	WW 앞범퍼
-WW_Body_ArmorHeavy_Top_Item	WW 중갑 상의
-WW_DoorHood_Item	WW 후드
-WW_Lights_FrontLeft	WW 조명 전면 왼쪽
-WW_Lights_FrontRight	WW 조명 앞 오른쪽
-WW_Lights_RearLeft	WW 조명 후방 좌측
-WW_Lights_RearRight	WW 조명 뒤 오른쪽
-WW_Seat_BackLeft_Item	WW 좌석 등받이 왼쪽
-WW_Seat_BackRight_Item	WW 좌석 등받이 오른쪽
-WW_Seat_FrontLeft_Item	WW 좌석 앞 좌측
-WW_Seat_FrontRight_Item	WW 좌석 앞 우측
-WW_DoorTrunk_Item	WW 트렁크
-WW_DoorTrunk_ArmorHeavy_Item	WW 트렁크 아머 헤비
-WW_DoorTrunk_ArmorLight_Item	WW 트렁크 아머 라이트
-WW_Wheel_ArmorLight_FrontLeft_Item	WW 휠 아머 앞 좌측
-WW_Wheel_ArmorLight_FrontRight_Item	WW 휠 아머 앞 우측
-WW2_German_Helmet_01	WW2 독일 헬멧
 WeaponSights_XPS300_Holographic	홀로그램 조준기 — XPS
 Yeast	효모
 Snowballs_02	노란 눈덩이

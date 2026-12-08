@@ -110,6 +110,24 @@ namespace ScumMiniMap {
 
 
 
+        static readonly object diagnosticLogLock = new object();
+
+        internal static void AppendLogLine(string logFile, string content) {
+            if (string.IsNullOrEmpty(logFile) || string.IsNullOrEmpty(content)) return;
+            lock (diagnosticLogLock) {
+                try {
+                    string dir = Path.GetDirectoryName(logFile);
+                    if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
+                    if (File.Exists(logFile) && new FileInfo(logFile).Length > 2 * 1024 * 1024) {
+                        string old = logFile + ".old";
+                        try { File.Delete(old); } catch {}
+                        try { File.Move(logFile, old); } catch {}
+                    }
+                    File.AppendAllText(logFile, content);
+                } catch {}
+            }
+        }
+
         internal static void LogException(string source, Exception ex) {
 
 
@@ -119,10 +137,6 @@ namespace ScumMiniMap {
 
 
                 string appData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), DataFolderName);
-
-
-
-                if (!Directory.Exists(appData)) Directory.CreateDirectory(appData);
 
 
 
@@ -158,7 +172,7 @@ namespace ScumMiniMap {
 
 
 
-                File.AppendAllText(logFile, msg);
+                AppendLogLine(logFile, msg);
 
 
 
@@ -430,7 +444,7 @@ namespace ScumMiniMap {
                 if(args!=null&&args.Length==1&&args[0]=="--register-zone-files") { ZoneFileOpen.Register(Application.ExecutablePath);Localization.DetectSystemLanguage();MessageBox.Show(Localization.Get("ZoneAssociationInfo"),"SCUM MiniMap");return; }
                 zoneFile=ZoneFileOpen.ParseArguments(args);
             }catch(Exception error) { LogException("ZoneFileOpen",error);Localization.DetectSystemLanguage();MessageBox.Show(Localization.T("ZoneOpenError",error.Message),"SCUM MiniMap");return; }
-            if(zoneFile==null&&Array.IndexOf(args,"--auto-scum")<0&&TryInstallDownloadedUpdate(args))return;
+            if(zoneFile==null&&(args==null||Array.IndexOf(args,"--auto-scum")<0)&&TryInstallDownloadedUpdate(args))return;
             try { InstallationAssets.Validate(); }
             catch(Exception error) {
                 LogException("InstallationAssets",error);
@@ -461,7 +475,7 @@ namespace ScumMiniMap {
 
 
 
-                    if(Array.IndexOf(args,"--legacy-ui")<0 && string.IsNullOrEmpty(LocalUpdateSource)) { WpfFieldConsoleRuntime.Run(appData);Native.FlushInputTrace();return; }
+                    if((args==null||Array.IndexOf(args,"--legacy-ui")<0) && string.IsNullOrEmpty(LocalUpdateSource)) { WpfFieldConsoleRuntime.Run(appData);Native.FlushInputTrace();return; }
                     using(MapWindow window=new MapWindow(appData)) {
                         window.Shown+=(s,e)=>CompletePostUpdate(appData,result=>MessageBox.Show(result,Localization.Get("UpdateCheckTitle")));
 

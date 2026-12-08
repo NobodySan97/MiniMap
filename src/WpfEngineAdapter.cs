@@ -36,6 +36,11 @@ namespace ScumMiniMap {
         internal float Zoom;
         internal PointF Pan;
         internal AppControlBindings Bindings;
+        internal WpfMapState WithPosition(Position position) {
+            var copy=(WpfMapState)MemberwiseClone();
+            copy.Position=position;
+            return copy;
+        }
     }
     internal sealed class WpfSettingDescriptor { internal string Group,GroupKey;internal int Tab;internal System.Windows.Forms.Control Control; }
     internal sealed class WpfZoneOption { internal MapZone Zone;internal string Key,Layer;internal bool Enabled,LayerEnabled; }
@@ -62,7 +67,7 @@ namespace ScumMiniMap {
         internal void WpfPoiClustering(bool enabled) { wpfPoiClustering=enabled;SaveSettings(); }
         internal void WpfDefaultColours() { routeGuidanceColor=OverlayTheme.Route;playerConeColor=OverlayTheme.Accent;routeHistoryColor=Color.FromArgb(164,177,188);SettingsChanged();SaveSettings();WpfRebuildSettings(); }
         readonly HashSet<string> disabledWpfZones=new HashSet<string>(StringComparer.Ordinal);
-        sealed class ZoneKeyCache { public ZoneKeyCache() {}internal string Name,Layer,Key;internal PointF[] Points;internal PointF Centre; }
+        sealed class ZoneKeyCache { public ZoneKeyCache() {}internal string Name,Layer,Key,HexId;internal PointF[] Points;internal PointF Centre; }
         static readonly System.Runtime.CompilerServices.ConditionalWeakTable<MapZone,ZoneKeyCache> zoneKeys=new System.Runtime.CompilerServices.ConditionalWeakTable<MapZone,ZoneKeyCache>();
         internal int wpfZoneRevision;
         int cachedZoneRevision=-1,cachedZoneCount=-1;
@@ -74,11 +79,11 @@ namespace ScumMiniMap {
         List<MapZone> appFolderZones=new List<MapZone>();
         IEnumerable<MapZone> WpfAllZones() {
             var keys=new HashSet<string>(StringComparer.Ordinal);
-            foreach(var zone in zones.Concat(appFolderZones))if(keys.Add(WpfZoneKey(zone)))yield return zone;
+            foreach(var zone in (zones??Enumerable.Empty<MapZone>()).Concat(appFolderZones??Enumerable.Empty<MapZone>()))if(keys.Add(WpfZoneKey(zone)))yield return zone;
         }
         internal void WpfRefreshFolderZones(List<MapZone> value) {
             // Downloaded packs use the default SCUM map coordinates.
-            appFolderZones=mapSidecarPaths.MapId!="default"?new List<MapZone>():value;
+            appFolderZones=mapSidecarPaths.MapId!="default"?new List<MapZone>():(value??new List<MapZone>());
             SettingsChanged();
         }
         void WpfRefreshZoneCache() {
@@ -92,14 +97,16 @@ namespace ScumMiniMap {
         internal static bool WpfCustomZone(MapZone zone) {
             return zone!=null&&zone.Points!=null&&zone.Points.Length>0&&!zone.IsDeathMarker&&(zone.Points.Length>1||(!string.IsNullOrWhiteSpace(zone.Layer)&&zone.Layer!="Default"&&zone.Layer!="Custom Waypoints"));
         }
-        internal static string WpfZoneKey(MapZone zone) {
-            var cached=zoneKeys.GetOrCreateValue(zone);if(cached.Key!=null&&cached.Name==zone.Name&&cached.Layer==zone.Layer&&cached.Points==zone.Points)return cached.Key;
+        static ZoneKeyCache GetZoneCache(MapZone zone) {
+            var cached=zoneKeys.GetOrCreateValue(zone);if(cached.Key!=null&&cached.Name==zone.Name&&cached.Layer==zone.Layer&&cached.Points==zone.Points)return cached;
             string value=zone.Layer+"\n"+zone.Name+"\n"+string.Join(";",zone.Points.Select(p=>p.X.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+","+p.Y.ToString("R",System.Globalization.CultureInfo.InvariantCulture)));
-            using(var hash=System.Security.Cryptography.SHA256.Create())cached.Key=Convert.ToBase64String(hash.ComputeHash(System.Text.Encoding.UTF8.GetBytes(value)));
-            cached.Name=zone.Name;cached.Layer=zone.Layer;cached.Points=zone.Points;cached.Centre=zone.Centroid;return cached.Key;
+            byte[] digest;using(var hash=System.Security.Cryptography.SHA256.Create())digest=hash.ComputeHash(System.Text.Encoding.UTF8.GetBytes(value));
+            cached.Key=Convert.ToBase64String(digest);cached.HexId=BitConverter.ToString(digest).Replace("-","");
+            cached.Name=zone.Name;cached.Layer=zone.Layer;cached.Points=zone.Points;cached.Centre=zone.Centroid;return cached;
         }
+        internal static string WpfZoneKey(MapZone zone) { return GetZoneCache(zone).Key; }
         internal static PointF WpfZoneCentre(MapZone zone) {
-            var cached=zoneKeys.GetOrCreateValue(zone);if(cached.Key==null||cached.Name!=zone.Name||cached.Layer!=zone.Layer||cached.Points!=zone.Points)WpfZoneKey(zone);
+            var cached=GetZoneCache(zone);
             if(cached.Centre==PointF.Empty&&zone.Points.Length>0)cached.Centre=zone.Centroid;return cached.Centre;
         }
         internal bool WpfZoneToggle(string key,bool enabled) {
@@ -130,6 +137,7 @@ namespace ScumMiniMap {
             }
         }
         internal int WpfSettingsRevision { get;private set; }
+        internal long WpfPositionRevision;
         internal WpfSettingDescriptor[] WpfSettings(int tab) { return wpfSettings.Where(s=>s.Tab==tab&&!s.Control.IsDisposed).ToArray(); }
         internal void WpfRebuildSettings() { BuildSettingsPanel(); }
         bool wpfFollowPlayer=true;
@@ -152,7 +160,7 @@ namespace ScumMiniMap {
             }
             markers.AddRange((zones??new List<MapZone>()).Where(zone=>zone.Category==ZoneCategory.Custom&&zone.Points!=null&&zone.Points.Length==1)
                 .OrderByDescending(zone=>zone.IsDeathMarker).ThenByDescending(zone=>zone.DeathCreatedUtc??DateTime.MinValue).Take(128)
-                .Select(zone=>new SharedMapMarker { Id=BitConverter.ToString(Convert.FromBase64String(WpfZoneKey(zone))).Replace("-",""),Name=(zone.IsDeathMarker?Localization.Get("DeathName"):zone.DisplayName)??"",Death=zone.IsDeathMarker,X=zone.Points[0].X,Y=zone.Points[0].Y })
+                .Select(zone=>new SharedMapMarker { Id=GetZoneCache(zone).HexId,Name=(zone.IsDeathMarker?Localization.Get("DeathName"):zone.DisplayName)??"",Death=zone.IsDeathMarker,X=zone.Points[0].X,Y=zone.Points[0].Y })
                 .Select(marker=> { if(marker.Name.Length>96)marker.Name=marker.Name.Substring(0,96);return marker; }).Where(SharedMapMarker.Valid));
             return markers.Take(128).ToArray();
         }
@@ -187,15 +195,19 @@ namespace ScumMiniMap {
                 .Select(z=>new { Zone=z,Distance=(z.Points[0].X-point.X)*(z.Points[0].X-point.X)+(z.Points[0].Y-point.Y)*(z.Points[0].Y-point.Y) }).Where(z=>z.Distance<=hitRadius*hitRadius).OrderBy(z=>z.Distance).FirstOrDefault();
             if(savedPoint!=null) { name=savedPoint.Zone.Name;mapObject=savedPoint.Zone.IsMapObject; }
             if(string.IsNullOrWhiteSpace(name)&&scumMap!=null) {
-                var marker=scumMap.Markers
-                    .Select(m=>new { Marker=m,Distance=(m.X-point.X)*(m.X-point.X)+(m.Y-point.Y)*(m.Y-point.Y) })
-                    .Where(m=>m.Distance<=hitRadius*hitRadius).OrderBy(m=>m.Distance).FirstOrDefault();
-                if(marker!=null) { name=scumMap.GetMarkerDisplayName(marker.Marker);mapObject=true; }
+                var marker=scumMap.FindClosestMarker(point,hitRadius,true);
+                if(marker!=null) { name=scumMap.GetMarkerDisplayName(marker);mapObject=true; }
             }
             if(string.IsNullOrWhiteSpace(name)&&zones!=null) {
-                var area=WpfAllZones().Where(z=>z.Points!=null&&z.Points.Length>2&&!string.IsNullOrWhiteSpace(z.Name)&&z.Contains(point))
-                    .OrderBy(z=>(z.Points.Max(p=>p.X)-z.Points.Min(p=>p.X))*(z.Points.Max(p=>p.Y)-z.Points.Min(p=>p.Y))).FirstOrDefault();
-                if(area!=null) { name=area.Name;mapObject=area.IsMapObject; }
+                MapZone bestArea=null;double bestAreaSize=double.MaxValue;
+                foreach(var z in WpfAllZones()) {
+                    if(z.Points==null||z.Points.Length<=2||string.IsNullOrWhiteSpace(z.Name)||!z.Contains(point))continue;
+                    float minX=float.MaxValue,maxX=float.MinValue,minY=float.MaxValue,maxY=float.MinValue;
+                    for(int i=0;i<z.Points.Length;i++) { var p=z.Points[i];if(p.X<minX)minX=p.X;if(p.X>maxX)maxX=p.X;if(p.Y<minY)minY=p.Y;if(p.Y>maxY)maxY=p.Y; }
+                    double areaSize=(double)(maxX-minX)*(maxY-minY);
+                    if(areaSize<bestAreaSize) { bestAreaSize=areaSize;bestArea=z; }
+                }
+                if(bestArea!=null) { name=bestArea.Name;mapObject=bestArea.IsMapObject; }
             }
             if(string.IsNullOrWhiteSpace(name)&&scumMap!=null) {
                 var town=scumMap.Settlements.Select(t=>new { Town=t,Distance=(t.X-point.X)*(t.X-point.X)+(t.Y-point.Y)*(t.Y-point.Y) })
@@ -210,7 +222,7 @@ namespace ScumMiniMap {
         internal MapZone WpfCurrentTarget { get { return searchTarget; } }
         internal void WpfSquadTarget(MapZone target) { WpfVerifyAccess();wpfUnsharedTarget=target;WpfTarget(target); }
         internal void WpfTarget(MapZone target) { WpfVerifyAccess();searchTarget=target;pin=null;activeRoute=null;routeGeneration++;lastRouteTarget=null;lastFrameKey=null;saveAfter=DateTime.UtcNow.AddMilliseconds(700);if(position!=null) { if(routeCalculating)wpfQueuedTarget=target;else UpdateRouteAsync(ToMap(position),target); } }
-        internal void WpfClear() { WpfVerifyAccess();ClearActiveWaypoint(); }
+        internal void WpfClear() { WpfVerifyAccess();wpfUnsharedTarget=null;ClearActiveWaypoint(); }
         internal void WpfModal(bool open) { panelOpening=open;shortcutCaptureOpen=open;Native.CancelActiveCopy();fallbackKeysArmed=false; }
         internal bool WpfSettingsKeyMatches(int key,int scan) { return MatchesAppControl(AppControlAction.Settings,key,scan); }
         internal void WpfLayer(string key,bool value) {

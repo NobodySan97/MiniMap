@@ -1,164 +1,150 @@
 # Offline translation draft; native terminology review pending. Canonical identities retained.
+Weapon_DT11B_Sawed_Off	"The Mule" DT11B court
 Cal_22	Munitions — .22
 Cal_22_Ammobox	.22 Boîte de munitions
 Cal_22_Crafted	Munitions fabriquées — .22
 Cal_22_TR	Munitions traçantes — .22
 Cal_22_Ammobox_TR	.22 Boîte de munitions Tracer
-Cal_30-06	Munitions — .30-06
-Cal_30-06_Ammobox	.30-06 Boîte de munitions
 Cal_30-06_AP	Munitions perforantes — .30-06 (AP)
 Cal_30-06_AP_CR	Munitions perforantes fabriquées — .30-06 (AP)
+Cal_30-06	Munitions — .30-06
+Cal_30-06_Ammobox	.30-06 Boîte de munitions
 Cal_30-06_Ammobox_AP	.30-06 Boîte de munitions perforantes
 Cal_30-06_Crafted	Munitions fabriquées — .30-06
 Cal_30-06_TR	Munitions traçantes — .30-06
 Cal_30-06_Ammobox_TR	.30-06 Boîte de munitions traçantes
-Cal_308	Munitions — .308
-Cal_308_Ammobox	.308 Boîte de munitions
 Cal_308_AP	Munitions perforantes — .308 (AP)
 Cal_308_Ammobox_AP	.308 AP Boîte de munitions
 Cal_308_AP_CR	Munitions perforantes fabriquées — .308 (AP)
+Cal_308	Munitions — .308
+Cal_308_Ammobox	.308 Boîte de munitions
 Cal_308_Crafted	Munitions fabriquées — .308
 WeaponSuppressor_308_Black	Silencieux — .308
 Cal_308_TR	Munitions traçantes — .308 (TR)
 Cal_308_Ammobox_TR	.308 TR Boîte de munitions
-Cal_338	Munitions — .338
-Cal_338_Ammobox	.338 Boîte de munitions
 Cal_338_AP	Munitions perforantes — .338 (AP)
 Cal_338_Ammobox_AP	.338 AP Boîte de munitions
 Cal_338_AP_CR	Munitions perforantes fabriquées — .338 (AP)
+Cal_338	Munitions — .338
+Cal_338_Ammobox	.338 Boîte de munitions
 Cal_338_Crafted	Munitions fabriquées — .338
 WeaponSuppressor_338_Black	Silencieux — .338
 WeaponSuppressor_338_Green	.338 Suppresseur Vert
 WeaponSuppressor_338_Tan	.338 Suppresseur Bronzage
 Cal_338_TR	Munitions traçantes — .338 (TR)
 Cal_338_Ammobox_TR	.338 Boîte de munitions Tracer
-Cal_357_Viper	Munitions — .357
-Cal_357_Ammobox	.357 Boîte de munitions
 Cal_357_Viper_AP	Munitions perforantes — .357 (AP)
 Cal_357_Viper_AP_CR	Munitions perforantes fabriquées — .357 (AP)
+Cal_357_Viper	Munitions — .357
+Cal_357_Ammobox	.357 Boîte de munitions
 Cal_357_Ammobox_AP	.357 Boîte de munitions perforantes
 Cal_357_Viper_Crafted	Munitions fabriquées — .357
 Cal_357_Viper_TR	Munitions traçantes — .357
 Cal_357_Ammobox_TR	.357 Boîte de munitions Tracer
+Cal_38_AP	Munitions perforantes — .38 (AP)
+Cal_38_AP_CR	Munitions perforantes fabriquées — .38 (AP)
 Cal_38	Munitions — .38
 Cal_38_Ammobox	.38 Boîte de munitions
 Cal_38_Ammobox_AP	.38 Munition Box Armor Piercing Rounds
 Cal_38_Ammobox_TR	.38 Munitions Traceur de Boîtes
-Cal_38_AP	Munitions perforantes — .38 (AP)
-Cal_38_AP_CR	Munitions perforantes fabriquées — .38 (AP)
 Cal_38_Crafted	Munitions fabriquées — .38
 Cal_38_TR	Munitions traçantes — .38 (TR)
+Cal_44_Viper_AP_CR	Munitions perforantes fabriquées — .44 (AP)
 Cal_44_Viper	Munitions — .44
 Cal_44_Viper_Ammobox	.44 Boîte de munitions
-Cal_44_Viper_AP_CR	Munitions perforantes fabriquées — .44 (AP)
 Cal_44_Viper_Ammobox_AP	.44 Boîte de munitions perforantes
 Cal_44_Viper_AP	Munitions perforantes — .44
 Cal_44_Viper_Crafted	Munitions fabriquées — .44
 Cal_44_Viper_TR	Munitions traçantes — .44
 Cal_44_Viper_Ammobox_TR	.44 Boîte de munitions Tracer
+Cal_45_AP_CR	Munitions perforantes fabriquées — .45 ACP (AP)
 Cal_45	Munitions — .45 ACP
 Cal_45_Ammobox	.45 ACP Boîte de munitions
-Cal_45_AP_CR	Munitions perforantes fabriquées — .45 ACP (AP)
 Cal_45_AP	Munitions perforantes — .45 ACP
 Cal_45_AP_Ammobox	.45 ACP Boîte de munitions perforantes
 Cal_45_Crafted	Munitions fabriquées — .45 ACP
 WeaponSuppressor_45ACP	Silencieux — .45 ACP
 Cal_45_TR	Munitions traçantes — .45 ACP
 Cal_45_Ammobox_TR	.45 ACP Boîte de munitions traçantes
-Cal_50_AE	Munitions — .50 AE
-Cal_50_AE_Ammobox	.50 AE Boîte de munitions
 Cal_50_AE_AP	Munitions perforantes — .50 AE (AP)
 Cal_50_AE_AP_CR	Munitions perforantes fabriquées — .50 AE (AP)
+Cal_50_AE	Munitions — .50 AE
+Cal_50_AE_Ammobox	.50 AE Boîte de munitions
 Cal_50_AE_AP_Ammobox	.50 AE Boîte de munitions perforantes
 Cal_50_AE_Crafted	Munitions fabriquées — .50 AE
 Cal_50_AE_TR	Munitions traçantes — .50 AE
 Cal_50_AE_Ammobox_TR	.50 AE Boîte de munitions traçantes
+Cal_50BMG_AP	Munitions perforantes — .50 BMG (AP)
 Cal_50BMG	Munitions — .50 BMG
 Cal_50BMG_Ammobox	.50 BMG Boîte de munitions
-Cal_50BMG_AP	Munitions perforantes — .50 BMG (AP)
 Cal_50BMG_AP_Ammobox	.50 BMG Boîte de munitions perforantes
 Cal_50BMG_Crafted	Munitions fabriquées — .50 BMG
 Cal_50BMG_TR	Munitions traçantes — .50 BMG
 Cal_50BMG_Ammobox_TR	.50 BMG Boîte de munitions traçantes
-Weapon_DT11B_Sawed_Off	"The Mule" DT11B court
-12_Gauge_Birdshot	Cartouche Birdshot de calibre 12 
+12_Gauge_BirdShot	Cartouche Birdshot de calibre 12 
 12_Gauge_Buckshot	12 Cartouche Buckshot de calibre
 12_Gauge_Buckshot_Crafted	12 Cartouche improvisée Buckshot de calibre 0
 12_Gauge_Slug	12 Cartouche de tir de balle de calibre 0
 WeaponSuppressor_12_Gauge	12 Suppresseur de jauge
 Cal_40x46	Grenades 40x46
-Cal_5_45x39mm	Munitions — 5.45x39mm
-Cal_5_45x39mm_Ammobox	5.45x39mm Boîte de munitions
 Cal_5_45x39mm_AP	Munitions perforantes — 5.45x39mm (AP)
 Cal_5_45x39mm_AP_CR	Munitions perforantes fabriquées — 5.45x39mm (AP)
+Cal_5_45x39mm	Munitions — 5.45x39mm
+Cal_5_45x39mm_Ammobox	5.45x39mm Boîte de munitions
 Cal_5_45x39mm_AP_Ammobox	5.45x39mm Boîte de munitions perforantes
 Cal_5_45x39mm_Crafted	Munitions fabriquées — 5.45x39mm
 WeaponSuppressor_5_45x39	Silencieux — 5.45x39mm
 Cal_5_45x39mm_TR	Munitions traçantes — 5.45x39mm
 Cal_5_45x39mm_Ammobox_TR	5.45x39mm Boîte de munitions traceuses
-Cal_5_56x45mm	Munitions — 5.56x45mm
-Cal_5_56x45mm_Ammobox	5.56x45mm Boîte de munitions
 Cal_5_56x45mm_AP	Munitions perforantes — 5.56x45mm (AP)
 Cal_5_56x45mm_AP_CR	Munitions perforantes fabriquées — 5.56x45mm (AP)
+Cal_5_56x45mm	Munitions — 5.56x45mm
+Cal_5_56x45mm_Ammobox	5.56x45mm Boîte de munitions
 Cal_5_56x45mm_AP_Ammobox	5.56x45mm Boîte de munitions perforantes
 Cal_5_56x45mm_Crafted	Munitions fabriquées — 5.56x45mm
 Cal_5_56x45mm_TR	Munitions traçantes — 5.56x45mm
 Cal_5_56x45mm_Ammobox_TR	5.56x45mm Boîte de munitions traceuses
-Cal_7_62x39mm	Munitions — 7.62x39mm
-Cal_7_62x39mm_Ammobox	7.62x39mm Boîte de munitions
 Cal_7_62x39mm_AP	Munitions perforantes — 7.62x39mm (AP)
 Cal_7_62x39mm_AP_CR	Munitions perforantes fabriquées — 7.62x39mm (AP)
+Cal_7_62x39mm	Munitions — 7.62x39mm
+Cal_7_62x39mm_Ammobox	7.62x39mm Boîte de munitions
 Cal_7_62x39mm_AP_Ammobox	7.62x39mm Boîte de munitions perforantes
 Cal_7_62x39mm_Crafted	Munitions fabriquées — 7.62x39mm
 Cal_7_62x39mm_TR	Munitions traçantes — 7.62x39mm
 Cal_7_62x39mm_Ammobox_TR	7.62x39mm Boîte de munitions traceuses
-Cal_7_62x54mmR	Munitions — 7.62x54mmR
-Cal_7_62x54mmR_Ammobox	Boîte de munitions 7.62x54mmR
 Cal_7_62x54mmR_AP	Munitions perforantes — 7.62x54mmR (AP)
 Cal_7_62x54mmR_AP_CR	Munitions perforantes fabriquées — 7.62x54mmR (AP)
+Cal_7_62x54mmR	Munitions — 7.62x54mmR
+Cal_7_62x54mmR_Ammobox	Boîte de munitions 7.62x54mmR
 Cal_7_62x54mmR_AP_Ammobox	7.62x54mmR Boîte de munitions perforantes
 Cal_7_62x54mmR_Crafted	Munitions fabriquées — 7.62x54mmR
 Cal_7_62x54mmR_TR	Munitions traçantes — 7.62x54mmR
 Cal_7_62x54mmR_Ammobox_TR	7.62x54mmR Boîte de munitions Tracer
-Cal_7_92x57mm	Munitions — 7.92x57mm
-Cal_7_92x57mm_Ammobox	7.92x57mm Boîte de munitions
 Cal_7_92x57mm_AP	Munitions perforantes — 7.92x57mm (AP)
 Cal_7_92x57mm_AP_CR	Munitions perforantes fabriquées — 7.92x57mm (AP)
+Cal_7_92x57mm	Munitions — 7.92x57mm
+Cal_7_92x57mm_Ammobox	7.92x57mm Boîte de munitions
 Cal_7_92x57mm_AP_Ammobox	7.92x57mm Boîte de munitions perforantes
 Cal_7_92x57mm_Crafted	Munitions fabriquées — 7.92x57mm
 Cal_7_92x57mm_TR	Munitions traçantes — 7.92x57mm
 Cal_7_92x57mm_Ammobox_TR	7.92x57mm Boîte de munitions traceuses
-Cal_9mm	Munitions — 9mm
-Cal_9mm_Ammobox	9mm Boîte de munitions
 Cal_9mm_AP	Munitions perforantes — 9mm (AP)
 Cal_9mm_AP_CR	Munitions perforantes fabriquées — 9mm (AP)
+Cal_9mm	Munitions — 9mm
+Cal_9mm_Ammobox	9mm Boîte de munitions
 Cal_9mm_AP_Ammobox	9mm Boîte de munitions perforantes
 Cal_9mm_Crafted	Munitions fabriquées — 9mm
 Cal_9mm_TR	Munitions traçantes — 9mm
 Cal_9mm_Ammobox_TR	9mm Boîte de munitions traçantes
-Cal_9x39mm	Munitions — 9x39mm
-Cal_9x39mm_Ammobox	Boîte à munitions 9x39mm
 Cal_9x39mm_AP	Munitions perforantes — 9x39mm (AP)
 Cal_9x39mm_AP_CR	Munitions perforantes fabriquées — 9x39mm (AP)
+Cal_9x39mm	Munitions — 9x39mm
+Cal_9x39mm_Ammobox	Boîte à munitions 9x39mm
 Cal_9x39mm_AP_Ammobox	Boîte de munitions perforantes 9x39mm
 Cal_9x39mm_Crafted	Munitions fabriquées — 9x39mm
 Cal_9x39mm_TR	Munitions traçantes — 9x39mm
 Cal_9x39mm_Ammobox_TR	Boîte de munitions traceur 9x39mm
-Absinthe	Absinthe Father
 WeaponScope_ACOG_01	ACOG
-ActivatedCharcoal_01	Charbon Actif - Blister
-ActivatedCharcoal_02	Charbon Actif - Boîte
-ActivatedCharcoal_03	Charbon actif - Pot
-Compass_Advanced	Boussole avancée
-Lock_Security_Lvl3	Protection de verrouillage avancée
-Lockpick_Advanced_Item	Crochetage avancé
-Aeroplane_Repair_Kit	Kit de réparation d'avion
-African_Biltong	Biltong africain
-Agaricus_Augustus	Agaricus Augustus
-Agaricus_Campestris	Agaricus Campestris
-Aloe_Vera	Feuille d'agave
-WeaponSights_AimPRO	Viseur point rouge — AimPRO
-Air_Pump	Pompe à air
 Weapon_AK15	AK-15
 Weapon_AK47	AK-47
 Magazine_AK15	Chargeur — AK15
@@ -172,6 +158,37 @@ Weapon_Parts_AKM	AKM Pièces d'armes
 Weapon_Parts_AKS_74U	AKS Pièces d'armes 74U
 Weapon_AKS_74U	AKS-74U
 Magazine_AKS_74U	Chargeur — AKS-74U
+Weapon_AS_Val	ASVal
+Weapon_Parts_AS_Val	AS Pièces d'armes Val
+WeaponFlashlight_AS_Val	AS Val/VSS Lampe de poche
+Magazine_AS_Val	Magazine AS Val/VSS
+Weapon_AT4_HEAT	AT4 HEAT
+Weapon_AWM	AWM
+Weapon_AWM_Desert	AWM Désert
+Weapon_AWM_Green	AWM Vert
+Magazine_AWM	Chargeur — AWM
+Weapon_AWM_Snake	AWM Serpent
+Weapon_Parts_AWM	AWM Pièces d'armes
+Weapon_AWP	AWP
+Weapon_AWP_Desert	AWP Désert
+Weapon_AWP_Green	AWP Vert
+Magazine_AWP	Chargeur — AWP
+Weapon_AWP_Snake	AWP Serpent
+Weapon_Parts_AWP	AWP Pièces d'armes
+Absinthe	Absinthe Father
+ActivatedCharcoal_01	Charbon Actif - Blister
+ActivatedCharcoal_02	Charbon Actif - Boîte
+ActivatedCharcoal_03	Charbon actif - Pot
+Compass_Advanced	Boussole avancée
+Lock_Security_Lvl3	Protection de verrouillage avancée
+Lockpick_Advanced_Item	Crochetage avancé
+Aeroplane_Repair_Kit	Kit de réparation d'avion
+African_Biltong	Biltong africain
+Agaricus_Augustus	Agaricus Augustus
+Agaricus_Campestris	Agaricus Campestris
+Aloe_Vera	Feuille d'agave
+WeaponSights_AimPRO	Viseur point rouge — AimPRO
+Air_Pump	Pompe à air
 Bag_of_Almonds	Amandes
 Amanita_Muscaria	Amanita Muscaria
 Amanita_Pantherina	Amanita Pantherina
@@ -199,6 +216,13 @@ Antibiotic_Pill_Single	Antibiotiques - 1000mg
 Antibiotics_01	Antibiotiques - Blister - 1000mg
 Antibiotics_02	Antibiotiques - Coffret - 1000mg
 Antibiotics_03	Antibiotiques - Pot - 1000mg
+Apex_Gauntlers_01_02	Gantelets d'os de prédateur apex
+Bone_Spear	Lance d'os de prédateur apex
+ApexBoots_01	Bottes de prédateur apex
+Weapon_Hunter85_Ivory	Hunter 85 ivoire de prédateur apex
+Apex_Jacket_01	Veste de prédateur apex
+1H_Apex_Knife	Couteau de prédateur apex
+Apex_Trousers_01	Pantalon de prédateur apex
 Apple	Pomme
 Apple_2	Pomme
 Crab_Apple	Pomme
@@ -212,10 +236,6 @@ Armor_Tactical_Vest_01_02	Gilet tactique blindé
 Armor_Tactical_Vest_01_03	Gilet tactique blindé
 Armor_Tactical_Vest_01_04	Gilet tactique blindé
 Armor_Tactical_Vest_01_05	Gilet tactique blindé
-Weapon_AS_Val	ASVal
-Weapon_Parts_AS_Val	AS Pièces d'armes Val
-WeaponFlashlight_AS_Val	AS Val/VSS Lampe de poche
-Magazine_AS_Val	Magazine AS Val/VSS
 Aspirin	Aspirine
 Military_Backpack_01_01	Sac à dos d'assaut
 Military_Backpack_01_02	Sac à dos d'assaut
@@ -226,22 +246,13 @@ Military_Backpack_01_06	Sac à dos d'assaut
 Military_Backpack_01_07	Sac à dos d'assaut
 Military_Backpack_01_08	Sac à dos d'assaut
 Military_Backpack_01_09	Sac à dos d'assaut
-Weapon_AT4_HEAT	AT4 HEAT
 AtropineInjection	Atropine injectable
-Weapon_AWM	AWM
-Weapon_AWM_Desert	AWM Désert
-Weapon_AWM_Green	AWM Vert
-Magazine_AWM	Chargeur — AWM
-Weapon_AWM_Snake	AWM Serpent
-Weapon_Parts_AWM	AWM Pièces d'armes
-Weapon_AWP	AWP
-Weapon_AWP_Desert	AWP Désert
-Weapon_AWP_Green	AWP Vert
-Magazine_AWP	Chargeur — AWP
-Weapon_AWP_Snake	AWP Serpent
-Weapon_Parts_AWP	AWP Pièces d'armes
 2H_Axe	Hache
 WeaponCharm_Axe	Charme d'arme de hache
+Book_Cooking_BBQ	BBQ Livre de recettes
+BCU_Chip	BCU Puce
+BCULock_Item	BCU Verrouiller
+WeaponCharm_BCU	BCU Charme d'arme
 BabyFood	Nourriture pour bébé
 Backpack_02_01	Sac à dos
 Backpack_02_02	Sac à dos
@@ -297,10 +308,6 @@ Bass_Fillet	Filet de bar
 1H_Police_Baton	Bâton
 Batteries	Piles
 Weapon_BayRifferBlock21	Bay Riffer Block21
-Book_Cooking_BBQ	BBQ Livre de recettes
-BCU_Chip	BCU Puce
-BCULock_Item	BCU Verrouiller
-WeaponCharm_BCU	BCU Charme d'arme
 1H_Beam_Dildo	Beamasaurus Gode
 Dish_Sandwich_Beans	Sandwich aux haricots
 Beenie_01	Bonnet
@@ -332,6 +339,7 @@ Bear_Steak	Steak d'ours
 Bear_Torso	Torse d'ours
 Bear_Left_Torso_Half	Moitié du torse de l'ours
 Bear_Right_Torso_Half	Moitié du torse de l'ours
+WeaponCharm_BearTrap	Pendentif piège à ours
 Bedroll	Sac de couchage
 BeefRavioli	Raviolis au boeuf
 BeefStew	Ragoût de boeuf
@@ -370,12 +378,12 @@ Christmas_Present_Kar98_01	Grand cadeau de Noël
 Christmas_Present_Kar98_02	Grand cadeau de Noël
 Christmas_Present_Laika_Alternator	Grand cadeau de Noël
 Christmas_Present_M1	Grand cadeau de Noël
-Christmas_Present_M1_01	Grand cadeau de Noël
-Christmas_Present_M1_02	Grand cadeau de Noël
 Christmas_Present_M16A4	Grand cadeau de Noël
 Christmas_Present_M16A4_01	Grand cadeau de Noël
 Christmas_Present_M16A4_02	Grand cadeau de Noël
 Christmas_Present_M1887	Grand cadeau de Noël
+Christmas_Present_M1_01	Grand cadeau de Noël
+Christmas_Present_M1_02	Grand cadeau de Noël
 Christmas_Present_M249	Grand cadeau de Noël
 Christmas_Present_M82A1	Grand cadeau de Noël
 Christmas_Present_M82A1_01	Grand cadeau de Noël
@@ -389,10 +397,10 @@ Christmas_Present_MK18_02	Grand cadeau de Noël
 Christmas_Present_MP5	Grand cadeau de Noël
 Christmas_Present_MP5_01	Grand cadeau de Noël
 Christmas_Present_MP5_02	Grand cadeau de Noël
-Christmas_Present_Rager_Alternator	Grand cadeau de Noël
 Christmas_Present_RPK	Grand cadeau de Noël
 Christmas_Present_RPK_01	Grand cadeau de Noël
 Christmas_Present_RPK_02	Grand cadeau de Noël
+Christmas_Present_Rager_Alternator	Grand cadeau de Noël
 Christmas_Present_SCAR_DMR	Grand cadeau de Noël
 Christmas_Present_SCAR_L	Grand cadeau de Noël
 Christmas_Present_SCAR_L_01	Grand cadeau de Noël
@@ -417,8 +425,8 @@ Ghillie_Suit_Jacket_02	Haut de costume Ghillie noir
 BlackOlives	Olives noires
 ColorCan_Black	Pot de peinture noire
 BlackPepper	Poivre Noir
-Blackberry	Mûre
 Recurve_Bow_90	BlackHawk 90#
+Blackberry	Mûre
 Weapon_BlackHawk_Crossbow	Blackhawk Arbalète
 BlankSign	Signe vierge
 Blast_Cap	Capuchon anti-souffle
@@ -452,6 +460,9 @@ Bow_MicroStabilizer	Stabilisateur d'arc
 Bolts_Package_Box	Boîte de boulons
 Nails_Package_Box	Boîte de clous
 Boxer_Briefs_01	Boxers
+BP_Base_Cauldron	Plan : Chaudron de base
+BP_Base_Hanging_JackOLantern	Plan : Citrouille suspendue
+BP_Bed_Coffin	Plan : Lit cercueil
 F_Undershirt_Bra_01	Soutien-gorge
 F_Undershirt_Bra_02	Soutien-gorge
 F_Undershirt_Bra_03	Soutien-gorge
@@ -469,6 +480,7 @@ Broccoli	Brocoli
 Broccoli_Seed_Bag	Sachet de graines de brocoli - Sachet de graines de brocoli
 Broccoli_Seeds	Graines de brocoli
 Kilt_Brogue_Shoe_01	Chaussure richelieu
+WeaponCharm_Compass_Charm	Pendentif boussole cassée
 Can03	Bubbles
 Buck_Head	Tête de mâle
 Buck_Left_Back_Leg	Jambe de mâle
@@ -483,11 +495,11 @@ Bulletproof_Vest_01_02	Gilet pare-balles
 Bulletproof_Vest_01_03	Gilet pare-balles
 Bulletproof_Vest_01_04	Gilet pare-balles
 Bulletproof_Vest_01_05	Gilet pare-balles
-Bundle_Of_Bobby_Pins	Lot d'épingles à cheveux
 Bundle_Of_Bricks	Paquet de briques
+Bundle_Rag_Stripes	Paquet de bandes de chiffon
+Bundle_Of_Bobby_Pins	Lot d'épingles à cheveux
 Bundle_Of_Improvised_Lockpicks	Lot de crochets improvisés
 Bundle_Of_Lockpicks	Lot de crochets
-Bundle_Rag_Stripes	Paquet de bandes de chiffon
 Bundle_Of_Rags	Paquet de chiffons
 Bundle_Of_Safety_Pins	Lot d'épingles de sûreté
 Bundle_Wooden_Plank	Paquet de planches de bois
@@ -502,6 +514,7 @@ C4	Bombe C4
 C4_Detonator	Détonateur C4
 C4_Keypad	Carte de circuit imprimé du clavier C4
 C4_CircuitBoard	Circuit imprimé de minuterie C4
+CD_Player	CD Joueur
 Cabbage	Chou
 Cabbage_Seed_Bag	Sachet de graines de chou - Sachet de graines de chou
 Cabbage_Seeds	Graines de chou
@@ -521,6 +534,8 @@ Camouflage_Jacket_02	Veste camouflage
 Camouflage_Jacket_03	Veste camouflage
 CanOpener	Ouvre-boîte
 Candle_01	Bougie
+Candleholder_Multiple	Chandelier multiple
+Candleholder_Single	Chandelier simple
 Candy_Bob	Candy Bob
 WeaponCharm_Candy_Cane	Charme d'arme en forme de canne à sucre
 CandyCorn_01	Bonbons au maïs
@@ -544,10 +559,11 @@ PETBottle01	Soda au caramel
 PETBottle02	Soda au caramel
 Carbon_Arrow	Flèche en carbone
 Ammo_Crossbow_Bolt_Carbon	Boulon d'arbalète en carbone
-Weapon_CarbonHunter	Chasseur de carbone
 Weapon_CarbonBear	Chasseur de carbone Ironpaw
+Weapon_CarbonHunter	Chasseur de carbone
 Magazine_CarbonHunter	Magazine Chasseur de Carbone
 Weapon_Parts_Carbon_Hunter	Pièces d'armes de chasseur de carbone
+Aromatic_Bait_Paste_Lure	Bloc d'appât pour carnivores
 Fish_Carp	Carpe
 Carp_Fillet	Filet De Carpe
 Carp_Head	Tête de carpe
@@ -562,8 +578,8 @@ CannedCatfood	Nourriture pour chat
 Fish_Catfish	Poisson-chat
 Catfish_Fillet	Filet de poisson-chat
 Catfish_Head	Tête de poisson-chat
+Cauldron	Chaudron
 Cauliflower	Chou-fleur
-CD_Player	CD Joueur
 Celery	Céleri
 CementBag	Sac de ciment
 Chainsaw	Tronçonneuse
@@ -622,14 +638,19 @@ Cocoa_Powder	Poudre de cacao
 Coconut	Noix de coco
 Coffee	Café
 Coffee_Cup	Tasse à café
+Coffin_Bed	Lit cercueil
 Can04	Cola
 ColorCan_ColdCyan	Pot de peinture cyan froid
 ColorCan_ColdGrey	Pot de peinture gris froid
 CombatBoots	Bottes de combat
 Combat_Helmet_01	Casque de combat
+Combat_Helmet_01_Event	Casque de combat
 Combat_Helmet_02	Casque de combat
+Combat_Helmet_02_Event	Casque de combat
 Combat_Helmet_03	Casque de combat
+Combat_Helmet_03_Event	Casque de combat
 Combat_Helmet_04	Casque de combat
+Combat_Helmet_04_Event	Casque de combat
 M1_Vietnam_Helmet	Casque de combat
 RH_Jacket	Veste combinée
 Compound_Bow	Arc à poulies
@@ -655,10 +676,11 @@ Pot1	Marmite
 Copper_Coins	Pièces de cuivre
 Coprinus_Comatus	Coprinus Comatus
 Corn	Maïs
-Corn_flakes	Flocons de maïs
 FishingBait_Corn	Appât pour poisson de maïs
+Corn_flakes	Flocons de maïs
 Corn_Seed_Bag	Sac de graines de maïs - Sac de graines de maïs
 Corn_Seeds	Semences de maïs
+Dish_Soup_CrowStew	Soupe de cadavre
 ColorCan_CottonCandy	Pot de peinture barbe à papa
 Hoodie_01	Sweat à capuche en coton
 Hoodie_02	Sweat à capuche en coton
@@ -677,6 +699,8 @@ Crackers	Craquelins
 Cream	Crème
 Cricket	Grillon
 FishingBait_Cricket	Appât pour poisson grillon
+CrowCorpse	Cadavre de corbeau
+Crow_Meat	Viande de corbeau
 1H_Crowbar	Pied de biche
 Fish_CrucianCarp	Carassin
 Cruiser_Brakelight_Item	Feu stop croiseur
@@ -695,12 +719,6 @@ Currant	Groseille
 Zombie_Impersonator_Suit	Costume de marionnette maudite
 WeaponCharm_Ear	Charme d'arme à oreille coupée
 WeaponCharm_Finger	Charme d'arme à doigt coupé
-Dentex_Fillet	Filet de Dantex
-ColorCan_DarkBrown	Pot de peinture marron foncé
-ColorCan_DarkGreen	Pot de peinture vert foncé
-ColorCan_DarkGrey	Pot de peinture gris foncé
-ColorCan_DarkUrban	Pot de peinture urbain foncé
-Date	Date
 Weapon_Deagle_357	DEagle .357
 Magazine_DEagle_357	Chargeur — DEagle .357
 Magazine_DEagle_50	Chargeur — DEagle .50
@@ -708,6 +726,14 @@ Weapon_Parts_Deagle_357	DEagle 357 Pièces d'armes
 Weapon_DEagle_50	DEagle 50
 Weapon_DEagle_50Gold	DEagle 50
 Weapon_Parts_DEagle_50	DEagle 50 Pièces d'armes
+Weapon_DT11B	DT11B
+Weapon_Parts_DT11b	DT11B Pièces d'armes
+Dentex_Fillet	Filet de Dantex
+ColorCan_DarkBrown	Pot de peinture marron foncé
+ColorCan_DarkGreen	Pot de peinture vert foncé
+ColorCan_DarkGrey	Pot de peinture gris foncé
+ColorCan_DarkUrban	Pot de peinture urbain foncé
+Date	Date
 Christmas_Paper_01	Papier de décoration
 Christmas_Paper_02	Papier de décoration
 Christmas_Paper_03	Papier de décoration
@@ -755,6 +781,7 @@ Donkey_Steak	Steak d'Âne
 Donkey_Torso	Torse d'âne
 FishingHook2	Hameçon Double
 FishingHookPack3	Pack d'hameçons doubles
+FishingHookPack3_SpecialistAngler	Lot d'hameçons doubles
 Double_Bang_Firecracker	Pétard à double détonation
 Christmas_tree	Sapin de Douglas
 Baseball_Cap_11	Dreamreaper Casquette
@@ -764,9 +791,10 @@ Driving_Gloves_01_01	Gants de conduite
 Driving_Gloves_01_02	Gants de conduite
 Driving_Gloves_01_03	Gants de conduite
 Driving_Gloves_01_04	Gants de conduite
-Weapon_DT11B	DT11B
-Weapon_Parts_DT11B	DT11B Pièces d'armes
+WeaponCharm_Duck	Pendentif cible canard
 Duct_Tape	Ruban adhésif
+EMP_Grenade	EMP Grenade
+1H_EMpossible_Knife	EMpossible Couteau
 2_pieces_Ear_Necklace	Collier d'oreille
 4_pieces_Ear_Necklace	Collier d'oreille
 6_pieces_Ear_Necklace	Collier d'oreille
@@ -788,8 +816,6 @@ Emergency_bandage	Pansement d'urgence
 Emergency_bandage_Deluxe	Pansement d'urgence
 Emergency_bandage_Big	Pack de bandages d'urgence
 Emergency_bandage_Big_Deluxe	Pack de bandages d'urgence
-EMP_Grenade	EMP Grenade
-1H_EMpossible_Knife	EMpossible Couteau
 EmptyBag	Sac vide
 Christmas_Box	Boîte vide
 Lock_Item_Advanced	Verrouillage forcé
@@ -824,8 +850,8 @@ Work_Jacket_03	Veste de pompier
 Working_pants_01_01	Pantalon de pompier
 Working_pants_01_02	Pantalon de pompier
 Working_pants_01_03	Pantalon de pompier
-Fireworks_Small	Feux d'artifice petit
 Fireworks_Big	Feux d'artifice petits - Feux d'artifice grands
+Fireworks_Small	Feux d'artifice petit
 Fish	Poisson
 FishingHook	Hameçon
 FishItem	Article de poisson
@@ -834,7 +860,9 @@ WeaponCharm_Fish_Bowl	Charme d'arme de bocal à poissons
 FishingFloater	Flotteur de pêche
 FishingFloater1	Flotteur de pêche
 FishingFloaterPack1	Pack flotteur de pêche
+FishingFloaterPack1_SpecialistAngler	Lot de flotteurs de pêche
 FishingFloaterPack2	Pack flotteur de pêche
+FishingFloaterPack2_SpecialistAngler	Lot de flotteurs de pêche 2
 Boonie_Hat_01	Chapeau de pêche
 Boonie_Hat_02	Chapeau de pêche
 Boonie_Hat_03	Chapeau de pêche
@@ -926,6 +954,12 @@ Guitar	Guitare
 Gun_Powder	Poudre à canon
 Zombie_guts	Des tripes
 Halloween_Anonymous_Mask_01	Guy Fawkes Masque
+Weapon_SF19	HS SF19
+Magazine_SF19	Chargeur — HS SF19
+Weapon_Parts_SF19	HS SF19 Pièces d'armes
+Weapon_HS9	HS-9
+Weapon_Parts_HS9	HS-9 Pièces d'armes
+Magazine_HS9	Chargeur — HS9
 Halloween_Mask_BabyDoll_02	Masque d'Halloween
 Halloween_Mask_Clown_03	Masque d'Halloween
 Halloween_Mask_Greek	Masque d'Halloween
@@ -939,12 +973,14 @@ Halloween_Mask_Wooden_09	Masque d'Halloween
 Hand_Drill	Perceuse à main
 Hand_Fan_01	Éventail à main
 WeaponSuppressor_Handgun	Suppresseur d'armes de poing
+Hanging_JackOLantern	Citrouille suspendue
 WeaponCharm_Happy_Emoji	Charme d'arme Emoji heureux
 Harmonica	Harmonica
 Hazelnuts	Noisette
 ColorCan_HazyPurple	Pot de peinture violet brumeux
 Head_Bags_01	Sac de tête
 Hemostatic_Dressing	Pansement hémostatique
+Animal_Lure	Mélange d'appât pour herbivores
 HH_Shoes_03_01	Bottines à talons hauts
 HH_Shoes_03_02	Bottines à talons hauts
 HH_Shoes_03_03	Bottines à talons hauts
@@ -995,16 +1031,9 @@ WeaponCharm_Horseshoe	Charme d'arme en fer à cheval
 Hose	Tuyau
 Hospital_Pants	Pantalon d'hôpital
 Hospital_Shirt_01	Chemise d'hôpital
-Weapon_SF19	HS SF19
-Magazine_SF19	Chargeur — HS SF19
-Weapon_Parts_SF19	HS SF19 Pièces d'armes
-Weapon_HS9	HS-9
-Weapon_Parts_HS9	HS-9 Pièces d'armes
-Magazine_HS9	Chargeur — HS9
 Prisoner_Left_Arm	Bras humain
 Prisoner_Right_Arm	Bras humain
 Human_Ears	Oreilles humaines
-Prisoner_Left_Foot	Pied humain
 Prisoner_Right_Foot	Pied humain
 Human_guts	Tripes humaines
 Prisoner_Head	Tête humaine
@@ -1015,11 +1044,13 @@ Human_Skin	Peau humaine
 Human_Steak	Steak humain
 Human_Teeth	Dents humaines
 Prisoner_Torso	Torse humain
+Prisoner_Left_Foot	Pied humain
 1H_Hunter	Chasseur
 Weapon_Hunter85_V2	Hunter 85
 Magazine_Hunter85_V2	Chargeur — Hunter 85
 Weapon_Parts_Hunter85	Hunter 85 Pièces d'armes
 WeaponSuppressor_Hunter	Silencieux — Hunter
+HuntersBlind_WoodlandHunter	Affût de chasseur
 WeaponScope_HuntingScope	Lunette de visée — chasse
 Icing_Sugar	Sucre Glace
 ImprovisedCal50Turret	Tourelle improvisée .50 Cal
@@ -1074,6 +1105,7 @@ WeaponSuppressor_ImprovisedOilCan_01	Suppresseur de bidon d'huile improvisé
 PaintSprayer	Pulvérisateur de peinture improvisé
 Dish_Pasta_Improvised	Plat de pâtes improvisé
 Weapon_Parts_Impro_Pistol	Pièces d'armes de pistolet improvisées
+Improvised_Quiver_02_Event	Carquois improvisé
 Improvised_Quiver_02_Rags	Carquois improvisé
 Raincoat_Improvised	Imperméable improvisé
 Dish_Rice_Improvised	Plat de riz improvisé
@@ -1111,6 +1143,7 @@ IntEA_Level2	Niveau d'ampoule d'amélioration de l'intelligence 2
 IntEA_Level3	Niveau d'ampoule d'amélioration de l'intelligence 3
 Lock_Item_Basic	Serrure en fer
 Isopropyl_alcohol	Alcool isopropylique
+Baseball_Cap_12	JW Casquette
 Jack_o_Lantern_01	Jack-o'-lanterne
 Jack_o_Lantern_02	Jack-o'-lanterne
 Jack_o_Lantern_03	Jack-o'-lanterne
@@ -1143,7 +1176,6 @@ Jock_Jacket_04	Veste Jock
 Joint01	Commune
 Weapon_Judge44	Juge 44
 Weapon_Parts_Judge44	Juge 44 Pièces d'armes
-Baseball_Cap_12	JW Casquette
 K6-3_Helmet	K6-3 Casque
 Weapon_98k_Karabiner	Kar98
 Kar98_Bayonet	Baïonnette Kar98
@@ -1185,6 +1217,7 @@ Weapon_Krueger	Krueger
 Magazine_Krueger	Chargeur — Krueger
 Weapon_Parts_Krueger	Krueger Pièces d'armes
 1H_Kunai	Kunaï
+WeaponCharm_Emoji	LMAO Charme d'arme Emoji
 Laika_Engine_Alternator_Item	Laika Alternateur
 Laika_Body_ArmorHeavy_Left	Laika Gilet pare-balles lourd gauche
 Laika_Body_ArmorHeavy_Right	Laika Gilet pare-balles lourd à droite
@@ -1246,12 +1279,11 @@ GlassBottle03	Jus de citron vert
 PETBottle03	Soda à la chaux
 PETBottle04	Soda à la chaux
 Ganoderma_Lucidum	Champignon Lingzhi
-WeaponCharm_Emoji	LMAO Charme d'arme Emoji
 Lockpick_Item	Crochetage
 LockpickingBoard	Tableau de crochetage
 ImprovisedRail_Long	Long rail improvisé
-Long_Paddle	Longue pagaie
 Long_wooden_stick	Long bâton en bois
+Long_Paddle	Longue pagaie
 Vest_01	Chemise à manches longues
 Vest_02	Chemise à manches longues
 Vest_03	Chemise à manches longues
@@ -1313,6 +1345,20 @@ Weapon_MAC10	MAC-10
 Magazine_MAC10	Chargeur — MAC-10
 WeaponSuppressor_MAC10	Silencieux — MAC-10
 Weapon_Parts_MAC10	MAC-10 Pièces d'armes
+Weapon_MK18	MK18
+WeaponSuppressor_MK18	Silencieux — MK18
+Weapon_Parts_MK18	MK18 Pièces d'armes
+1H_MK5000_Black	MK5000
+1H_MK5000_Metal	MK5000
+MMA_Glove_01	MMA Gants
+Weapon_MP5	MP5
+Weapon_MP5_K	MP5 K
+Magazine_MP5	Chargeur — MP5
+Weapon_MP5_SD	MP5 SD
+WeaponSuppressor_MP5	Silencieux — MP5
+Weapon_Parts_MP5	MP5 Pièces d'armes
+MP5_Rail_Short	Rail MP5
+WeaponSights_MRO_Red_Dot	Viseur point rouge — MRO
 Magnifying_Glass1	Loupe
 Vodka	Vodka Majestic Bear
 Manchu_Bow_50	Manchu Arc
@@ -1325,6 +1371,7 @@ Marine_Cap_05	Casquette Marine
 Marine_Cap_06	Casquette Marine
 Marine_Cap_07	Casquette Marine
 Marine_Cap_08	Casquette Marine
+Ultimate_QuestReward_Boots	Bottes de maître chasseur
 Matches	Matchs
 Mayonnaise	Mayonnaise
 FishingBait_Meat	Viande Poisson Appât
@@ -1334,6 +1381,7 @@ Medical_Glove_01	Gants médicaux
 1H_Medieval_Sword	Épée médiévale
 Battery_Charger_Medium	Chargeur de batterie moyen
 FishingHookPack2	Pack de crochets moyens
+FishingHookPack2_SpecialistAngler	Lot d'hameçons moyens
 Lock_Security_Lvl2	Protection de verrouillage moyenne
 Medium_Vehicle_StorageRack	Support de stockage pour véhicule moyen
 FishingHook1	Hameçon de pêche de taille moyenne
@@ -1358,6 +1406,10 @@ Bundle_Of_Metal_Tips	Conseils en métal
 HH_Shoes_05_01	Sandales à talons mi-hauts
 HH_Shoes_05_02	Sandales à talons mi-hauts
 HH_Shoes_05_03	Sandales à talons mi-hauts
+Bulletproof_Vest_01_Event	Gilet balistique militaire (Événement)
+Bulletproof_Vest_02_Event	Gilet balistique militaire (Événement)
+Bulletproof_Vest_03_Event	Gilet balistique militaire (Événement)
+Bulletproof_Vest_04_Event	Gilet balistique militaire (Événement)
 MilitaryBoots_JNA	Bottes militaires
 MilitaryBoots_Peace	Bottes militaires
 Military_Cap_01	Casquette militaire
@@ -1402,20 +1454,11 @@ Military_Shirt_08	Chemise militaire
 1H_Military_Tomahawk	Tomahawk militaire
 Milk	Lait
 Leather_Shoes	Mirdas Chaussures
-Weapon_MK18	MK18
-WeaponSuppressor_MK18	Silencieux — MK18
-Weapon_Parts_MK18	MK18 Pièces d'armes
-1H_MK5000_Black	MK5000
-1H_MK5000_Metal	MK5000
-MMA_Glove_01	MMA Gants
 Mobile_Phone	Téléphone portable
 Hazmat_Suit_Modern	Combinaison Hazmat moderne
 Recurve_Bow_80	Mohawk 80#
 Sensor_Detonator	Détonateur à capteur de mouvement
 Motorbike_Battery	Batterie de moto
-Motorcycle_Boots_01	Bottes de moto
-Motorcycle_Boots_02	Bottes de moto
-Motorcycle_Boots_03	Bottes de moto
 Motorcycle_Glasses_01	Lunettes de moto
 Motorcycle_Glasses_02	Lunettes de moto
 Motorcycle_Jacket_01	Veste de moto
@@ -1426,22 +1469,24 @@ Motorcycle_Mask_02	Masque de moto
 Motorcycle_Pants_01	Pantalon de moto
 Motorcycle_Pants_02	Pantalon de moto
 Motorcycle_Pants_03	Pantalon de moto
-Weapon_MP5	MP5
-Weapon_MP5_K	MP5 K
-Magazine_MP5	Chargeur — MP5
-MP5_Rail_Short	Rail MP5
-Weapon_MP5_SD	MP5 SD
-WeaponSuppressor_MP5	Silencieux — MP5
-Weapon_Parts_MP5	MP5 Pièces d'armes
-WeaponSights_MRO_Red_Dot	Viseur point rouge — MRO
+Motorcycle_Boots_01	Bottes de moto
+Motorcycle_Boots_02	Bottes de moto
+Motorcycle_Boots_03	Bottes de moto
 Mulberry	Mûrier
 Mustard	Moutarde
 Mutant_Animal_Skin	Peau d'animal mutant - Peau d'animal mutant
+Mutant_Bear_Hat_01	Chapeau d'ours mutant
 Bear_Head_Mutant	Tête d'ours mutant
 Mutant_Bear_Steak	Steak d'ours mutant - Steak d'ours mutant
+Mutant_Boar_Hat_01	Chapeau de sanglier mutant
 Boar_Head_Mutant	Tête de Sanglier Mutant
 Buck_Head_Mutant	Tête de mâle mutant
+Mutant_Deer_Hat_01	Chapeau de cerf mutant
 Mutant_Buck_Steak	Steak de cerf mutant
+Mutant_Pork_Steak	Steak de porc - Steak de porc mutant
+Mutant_Jacket	Veste en peau de mutant
+Mutant_Pants	Pantalon en peau de mutant
+Mutant_Wolf_Hat_01	Chapeau de loup mutant
 Wolf_Head_Mutant	Tête de loup mutant
 Mutant_Wolf_Steak	Steak de loup mutant - Steak de loup mutant
 1H_N9_Black	Baïonnette N9
@@ -1451,19 +1496,23 @@ ColorCan_NavyBlue	Pot de peinture bleu marine
 ColorCan_NavyGrey	Pot de peinture gris marine
 Needle	Aiguille
 Night_Vision_Goggles_01	Lunettes de vision nocturne
-FishingLine_2	Ligne nylon, moyenne, 0.18 mm
 FishingLinePiece_2	Ligne nylon, moyenne, 0.18 mm
-FishingLine_3	Ligne en nylon, épaisse, 0.25 mm
+FishingLine_2	Ligne nylon, moyenne, 0.18 mm
+FishingLine_2_SpecialistAngler	Fil de pêche nylon moyen, 0.18 mm
 FishingLinePiece_3	Ligne en nylon, épaisse, 0.25 mm
-FishingLine_4	Ligne en nylon, épaisse, 0.5 mm
+FishingLine_3	Ligne en nylon, épaisse, 0.25 mm
+FishingLine_3_SpecialistAngler	Fil de pêche nylon épais, 0.25 mm
 FishingLinePiece_4	Ligne en nylon, épaisse, 0.5 mm
-FishingLine_1	Ligne en nylon, fine, 0.12 mm
+FishingLine_4	Ligne en nylon, épaisse, 0.5 mm
+FishingLine_4_SpecialistAngler	Fil de pêche nylon épais, 0.5 mm
 FishingLinePiece_1	Ligne en nylon, fine, 0.12 mm
-Oak_Nuts	Noix de Chêne
+FishingLine_1	Ligne en nylon, fine, 0.12 mm
+FishingLine_1_SpecialistAngler	Fil de pêche nylon fin, 0.12 mm
 Cal_40_OG-7V	OG-7V
+WeaponSights_OKP-7_Holographic	Viseur holographique — OKP
+Oak_Nuts	Noix de Chêne
 WeaponCharm_Ogre	Charme d'arme ogre
 Oil_Filter	Filtre à huile
-WeaponSights_OKP-7_Holographic	Viseur holographique — OKP
 Olives	Olivier
 Onion	Oignon
 Chips3	Rondelles d'oignon
@@ -1475,16 +1524,20 @@ Open_Finger_Gloves_05	Gants à doigts ouverts
 Open_Finger_Gloves_06	Gants à doigts ouverts
 Opuntia_Fig	Figue Opuntia
 Orange	Orange
-Can02	Jus d'orange
 GlassBottle04	Jus d'Orange
 Orange_Seed_Bag	Sachet de graines d'orange - Sachet de graines d'orange
 Orange_Seeds	Graines d'oranges
+Can02	Jus d'orange
 Fish_Orata	Dorade royale
 Orata_Fillet	Filet d'Orata
 Organic_Fertilizer	Engrais Organique
 HH_Boots_01	Cuissardes
 WeaponScope_Dragunov	Lunette de visée — P-223
 P17_Bayonet	Baïonnette P17
+Cal_40_PG-7M	PG-7M
+WeaponScope_POSP	POSP 4x24V
+PromTrap	PROM-1 Le mien
+WeaponScope_PU	Lunette de visée — PU
 C4_Pack	Emballé C4
 Padlock	Cadenas
 Painkillers_01	Analgésiques - Blister
@@ -1493,10 +1546,10 @@ PainKillers_03	Analgésiques - Pot
 Pajama_Pants	Pantalon de pyjama
 Pajama_Shirt_01	Chemise de pyjama
 Pan	Poêle
-Inmate_pants	Pantalon
 Inmate_Pants_01_Forest_DigitalDeluxe	Pantalon
 Inmate_Pants_01_Snow_DigitalDeluxe	Pantalon
 Inmate_Pants_01_South_DigitalDeluxe	Pantalon
+Inmate_pants	Pantalon
 Pantyhose_01	Collants
 Paper	Papier
 Parachute	Parachute
@@ -1507,7 +1560,7 @@ Party_Glasses_02	Lunettes de fête
 Pasta	Pâtes
 Book_Cooking_Pasta	Livre de recettes de pâtes
 Weapon_PeaceKeeper38	Gardien de la paix 38
-Weapon_Parts_PeaceKeeper38	Peacekeeper 38 Pièces
+Weapon_Parts_Peacekeeper38	Peacekeeper 38 Pièces
 Peach	Pêche
 CannedPeach	Compote de pêches
 Peach_Seed_Bag	Sac de graines de pêche - Sac de graines de pêche
@@ -1521,7 +1574,6 @@ Penicillin01	Pénicilline
 Peppers_Seeds	Graines de poivre
 Peppers_Seed_Bag	Sachet de graines de poivrons - Sachet de graines de poivrons
 Pesticide	Pesticide
-Cal_40_PG-7M	PG-7M
 2H_Pickaxe	Pioche
 Rubber_sheet	Morceau de caoutchouc
 Pike_Fillet	Filet de brochet
@@ -1563,8 +1615,6 @@ Police_Shirt_01	Chemise de police
 pOLICE_Sweater_01	Pull policier
 Armor_Police_Vest_01	Gilet tactique de police
 Pork_Steak	Steak de porc
-Mutant_Pork_Steak	Steak de porc - Steak de porc mutant
-WeaponScope_POSP	POSP 4x24V
 PotassiumIodide_Pills_01	Pilules d'iodure de potassium - Blister
 PotassiumIodide_Pills_02	Pilules d'iodure de potassium - Boîte
 PotassiumIodide_Pills_03	Pilules d'iodure de potassium - Pot
@@ -1580,10 +1630,8 @@ Car_Lamp_Ceiling	Lampe électrique haut de gamme
 PressureCookerBomb	Bombe pour autocuiseur
 Pressure_Dressing	Pansement sous pression
 Compass_Primitive	Boussole primitive
-PromTrap	PROM-1 Le mien
 Fish_PrussianCarp	Carassin argenté
 Psilocybe_Cyanescens	Psilocybe Cyanescens
-WeaponScope_PU	Lunette de visée — PU
 Pumpkin	Citrouille
 Pumpkin_Seed_Bag	Sachet de graines de citrouille - Sachet de graines de citrouille
 Pumpkin_Seeds	Graines de citrouille
@@ -1611,6 +1659,22 @@ HH_Wedge_Heels_01_03	Chaussures Qipao
 HH_Wedge_Heels_01_04	Chaussures Qipao
 HH_Wedge_Heels_01_05	Chaussures Qipao
 HH_Wedge_Heels_01_06	Chaussures Qipao
+ScopeRail_AK47	RIS Adaptateur
+RIS_Armor_Military_Front_Item	RIS Front militaire blindé
+RIS_Body_Military_Item	RIS Corps Militaire
+RIS_BrakeLight_Center_Item	RIS Centre des feux stop
+RIS_BrakeLight_Left_Item	RIS Feu stop gauche
+RIS_BrakeLight_Right_Item	RIS Feu stop droit
+RIS_Headlight_Left_Item	RIS Phare gauche
+RIS_Headlight_Right_Item	RIS Phare droit
+RIS_Plow_Civilian	RIS Labourer Civil
+RIS_Spikes_Military	RIS Pointes militaires
+RIS_Wheel_Armor_Item	RIS Armure de roue
+Weapon_Parts_RPG	RPG Pièces d'armes
+Weapon_RPG7	RPG7
+Weapon_RPK-74	RPK
+Magazine_RPK	Chargeur — RPK
+Weapon_Parts_RPK-74	RPK Pièces d'armes
 Rabbit_Left_Front	Lapin Quartier Avant Gauche
 Rabbit_Left_Back	Quartier arrière gauche du lapin
 RabbitLeg	Patte de lapin
@@ -1696,26 +1760,10 @@ Rider_Helmet_01	Casque de cavalier
 Rider_Helmet_02	Casque de cavalier
 Rider_Helmet_03	Casque de cavalier
 Riot_Helmet_02	Casque anti-émeute
-ScopeRail_AK47	RIS Adaptateur
-RIS_Armor_Military_Front_Item	RIS Front militaire blindé
-RIS_Body_Military_Item	RIS Corps Militaire
-RIS_BrakeLight_Center_Item	RIS Centre des feux stop
-RIS_BrakeLight_Left_Item	RIS Feu stop gauche
-RIS_BrakeLight_Right_Item	RIS Feu stop droit
-RIS_Headlight_Left_Item	RIS Phare gauche
-RIS_Headlight_Right_Item	RIS Phare droit
-RIS_Plow_Civilian	RIS Labourer Civil
-RIS_Spikes_Military	RIS Pointes militaires
-RIS_Wheel_Armor_Item	RIS Armure de roue
 Tobacco_Rolled	Tabac roulé
 WeaponCharm_Roller_Skate	Charme d'arme de patin à roulettes
 Rope1	Corde 5m
 Dog_Rose	Rose Musquée
-Weapon_Parts_RPG	RPG Pièces d'armes
-Weapon_RPG7	RPG7
-Weapon_RPK-74	RPK
-Magazine_RPK	Chargeur — RPK
-Weapon_Parts_RPK-74	RPK Pièces d'armes
 Rubber_band	Élastique
 Fish_Ruffe	Grémille
 Ruffe_Fillet	Filet de Ruffe
@@ -1726,6 +1774,24 @@ Skirt_02_04	Jupe à volants
 Skirt_02_05	Jupe à volants
 Skirt_02_06	Jupe à volants
 Skirt_02_07	Jupe à volants
+Weapon_Parts_SCAR_L	SCAR Pièces d'armes L
+Weapon_SCAR_DMR	SCAR-DMR
+Magazine_SCAR_DMR	Chargeur — SCAR-DMR
+Weapon_Parts_SCAR_DMR	SCAR-DMR Pièces d'armes
+Weapon_SCAR_L	SCAR-L
+Scum_Sunrise	SCUM Sunrise
+SCUMkin_Spice_Latte	SCUMkin Spice Latter
+Weapon_SDASS	SDASS 12M
+Weapon_Parts_SDASS	SDASS Pièces d'armes
+Weapon_SKS	SKS
+SKS_Bayonet	SKS Baïonnette
+Magazine_Clip_SKS	Lame-chargeur — SKS
+Weapon_Parts_SKS	SKS Pièces d'armes
+Spon	SPON
+Weapon_SVD_Dragunov	SVD
+Magazine_SVD_Dragunov	Chargeur — SVD
+WeaponSuppressor_SVD	Silencieux — SVD
+Weapon_Parts_SVD	SVD Pièces d'armes
 Safety_Goggles	Lunettes de sécurité
 Safety_pin	Épingle de sécurité
 Salsify_roots	Salsifis - racines
@@ -1740,11 +1806,6 @@ CannedSardine_Deluxe	Sardine
 Sardine_Fillet	Filet De Sardines
 FishingBait_Sardine	Appât pour poisson sardine
 1H_Scalpel	Scalpel
-Weapon_Parts_SCAR_L	SCAR Pièces d'armes L
-Weapon_SCAR_DMR	SCAR-DMR
-Magazine_SCAR_DMR	Chargeur — SCAR-DMR
-Weapon_Parts_SCAR_DMR	SCAR-DMR Pièces d'armes
-Weapon_SCAR_L	SCAR-L
 Rabbit_Mask_01	Masque de lapin effrayant
 School_Backpack_01	Sac à dos d'école
 School_Backpack_Boy_02	Sac à dos d'école
@@ -1757,12 +1818,11 @@ Recurve_Bow	Scorpion 40#
 1H_Scout_Black	Scout
 1H_Scout_White	Scout
 Screwdriver	Tournevis
-Scum_Sunrise	SCUM Sunrise
-SCUMkin_Spice_Latte	SCUMkin Spice Latter
-Weapon_SDASS	SDASS 12M
-Weapon_Parts_SDASS	SDASS Pièces d'armes
 SeaSalt_01	Sel de mer
 SeaSalt_02	Sel de mer
+SeagullCorpse	Cadavre de mouette
+Seagull_Meat	Viande de mouette
+1H_Hunters_Skinning_Knife_01	Couteau à dépecer de chasseur aguerri
 WeaponSights_Sentry_RDRS	Sentinelle RDRS
 WeaponCharm_Sentry	Charme d'arme de sentinelle
 Weapon_Serpent357	Serpent 357
@@ -1784,13 +1844,12 @@ Shemagh_Scarf_05	Écharpe Shemagh
 Shemagh_Scarf_06	Écharpe Shemagh
 Shemagh_Scarf_07	Écharpe Shemagh
 Shemagh_Scarf_08	Écharpe Shemagh
+Shimoro_Pants	Pantalons de survêtement - Shimoro Pantalons
 Shimoro_Vest	Shimoro Gilet
-Inmate_shirt_01	Chemise
 Inmate_Shirt_01_Forest_DigitalDeluxe	Chemise
 Inmate_Shirt_01_South_DigitalDeluxe	Chemise
+Inmate_shirt_01	Chemise
 ImprovisedRail_Short	Rail court improvisé
-Short_Paddle_A	Pagaie courte
-Short_Paddle_B	Pagaie courte
 Shorts_Pants_01_01	Pantalon court
 Shorts_Pants_01_02	Pantalon court
 Shorts_Pants_01_03	Pantalon court
@@ -1806,6 +1865,8 @@ Short_Trousers_01_02	Pantalon court
 Short_Trousers_01_03	Pantalon court
 Short_Trousers_01_04	Pantalon court
 Short_Trousers_01_05	Pantalon court
+Short_Paddle_A	Pagaie courte
+Short_Paddle_B	Pagaie courte
 2H_Shovel_02	Pelle
 1H_Shuriken	Shuriken
 SidecarBike_Brakelight_Item	Feu stop pour vélo side-car
@@ -1827,7 +1888,7 @@ Bear_Skinned	Ours écorché
 Boar_Skinned	Sanglier écorché
 Buck_Skinned	Buck écorché
 Doe_Skinned	Biche écorchée
-Donkey_skinned	Âne écorché
+Donkey_Skinned	Âne écorché
 Goat_Skinned	Chèvre écorchée
 Horse_Skinned	Cheval écorché
 Rabbit_Skinned	Lapin écorché
@@ -1836,10 +1897,6 @@ Skirt_01_01	Jupe
 Skirt_01_02	Jupe
 Skirt_01_03	Jupe
 Skirt_02_08	Jupe
-Weapon_SKS	SKS
-SKS_Bayonet	SKS Baïonnette
-Magazine_Clip_SKS	Lame-chargeur — SKS
-Weapon_Parts_SKS	SKS Pièces d'armes
 Halloween_Mask_Scream	Masque de crâne
 WeaponCharm_Skull	Charme d'arme de crâne
 Slav_Reviver	Slav Reviver
@@ -1865,12 +1922,12 @@ Slouch_Hat_01	Chapeau souple
 Slouch_Hat_02	Chapeau souple
 12_Gauge_Slug_Ammobox	Boîte de munitions pour fusil de chasse Slugs
 Small_Animal_guts	Intestins de petits animaux
-Mine_02	Petite mine antipersonnel
 1H_Small_Axe	Petite hache
 Battery_Charger_Small	Petit chargeur de batterie
 WeaponCharm_SmallBullet	Charme d'arme à petite balle
 Christmas_Present_01	Petit cadeau de Noël
 FishingHookPack1	Pack de petits hameçons
+FishingHookPack1_SpecialistAngler	Lot d'hameçons petits
 Gasoline_Canister_Small	Petit bidon d'essence
 Improvised_Bag_Small_02	Petit sac à dos improvisé
 LogShed_2	Petit hangar à bûches
@@ -1885,6 +1942,7 @@ Wooden_Log_Small_01	Petite bûche de bois
 Wooden_Log_Small_02	Petite bûche de bois
 Wooden_Log_Small_03	Petite bûche de bois
 Wooden_Stick	Petit bâton en bois
+Mine_02	Petite mine antipersonnel
 Smartphone_Battery	Batterie de smartphone
 Smoke_Grenade	Grenade fumigène
 Smoke_Grenade_Green	Grenade fumigène
@@ -1912,7 +1970,14 @@ Book_Cooking_Soup	Livre de recettes de soupe
 SoySauce	Sauce soja
 2H_Shovel_01	Pelle à pelle
 CannedSpaghetti	Spaghetti Aux Boulettes De Viande
+Specialist_Angler_Backpack_01_01	Sac à dos de pêcheur spécialiste
+Specialist_Angler_Boots	Bottes de pêcheur spécialiste
+Specialist_Angler_Waders	Cuissardes de pêcheur spécialiste
+StoneTippedArrow	Flèche d'archer spécialiste
 Snake_Skin_Bow	Specialist Archer Arc
+Animal_Skin_Quiver_01	Carquois d'archer spécialiste
+Utility_Belt_Hunter	Ceinturon d'éclaireur spécialiste
+Monocular	Monoculaire d'éclaireur spécialiste
 WeaponScope_Spektral_DR	SpektralDR
 SpicesMix_01	Mélange d'épices
 SpicesMix_02	Mélange d'épices
@@ -1933,7 +1998,6 @@ MA1_Spitfire_02	Veste Spitfire
 MA1_Spitfire_03	Veste Spitfire
 MA1_Spitfire_04	Veste Spitfire
 Spliff	Joint
-Spon	SPON
 Dish_Sandwich_Spon	Sandwich Spon
 Spoon	Cuillère
 Scottish_Sporran_Bag_01	Sac Sporran
@@ -1958,6 +2022,7 @@ Stabproof_Vest_01_06	Gilet anti-coups de couteau
 Stabproof_Vest_01_07	Gilet anti-coups de couteau
 Stabproof_Vest_01_08	Gilet anti-coups de couteau
 Stabproof_Vest_01_09	Gilet anti-coups de couteau
+SpecialistStalker_Tomahawk	Tomahawk de traqueur
 Credit_Card_Starter	Carte bancaire de démarrage
 Book_Cooking_Stew	Livre de recettes de ragoût
 Stinging_Nettle	Ortie piquante
@@ -1970,6 +2035,7 @@ Stockings_06	Bas
 Stockings_07	Bas
 Stockings_08	Bas
 Stone	Pierre
+WeaponCharm_StoneArrowhead	Pendentif pointe de flèche en pierre
 1H_Stone_Axe	Hache de pierre
 1H_ImprovisedKnife	Couteau en pierre
 Ammo_Crossbow_Bolt_WoodenStoneTip	Boulon d'arbalète à pointe de pierre
@@ -1982,10 +2048,6 @@ SugarBeet	Betterave sucrière
 Round_Sunglasses	Lunettes de soleil
 WeaponCharm_Sunglasses_Emoji	Charme d'arme Emoji de lunettes de soleil
 Super_Glue	Super Colle
-Weapon_SVD_Dragunov	SVD
-Magazine_SVD_Dragunov	Chargeur — SVD
-WeaponSuppressor_SVD	Silencieux — SVD
-Weapon_Parts_SVD	SVD Pièces d'armes
 Sweater_01	Pull
 Sweater_02	Pull
 Sweater_03	Pull
@@ -2001,13 +2063,18 @@ Tracksuit_Pants_02_02	Pantalons de survêtement
 Tracksuit_Pants_02_03	Pantalons de survêtement
 Tracksuit_Pants_02_04	Pantalons de survêtement
 Tracksuit_Pants_02_05	Pantalons de survêtement
-Shimoro_Pants	Pantalons de survêtement - Shimoro Pantalons
 Canned_Corn	Maïs sucré
 CantaloupeMelon_Seed_Bag	Sachet de graines de melon sucré
 WeaponCharm_Sword	Charme d'arme épée
 Syringe	Seringue
 TC_Backpack	T0pCL4SS Sac à dos
 Baseball_Cap_13	T0pCL4SS Casquette
+Weapon_590A11	TEC01 490
+Weapon_Parts_590A11	TEC01 490 Pièces d'armes
+Weapon_M9	TEC01 M9
+Weapon_M9_Silver	TEC01 M9
+WeaponCharm_TEC1	TEC1 Charme d'arme
+TNT	TNT
 Tactical_Gloves_01_01	Gants tactiques
 Tactical_Gloves_01_02	Gants tactiques
 Tactical_Gloves_01_03	Gants tactiques
@@ -2017,13 +2084,6 @@ Tactical_Gloves_01_06	Gants tactiques
 Tactical_Gloves_01_07	Gants tactiques
 Tactical_Gloves_01_08	Gants tactiques
 Police_Handgun_Holster	Étui pour arme de poing tactique
-Tactical_Handgun_Holster_01	Étui pour arme de poing tactique
-Tactical_Handgun_Holster_02	Étui pour arme de poing tactique
-Tactical_Handgun_Holster_03	Étui pour arme de poing tactique
-Tactical_Handgun_Holster_04	Étui pour arme de poing tactique
-Tactical_Handgun_Holster_05	Étui pour arme de poing tactique
-Tactical_Handgun_Holster_06	Étui pour arme de poing tactique
-Tactical_Handgun_Holster_07	Étui pour arme de poing tactique
 Tactical_Jacket_01_01	Veste tactique
 Tactical_Jacket_01_02	Veste tactique
 Tactical_Jacket_01_03	Veste tactique
@@ -2050,6 +2110,13 @@ Tactical_Sweater_05	Pull tactique
 Tactical_Sweater_06	Pull tactique
 Tactical_Sweater_07	Pull tactique
 Tactical_Vest_01	Gilet tactique
+Tactical_Handgun_Holster_01	Étui pour arme de poing tactique
+Tactical_Handgun_Holster_02	Étui pour arme de poing tactique
+Tactical_Handgun_Holster_03	Étui pour arme de poing tactique
+Tactical_Handgun_Holster_04	Étui pour arme de poing tactique
+Tactical_Handgun_Holster_05	Étui pour arme de poing tactique
+Tactical_Handgun_Holster_06	Étui pour arme de poing tactique
+Tactical_Handgun_Holster_07	Étui pour arme de poing tactique
 Takedown_Bow	Arc de démontage
 2H_Tang_Dao	Tang Dao
 2H_Tang_Dao_Black_Dragon	Dragon Noir Tang Dao
@@ -2069,11 +2136,6 @@ Tangerine_Seed_Bag	Sachet de graines de mandarine - Sachet de graines de mandari
 Tangerine_Seeds	Graines de mandarine
 Tea_Pack	Paquet de thé
 TearGasGrenade	Grenade lacrymogène
-Weapon_590A11	TEC01 490
-Weapon_Parts_590A11	TEC01 490 Pièces d'armes
-Weapon_M9	TEC01 M9
-Weapon_M9_Silver	TEC01 M9
-WeaponCharm_TEC1	TEC1 Charme d'arme
 Tequila	Téquila
 The_Island_Special	Le spécial île
 Thermometer	Thermomètre
@@ -2082,7 +2144,6 @@ WeaponCharm_Tiger	Charme d'arme du tigre
 RH_Tights	Collants
 Tinder	Amadou
 Tire_Repair_Kit	Kit de réparation de pneus
-TNT	TNT
 Toaster_Pastries	Pâtisseries grille-pain
 Toaster_Pastries2	Pâtisseries grille-pain
 Tobacco	Tabac
@@ -2131,6 +2192,7 @@ Tractor_WheelArmorHeavy_Front_Item	Armure de roue de tracteur avant lourd
 HighTop_Shoes	Chaussures d'entraînement
 1H_Traynors_Axe	Hache de Traynor
 FishingHookPack4	Pack d'hameçons triples
+FishingHookPack4_SpecialistAngler	Lot d'hameçons triples
 FishingHook3	Hameçon de pêche triple
 Tree_Bark	Écorce d'arbre
 Tree_Branches	Branche d'arbre
@@ -2164,21 +2226,26 @@ Underpants_03	Slip
 Underpants_04	Slip
 Underpants_05	Slip
 F_Bra_Supporter_01	Maillot de corps
+Scum_Shirt_Event_Black	Maillot de corps
+Scum_Shirt_Event_Orange	Maillot de corps
+Scum_Shirt_Event_White	Maillot de corps
 Scum_Shirt_Supporter_Pack_Black_01	Maillot de corps
 Undershirt_01	Maillot de corps
 Cereal_UpNGo	UpNGo Céréales
 Utility_Belt_01	Ceinture utilitaire
 WeaponSights_V3_Holographic	Viseur holographique — V3
-WeaponScope_Vampyr	Lunette de visée — Vampyr
-VegetableOil	Huile végétale
-ColorCan_VelvetBrown	Pot de peinture marron velours
-2H_Katana1	Katana de Vhendya
 Weapon_VHS2_Rail	VHS 2
 Weapon_VHS2	VHS 2 CT
 Weapon_VHS_BG	VHS BG
 Weapon_Parts_VHSBG	VHS BG Pièces d'armes
 Magazine_VHS2	Chargeur — VHS
 Weapon_Parts_VHS	VHS2 Pièces d'armes
+Weapon_VSS_VZ	VSS VZ
+Weapon_Parts_VSS_VZ	VSS VZ Pièces d'armes
+WeaponScope_Vampyr	Lunette de visée — Vampyr
+VegetableOil	Huile végétale
+ColorCan_VelvetBrown	Pot de peinture marron velours
+2H_Katana1	Katana de Vhendya
 Vinegar	Vinaigre
 Hazmat_Suit_Vintage	Costume de matières dangereuses vintage
 Vintage_Jail_Cap_01	Casquette de prison vintage
@@ -2191,8 +2258,43 @@ Geek_Goggels	Lunettes de vue
 Vitamins_01	Pilules de vitamines - Blister
 Vitamins_02	Pilules de vitamines - Boîte
 Vitamins_03	Pilules de vitamines - Pot
-Weapon_VSS_VZ	VSS VZ
-Weapon_Parts_VSS_VZ	VSS VZ Pièces d'armes
+WW_Engine_Alternator_Item	WW Alternateur
+WW_Bumper_Back_Item	WW Pare-chocs arrière
+WW_Body_Back	WW Corps Retour
+WW_Body_Front	WW Devant du corps
+WW_Body_Left	WW Corps gauche
+WW_Body_Right	WW Corps droit
+WW_Body_Top	WW Haut du corps
+WW_Bumper_Armor_Back_Item	WW Armure de pare-chocs arrière
+WW_Door_ArmorHeavy_BackLeft_Item	WW Armure De Porte Lourde Arrière Gauche
+WW_Door_ArmorHeavy_BackRight_Item	WW Armure De Porte Lourde Arrière Droite
+WW_Door_ArmorHeavy_FrontLeft_Item	WW Armure De Porte Lourde Avant Gauche
+WW_Door_ArmorHeavy_FrontRight_Item	WW Armure De Porte Lourde Avant Droite
+WW_Door_ArmorLight_BackLeft_Item	WW Lumière de blindage de porte arrière gauche
+WW_Door_ArmorLight_BackRight_Item	WW Lumière de blindage de porte arrière droite
+WW_Door_ArmorLight_FrontLeft_Item	WW Lumière de blindage de porte avant gauche
+WW_Door_ArmorLight_FrontRight_Item	WW Éclairage de blindage de porte avant droit
+WW_Door_BackLeft_Item	WW Porte arrière gauche
+WW_Door_BackRight_Item	WW Porte arrière droite
+WW_Door_FrontLeft_Item	WW Porte Avant Gauche
+WW_Door_FrontRight_Item	WW Porte Avant Droite
+WW_Bumper_Front_Item	WW Pare-chocs avant
+WW_Body_ArmorHeavy_Top_Item	WW Haut d'armure lourde
+WW_DoorHood_Item	WW Capot
+WW_Lights_FrontLeft	WW Feux avant gauche
+WW_Lights_FrontRight	WW Feux avant droit
+WW_Lights_RearLeft	WW Feux arrière gauche
+WW_Lights_RearRight	WW Feux arrière droit
+WW_Seat_BackLeft_Item	WW Siège arrière gauche
+WW_Seat_BackRight_Item	WW Dossier du siège droit
+WW_Seat_FrontLeft_Item	WW Siège Avant Gauche
+WW_Seat_FrontRight_Item	WW Siège Avant Droit
+WW_DoorTrunk_Item	WW Coffre
+WW_DoorTrunk_ArmorHeavy_Item	WW Armure de coffre lourde
+WW_DoorTrunk_ArmorLight_Item	WW Lumière d'armure de coffre
+WW_Wheel_ArmorLight_FrontLeft_Item	WW Blindage de roue avant gauche
+WW_Wheel_ArmorLight_FrontRight_Item	WW Blindage de roue avant droit
+WW2_German_Helmet_01	WW2 Casque allemand
 Waist_Bag_Small_01	Sac de taille
 Waist_Bag_Small_02	Sac de taille
 Waist_Bag_Small_03	Sac de taille
@@ -2260,7 +2362,17 @@ Wooden_Log_02	Bûche de bois
 Wooden_Plank	Planche de bois
 Wooden_Spoon	Cuillère en bois
 2H_Wooden_Sword	Épée en bois
+T_Banner_WFP	Bannière forestière
+Hunt_Hearth	Foyer forestier
+WoodlandHunter_AntlerBackpack_01	Sac à dos de chasseur forestier
 Penobscot_Bow_40	Woodland Hunter Arc
+WoodlandHunter_Hat_01	Chapeau de chasseur forestier
+WoodlandHunter_Facemask	Masque de chasseur forestier
+WoodlandHunter_Poncho_01	Poncho de chasseur forestier
+WoodlandHunter_Quiver_01	Carquois de chasseur forestier
+1H_SkinningKnife	Couteau à dépecer de chasseur forestier
+Bench_WFP_01	Banc couvert de fourrures forestier
+Chair_WFP_01	Chaise à coussin forestière
 Wool_Gloves_01_01	Gants en laine
 Wool_Gloves_01_02	Gants en laine
 Wool_Gloves_01_03	Gants en laine
@@ -2275,43 +2387,6 @@ Working_Helmet_04	Casque de travail
 FishingBait_Worm	Appât pour poisson ver
 Wushu_Spear_Metal	Lance Wushu Métal
 Wushu_Spear_Wooden	Lance Wushu en métal - Lance Wushu en bois
-WW_Engine_Alternator_Item	WW Alternateur
-WW_Bumper_Back_Item	WW Pare-chocs arrière
-WW_Body_Back	WW Corps Retour
-WW_Body_Front	WW Devant du corps
-WW_Body_Left	WW Corps gauche
-WW_Body_Right	WW Corps droit
-WW_Body_Top	WW Haut du corps
-WW_Bumper_Armor_Back_Item	WW Armure de pare-chocs arrière
-WW_Door_ArmorHeavy_BackLeft_Item	WW Armure De Porte Lourde Arrière Gauche
-WW_Door_ArmorHeavy_BackRight_Item	WW Armure De Porte Lourde Arrière Droite
-WW_Door_ArmorHeavy_FrontLeft_Item	WW Armure De Porte Lourde Avant Gauche
-WW_Door_ArmorHeavy_FrontRight_Item	WW Armure De Porte Lourde Avant Droite
-WW_Door_ArmorLight_BackLeft_Item	WW Lumière de blindage de porte arrière gauche
-WW_Door_ArmorLight_BackRight_Item	WW Lumière de blindage de porte arrière droite
-WW_Door_ArmorLight_FrontLeft_Item	WW Lumière de blindage de porte avant gauche
-WW_Door_ArmorLight_FrontRight_Item	WW Éclairage de blindage de porte avant droit
-WW_Door_BackLeft_Item	WW Porte arrière gauche
-WW_Door_BackRight_Item	WW Porte arrière droite
-WW_Door_FrontLeft_Item	WW Porte Avant Gauche
-WW_Door_FrontRight_Item	WW Porte Avant Droite
-WW_Bumper_Front_Item	WW Pare-chocs avant
-WW_Body_ArmorHeavy_Top_Item	WW Haut d'armure lourde
-WW_DoorHood_Item	WW Capot
-WW_Lights_FrontLeft	WW Feux avant gauche
-WW_Lights_FrontRight	WW Feux avant droit
-WW_Lights_RearLeft	WW Feux arrière gauche
-WW_Lights_RearRight	WW Feux arrière droit
-WW_Seat_BackLeft_Item	WW Siège arrière gauche
-WW_Seat_BackRight_Item	WW Dossier du siège droit
-WW_Seat_FrontLeft_Item	WW Siège Avant Gauche
-WW_Seat_FrontRight_Item	WW Siège Avant Droit
-WW_DoorTrunk_Item	WW Coffre
-WW_DoorTrunk_ArmorHeavy_Item	WW Armure de coffre lourde
-WW_DoorTrunk_ArmorLight_Item	WW Lumière d'armure de coffre
-WW_Wheel_ArmorLight_FrontLeft_Item	WW Blindage de roue avant gauche
-WW_Wheel_ArmorLight_FrontRight_Item	WW Blindage de roue avant droit
-WW2_German_Helmet_01	WW2 Casque allemand
 WeaponSights_XPS300_Holographic	Viseur holographique — XPS
 Yeast	Levure
 Snowballs_02	Boule de neige jaune

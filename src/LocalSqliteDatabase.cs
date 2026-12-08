@@ -44,14 +44,28 @@ namespace ScumMiniMap {
                 try {
                     byte[] encoded=Encoding.UTF8.GetBytes(sql+"\0");
                     database.Check(Sqlite.Prepare(connection,encoded,encoded.Length,out handle,IntPtr.Zero));
-                    for(int index=0;index<values.Length;index++) {
-                        string text=values[index] as string;
+                    BindAll(values);
+                }catch { Dispose();throw; }
+            }
+            void BindAll(object[] values) {
+                for(int index=0;index<values.Length;index++) {
+                    object value=values[index];
+                    if(value==null) {
+                        database.Check(Sqlite.BindNull(handle,index+1));
+                    } else {
+                        string text=value as string;
                         if(text!=null) {
                             byte[] bytes=Encoding.UTF8.GetBytes(text+"\0");
                             database.Check(Sqlite.BindText(handle,index+1,bytes,bytes.Length-1,new IntPtr(-1)));
-                        } else database.Check(Sqlite.BindLong(handle,index+1,Convert.ToInt64(values[index],CultureInfo.InvariantCulture)));
+                        } else database.Check(Sqlite.BindLong(handle,index+1,Convert.ToInt64(value,CultureInfo.InvariantCulture)));
                     }
-                }catch { Dispose();throw; }
+                }
+            }
+            internal void Execute(params object[] values) {
+                database.Check(Sqlite.Reset(handle));
+                database.Check(Sqlite.ClearBindings(handle));
+                BindAll(values);
+                while(Read()){}
             }
             internal bool Read() {
                 int result=Sqlite.Step(handle);
@@ -91,8 +105,14 @@ namespace ScumMiniMap {
             [DefaultDllImportSearchPaths(DllImportSearchPath.System32)] internal static extern int BindText(IntPtr statement,int index,byte[] text,int length,IntPtr destructor);
             [DllImport(Library,EntryPoint="sqlite3_bind_int64",CallingConvention=CallingConvention.Cdecl)]
             [DefaultDllImportSearchPaths(DllImportSearchPath.System32)] internal static extern int BindLong(IntPtr statement,int index,long value);
+            [DllImport(Library,EntryPoint="sqlite3_bind_null",CallingConvention=CallingConvention.Cdecl)]
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)] internal static extern int BindNull(IntPtr statement,int index);
             [DllImport(Library,EntryPoint="sqlite3_step",CallingConvention=CallingConvention.Cdecl)]
             [DefaultDllImportSearchPaths(DllImportSearchPath.System32)] internal static extern int Step(IntPtr statement);
+            [DllImport(Library,EntryPoint="sqlite3_reset",CallingConvention=CallingConvention.Cdecl)]
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)] internal static extern int Reset(IntPtr statement);
+            [DllImport(Library,EntryPoint="sqlite3_clear_bindings",CallingConvention=CallingConvention.Cdecl)]
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)] internal static extern int ClearBindings(IntPtr statement);
             [DllImport(Library,EntryPoint="sqlite3_column_int64",CallingConvention=CallingConvention.Cdecl)]
             [DefaultDllImportSearchPaths(DllImportSearchPath.System32)] internal static extern long ColumnLong(IntPtr statement,int column);
             [DllImport(Library,EntryPoint="sqlite3_column_text",CallingConvention=CallingConvention.Cdecl)]

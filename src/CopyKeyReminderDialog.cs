@@ -31,7 +31,7 @@ namespace ScumMiniMap {
             TopMost=true;
             BackColor=Color.FromArgb(20,24,28);
             ForeColor=Color.FromArgb(243,239,230);
-            Font=new Font("Segoe UI",10f);
+            Font formFont=new Font("Segoe UI",10f); Font=formFont;
             bool rightToLeft=Localization.Current==AppLanguage.Arabic;
             RightToLeft=rightToLeft?RightToLeft.Yes:RightToLeft.No;
 
@@ -40,11 +40,12 @@ namespace ScumMiniMap {
                 AutoSize=false,Location=new Point(24,24),Size=new Size(652,118),
                 TextAlign=rightToLeft?ContentAlignment.MiddleRight:ContentAlignment.MiddleLeft
             };
+            Font keyFont=new Font("Segoe UI",16f,FontStyle.Bold);
             var keyLabel=new Label {
                 Text="Num /",
                 AutoSize=false,Location=new Point(24,148),Size=new Size(150,44),
                 TextAlign=ContentAlignment.MiddleCenter,BackColor=Color.FromArgb(40,48,56),
-                ForeColor=Color.FromArgb(255,184,77),Font=new Font("Segoe UI",16f,FontStyle.Bold)
+                ForeColor=Color.FromArgb(255,184,77),Font=keyFont
             };
             var illustration=CopyKeyIllustration.Create(652,235);
             if(illustration!=null) { illustration.Location=new Point(24,198); Controls.Add(illustration); }
@@ -59,6 +60,7 @@ namespace ScumMiniMap {
             };
             Controls.Add(message); Controls.Add(keyLabel); Controls.Add(doNotShowAgain); Controls.Add(okay);
             AcceptButton=okay;
+            Disposed+=(s,e)=> { formFont.Dispose(); keyFont.Dispose(); };
         }
     }
 }

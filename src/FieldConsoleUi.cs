@@ -10,6 +10,25 @@ namespace ScumMiniMap {
     // Presentation primitives are shared by native dialogs and the layered map.
     // They know no game keys, clipboard contents, storage paths or route workers.
     internal static class FieldConsolePaint {
+        [ThreadStatic] static StringFormat nearFormat,centerFormat;
+        [ThreadStatic] static Dictionary<int,SolidBrush> brushCache;
+        [ThreadStatic] static Dictionary<int,Pen> penCache;
+        static SolidBrush Brush(Color color) {
+            if(brushCache==null)brushCache=new Dictionary<int,SolidBrush>();
+            int key=color.ToArgb();SolidBrush b;
+            if(!brushCache.TryGetValue(key,out b)) { if(brushCache.Count>=64) { foreach(var old in brushCache.Values)old.Dispose();brushCache.Clear(); } brushCache.Add(key,b=new SolidBrush(color)); }
+            return b;
+        }
+        static Pen ThinPen(Color color) {
+            if(penCache==null)penCache=new Dictionary<int,Pen>();
+            int key=color.ToArgb();Pen p;
+            if(!penCache.TryGetValue(key,out p)) { if(penCache.Count>=64) { foreach(var old in penCache.Values)old.Dispose();penCache.Clear(); } penCache.Add(key,p=new Pen(color)); }
+            return p;
+        }
+        static StringFormat Format(bool center) {
+            if(center)return centerFormat??(centerFormat=new StringFormat { LineAlignment=StringAlignment.Center,Alignment=StringAlignment.Center,Trimming=StringTrimming.EllipsisCharacter,FormatFlags=StringFormatFlags.NoWrap });
+            return nearFormat??(nearFormat=new StringFormat { LineAlignment=StringAlignment.Center,Alignment=StringAlignment.Near,Trimming=StringTrimming.EllipsisCharacter,FormatFlags=StringFormatFlags.NoWrap });
+        }
         internal static GraphicsPath Shape(Rectangle r,int radius=8) {
             var p=new GraphicsPath();int d=Math.Min(radius*2,Math.Min(r.Width,r.Height));
             if(d<1)return p;
@@ -17,17 +36,15 @@ namespace ScumMiniMap {
             p.AddArc(r.Right-d,r.Bottom-d,d,d,0,90);p.AddArc(r.Left,r.Bottom-d,d,d,90,90);p.CloseFigure();return p;
         }
         internal static void Card(Graphics g,Rectangle r,Color fill,Color edge,int radius=8) {
-            using(var p=Shape(r,radius)) { using(var b=new SolidBrush(fill))g.FillPath(b,p);using(var pen=new Pen(edge))g.DrawPath(pen,p); }
+            using(var p=Shape(r,radius)) { g.FillPath(Brush(fill),p);g.DrawPath(ThinPen(edge),p); }
         }
         internal static void Text(Graphics g,string text,Rectangle r,float size,Color ink,bool bold=false,bool center=false) {
-            using(var f=OverlayTheme.UiFont(size,bold?FontStyle.Bold:FontStyle.Regular))
-            using(var b=new SolidBrush(ink))
-            using(var format=new StringFormat { LineAlignment=StringAlignment.Center,Alignment=center?StringAlignment.Center:StringAlignment.Near,Trimming=StringTrimming.EllipsisCharacter,FormatFlags=StringFormatFlags.NoWrap })g.DrawString(text,f,b,r,format);
+            g.DrawString(text,OverlayTheme.CachedUiFont(size,bold?FontStyle.Bold:FontStyle.Regular),Brush(ink),r,Format(center));
         }
         internal static void Key(Graphics g,Rectangle r,string text) { Card(g,r,OverlayTheme.SurfaceCard,OverlayTheme.Border,6);Text(g,text,r,10,OverlayTheme.Ink,true,true); }
         internal static void Switch(Graphics g,Rectangle r,bool on,bool mixed=false) {
             Card(g,r,on||mixed?OverlayTheme.Accent:OverlayTheme.SurfaceCard,on||mixed?OverlayTheme.Accent:OverlayTheme.Border,r.Height/2);
-            int d=r.Height-6;using(var b=new SolidBrush(on||mixed?OverlayTheme.Background:OverlayTheme.InkMuted))g.FillEllipse(b,on?r.Right-d-3:mixed?r.Left+(r.Width-d)/2:r.Left+3,r.Top+3,d,d);
+            int d=r.Height-6;g.FillEllipse(Brush(on||mixed?OverlayTheme.Background:OverlayTheme.InkMuted),on?r.Right-d-3:mixed?r.Left+(r.Width-d)/2:r.Left+3,r.Top+3,d,d);
         }
     }
 
@@ -37,7 +54,7 @@ namespace ScumMiniMap {
         bool hover;
         internal FieldConsoleButton() {
             SetStyle(ControlStyles.UserPaint|ControlStyles.AllPaintingInWmPaint|ControlStyles.OptimizedDoubleBuffer|ControlStyles.ResizeRedraw,true);
-            FlatStyle=FlatStyle.Flat;FlatAppearance.BorderSize=0;Font=OverlayTheme.UiFont(11,FontStyle.Bold);Height=40;Cursor=Cursors.Hand;BackColor=OverlayTheme.Background;
+            FlatStyle=FlatStyle.Flat;FlatAppearance.BorderSize=0;Font=OverlayTheme.CachedUiFont(11,FontStyle.Bold);Height=40;Cursor=Cursors.Hand;BackColor=OverlayTheme.Background;
         }
         protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e);hover=true;Invalidate(); }
         protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e);hover=false;Invalidate(); }
@@ -52,6 +69,7 @@ namespace ScumMiniMap {
     }
 
     internal sealed class FieldConsoleStepButton:FieldConsoleButton {
+        static readonly System.Text.RegularExpressions.Regex stepPrefixRegex=new System.Text.RegularExpressions.Regex(@"^\s*\d+[.\s]+",System.Text.RegularExpressions.RegexOptions.Compiled);
         internal int Step=1;
         internal bool Complete=false;
         protected override void OnPaint(PaintEventArgs e) {
@@ -61,7 +79,7 @@ namespace ScumMiniMap {
             if(Selected)using(var b=new SolidBrush(OverlayTheme.Accent))e.Graphics.FillEllipse(b,circle);
             else using(var pen=new Pen(Complete?OverlayTheme.Route:OverlayTheme.BorderHighlight))e.Graphics.DrawEllipse(pen,circle);
             FieldConsolePaint.Text(e.Graphics,Step.ToString(),circle,10,Selected?OverlayTheme.Background:Complete?OverlayTheme.Route:OverlayTheme.InkMuted,false,true);
-            string label=System.Text.RegularExpressions.Regex.Replace(Text,@"^\s*\d+[.\s]+","");
+            string label=stepPrefixRegex.Replace(Text,"");
             FieldConsolePaint.Text(e.Graphics,label,new Rectangle(50,0,Width-58,Height),12,Selected?OverlayTheme.Ink:OverlayTheme.InkMuted);
             if(Focused&&ShowFocusCues)ControlPaint.DrawFocusRectangle(e.Graphics,new Rectangle(2,2,Width-4,Height-4),OverlayTheme.Ink,BackColor);
         }
@@ -257,7 +275,7 @@ namespace ScumMiniMap {
             FieldConsolePaint.Text(g,Localization.Get("OpacityLabel"),new Rectangle(chrome.Left+150,chrome.Top+6,100,38),9,OverlayTheme.InkMuted,true);
             sidebarOpacityTrackRect=new Rectangle(chrome.Left+256,chrome.Top+24,Math.Max(24,chrome.Width-278),4);
             using(var pen=new Pen(OverlayTheme.Border,4))g.DrawLine(pen,sidebarOpacityTrackRect.Left,sidebarOpacityTrackRect.Top,sidebarOpacityTrackRect.Right,sidebarOpacityTrackRect.Top);
-            float fraction=(EffectiveFullMapOpacity-20)/80f;using(var pen=new Pen(OverlayTheme.Accent,4))g.DrawLine(pen,sidebarOpacityTrackRect.Left,sidebarOpacityTrackRect.Top,sidebarOpacityTrackRect.Left+sidebarOpacityTrackRect.Width*fraction,sidebarOpacityTrackRect.Top);
+            float fraction=Math.Max(0f,Math.Min(1f,(EffectiveFullMapOpacity-20)/80f));using(var pen=new Pen(OverlayTheme.Accent,4))g.DrawLine(pen,sidebarOpacityTrackRect.Left,sidebarOpacityTrackRect.Top,sidebarOpacityTrackRect.Left+sidebarOpacityTrackRect.Width*fraction,sidebarOpacityTrackRect.Top);
         }
         bool HandleFieldConsoleChromeDown(Point point,MouseButtons button) {
             if(button!=MouseButtons.Left)return false;
@@ -273,8 +291,8 @@ namespace ScumMiniMap {
             int y=above?0:frame.Height-height;
             var card=new Rectangle(6,y+2,frame.Width-12,height-5);FieldConsolePaint.Card(g,card,OverlayTheme.Surface,OverlayTheme.Border,7);
             string location=GetLocationDescription();int trip=location.LastIndexOf("  |  -> ",StringComparison.Ordinal);if(trip>=0)location=location.Substring(0,trip);
-            using(var font=OverlayTheme.UiFont(10,FontStyle.Bold))using(var ink=new SolidBrush(OverlayTheme.Ink))
-                DrawScrollingInfobarText(g,location,font,ink,new RectangleF(18,y+4,frame.Width-36,22));
+            using(var ink=new SolidBrush(OverlayTheme.Ink))
+                DrawScrollingInfobarText(g,location,OverlayTheme.CachedUiFont(10,FontStyle.Bold),ink,new RectangleF(18,y+4,frame.Width-36,22));
             if(searchTarget!=null)FieldConsolePaint.Text(g,searchTarget.DisplayName+" · "+FieldConsoleRouteSummary(),new Rectangle(18,y+26,frame.Width-36,22),9,routeGuidanceColor);
             else FieldConsolePaint.Text(g,note,new Rectangle(18,y+26,frame.Width-36,22),9,OverlayTheme.InkMuted);
         }

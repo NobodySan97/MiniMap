@@ -91,7 +91,7 @@ namespace ScumMiniMap {
         public bool IsFaction { get { return Argb == -1 || Argb == -657931 || (Argb & 0xFFFFFF) == 0xFFFFFF || IsFactionName(Name); } }
         public bool IsFuelStation { get { return Argb == -30720 || (Points != null && Points.Length < 3 && Name != null && Name.IndexOf("Gas", StringComparison.OrdinalIgnoreCase) >= 0); } }
         public string Layer = "Default";
-        public MapZone Clone() { return new MapZone { Name=Name,Subtitle=Subtitle,Argb=Argb,FillArgb=FillArgb,Points=Points==null?new PointF[0]:(PointF[])Points.Clone(),Category=Category,Layer=Layer,DeathCreatedUtc=DeathCreatedUtc }; }
+        public MapZone Clone() { return new MapZone { Name=Name,Subtitle=Subtitle,Argb=Argb,FillArgb=FillArgb,Points=Points==null?new PointF[0]:(PointF[])Points.Clone(),Category=Category,Layer=Layer,DeathCreatedUtc=DeathCreatedUtc,IsMapObject=IsMapObject }; }
         public PointF Centroid {
             get {
                 if(Points==null || Points.Length==0) return new PointF(0,0);
@@ -194,7 +194,7 @@ namespace ScumMiniMap {
                 while((line=ReadBoundedLine(reader,ref total))!=null) {
                     if(string.IsNullOrWhiteSpace(line)) continue;
                     string[] parts=line.Split('\t'); int color;
-                    if(parts.Length<3 || !int.TryParse(parts[1],out color)) throw new InvalidDataException("Invalid zone record.");
+                    if(parts.Length<3 || !int.TryParse(parts[1],NumberStyles.Integer,CultureInfo.InvariantCulture,out color)) throw new InvalidDataException("Invalid zone record.");
                     List<PointF> points=new List<PointF>(); bool valid=true;
                     foreach(string point in parts[2].Split(';')) {
                         string[] xy=point.Split(','); float x,y;
@@ -223,7 +223,7 @@ namespace ScumMiniMap {
                         if(zone.IsDeathMarker && parts.Length>5 && DateTime.TryParseExact(parts[5],"o",CultureInfo.InvariantCulture,
                             DateTimeStyles.RoundtripKind,out created))zone.DeathCreatedUtc=created.ToUniversalTime();
                         else if(zone.IsDeathMarker)zone.DeathCreatedUtc=zone.DeathTimeUtc;
-                        if(parts.Length>6&&!string.IsNullOrWhiteSpace(parts[6])) { int fill;if(!int.TryParse(parts[6],out fill))throw new InvalidDataException("Invalid zone fill colour.");zone.FillArgb=fill; }
+                        if(parts.Length>6&&!string.IsNullOrWhiteSpace(parts[6])) { int fill;if(!int.TryParse(parts[6],NumberStyles.Integer,CultureInfo.InvariantCulture,out fill))throw new InvalidDataException("Invalid zone fill colour.");zone.FillArgb=fill; }
                         result.Add(zone);
                     }
                 }
@@ -232,7 +232,7 @@ namespace ScumMiniMap {
         }
         public static void Save(string path,List<MapZone> zones) {
             if(zones==null || zones.Count>MaxZones) throw new InvalidDataException("Too many zones to save.");
-            string temp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+            string temp=path+"."+Guid.NewGuid().ToString("N").Substring(0,12)+".tmp";
             var lines=new List<string>(); long total=0;
             foreach(MapZone z in zones) {
                 if(z==null || z.Name==null || z.Points==null || z.Points.Length==0 || z.Points.Length>MaxPoints || !Enum.IsDefined(typeof(ZoneCategory),z.Category))
@@ -241,7 +241,7 @@ namespace ScumMiniMap {
                     if(float.IsNaN(point.X)||float.IsInfinity(point.X)||float.IsNaN(point.Y)||float.IsInfinity(point.Y)||point.X<0||point.X>1||point.Y<0||point.Y>1)
                         throw new InvalidDataException("Invalid zone coordinates; nothing was saved.");
                 string layer=string.IsNullOrWhiteSpace(z.Layer)?"Default":z.Layer;
-                string line=Uri.EscapeDataString(z.Name)+"\t"+z.Argb+"\t"+string.Join(";",z.Points.Select(pt=>pt.X.ToString("R",CultureInfo.InvariantCulture)+","+pt.Y.ToString("R",CultureInfo.InvariantCulture)))+"\t"+z.Category+"\t"+Uri.EscapeDataString(layer);
+                string line=Uri.EscapeDataString(z.Name)+"\t"+z.Argb.ToString(CultureInfo.InvariantCulture)+"\t"+string.Join(";",z.Points.Select(pt=>pt.X.ToString("R",CultureInfo.InvariantCulture)+","+pt.Y.ToString("R",CultureInfo.InvariantCulture)))+"\t"+z.Category+"\t"+Uri.EscapeDataString(layer);
                 if(z.IsDeathMarker&&z.DeathTimeUtc.HasValue||z.FillArgb.HasValue)line+="\t"+(z.IsDeathMarker&&z.DeathTimeUtc.HasValue?z.DeathTimeUtc.Value.ToString("o",CultureInfo.InvariantCulture):"");
                 if(z.FillArgb.HasValue)line+="\t"+z.FillArgb.Value.ToString(CultureInfo.InvariantCulture);
                 total+=line.Length+2;
@@ -268,8 +268,8 @@ namespace ScumMiniMap {
             }
         }
         public static void Draw(Graphics g,IEnumerable<MapZone> zones,RectangleF rect,bool showPolygons,float fontSize=9f,bool showGasStations=true,HashSet<ZoneCategory> hidden=null,bool showLabels=true,bool smartLod=true,float zoom=1.0f) {
-            using(Font font=new Font("Segoe UI",Math.Max(6f,Math.Min(24f,fontSize)),FontStyle.Bold)) {
-                StringFormat sf=new StringFormat { Alignment=StringAlignment.Center,LineAlignment=StringAlignment.Center };
+            using(Font font=new Font("Segoe UI",Math.Max(6f,Math.Min(24f,fontSize)),FontStyle.Bold))
+            using(StringFormat sf=new StringFormat { Alignment=StringAlignment.Center,LineAlignment=StringAlignment.Center }) {
                 List<RectangleF> placed=new List<RectangleF>();
                 List<KeyValuePair<string,RectangleF>> labelItems=new List<KeyValuePair<string,RectangleF>>();
                 bool zoomedOut = smartLod && zoom < 2.5f;
@@ -358,11 +358,15 @@ namespace ScumMiniMap {
                         }
                     }
                 }
-                foreach(KeyValuePair<string,RectangleF> item in labelItems) {
-                    using(Brush bg=new SolidBrush(Color.FromArgb(180,12,17,22)))g.FillRectangle(bg,item.Value);
-                    using(Pen border=new Pen(Color.FromArgb(130,255,255,255),1f))g.DrawRectangle(border,item.Value.X,item.Value.Y,item.Value.Width,item.Value.Height);
-                    g.DrawString(item.Key,font,Brushes.Black,item.Value.X+item.Value.Width/2f+1f,item.Value.Y+item.Value.Height/2f+1f,sf);
-                    g.DrawString(item.Key,font,Brushes.White,item.Value.X+item.Value.Width/2f,item.Value.Y+item.Value.Height/2f,sf);
+                if(labelItems.Count>0) {
+                    using(Brush bg=new SolidBrush(Color.FromArgb(180,12,17,22)))
+                    using(Pen border=new Pen(Color.FromArgb(130,255,255,255),1f))
+                    foreach(KeyValuePair<string,RectangleF> item in labelItems) {
+                        g.FillRectangle(bg,item.Value);
+                        g.DrawRectangle(border,item.Value.X,item.Value.Y,item.Value.Width,item.Value.Height);
+                        g.DrawString(item.Key,font,Brushes.Black,item.Value.X+item.Value.Width/2f+1f,item.Value.Y+item.Value.Height/2f+1f,sf);
+                        g.DrawString(item.Key,font,Brushes.White,item.Value.X+item.Value.Width/2f,item.Value.Y+item.Value.Height/2f,sf);
+                    }
                 }
             }
         }
@@ -576,8 +580,8 @@ namespace ScumMiniMap {
             // names cannot overwrite another image or its coordinate TSV.
             string imports=Path.Combine(mapFolder,"imports");
             Directory.CreateDirectory(imports);
-            string id=Guid.NewGuid().ToString("N");
-            string stage=Path.Combine(imports,".pending-"+id),destination=Path.Combine(imports,id);
+            string id=Guid.NewGuid().ToString("N").Substring(0,12);
+            string stage=Path.Combine(imports,".p-"+id),destination=Path.Combine(imports,id);
             Directory.CreateDirectory(stage);
             try {
                 string extension=Path.GetExtension(sourcePath).ToLowerInvariant();
@@ -740,12 +744,14 @@ namespace ScumMiniMap {
         PointF moveStart;
         PointF[] moveOriginal;
         void ChangeZoneShape(int shape) {
-            int selected=GetSelectedZoneIndex();if(busy || selected<0||list.SelectedIndices.Count!=1)return;var zone=zones[selected];RememberOutline(zone);
-            float left=zone.Points.Min(p=>p.X)*map.Width,right=zone.Points.Max(p=>p.X)*map.Width,top=zone.Points.Min(p=>p.Y)*map.Height,bottom=zone.Points.Max(p=>p.Y)*map.Height;
+            int selected=GetSelectedZoneIndex();if(busy || selected<0||list.SelectedIndices.Count!=1)return;var zone=zones[selected];if(zone.Points==null||zone.Points.Length<2)return;RememberOutline(zone);
+            float mw=map!=null&&map.Width>0?map.Width:1024f,mh=map!=null&&map.Height>0?map.Height:1024f;
+            float left=zone.Points.Min(p=>p.X)*mw,right=zone.Points.Max(p=>p.X)*mw,top=zone.Points.Min(p=>p.Y)*mh,bottom=zone.Points.Max(p=>p.Y)*mh;
             float cx=(left+right)/2,cy=(top+bottom)/2,w=right-left,h=bottom-top;
+            if(w<=0&&h<=0)return;
             if(shape==1)w=h=Math.Min(w,h);
-            if(shape==2) { float radius=Math.Min(w,h)/2;zone.Points=Enumerable.Range(0,256).Select(i=>new PointF((cx+(float)Math.Cos(i*2*Math.PI/256)*radius)/map.Width,(cy+(float)Math.Sin(i*2*Math.PI/256)*radius)/map.Height)).ToArray(); }
-            else zone.Points=new[]{new PointF((cx-w/2)/map.Width,(cy-h/2)/map.Height),new PointF((cx+w/2)/map.Width,(cy-h/2)/map.Height),new PointF((cx+w/2)/map.Width,(cy+h/2)/map.Height),new PointF((cx-w/2)/map.Width,(cy+h/2)/map.Height)};
+            if(shape==2) { float radius=Math.Min(w,h)/2;zone.Points=Enumerable.Range(0,256).Select(i=>new PointF((cx+(float)Math.Cos(i*2*Math.PI/256)*radius)/mw,(cy+(float)Math.Sin(i*2*Math.PI/256)*radius)/mh)).ToArray(); }
+            else zone.Points=new[]{new PointF((cx-w/2)/mw,(cy-h/2)/mh),new PointF((cx+w/2)/mw,(cy-h/2)/mh),new PointF((cx+w/2)/mw,(cy+h/2)/mh),new PointF((cx-w/2)/mw,(cy+h/2)/mh)};
             DetachEditedSource(zone);drawingTool.SelectedIndex=5;RefreshViews();SetSelectedZoneIndex(selected);
         }
         void DetachEditedSource(MapZone zone) { zone.boundsReady=false;var origin=SourceFor(zone);if(origin!=null) { sourceZones.Remove(origin);importedSources.Remove(zone); } }
@@ -1265,11 +1271,12 @@ namespace ScumMiniMap {
         void SetRectangleDraft(PointF a,PointF b) {
             if(drawingTool.SelectedIndex==4) {
                 manualDraft.Clear();
-                double dx=(b.X-a.X)*map.Width,dy=(b.Y-a.Y)*map.Height;
+                float mw=map!=null&&map.Width>0?map.Width:1024f,mh=map!=null&&map.Height>0?map.Height:1024f;
+                double dx=(b.X-a.X)*mw,dy=(b.Y-a.Y)*mh;
                 double radius=Math.Sqrt(dx*dx+dy*dy);
-                radius=Math.Min(radius,Math.Min(Math.Min(a.X,1-a.X)*map.Width,Math.Min(a.Y,1-a.Y)*map.Height));
+                radius=Math.Min(radius,Math.Min(Math.Min(a.X,1-a.X)*mw,Math.Min(a.Y,1-a.Y)*mh));
                 if(radius<.01)return;
-                for(int i=0;i<256;i++) { double angle=2*Math.PI*i/256;manualDraft.Add(new PointF(a.X+(float)(Math.Cos(angle)*radius/map.Width),a.Y+(float)(Math.Sin(angle)*radius/map.Height))); }
+                for(int i=0;i<256;i++) { double angle=2*Math.PI*i/256;manualDraft.Add(new PointF(a.X+(float)(Math.Cos(angle)*radius/mw),a.Y+(float)(Math.Sin(angle)*radius/mh))); }
                 target.Invalidate();return;
             }
             manualDraft.Clear();if(Math.Abs(a.X-b.X)<.0001 || Math.Abs(a.Y-b.Y)<.0001)return;
@@ -1520,8 +1527,10 @@ namespace ScumMiniMap {
         void MoveZone(int direction) {
             if(busy)return;
             int idx=GetSelectedZoneIndex();
-            int targetIdx=idx+direction;
-            if(idx<0 || targetIdx<0 || targetIdx>=zones.Count)return;
+            int visPos=visibleIndices.IndexOf(idx);
+            int targetVis=visPos+direction;
+            if(visPos<0 || targetVis<0 || targetVis>=visibleIndices.Count)return;
+            int targetIdx=visibleIndices[targetVis];
             MapZone temp=zones[idx];zones[idx]=zones[targetIdx];zones[targetIdx]=temp;
             RefreshViews();SetSelectedZoneIndex(targetIdx);
         }
@@ -1573,8 +1582,8 @@ namespace ScumMiniMap {
                 return;
             }
             using(SaveFileDialog sfd=new SaveFileDialog {
-                Filter="JSON files (*.json)|*.json|TSV files (*.tsv)|*.tsv|All files (*.*)|*.*",
-                Title=Localization.Get("ZeExportTitle"),FileName="zones.json",InitialDirectory=Path.GetDirectoryName(path)
+                Filter="TSV files (*.tsv)|*.tsv|All files (*.*)|*.*",
+                Title=Localization.Get("ZeExportTitle"),FileName="zones.tsv",InitialDirectory=Path.GetDirectoryName(path)
             }) {
                 if(sfd.ShowDialog(DialogOwner)==DialogResult.OK) {
                     try {
@@ -1589,7 +1598,7 @@ namespace ScumMiniMap {
         void ImportFile() {
             if(busy)return;
             using(OpenFileDialog ofd=new OpenFileDialog {
-                Filter="Zone files (*.json;*.tsv)|*.json;*.tsv|All files (*.*)|*.*",
+                Filter="TSV files (*.tsv)|*.tsv|All files (*.*)|*.*",
                 Title=Localization.Get("ZeImportTitle"),InitialDirectory=Path.GetDirectoryName(path)
             }) {
                 if(ofd.ShowDialog(DialogOwner)==DialogResult.OK) {
@@ -1844,35 +1853,53 @@ namespace ScumMiniMap {
             }
             if(busy)DrawSpinner(g,target.ClientRectangle,Localization.Get("ZeAligningLocally"));
         }
+        sealed class ReferenceZoneComparer : IEqualityComparer<MapZone> {
+            public static readonly ReferenceZoneComparer Instance = new ReferenceZoneComparer();
+            public bool Equals(MapZone x, MapZone y) { return ReferenceEquals(x, y); }
+            public int GetHashCode(MapZone obj) { return System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(obj); }
+        }
         void DrawDetected(Graphics g,List<MapZone> items,RectangleF rect,bool isSource=false) {
             if(fillZones) ZoneStore.Draw(g,items,rect,true,9f,false,null,false);
-            else {
-                foreach(MapZone item in items) {
-                    if(item.Points==null || item.Points.Length<2) continue;
-                    PointF[] pts=item.Points.Select(p=>new PointF(rect.X+p.X*rect.Width,rect.Y+p.Y*rect.Height)).ToArray();
-                    using(Pen pen=new Pen(Color.FromArgb(item.Argb),2f)) {
-                        if(pts.Length>=3) g.DrawPolygon(pen,pts);
-                        else g.DrawLines(pen,pts);
-                    }
-                }
+            var indexMap=new Dictionary<MapZone,int>(zones.Count,isSource?(IEqualityComparer<MapZone>)ReferenceZoneComparer.Instance:EqualityComparer<MapZone>.Default);
+            for(int zi=0;zi<zones.Count;zi++) {
+                var key=isSource?SourceFor(zones[zi]):zones[zi];
+                if(key!=null && !indexMap.ContainsKey(key)) indexMap[key]=zi;
             }
             var selectedZones=new HashSet<MapZone>(SelectedZoneIndices().Select(i=>isSource?SourceFor(zones[i]):zones[i]).Where(z=>z!=null));
-            for(int i=0;i<items.Count;i++) {
-                PointF[] points=items[i].Points.Select(p=>new PointF(rect.X+p.X*rect.Width,rect.Y+p.Y*rect.Height)).ToArray();
-                if(selectedZones.Contains(items[i])) {
-                    if(points.Length>=3) {
-                        using(Pen bgPen=new Pen(Color.FromArgb(200,0,0,0),4.5f))g.DrawPolygon(bgPen,points);
-                        using(Pen pen=new Pen(OverlayTheme.Accent,2.5f))g.DrawPolygon(pen,points);
-                    } else {
-                        using(Pen bgPen=new Pen(Color.FromArgb(200,0,0,0),4.5f))g.DrawEllipse(bgPen,points[0].X-12,points[0].Y-12,24,24);
-                        using(Pen pen=new Pen(OverlayTheme.Accent,2.5f))g.DrawEllipse(pen,points[0].X-12,points[0].Y-12,24,24);
+            using(Pen selBgPen=new Pen(Color.FromArgb(200,0,0,0),4.5f))
+            using(Pen selAccentPen=new Pen(OverlayTheme.Accent,2.5f)) {
+                for(int i=0;i<items.Count;i++) {
+                    var item=items[i];
+                    if(item.Points==null || item.Points.Length==0) continue;
+                    PointF[] points=new PointF[item.Points.Length];
+                    float sumX=0,sumY=0;
+                    for(int p=0;p<item.Points.Length;p++) {
+                        float px=rect.X+item.Points[p].X*rect.Width;
+                        float py=rect.Y+item.Points[p].Y*rect.Height;
+                        points[p]=new PointF(px,py);
+                        sumX+=px; sumY+=py;
                     }
+                    if(!fillZones && points.Length>=2) {
+                        using(Pen pen=new Pen(Color.FromArgb(item.Argb),2f)) {
+                            if(points.Length>=3) g.DrawPolygon(pen,points);
+                            else g.DrawLines(pen,points);
+                        }
+                    }
+                    if(selectedZones.Contains(item)) {
+                        if(points.Length>=3) {
+                            g.DrawPolygon(selBgPen,points);
+                            g.DrawPolygon(selAccentPen,points);
+                        } else {
+                            g.DrawEllipse(selBgPen,points[0].X-12,points[0].Y-12,24,24);
+                            g.DrawEllipse(selAccentPen,points[0].X-12,points[0].Y-12,24,24);
+                        }
+                    }
+                    float x=sumX/points.Length,y=sumY/points.Length;
+                    int zi;
+                    int num=(indexMap.TryGetValue(item,out zi)?zi:i)+1;
+                    g.DrawString(num.ToString(),Font,Brushes.Black,x+1,y+1);
+                    g.DrawString(num.ToString(),Font,Brushes.White,x,y);
                 }
-                float x=points.Average(p=>p.X),y=points.Average(p=>p.Y);
-                int num = (isSource?zones.FindIndex(zone=>Object.ReferenceEquals(SourceFor(zone),items[i])):zones.IndexOf(items[i])) + 1;
-                if(num <= 0) num = i + 1;
-                g.DrawString(num.ToString(),Font,Brushes.Black,x+1,y+1);
-                g.DrawString(num.ToString(),Font,Brushes.White,x,y);
             }
         }
     }

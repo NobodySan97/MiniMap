@@ -17,6 +17,7 @@ class SquadUiTests {
     static void Check(bool v,string n) { if(!v)throw new Exception(n);Console.WriteLine("PASS: "+n); }
     static void CheckSettingsPolish(object runtime,string folder) {
         var engine=Get(runtime,"engine");var asm=runtime.GetType().Assembly;var assigned=new Dictionary<object,int>();
+        var privatePositionsLabel=(string)asm.GetType("ScumMiniMap.Localization").GetMethod("Get").Invoke(null,new object[]{"PrivatePositions"});
         var window=(Window)Call(runtime,"BuildSettings",0);window.ShowActivated=false;window.Show();Pump();
         try {
             var nav=Children(window).OfType<ListBox>().Single(c=>c.Tag as string=="settings-categories");
@@ -30,7 +31,7 @@ class SquadUiTests {
                 Check(tags.Contains("auto-launch-scum")== (index==0),"Startup is isolated to General: "+index);
                 Check(tags.Contains("text:MapPlacement")== (index==2),"Map placement is isolated to Appearance: "+index);
                 Check(tags.Contains("open-admin-commands")== (index==5),"Admin tools are isolated to Tools: "+index);
-                Check(Children(window).OfType<Button>().Any(b=>b.Content as string=="Private positions")== (index==4),"Group entry is isolated to Groups and routes: "+index);
+                Check(Children(window).OfType<Button>().Any(b=>b.Content as string==privatePositionsLabel)== (index==4),"Group entry is isolated to Groups and routes: "+index);
                 Capture(window,Path.Combine(folder,"settings-after-en-"+index+".png"));
             }
             var category=runtime.GetType().GetMethod("SettingsCategory",BindingFlags.Static|BindingFlags.NonPublic);
@@ -39,7 +40,8 @@ class SquadUiTests {
                 var control=(System.Windows.Forms.Control)Get(setting,"Control");bool replaced=(string)Get(setting,"GroupKey")=="ShortcutHeading"&&control is System.Windows.Forms.Panel||control.Text=="Getting Started Guide..."||control.Text=="SCUM and MiniMap key rebinding wizard...";
                 Check(replaced||assigned.ContainsKey(setting)&&assigned[setting]==(int)category.Invoke(null,new[]{setting}),"Existing setting is retained or has a direct guide/binding replacement: "+Get(setting,"GroupKey")+" / "+control.Text);
             }
-            select(1);Check(Children(window).OfType<Button>().Count(b=>b.MinWidth==88)==20,"Shortcuts retains all seventeen MiniMap actions and three SCUM bindings");
+            int actionCount=((Array)asm.GetType("ScumMiniMap.AppControlBindings").GetField("AllActions").GetValue(null)).Length;
+            select(1);Check(Children(window).OfType<Button>().Count(b=>b.MinWidth==88)==actionCount+3,"Shortcuts retains all "+actionCount+" MiniMap actions and three SCUM bindings");
             select(3);var input=Children(window).OfType<TextBox>().First(t=>t.Resources.Contains("commit-number"));string valid=input.Text;input.Text="invalid";select(0);
             Check(((ListBoxItem)nav.SelectedItem).Tag as string=="settings-category:3"&&input.Text=="invalid"&&System.Windows.Automation.AutomationProperties.GetItemStatus(input).Length>0,"Category switching retains and explains invalid numeric edits");
             var tracking=Children(window).OfType<Expander>().Single(e=>e.Tag as string=="settings-section:SecTrackingZoom");tracking.IsExpanded=false;select(0);
@@ -77,8 +79,9 @@ class SquadUiTests {
         var asm=runtime.GetType().Assembly;var engine=Get(runtime,"engine");var surface=asm.GetType("ScumMiniMap.WpfMapSurface");
         Func<int,string> seed=i=>(string)surface.GetMethod("PaletteSeed",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{i});
         Func<string,Color> colour=id=>((SolidColorBrush)surface.GetMethod("MemberInk",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{id})).Color;
-        var seeds=Enumerable.Range(0,16).Select(seed).ToArray();
-        Check(seeds.Distinct().Count()==16&&seeds.Select(s=>colour(s+new string('0',24))).Distinct().Count()==16,"Member palette has 16 distinct shared identity colours");
+        int paletteCount=(int)surface.GetField("MemberPaletteCount",BindingFlags.Static|BindingFlags.NonPublic).GetRawConstantValue();
+        var seeds=Enumerable.Range(0,paletteCount).Select(seed).ToArray();
+        Check(seeds.Distinct().Count()==paletteCount&&seeds.Select(s=>colour(s+new string('0',24))).Distinct().Count()==paletteCount,"Member palette has "+paletteCount+" distinct shared identity colours");
         Check(seeds.All(s=>colour(s+new string('0',24))==colour(Guid.NewGuid().ToString("N")+":"+s+new string('f',24))),"Chosen colour is consistent across groups and fresh replay identities");
         var mapState=Activator.CreateInstance(asm.GetType("ScumMiniMap.WpfMapState"),true);var peerType=asm.GetType("ScumMiniMap.PrivatePositions+Peer");var peer=Activator.CreateInstance(peerType,true);Set(peer,"Id",seeds[0]+new string('a',24));Set(peer,"Name","Stationary member");Set(peer,"Position",Get(engine,"position"));var peers=Array.CreateInstance(peerType,1);peers.SetValue(peer,0);Set(mapState,"Peers",peers);
         var visualIdentity=runtime.GetType().GetMethod("VisualIdentity",BindingFlags.Static|BindingFlags.NonPublic);string oldVisual=(string)visualIdentity.Invoke(null,new[]{mapState});Set(peer,"Id",seeds[8]+new string('b',24));
@@ -98,7 +101,7 @@ class SquadUiTests {
             try {
                 var window=(Window)Call(runtime,"BuildRelayGroups");window.ShowActivated=false;window.Show();Pump();
                 var choices=Children(window).OfType<Button>().Where(b=>(b.Tag as string??"").StartsWith("member-colour:")).ToArray();
-                Check(choices.Length==16&&choices.All(b=>System.Windows.Automation.AutomationProperties.GetName(b).Length>0),"Group screen exposes 16 named colour choices");
+                Check(choices.Length==paletteCount&&choices.All(b=>System.Windows.Automation.AutomationProperties.GetName(b).Length>0),"Group screen exposes "+paletteCount+" named colour choices");
                 choices[8].RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Check((string)Get(store,"MemberColorSeed")==seeds[8]&&((string)choices[8].Content).StartsWith("✓ "),"A colour click saves the selected shared colour and marks it with a text check");window.Close();
                 var localization=asm.GetType("ScumMiniMap.Localization");var language=localization.GetProperty("Current");

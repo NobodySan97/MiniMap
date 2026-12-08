@@ -24,7 +24,14 @@ namespace ScumMiniMap {
         static readonly Dictionary<string,Task<string>> names=new Dictionary<string,Task<string>>();
         internal static Task<string> Name(string id) {
             if(Url(id)==null)return Task.FromResult<string>(null);
-            lock(names) { Task<string> found;if(names.TryGetValue(id,out found))return found;return names[id]=Task.Run(()=>FetchName(id)); }
+            lock(names) {
+                Task<string> found;
+                if(names.TryGetValue(id,out found)) {
+                    if(!found.IsCompleted || (!found.IsFaulted && !found.IsCanceled && found.Result!=null))return found;
+                    names.Remove(id);
+                }
+                return names[id]=Task.Run(()=>FetchName(id));
+            }
         }
         static async Task<string> FetchName(string id) {
             await slots.WaitAsync();
@@ -160,6 +167,8 @@ namespace ScumMiniMap {
                 if(version==0)db.Transaction(()=> {
                     db.Execute("CREATE TABLE assets(server TEXT NOT NULL,kind TEXT NOT NULL,id TEXT NOT NULL,name TEXT NOT NULL,owner TEXT NOT NULL,owner_db TEXT NOT NULL,alias TEXT NOT NULL,x TEXT NOT NULL,y TEXT NOT NULL,z TEXT NOT NULL,seen TEXT NOT NULL,last_access TEXT NOT NULL,PRIMARY KEY(server,kind,id))");
                     db.Execute("CREATE TABLE members(server TEXT NOT NULL,id TEXT NOT NULL,squad_id TEXT NOT NULL,squad_name TEXT NOT NULL,platform TEXT NOT NULL,name TEXT NOT NULL,rank TEXT NOT NULL,status TEXT NOT NULL,seen TEXT NOT NULL,PRIMARY KEY(server,id))");
+                    db.Execute("CREATE INDEX IF NOT EXISTS idx_members_server_squad ON members(server,squad_id)");
+                    db.Execute("CREATE INDEX IF NOT EXISTS idx_assets_server_kind_owner ON assets(server,kind,owner)");
                     db.Execute("PRAGMA user_version=1");
                 });
             });
@@ -174,11 +183,25 @@ namespace ScumMiniMap {
                     db.Execute("DELETE FROM assets WHERE server=? AND kind='Flag' AND owner IN (SELECT id FROM members WHERE server=? AND squad_id=?)",server,server,parsed.SquadId);
                     db.Execute("DELETE FROM members WHERE server=? AND squad_id=?",server,parsed.SquadId);
                 }
-                foreach(var asset in parsed.Assets)db.Execute("INSERT OR REPLACE INTO assets VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",server,asset.Kind,asset.Id,asset.Name,asset.OwnerId,asset.OwnerDatabaseId,asset.AliasId,
-                    asset.Location.X.ToString("R",CultureInfo.InvariantCulture),asset.Location.Y.ToString("R",CultureInfo.InvariantCulture),asset.Location.Z.ToString("R",CultureInfo.InvariantCulture),asset.SeenUtc.ToString("o",CultureInfo.InvariantCulture),asset.LastAccess);
-                foreach(var member in parsed.Members)db.Execute("INSERT OR REPLACE INTO members VALUES(?,?,?,?,?,?,?,?,?)",server,member.Id,parsed.SquadId,parsed.SquadName,member.PlatformName,member.Name,member.Rank,member.Status,seen.ToUniversalTime().ToString("o",CultureInfo.InvariantCulture));
-                foreach(var squad in parsed.Squads)foreach(var member in squad.Members)db.Execute("INSERT OR REPLACE INTO members VALUES(?,?,?,?,?,?,?,?,?)",server,member.Id,squad.SquadId,squad.SquadName,member.PlatformName,member.Name,member.Rank,
-                    onlineIds==null?"Unknown":onlineIds.Contains(member.Id)?"Online":"Offline",seen.ToUniversalTime().ToString("o",CultureInfo.InvariantCulture));
+                if(parsed.Assets.Count>0) {
+                    using(var insertAsset=db.Prepare("INSERT OR REPLACE INTO assets VALUES(?,?,?,?,?,?,?,?,?,?,?,?)")) {
+                        foreach(var asset in parsed.Assets)insertAsset.Execute(server,asset.Kind,asset.Id,asset.Name,asset.OwnerId,asset.OwnerDatabaseId,asset.AliasId,
+                            asset.Location.X.ToString("R",CultureInfo.InvariantCulture),asset.Location.Y.ToString("R",CultureInfo.InvariantCulture),asset.Location.Z.ToString("R",CultureInfo.InvariantCulture),asset.SeenUtc.ToString("o",CultureInfo.InvariantCulture),asset.LastAccess);
+                    }
+                }
+                if(parsed.Members.Count>0) {
+                    string seenIso=seen.ToUniversalTime().ToString("o",CultureInfo.InvariantCulture);
+                    using(var insertMember=db.Prepare("INSERT OR REPLACE INTO members VALUES(?,?,?,?,?,?,?,?,?)")) {
+                        foreach(var member in parsed.Members)insertMember.Execute(server,member.Id,parsed.SquadId,parsed.SquadName,member.PlatformName,member.Name,member.Rank,member.Status,seenIso);
+                    }
+                }
+                if(parsed.Squads.Count>0) {
+                    string seenIso=seen.ToUniversalTime().ToString("o",CultureInfo.InvariantCulture);
+                    using(var insertSquadMember=db.Prepare("INSERT OR REPLACE INTO members VALUES(?,?,?,?,?,?,?,?,?)")) {
+                        foreach(var squad in parsed.Squads)foreach(var member in squad.Members)insertSquadMember.Execute(server,member.Id,squad.SquadId,squad.SquadName,member.PlatformName,member.Name,member.Rank,
+                            onlineIds==null?"Unknown":onlineIds.Contains(member.Id)?"Online":"Offline",seenIso);
+                    }
+                }
             });
         }
         internal static IList<AdminAsset> CompleteFlagPages(IList<AdminProfileImport> pages) {
@@ -194,8 +217,12 @@ namespace ScumMiniMap {
             server=PlayerDatabase.ServerName(server).ToUpperInvariant();var assets=CompleteFlagPages(pages);
             using(var db=Open())db.Transaction(()=> {
                 db.Execute("DELETE FROM assets WHERE server=? AND kind='Flag'",server);
-                foreach(var asset in assets)db.Execute("INSERT INTO assets VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",server,asset.Kind,asset.Id,asset.Name,asset.OwnerId,asset.OwnerDatabaseId,asset.AliasId,
-                    asset.Location.X.ToString("R",CultureInfo.InvariantCulture),asset.Location.Y.ToString("R",CultureInfo.InvariantCulture),asset.Location.Z.ToString("R",CultureInfo.InvariantCulture),asset.SeenUtc.ToString("o",CultureInfo.InvariantCulture),asset.LastAccess);
+                if(assets.Count>0) {
+                    using(var insertFlag=db.Prepare("INSERT INTO assets VALUES(?,?,?,?,?,?,?,?,?,?,?,?)")) {
+                        foreach(var asset in assets)insertFlag.Execute(server,asset.Kind,asset.Id,asset.Name,asset.OwnerId,asset.OwnerDatabaseId,asset.AliasId,
+                            asset.Location.X.ToString("R",CultureInfo.InvariantCulture),asset.Location.Y.ToString("R",CultureInfo.InvariantCulture),asset.Location.Z.ToString("R",CultureInfo.InvariantCulture),asset.SeenUtc.ToString("o",CultureInfo.InvariantCulture),asset.LastAccess);
+                    }
+                }
             });
         }
         internal IList<AdminAsset> Assets(string server) {
@@ -223,12 +250,12 @@ namespace ScumMiniMap {
         }
         internal IDictionary<string,int> SquadFlagCounts(string server) {
             server=PlayerDatabase.ServerName(server).ToUpperInvariant();var result=new Dictionary<string,int>();
-            using(var db=Open())using(var query=db.Prepare("SELECT m.id,CAST(COUNT(DISTINCT a.id) AS TEXT) FROM members m JOIN members owner ON owner.server=m.server AND owner.squad_id=m.squad_id JOIN assets a ON a.server=owner.server AND a.owner=owner.id AND a.kind='Flag' WHERE m.server=? GROUP BY m.id",server))while(query.Read())result[query.Text(0)]=int.Parse(query.Text(1),CultureInfo.InvariantCulture);
+            using(var db=Open())using(var query=db.Prepare("SELECT m.id,COUNT(DISTINCT a.id) FROM members m JOIN members owner ON owner.server=m.server AND owner.squad_id=m.squad_id JOIN assets a ON a.server=owner.server AND a.owner=owner.id AND a.kind='Flag' WHERE m.server=? GROUP BY m.id",server))while(query.Read())result[query.Text(0)]=(int)query.Long(1);
             return result;
         }
         internal IDictionary<string,int> SquadSizes(string server) {
             server=PlayerDatabase.ServerName(server).ToUpperInvariant();var result=new Dictionary<string,int>();
-            using(var db=Open())using(var query=db.Prepare("SELECT m.id,CAST(COUNT(other.id) AS TEXT) FROM members m JOIN members other ON other.server=m.server AND other.squad_id=m.squad_id WHERE m.server=? GROUP BY m.id",server))while(query.Read())result[query.Text(0)]=int.Parse(query.Text(1),CultureInfo.InvariantCulture);
+            using(var db=Open())using(var query=db.Prepare("SELECT m.id,COUNT(other.id) FROM members m JOIN members other ON other.server=m.server AND other.squad_id=m.squad_id WHERE m.server=? GROUP BY m.id",server))while(query.Read())result[query.Text(0)]=(int)query.Long(1);
             return result;
         }
         internal string Squad(string server,string id) {
@@ -327,12 +354,13 @@ namespace ScumMiniMap {
             return report.Kind=="Flags"?Localization.T("ProfileFlagPageImported",report.Page,report.TotalPages):Localization.T("ProfileImportDone",scope);
         }
         void ClearAdminProfileMarkers() { adminProfileMarkers=new List<AdminAsset>().AsReadOnly();adminPlayerRevision++;canvas.Invalidate();overlay.Invalidate(); }
+        static readonly Font TileHeaderFont=new Font("Segoe UI",12f,FontStyle.Bold);
         internal static Panel CreateAdminPlayerTile(AdminPlayer player,int vehicles,int flags,Action<string> open,Action<bool> teleport=null,bool onlineNames=false) {
             var tile=new Panel { Name="PlayerTile_"+player.Id,Width=295,Height=260,Margin=new Padding(4),Padding=new Padding(10),BackColor=Color.FromArgb(38,43,49) };
             // Build and style the detached card as one layout transaction. Repeated
             // Dock/Font changes otherwise lay out every intermediate control tree.
             tile.SuspendLayout();
-            var title=new Label { Dock=DockStyle.Top,Height=28,Font=new Font("Segoe UI",12f,FontStyle.Bold),Text=player.Name,AutoEllipsis=true };
+            var title=new Label { Dock=DockStyle.Top,Height=28,Font=TileHeaderFont,Text=player.Name,AutoEllipsis=true };
             var identity=new Label { Dock=DockStyle.Fill,Text=player.PlatformName+"\n"+Localization.Get(player.InSnapshot?"PlayersSnapshot":player.Location==null?"ProfileImportedMember":"PlayersHistory")+"\n"+Localization.T("ProfileObservation",player.SeenUtc.ToLocalTime().ToString("g")),AutoEllipsis=true };
             var steam=SteamProfileButton(player.Id,onlineNames);
             var heading=new Panel { Dock=DockStyle.Top,Height=56 };
@@ -516,7 +544,10 @@ namespace ScumMiniMap {
                 form=CreateAdminProfileForm(player,page);form.Tag=key;form.TopMost=true;
                 adminProfileWindows.Add(form);var tracked=form;
                 tracked.Disposed+=(s,e)=>adminProfileWindows.Remove(tracked);
-                Disposed+=(s,e)=>tracked.Dispose();ProtectToolWindow(tracked);
+                EventHandler onParentDisposed=(s,e)=> { if(!tracked.IsDisposed)tracked.Dispose(); };
+                Disposed+=onParentDisposed;
+                tracked.Disposed+=(s,e)=>Disposed-=onParentDisposed;
+                ProtectToolWindow(tracked);
             }
             var tabs=form.Controls.Find("ProfilePages",true).OfType<TabControl>().First();
             tabs.SelectedTab=tabs.TabPages.Cast<TabPage>().FirstOrDefault(tab=>tab.Name==page)??tabs.TabPages[0];
@@ -531,7 +562,7 @@ namespace ScumMiniMap {
         internal Form CreateAdminProfileForm(AdminPlayer player,string page="Overview") {
             var uiContext=new WindowsFormsSynchronizationContext();
             string scope=adminPlayerServer;
-            var form=new AdminPlayersWindow { SuppressActivation=diagnosticMode,Text=Localization.T("ProfileTitle",player.Name),ClientSize=new Size(980,700),MinimumSize=new Size(780,580),StartPosition=FormStartPosition.CenterScreen,Font=new Font("Segoe UI",9f),ShowInTaskbar=false };
+            var form=new AdminPlayersWindow { SuppressActivation=diagnosticMode,Text=Localization.T("ProfileTitle",player.Name),ClientSize=new Size(980,700),MinimumSize=new Size(780,580),StartPosition=FormStartPosition.CenterScreen,Font=OverlayTheme.CachedUiFont(9f),ShowInTaskbar=false };
             try {
                     var help=new FlowLayoutPanel { Dock=DockStyle.Top,Height=34,Padding=new Padding(12,0,12,0),WrapContents=false };
                     var steamLink=SteamProfileButton(player.Id,!diagnosticMode);steamLink.Dock=DockStyle.None;steamLink.Width=230;

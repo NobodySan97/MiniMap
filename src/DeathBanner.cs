@@ -16,13 +16,18 @@ namespace ScumMiniMap {
     // Pixels are processed locally and discarded; no OCR, saved images or calibration.
     internal static class DeathBannerDetector {
         sealed class Pixels {
+            [ThreadStatic] static byte[] sharedBuffer;
             internal readonly int Width,Height;
             internal readonly byte[] Data;
             internal Pixels(Bitmap image) {
-                Width=image.Width; Height=image.Height; Data=new byte[Width*Height*4];
+                Width=image.Width; Height=image.Height;
+                int bytes=Width*Height*4;
+                if(sharedBuffer==null || sharedBuffer.Length<bytes) sharedBuffer=new byte[bytes];
+                Data=sharedBuffer;
                 BitmapData bits=image.LockBits(new Rectangle(0,0,Width,Height),ImageLockMode.ReadOnly,PixelFormat.Format32bppArgb);
                 try {
-                    for(int y=0;y<Height;y++) Marshal.Copy(IntPtr.Add(bits.Scan0,y*bits.Stride),Data,y*Width*4,Width*4);
+                    if(bits.Stride==Width*4) Marshal.Copy(bits.Scan0,Data,0,bytes);
+                    else for(int y=0;y<Height;y++) Marshal.Copy(IntPtr.Add(bits.Scan0,y*bits.Stride),Data,y*Width*4,Width*4);
                 } finally { image.UnlockBits(bits); }
             }
             internal int Gray(int x,int y) { int i=(y*Width+x)*4; return (Data[i]+Data[i+1]+Data[i+2])/3; }
@@ -375,7 +380,8 @@ namespace ScumMiniMap {
             if(width<640 || height<360 || width>16384 || height>8640) return null;
             // Include the respawn choices beneath the heading, but exclude screen edges.
             Rectangle region=new Rectangle(rect.Left+width/10,rect.Top,width*8/10,height*8/10);
-            if(!SystemInformation.VirtualScreen.Contains(region) || (long)region.Width*region.Height>24L*1024*1024) return null;
+            region.Intersect(SystemInformation.VirtualScreen);
+            if(region.Width<480 || region.Height<270 || (long)region.Width*region.Height>24L*1024*1024) return null;
             try {
                 using(var image=new Bitmap(region.Width,region.Height)) {
                     using(var g=Graphics.FromImage(image)) {
