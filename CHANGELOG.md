@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.3.31] - 2026-12-08
+
+- **Outpost Safe-Zone Circles:** Added translucent green `#5FB846` trader safe-zone circles (`0.03125` normalized radius) around all four SCUM Outposts (`A0`, `B4`, `C2`, `Z3`) on the WPF tactical map, compact HUD, and legacy renderer, synchronized with POI category toggles.
+- **Vector Teardrop POI Pins:** Replaced plain single-letter circular POI markers with crisp Font Awesome vector teardrop pins colored by each category's background and icon colors (`PoiIcons`), keeping numbered badges cleanly for multi-POI clusters and adding Font Awesome Free CC BY 4.0 attribution in `ATTRIBUTION.md`.
+
 ## [2.3.30] - 2026-12-08
 
 - **HUD & Squad GPS:** Smoothed compact WPF HUD position and heading interpolation to 60 FPS with cached terrain rendering, and expanded the Squad GPS member swatch palette from 16 to 24 high-contrast colours.
