@@ -18,7 +18,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [2.3.29] - 2026-11-29
 
 - Simplified setup to one required tracking-key confirmation, with appearance and feature setup available as an optional continuation.
-
 - Removed gamepad input and its setup path.
 - Renamed the location sharing feature to Squad GPS. The host setup asks for the squad name and leader name before creating an invite.
 
