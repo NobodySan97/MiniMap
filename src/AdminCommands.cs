@@ -97,7 +97,7 @@ namespace ScumMiniMap {
                 lines.Add(Convert.ToBase64String(Encoding.UTF8.GetBytes(c.Name))+"\t"+Convert.ToBase64String(Encoding.UTF8.GetBytes(c.IsBoolean?c.ToggleBaseCommand():c.Command))+"\t"+(c.IsBoolean?"1":"0")+"\t"+Convert.ToBase64String(Encoding.UTF8.GetBytes(c.Quantity))+"\t"+Convert.ToBase64String(Encoding.UTF8.GetBytes(c.ExtraStrings))+"\t"+(c.ToggleNumeric?"1":"0")+"\t"+(c.NumericMode?"1":"0"));
             }
             string dir=Path.GetDirectoryName(path);if(!string.IsNullOrEmpty(dir))Directory.CreateDirectory(dir);
-            string temp=path+".tmp";
+            string temp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
             try {
                 File.WriteAllLines(temp,lines);
                 if(File.Exists(path))File.Replace(temp,path,null);else File.Move(temp,path);
@@ -909,7 +909,7 @@ namespace ScumMiniMap {
                     var change=new SidebarButton { Name="EditAdminCommand",Text=Localization.Get("AdminEditCommand"),Left=112,Top=38,Width=48,Height=22,
                         Anchor=AnchorStyles.Top|AnchorStyles.Right,AutoEllipsis=true };change.Click+=(s,e)=>requestEdit(command,false);
                     var remove=new SidebarButton { Name="RemoveAdminCommand",Text=Localization.Get("AdminRemoveCommand"),Left=166,Top=38,Width=64,Height=22,
-                        Anchor=AnchorStyles.Top|AnchorStyles.Right,AutoEllipsis=true };remove.Click+=(s,e)=>{ if(adminCommandBusy || relativeTeleportBusy || commandEditorPending || closing)return;commands.Remove(command);persist(); };
+                        Anchor=AnchorStyles.Top|AnchorStyles.Right,AutoEllipsis=true };remove.Click+=(s,e)=>{ if(adminCommandBusy || relativeTeleportBusy || commandEditorPending || closing)return;if(!diagnosticMode && MessageBox.Show(form,Localization.T("ConfirmRemoveAdminCommand",command.Name),Localization.Get("AdminRemoveCommand"),MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;commands.Remove(command);persist(); };
                     row.Controls.Add(send);
                     if(command.NumericMode) {
                         numericInput=new TextBox {Name="AdminNumericValue",Left=10,Top=38,Width=88,Height=22,Text=command.Quantity,MaxLength=32};

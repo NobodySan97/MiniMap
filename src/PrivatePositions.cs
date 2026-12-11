@@ -249,7 +249,7 @@ namespace ScumMiniMap {
             this.name=(name??"").Trim();if(this.name.Length<1||this.name.Length>32||this.name.Any(char.IsControl)||port<1024||port>65535)throw new ArgumentException();
             this.host=host;this.clock=clock??(()=>DateTime.UtcNow);
             Address=address;Port=port;
-            if(host) { listener=new System.Net.Sockets.TcpListener(System.Net.IPAddress.Any,port);listener.Start(8);ready=true;System.Threading.Tasks.Task.Run((Action)Accept); }
+            if(host) { var bind=string.Equals((address??"").Trim(),"127.0.0.1",StringComparison.Ordinal)||string.Equals((address??"").Trim(),"localhost",StringComparison.OrdinalIgnoreCase)?System.Net.IPAddress.Loopback:System.Net.IPAddress.Any;listener=new System.Net.Sockets.TcpListener(bind,port);listener.Start(8);ready=true;System.Threading.Tasks.Task.Run((Action)Accept); }
             else { if(string.IsNullOrWhiteSpace(address)||address.Length>253)throw new ArgumentException();System.Threading.Tasks.Task.Run(()=>Connect(address.Trim(),port)); }
             timer=new Timer(Tick,null,500,1000);
             if(host&&configureRouter)System.Threading.Tasks.Task.Run(()=> { firewallReady=PeerFirewall.Ensure(typeof(DirectPositions).Assembly.Location,port);firewallFinished=true; });
@@ -304,10 +304,13 @@ namespace ScumMiniMap {
             var header=new byte[4];ReadExact(stream,header);int size=System.Net.IPAddress.NetworkToHostOrder(BitConverter.ToInt32(header,0));
             if(size<64||size>PrivatePositions.MaximumPacketSize)throw new InvalidDataException();var packet=new byte[size];ReadExact(stream,packet);return packet;
         }
+        sealed class KickedException:IOException {}
+        internal volatile bool Kicked;
         byte[] ReadNetworkFrame(Stream stream) {
             if(!persistentMember)return ReadFrame(stream);
             while(true) {
                 var header=new byte[4];ReadExact(stream,header);uint raw=unchecked((uint)System.Net.IPAddress.NetworkToHostOrder(BitConverter.ToInt32(header,0)));int size=(int)(raw&0x7fffffff);
+                if(raw==0)throw new KickedException();
                 if(raw==1) { int mode=stream.ReadByte();if(mode!=0&&mode!=1)throw new InvalidDataException();lock(gate) { compactUpdates=mode==1;lastMarkerRevision=-1; }continue; }
                 if(size<64||size>PrivatePositions.MaximumPacketSize)throw new InvalidDataException();var packet=new byte[size];ReadExact(stream,packet);return packet;
             }
@@ -377,7 +380,7 @@ namespace ScumMiniMap {
                         publications[publication.Id]=publication;ready=true;
                     }
                 }
-            }catch(Exception e) { if(!host&&!stopped)lock(gate) { error=e.Message;if(e is InvalidDataException)ReconnectBlocked=true;ready=false;publications.Clear(); } }
+            }catch(Exception e) { if(!host&&!stopped)lock(gate) { error=e.Message;if(e is KickedException) { Kicked=true;ReconnectBlocked=true; }ready=false;publications.Clear(); } }
             finally { lock(gate) { links.Remove(link);if(host&&link.Id!=null)publications.Remove(link.Id);if(!host) { ready=false;publications.Clear(); } }link.Stream.Dispose();link.Client.Close(); }
         }
         void Tick(object unused) {
@@ -386,7 +389,10 @@ namespace ScumMiniMap {
                 Link[] connections;byte[][] packets;bool compact;var now=clock();
                 lock(gate) {
                     if(stopped)return;
-                    foreach(var stale in publications.Where(pair=>!PrivatePositions.Fresh(pair.Value.Seen,now)).Select(pair=>pair.Key).ToArray())publications.Remove(stale);
+                    foreach(var stale in publications.Where(pair=>!PrivatePositions.Fresh(pair.Value.Seen,now)).Select(pair=>pair.Key).ToArray()) {
+                        publications.Remove(stale);
+                        foreach(var link in links)link.Sequences.Remove(stale);
+                    }
                     bool valid=local!=null&&PrivatePositions.Fresh(updated,now);var p=local;
                     Publication previous;
                     if(Relay&&publications.TryGetValue(id,out previous)&&markerRevision==lastMarkerRevision&&now<nextFullMarkers&&now-previous.Seen<TimeSpan.FromSeconds(4)) {

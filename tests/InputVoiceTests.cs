@@ -925,15 +925,14 @@ static class InputVoiceTests {
         using(var hooks=new GameKeys((key,scan)=> {if(key==0x4D)maps++;else if(key==0x78)emergencies++;else shortcuts++;},(key,scan)=>key==0x4D||key==0x77||key==0x78,chat,()=>0x54,
             sharedGameBinding:(key,scan)=>key==0x4D,
             bypassInputGate:(key,scan)=>key==0x78)) {
+            IntPtr syntheticGame=new IntPtr(0x1234);hooks.ForegroundWindowOverride=()=>syntheticGame;
             var dispatch=Field<Control>(hooks,"keyboardDispatch");var keyType=typeof(GameKeys).GetNestedType("KeyboardData",BindingFlags.NonPublic);
             Exception failure=null;
             using(var completed=new ManualResetEvent(false)) {
                 dispatch.BeginInvoke(new Action(()=> {
                     IntPtr packet=Marshal.AllocHGlobal(Marshal.SizeOf(keyType));
                     try {
-                        IntPtr testWindow=Native.GetForegroundWindow();
-                        if(testWindow==IntPtr.Zero) { testWindow=dispatch.Handle; hooks.ForegroundWindowOverride=()=>testWindow; }
-                        SetField(hooks,"sampledGameWindow",testWindow);SetField(hooks,"wasFocused",true);
+                        SetField(hooks,"sampledGameWindow",syntheticGame);SetField(hooks,"wasFocused",true);
                         Func<int,uint,UIntPtr,bool,IntPtr> edge=(key,flags,tag,down)=> {
                             object data=Activator.CreateInstance(keyType);keyType.GetField("key").SetValue(data,(uint)key);
                             keyType.GetField("scan").SetValue(data,key==0x4D?0x32u:key==0x78?0x43u:0x14u);keyType.GetField("flags").SetValue(data,flags);keyType.GetField("extra").SetValue(data,tag);

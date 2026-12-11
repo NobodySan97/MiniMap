@@ -33,13 +33,13 @@ namespace ScumMiniMap {
             for(int i=0;i<a.Length;i++)if(a[i].X!=b[i].X||a[i].Y!=b[i].Y)return false;
             return true;
         }
-        internal void Update(PointF? origin,PointF[] stops,RoadRouteMode mode=RoadRouteMode.Shortest) {
+        internal void Update(PointF? origin,PointF[] stops,RoadRouteMode mode=RoadRouteMode.Shortest,bool preservePlan=false) {
             if(!Enum.IsDefined(typeof(RoadRouteMode),mode))throw new ArgumentOutOfRangeException("mode");
             if(stops==null||stops.Length<1||stops.Length>16||stops.Any(p=>!Valid(p))||origin.HasValue&&!Valid(origin.Value))throw new ArgumentException();
             lock(gate) {
                 if(disposed)return;
                 var copy=(PointF[])stops.Clone();
-                bool keepPlan=plan!=null&&plan.Mode==mode&&plan.HasOrigin&&origin.HasValue&&SameStops(lastStops,copy);
+                bool keepPlan=preservePlan||(plan!=null&&plan.Mode==mode&&plan.HasOrigin&&origin.HasValue&&SameStops(lastStops,copy));
                 pending=new Request { Revision=++revision,Mode=mode,Origin=origin,Stops=copy };
                 lastStops=copy;
                 if(!keepPlan)plan=null;
@@ -67,8 +67,9 @@ namespace ScumMiniMap {
                     bool good=route!=null&&route.Success&&route.Polyline!=null&&route.Polyline.Length>0&&route.Polyline.All(Valid);
                     legs.Add(good?new[]{from}.Concat(route.Polyline).Concat(new[]{to}).ToArray():new[]{from,to});verified.Add(good);
                     double length=route==null?double.NaN:route.TotalDistanceMeters;
-                    distance+=!double.IsNaN(length)&&!double.IsInfinity(length)&&length>=0?length:RoadRouter.DistanceMeters(from,to);
-                    if(good)seconds+=route.EstimatedSeconds;
+                    double legDistance=!double.IsNaN(length)&&!double.IsInfinity(length)&&length>=0?length:RoadRouter.DistanceMeters(from,to);
+                    distance+=legDistance;
+                    seconds+=good?route.EstimatedSeconds:legDistance/13.9;
                     from=to;
                 }
                 lock(gate)if(!disposed&&request.Revision==revision) { plan=new SquadRoutePlan { Revision=request.Revision,Legs=legs.ToArray(),Verified=verified.ToArray(),Distance=distance,EstimatedSeconds=seconds,Mode=request.Mode,HasOrigin=request.Origin.HasValue };busy=false; }

@@ -30,6 +30,7 @@ namespace ScumMiniMap {
                     if(!found.IsCompleted || (!found.IsFaulted && !found.IsCanceled && found.Result!=null))return found;
                     names.Remove(id);
                 }
+                if(names.Count>=2048)names.Clear();
                 return names[id]=Task.Run(()=>FetchName(id));
             }
         }

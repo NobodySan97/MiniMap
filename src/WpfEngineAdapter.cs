@@ -191,9 +191,15 @@ namespace ScumMiniMap {
         }
         internal MapZone WpfClickedTarget(PointF point,float hitRadius) {
             string name=null;bool mapObject=false;
-            var savedPoint=WpfAllZones().Where(z=>WpfCustomZone(z)&&z.Points!=null&&z.Points.Length>0&&z.Points.Length<3)
-                .Select(z=>new { Zone=z,Distance=(z.Points[0].X-point.X)*(z.Points[0].X-point.X)+(z.Points[0].Y-point.Y)*(z.Points[0].Y-point.Y) }).Where(z=>z.Distance<=hitRadius*hitRadius).OrderBy(z=>z.Distance).FirstOrDefault();
-            if(savedPoint!=null) { name=savedPoint.Zone.Name;mapObject=savedPoint.Zone.IsMapObject; }
+            float hitSq=hitRadius*hitRadius;
+            float bestDistSq=hitSq;
+            MapZone bestSaved=null;
+            foreach(var z in WpfAllZones()) {
+                if(!WpfCustomZone(z)||z.Points==null||z.Points.Length==0||z.Points.Length>=3)continue;
+                float dx=z.Points[0].X-point.X,dy=z.Points[0].Y-point.Y,d2=dx*dx+dy*dy;
+                if(d2<=bestDistSq) { bestDistSq=d2;bestSaved=z; }
+            }
+            if(bestSaved!=null) { name=bestSaved.Name;mapObject=bestSaved.IsMapObject; }
             if(string.IsNullOrWhiteSpace(name)&&scumMap!=null) {
                 var marker=scumMap.FindClosestMarker(point,hitRadius,true);
                 if(marker!=null) { name=scumMap.GetMarkerDisplayName(marker);mapObject=true; }
@@ -210,9 +216,12 @@ namespace ScumMiniMap {
                 if(bestArea!=null) { name=bestArea.Name;mapObject=bestArea.IsMapObject; }
             }
             if(string.IsNullOrWhiteSpace(name)&&scumMap!=null) {
-                var town=scumMap.Settlements.Select(t=>new { Town=t,Distance=(t.X-point.X)*(t.X-point.X)+(t.Y-point.Y)*(t.Y-point.Y) })
-                    .Where(t=>t.Distance<=t.Town.Radius*t.Town.Radius).OrderBy(t=>t.Distance).FirstOrDefault();
-                if(town!=null) { name=town.Town.Name;mapObject=true; }
+                float bestTownDist=float.MaxValue;string bestTown=null;
+                foreach(var t in scumMap.Settlements) {
+                    float dx=t.X-point.X,dy=t.Y-point.Y,d2=dx*dx+dy*dy;
+                    if(d2<=t.Radius*t.Radius&&d2<bestTownDist) { bestTownDist=d2;bestTown=t.Name; }
+                }
+                if(bestTown!=null) { name=bestTown;mapObject=true; }
             }
             if(string.IsNullOrWhiteSpace(name))name=DestinationSearch.Sector(point);
             return new MapZone { Name=name,IsMapObject=mapObject,Points=new[]{point} };

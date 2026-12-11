@@ -29,7 +29,7 @@ namespace ScumMiniMap {
                 bits=data;
             }
         }
-        internal bool IsWaterForPresentation(float x,float y) { return Water(x,y); }
+        internal bool IsWaterForPresentation(float x,float y) { return bits!=null && Water(x,y); }
         bool Water(float x,float y) {
             if(!IsLoaded||float.IsNaN(x)||float.IsNaN(y)||x<0||y<0||x>1||y>1) return true;
             int ix=Math.Min(width-1,(int)(x*width)),iy=Math.Min(height-1,(int)(y*height));
@@ -126,6 +126,7 @@ namespace ScumMiniMap {
         private double[] gScores;
         private HalfEdge[] cameFrom;
         private uint[] visitedEpoch;
+        private uint[] closedEpoch;
         private uint currentEpoch;
         private MinHeap pq;
 
@@ -269,7 +270,9 @@ namespace ScumMiniMap {
             gScores = new double[totalNodes];
             cameFrom = new HalfEdge[totalNodes];
             visitedEpoch = new uint[totalNodes];
+            closedEpoch = new uint[totalNodes];
             currentEpoch = 1;
+            nodesList = null;
             pq = new MinHeap(1024);
 
             IsLoaded = true;
@@ -692,7 +695,7 @@ namespace ScumMiniMap {
             int reached=-1;bool endAtU=true;
             var line=new List<PointF>();var junctions=new List<int>();
             lock(searchLock) {
-                currentEpoch++;if(currentEpoch==0) { Array.Clear(visitedEpoch,0,visitedEpoch.Length);currentEpoch=1; }
+                currentEpoch++;if(currentEpoch==0) { Array.Clear(visitedEpoch,0,visitedEpoch.Length);Array.Clear(closedEpoch,0,closedEpoch.Length);currentEpoch=1; }
                 pq.Clear();
                 int[] roots={first.U,first.V};double[] rootLengths={startU,startV};
                 for(int i=0;i<2;i++) {
@@ -706,7 +709,9 @@ namespace ScumMiniMap {
                 while(pq.Count>0&&pq.Minimum<best) {
                     double poppedG;
                     int current=pq.Pop(out poppedG);
+                    if(closedEpoch[current]==currentEpoch)continue;
                     if(visitedEpoch[current]==currentEpoch&&poppedG>gScores[current])continue;
+                    closedEpoch[current]=currentEpoch;
                     double currentCost=gScores[current];
                     if(current==last.U||current==last.V) {
                         bool atU=current==last.U&&(last.U!=last.V||endU<=endV);

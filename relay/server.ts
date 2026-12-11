@@ -162,10 +162,12 @@ export function createRelay(options: tls.TlsOptions, budget: {take(bytes: number
     for (const peer of group) if (members.get(peer)?.id === memberId) return true;
     return false;
   };
-  const announce = (room: string) => {
-    const group = rooms.get(room);if (!group) return;
-    let enabled = true;
-    for (const peer of group) if (peer.destroyed || !members.get(peer)?.compact) { enabled = false; break; }
+  const roomCompact = new Map<string, boolean>();
+  const announce = (room: string, force = true) => {
+    const group = rooms.get(room);if (!group) { roomCompact.delete(room);return; }
+    const enabled = [...group].every(peer => !peer.destroyed && members.get(peer)?.compact);
+    if (!force && roomCompact.get(room) === enabled) return;
+    roomCompact.set(room, enabled);
     for (const peer of group) if (members.get(peer)?.compact && !peer.destroyed) {
       if (peer.writableLength+5 > 262144 || !spend(266)) { peer.destroy();continue; }
       peer.write(Buffer.from([0,0,0,1,enabled?1:0]));
@@ -197,7 +199,7 @@ export function createRelay(options: tls.TlsOptions, budget: {take(bytes: number
       recognized();
       controls.delete(socket);
       members.delete(socket);
-      if (room) { const group = rooms.get(room); group?.delete(socket); if (!group?.size) rooms.delete(room);else announce(room); }
+      if (room) { const group = rooms.get(room); group?.delete(socket); if (!group?.size) { rooms.delete(room); roomCompact.delete(room); } else announce(room, false); }
     });
     let processing: Promise<void> = Promise.resolve(), queuedBytes = 0;
     socket.on('data', (chunk: Buffer) => {
@@ -295,7 +297,7 @@ export function createRelay(options: tls.TlsOptions, budget: {take(bytes: number
         room = pendingRoom;
         members.set(socket, pendingMember);
         current.add(socket); rooms.set(room, current); buffer = end + 1 >= buffer.length ? Buffer.alloc(0) : buffer.subarray(end + 1);
-        socket.write('OK\n');announce(room);
+        socket.write('OK\n');announce(room, true);
       }
       while (buffer.length >= 4) {
         const rawSize = buffer.readUInt32BE(0), compact = !!(rawSize & 0x80000000), size = rawSize & 0x7fffffff;

@@ -163,7 +163,7 @@ try {
         try {
             $exe=[IO.File]::ReadAllText($enabled).Trim()
             Invoke-ScumWatchCycle $state (Get-ScumRunning) ([DateTime]::UtcNow) $exe
-        }catch { try { Add-Content -LiteralPath (Join-Path $PSScriptRoot 'watcher.log') -Value ($_.Exception.Message) } catch {} }
+        }catch { $message=$_.Exception.Message; try { Add-Content -LiteralPath (Join-Path $PSScriptRoot 'watcher.log') -Value $message } catch {};if($message -like '*moved or deleted*'){break};Start-Sleep -Seconds 5 }
         Start-Sleep -Seconds 2
     }
 }finally {$mutex.ReleaseMutex();$mutex.Dispose()}
