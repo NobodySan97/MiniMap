@@ -1305,9 +1305,13 @@ namespace ScumMiniMap {
         bool? lastFollowState;
         void SyncCameraControls(WpfMapState state) {
             string opacityText=state.Opacity.ToString("0",CultureInfo.CurrentCulture)+"%";
+            if(tacticalOpacity.Value!=state.Opacity) {
+                syncingOpacity=true;try { tacticalOpacity.Value=state.Opacity; }finally { syncingOpacity=false; }
+            }
+            if(tacticalOpacity.IsEnabled)tacticalOpacity.IsEnabled=false;
             if(lastOpacityLabel!=opacityText) {
                 lastOpacityLabel=opacityText;
-                syncingOpacity=true;try { tacticalOpacity.Value=state.Opacity;tacticalOpacity.IsEnabled=false;tacticalOpacityValue.Text=opacityText; }finally { syncingOpacity=false; }
+                tacticalOpacityValue.Text=opacityText;
             }
             bool following=engine.WpfFollowing;
             if(followButton!=null&&lastFollowState!=following) { lastFollowState=following;followButton.Background=following?WpfFieldTheme.Amber:WpfFieldTheme.Panel; }
