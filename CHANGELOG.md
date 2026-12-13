@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-13
+
+- **Squad GPS & Relay UX:** Pre-filled the active group invite code in `BuildRelayGroups()`, displayed active groups with copy buttons and non-blocking join feedback in `BuildSetupSquad()`, immediately evicted and announced `KICK`ed peers in `relay/server.ts`, fixed active-ping cap counting in `SquadState.Alive`, fixed route preview bit masks in `SquadRouteControls`, and guarded `OperationInFlight`, `disposed`, and `ReconnectBlocked` state transitions in `RelayGroupStore` and `DirectPositions`.
+- **Colored Saved Labels & WPF Polish:** Rendered saved waypoint/place labels (`State.Saved`) using each zone's saved `Argb` color, fixed `EnsureCompactWorldScene` high-DPI padding (`maxPad`) and compact HUD `TerrainRevision` updates, fixed `ApplyTacticalBounds` and move-editor multi-DPI monitor placement, preserved custom tooltips and modal ownership across focus updates, fixed `BuildZoneWizard` index-tagged selection and shape/fill sync, and null-guarded `State.Trail`, `State.Saved`, `route.Plan`, and `WpfAllZones`.
+- **Core, Admin, Routing & Packaging Hardening:** Released the single-instance mutex cleanly before `Application.Restart()`, synchronized `RoadRouter` graph reads/loads with `ReaderWriterLockSlim`, fixed `AdminCommands` in-place row updates and `AdminPlayers` / `AdminProfiles` `SynchronizationContext` lifetime + stale async server reloads, eliminated remaining GDI `Font` leaks across Admin/Zone/Spawn dialogs, capped `watcher.log` growth, fixed `OutpostMarkers` 0-outpost caching and `FullMapBounds` portrait sizing, and cleaned up temporary test directories and signed category unpacking.
+
 ## [2.5.0] - 2026-12-08
 
 - Localized all first-time setup and Squad GPS onboarding prompts across all 22 languages and fixed corrupted arrow characters in setup instructions.
