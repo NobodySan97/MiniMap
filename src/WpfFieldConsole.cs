@@ -773,8 +773,8 @@ namespace ScumMiniMap {
         void DrawOutpostZones(DrawingContext dc,double left,double top,double side,Rect viewport) {
             if(State.Store==null||State.Store.OutpostMarkers.Length==0)return;
             double r=ScumMapStore.OutpostZoneRadiusNorm*side;if(r<1)return;
-            foreach(var m in State.Store.OutpostMarkers) {
-                var at=new Point(left+m.X*side,top+m.Y*side);
+            foreach(var center in ScumMapStore.OutpostSafeZoneCenters) {
+                var at=new Point(left+center.X*side,top+center.Y*side);
                 if(at.X+r<viewport.Left||at.X-r>viewport.Right||at.Y+r<viewport.Top||at.Y-r>viewport.Bottom)continue;
                 dc.DrawEllipse(outpostZoneFill,outpostZonePen,at,r,r);
             }
