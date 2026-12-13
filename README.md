@@ -1,14 +1,14 @@
-# SCUM MiniMap v2.3.32
+# SCUM MiniMap v2.5.0
 
-SCUM MiniMap is an external map overlay and road-navigation utility for SCUM, built for the Skynett community. This fork ([`NobodySan97/MiniMap`](https://github.com/NobodySan97/MiniMap), forked from [`Mike-Rafone-SCUM/MiniMap`](https://github.com/Mike-Rafone-SCUM/MiniMap)) includes a WPF tactical map, compact minimap HUD, Settings, first-time setup guide, Squad GPS, and Zone Creator.
+SCUM MiniMap is an external map overlay and road-navigation utility for SCUM, built for the Skynett community. This fork ([`NobodySan97/MiniMap`](https://github.com/NobodySan97/MiniMap), forked from [`Mike-Rafone-SCUM/MiniMap`](https://github.com/Mike-Rafone-SCUM/MiniMap)) includes a WPF tactical map, compact minimap HUD, Settings, localized first-time setup guide, Squad GPS, and Zone Creator.
 
 ## Highlights
 
-- **60 FPS compact HUD motion:** Smooth position and heading interpolation on the compact WPF minimap with cached terrain geometry.
-- **24 Squad GPS colours:** High-contrast 24-colour member swatch palette for clear distinction in larger squads.
-- **Reliable hooks & focus handling:** Seamless keyboard/mouse hook replacement without unhooked gaps, fast `QueryFullProcessImageName` foreground process checks, session-aware hotkey dispatch between SCUM and MiniMap windows, guaranteed Settings toggle access, and automatic clearing of stale WPF text-editing focus.
-- **Window & lifecycle safety:** Restores a minimized HUD via `SW_SHOWNOACTIVATE` without stealing SCUM focus, keeps update and admin confirmation dialogs above topmost WPF windows, avoids re-showing the HUD or sending extra map keys on exit, and guards async shutdown/disposal races across POI streaming, auto-launch settings, and relay groups.
-- **Fork auto-updater:** Configured for [`NobodySan97/MiniMap`](https://github.com/NobodySan97/MiniMap/releases) with automated tag-based GitHub Releases.
+- **Vector POI pins & Outpost safe-zone circles:** Teardrop Font Awesome vector POI pins (`mad-lizard.com` style, colored by category) and translucent green trader safe-zone circles around all four Outposts (`A0`, `B4`, `C2`, `Z3`).
+- **Responsive WPF map & 60 FPS compact HUD:** Spatial-grid POI hit-testing, cached terrain/camera snapshots during panning and zooming, non-activating full-map controls, and 60 FPS compact HUD interpolation.
+- **Localized setup & ease of access:** First-time setup and Squad GPS onboarding prompts localized in all 22 languages, tray Setup Guide & duplicate-launch notice, **Paste code** / **Show code** in Squad GPS, **Reset to defaults** in Shortcuts, and explicit confirmations on destructive actions.
+- **24 Squad GPS colours & relay hardening:** High-contrast 24-colour member swatch palette, lock-free `ROSTER` polling, failed-save rollback, separated host-kick state, and `member-name-v2:` length validation.
+- **Window, input & lifecycle safety:** Non-destructive HUD monitor recovery (temporary resolution clamping never overwrites saved HUD coordinates), install-before-unhook hooks, `SW_SHOWNOACTIVATE` HUD restore, resilient Zone/Admin file & SQLite handling, and automated tag-based GitHub Releases for [`NobodySan97/MiniMap`](https://github.com/NobodySan97/MiniMap/releases).
 
 ## Install & Setup
 
@@ -44,24 +44,24 @@ In **Settings > General**, enable **Start MiniMap with SCUM and close it when SC
 | `Down Arrow` | Add a death marker |
 | `NumPad +` | Open the player directory |
 
-All shortcuts can be rebound or unbound in **Settings > Shortcuts** (plus optional bindings for reset zoom, clear route, Zone Creator, setup guide, admin tools, and Squad pings). Coordinate copying automatically pauses while SCUM chat is open (press `Esc` to end the chat session; `Enter` keeps chat protection active), while inventory/navigation menus are open, or when SCUM loses focus.
+All shortcuts can be rebound, unbound, or restored via **Reset to defaults** in **Settings > Shortcuts** (plus optional bindings for reset zoom, clear route, Zone Creator, setup guide, admin tools, and Squad pings). Coordinate copying automatically pauses while SCUM chat is open (press `Esc` to end the chat session; `Enter` keeps chat protection active), while inventory/navigation menus are open, or when SCUM loses focus.
 
 ## Tactical Map & Compact Minimap (HUD)
 
-- **Tactical map:** Transparent overlay around the world map with a collapsible sidebar and floating quick-action rail (close, collapse/expand, Settings, setup guide, clear death markers). Terrain opacity is automatic (`0%` at `1×` zoom, `100%` above `1×`); compact HUD opacity is configured independently.
-- **Positioning & recovery:** Under **Settings > Appearance > Positioning**, choose **Main map position and size** (*Fit to SCUM window* or *Manual* pixel coordinates / *Move and resize preview* with 1-pixel nudge controls) or **Move minimap** for the HUD. Multi-monitor and negative coordinates are supported, off-screen positions recover onto connected monitors, and restoring a minimized HUD never steals keyboard focus from SCUM.
+- **Tactical map:** Transparent overlay around the world map with a collapsible sidebar and floating quick-action rail (close, collapse/expand, Settings, setup guide, clear death markers). Terrain opacity is automatic (`0%` at `1×` zoom, `100%` above `1×`) and resyncs on camera updates; compact HUD opacity is configured independently.
+- **Positioning & recovery:** Under **Settings > Appearance > Positioning**, choose **Main map position and size** (*Fit to SCUM window* or *Manual* pixel coordinates / *Move and resize preview* with 1-pixel nudge controls) or **Move minimap** for the HUD. Multi-monitor and negative coordinates are supported, temporary resolution or monitor clamping keeps the HUD on-screen without overwriting saved settings, and restoring a minimized HUD never steals keyboard focus from SCUM. The setup guide is also available from the system tray icon, and launching a second instance displays a localized notice.
 - **Bottom toolbar:** Drag the left handle to move controls, drag the right handle to resize (`70%`–`160%`), or right-click to reset for the current session.
 
 ## Navigation, POIs, Wildlife & Custom Zones
 
 - **Search & click-to-navigate:** Search by POI name or grid sector, or click anywhere on the world map (terrain or water, even at `0%` opacity) to plot a road route. Solid lines follow calculated roads; dashed segments give direct guidance when no road exists. Off-screen destinations display a directional arrow at the viewport edge.
-- **POIs & wildlife:** Toggle POI groups/types and inspect location details plus active fish/animal species by hovering markers or wildlife polygons.
+- **POIs & wildlife:** Toggle POI groups/types, view category-coloured Font Awesome teardrop pins and green Outpost trader safe-zone circles (`A0`, `B4`, `C2`, `Z3`), and inspect location details plus active fish/animal species by hovering markers or wildlife polygons.
 - **Zone packs & Zone Creator:** Place custom pack folders beside the executable (e.g. `zones/<pack>/zones.tsv`) for automatic background detection and live reload, or open **Zone Creator** to draw polygons, rectangles, and circles, align screenshots with 2 landmarks, multi-select (`Ctrl`/`Shift` click or match colour), edit independent outline/fill colours & opacity, and import `.tsv` files via **Enable opening zone TSV files**.
 - **Death markers:** Tracked automatically (red tombstone with age) or added via hotkey; recovery auto-clears after leaving `50 m`, returning within `25 m`, and moving `100 m` away, or delete manually from right-click / floating rail.
 
 ## Squad GPS, Routes & Map Presets
 
-- **Squad GPS groups:** Host a squad (squad name + leader name) or join with an invite code through the encrypted relay without home port forwarding. Group credentials are encrypted with Windows account protection and reconnect automatically on launch. **Leave group** pauses auto-reconnect while keeping the code; **Forget on this PC** removes local membership only; owners can rotate codes, save shared group names, or **Delete group** for everyone.
+- **Squad GPS groups:** Host a squad (squad name + leader name) or join with an invite code (**Paste code** / **Show code** supported) through the encrypted relay without home port forwarding. Group credentials are encrypted with Windows account protection and reconnect automatically on launch. **Leave group** pauses auto-reconnect while keeping the code; **Forget on this PC** removes local membership only (with an explicit warning for group owners); owners can rotate codes, disconnect members (with confirmation), save shared group names, or **Delete group** for everyone.
 - **Member colours & teammate tools:** Pick from **24 high-contrast member colours** applied to your arrow, shared routes, and markers. View live teammate connection status, toggle per-player visibility, **Follow teammate**, or send **Danger**, **Loot**, and **Pick me up** pings (60s lifetime, 2s cooldown).
 - **Ordered routes:** Add up to `16` ordered stops via map right-click, search results, or **Routes**, and switch between **Solo route** and **Shared route** (stops advance within `40 m`).
 - **Map presets:** Save up to `24` per-map presets storing categories, custom zones, layers, zoom, rotation, clustering, and HUD opacity.
