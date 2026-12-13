@@ -164,7 +164,7 @@ namespace ScumMiniMap {
         }
         static void DownloadToFile(Uri uri,int limit,string path,string expectedSha256) {
             FetchStream(uri,limit,false,input=> {
-                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));
                 using(var sha=SHA256.Create())
                 using(var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
                     byte[] buffer=new byte[32768];

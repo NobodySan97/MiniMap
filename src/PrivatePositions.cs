@@ -182,7 +182,8 @@ namespace ScumMiniMap {
             }catch(Exception error) { peers=new Peer[0];Error=error.Message; }finally { Monitor.Exit(gate); }
         }
         public void Dispose() {
-            stopped=true;peers=new Peer[0];timer.Dispose();
+            stopped=true;timer.Dispose();
+            lock(gate) { peers=new Peer[0]; }
             System.Threading.Tasks.Task.Run(()=> { lock(localGate) { local=null; } lock(gate) { try { File.Delete(Path.Combine(folder,id+".scumpos")); }catch(IOException) {}catch(UnauthorizedAccessException) {}Array.Clear(key,0,key.Length);Array.Clear(encKey,0,encKey.Length);Array.Clear(macKey,0,macKey.Length); } });
         }
     }
@@ -222,7 +223,8 @@ namespace ScumMiniMap {
         internal const string RelayCertificate="53678a99647bc63a5f86791cff101a420a680a9dc22b7dfd0440b983a47f8099";
         internal bool Relay { get;private set; }
         readonly string relayCertificate,relayGroup,memberToken,ownerToken;readonly bool persistentMember;
-        internal bool ReconnectBlocked { get;private set; }
+        volatile bool reconnectBlocked;
+        internal bool ReconnectBlocked { get { return reconnectBlocked; } private set { reconnectBlocked=value; } }
         internal static string RelayRoom(byte[] secret) {
             using(var mac=new HMACSHA256(secret))return BitConverter.ToString(mac.ComputeHash(Encoding.UTF8.GetBytes("SCUM MiniMap opaque relay room v1"))).Replace("-","").ToLowerInvariant();
         }

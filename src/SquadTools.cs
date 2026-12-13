@@ -107,15 +107,17 @@ namespace ScumMiniMap {
             var routes=new StackPanel();routePage.Children.Add(routes);string routeIdentity=null;
             redraw=()=> {
                 foreach(var button in modeButtons) { bool active=(string)button.Tag=="route-mode-"+engine.WpfRouteMode;button.Background=active?WpfFieldTheme.Amber:WpfFieldTheme.Panel;button.Foreground=active?WpfFieldTheme.Ground:WpfFieldTheme.Ink; }
-                var state=engine.WpfSnapshot(true);navigation.Text=S("FieldTarget")+": "+(state.Target==null?S("KeyNone"):state.Target.DisplayName)+(state.Target==null?"":" · "+state.RouteSummary);
+                var state=engine.WpfSnapshot(true);state.LocalRoute=squad.Stops;state.OwnRoutePlan=ownRoutePlanner.Plan;state.SquadPlan=UsesOwnNavigationPlan?ownRoutePlanner.Plan:squadRoutePlanner.Plan;state.SquadPlanning=UsesOwnNavigationPlan?ownRoutePlanner.Busy:squadRoutePlanner.Busy;
+                string navSummary=state.Target==null?"":SquadTargetSummary(state);
+                navigation.Text=S("FieldTarget")+": "+(state.Target==null?S("KeyNone"):state.Target.DisplayName)+(state.Target==null?"":" · "+navSummary);
                 addTarget.IsEnabled=state.Target!=null&&activeStops.Length==0&&followingPeer==null&&squad.Stops.Length<SquadState.MaximumStops;
                 stopNavigation.IsEnabled=state.Target!=null||followingPeer!=null||activeStops.Length>0;
                 var local=squad.Stops;var remote=SquadState.Routes(ReceivedSquadMarkers());
-                var plan=ownRoutePlanner.Plan;string identity=StopSignature(local)+"|"+squad.Shared+"|"+ownRoutePlanner.Busy+"|"+(plan==null?0:plan.Revision)+"|"+string.Join("|",remote.Select(r=>SquadState.RouteKey(r[0])+":"+r[0].Owner+":"+StopSignature(r)));
+                var plan=ownRoutePlanner.Plan;string identity=StopSignature(local)+"|"+squad.Shared+"|"+ownRoutePlanner.Busy+"|"+(plan==null?0:plan.Revision)+"|"+(state.Position!=null)+"|"+string.Join("|",remote.Select(r=>SquadState.RouteKey(r[0])+":"+r[0].Owner+":"+StopSignature(r)));
                 if(identity==routeIdentity)return;routeIdentity=identity;routes.Children.Clear();
                 routes.Children.Add(WpfFieldTheme.Text(S(squad.Shared?"SquadRoute":"SoloRoute")+" · "+local.Length+" / 16",17,null,true));
                 var kind=new WrapPanel();kind.Children.Add(WpfFieldTheme.Button(S("SoloRoute"),()=> { ChangeOwnRouteKind(false);redraw(); },!squad.Shared));kind.Children.Add(WpfFieldTheme.Button(S("SquadRoute"),()=> { ChangeOwnRouteKind(true);redraw(); },squad.Shared));routes.Children.Add(kind);
-                routes.Children.Add(WpfFieldTheme.Text(state.OwnRouteSummary??(ownRoutePlanner.Busy?S("FieldCalculating"):plan==null?"":engine.WpfTravelSummary(plan.Distance,plan.MissingRoads==0)),13,WpfFieldTheme.Muted));
+                routes.Children.Add(WpfFieldTheme.Text(OwnRouteStatusSummary(state),13,WpfFieldTheme.Muted));
                 foreach(var m in local) { var marker=m;var stopRow=new DockPanel();var remove=WpfFieldTheme.Button(S("SquadDelete"),()=> { RemoveOwnRouteStop(marker.Id);redraw(); });remove.Tag="route-remove:"+m.Id;System.Windows.Automation.AutomationProperties.SetName(remove,S("SquadDelete")+" · "+m.Name);DockPanel.SetDock(remove,Dock.Right);stopRow.Children.Add(remove);var label=WpfFieldTheme.Text((SquadState.StopIndex(m)+1)+". "+m.Name);label.TextWrapping=TextWrapping.Wrap;label.TextTrimming=TextTrimming.None;stopRow.Children.Add(label);routes.Children.Add(stopRow); }
                 var row=new WrapPanel();var undo=WpfFieldTheme.Button(S("SquadUndoStop"),()=> { UndoOwnRouteStop();redraw(); });undo.IsEnabled=local.Length>0;row.Children.Add(undo);var clear=WpfFieldTheme.Button(S("WpfClearRoute"),()=> { ClearOwnRoute();redraw(); });clear.IsEnabled=local.Length>0;row.Children.Add(clear);routes.Children.Add(row);
                 var own=WpfFieldTheme.Button(S("SquadStartRoute"),()=> { StartSquadRoute(local);window.Close(); });own.IsEnabled=local.Length>0;routes.Children.Add(own);

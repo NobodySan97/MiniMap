@@ -124,6 +124,7 @@ function Get-ScumRunning {
         foreach($name in @('SCUM','SCUM-Win64-Shipping')) {
             foreach($p in [Diagnostics.Process]::GetProcessesByName($name)) {
                 try { if(-not $p.HasExited -and $p.SessionId -eq $session){$found=$true} }
+                catch {}
                 finally { $p.Dispose() }
             }
         }
@@ -163,7 +164,7 @@ try {
         try {
             $exe=[IO.File]::ReadAllText($enabled).Trim()
             Invoke-ScumWatchCycle $state (Get-ScumRunning) ([DateTime]::UtcNow) $exe
-        }catch { $message=$_.Exception.Message; try { Add-Content -LiteralPath (Join-Path $PSScriptRoot 'watcher.log') -Value $message } catch {};if($message -like '*moved or deleted*'){break};Start-Sleep -Seconds 5 }
+        }catch { $message=$_.Exception.Message; try { $log=Join-Path $PSScriptRoot 'watcher.log'; if([IO.File]::Exists($log) -and (Get-Item -LiteralPath $log).Length -gt 262144){ [IO.File]::WriteAllText($log,($message + [Environment]::NewLine)) } else { Add-Content -LiteralPath $log -Value $message } } catch {};if($message -like '*moved or deleted*'){break};Start-Sleep -Seconds 5 }
         Start-Sleep -Seconds 2
     }
 }finally {$mutex.ReleaseMutex();$mutex.Dispose()}

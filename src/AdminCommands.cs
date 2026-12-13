@@ -663,6 +663,7 @@ namespace ScumMiniMap {
             else if(!visible && adminCommandsPanel.Visible)adminCommandsPanel.Hide();
         }
         static readonly Font AdminCommandPreviewFont=new Font("Consolas",7.5f);
+        static readonly Font AdminTeleportPreviewFont=new Font("Consolas",8f);
         void PositionFullMapAdminControls() {
             if(adminCommandsPanel==null || adminCommandsPanel.IsDisposed)return;
             if(WpfAdminControls) {
@@ -779,7 +780,7 @@ namespace ScumMiniMap {
             var teleportSource=new Label { Name="RelativeTeleportSource",Left=10,Top=177,Width=220,Height=44,Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right };
             var teleportPreview=new TextBox { Name="RelativeTeleportPreview",Left=10,Top=231,Width=220,Height=34,ReadOnly=true,Multiline=true,BorderStyle=BorderStyle.None,
                 Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right,
-                Font=new Font("Consolas",8),AccessibleName=Localization.Get("AdminTeleportPreview") };
+                Font=AdminTeleportPreviewFont,AccessibleName=Localization.Get("AdminTeleportPreview") };
             var sendTeleport=new SidebarButton { Name="SendRelativeTeleport",Left=10,Top=274,Width=220,Height=28,Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right,Text=Localization.Get("AdminTeleportSend") };
             teleport.Controls.AddRange(new Control[]{teleportHelp,distanceLabel,distance,teleportSource,teleportPreview,sendTeleport});
             bool arrangingTeleport=false;
@@ -849,6 +850,7 @@ namespace ScumMiniMap {
             playersButton.Click+=(s,e)=>RequestAdminPlayers(form);addBar.Controls.Add(playersButton);
             commandSection.Controls.Add(list);commandSection.Controls.Add(addBar);
             Action rebuild=null;
+            Action syncCommandRows=null;
             bool commandEditorPending=false;
             Action<AdminCommand,bool> requestEdit=null;
             Func<AdminCommand,bool> edit=command=> {
@@ -909,7 +911,7 @@ namespace ScumMiniMap {
                     var change=new SidebarButton { Name="EditAdminCommand",Text=Localization.Get("AdminEditCommand"),Left=112,Top=38,Width=48,Height=22,
                         Anchor=AnchorStyles.Top|AnchorStyles.Right,AutoEllipsis=true };change.Click+=(s,e)=>requestEdit(command,false);
                     var remove=new SidebarButton { Name="RemoveAdminCommand",Text=Localization.Get("AdminRemoveCommand"),Left=166,Top=38,Width=64,Height=22,
-                        Anchor=AnchorStyles.Top|AnchorStyles.Right,AutoEllipsis=true };remove.Click+=(s,e)=>{ if(adminCommandBusy || relativeTeleportBusy || commandEditorPending || closing)return;if(!diagnosticMode && MessageBox.Show(form,Localization.T("ConfirmRemoveAdminCommand",command.Name),Localization.Get("AdminRemoveCommand"),MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;commands.Remove(command);persist(); };
+                        Anchor=AnchorStyles.Top|AnchorStyles.Right,AutoEllipsis=true };remove.Click+=(s,e)=>{ if(adminCommandBusy || relativeTeleportBusy || commandEditorPending || closing)return;if(!diagnosticMode && RunUiModal(()=>MessageBox.Show(form,Localization.T("ConfirmRemoveAdminCommand",command.Name),Localization.Get("AdminRemoveCommand"),MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2))!=DialogResult.Yes)return;commands.Remove(command);persist(); };
                     row.Controls.Add(send);
                     if(command.NumericMode) {
                         numericInput=new TextBox {Name="AdminNumericValue",Left=10,Top=38,Width=88,Height=22,Text=command.Quantity,MaxLength=32};
@@ -962,8 +964,35 @@ namespace ScumMiniMap {
                     commandSection.Height=addBar.Height+list.PreferredSize.Height;
                 } finally { arrangingRows=false; }
             };
+            syncCommandRows=()=> {
+                if(list.Controls.Count!=commands.Count) { rebuild();return; }
+                bool busy=adminCommandBusy || relativeTeleportBusy;
+                int idx=0;
+                foreach(Control row in list.Controls) {
+                    if(idx>=commands.Count)break;
+                    var cmd=commands[idx++];
+                    foreach(Control child in row.Controls) {
+                        var btn=child as SidebarButton;
+                        if(btn==null)continue;
+                        if(btn.Name=="EditAdminCommand" || btn.Name=="RemoveAdminCommand")btn.Enabled=!busy;
+                        else if(cmd.IsBoolean && (btn.Text=="ON" || btn.Text=="OFF")) {
+                            bool on=btn.Text=="ON";
+                            btn.Enabled=!busy;btn.Selected=LastAdminToggleState(cmd)==on;
+                        } else {
+                            btn.Text=AdminCommandLabel(cmd);
+                            btn.Selected=LastAdminToggleState(cmd)==true;
+                            bool inputOk=true;
+                            foreach(Control sibling in row.Controls)if(sibling.Name=="AdminNumericValue") {
+                                var cand=new AdminCommand(cmd.Name,cmd.Command) { NumericMode=true,Quantity=sibling.Text.Trim(),ExtraStrings=cmd.ExtraStrings };
+                                inputOk=cand.ValidationError()==null;break;
+                            }
+                            btn.Enabled=inputOk && !busy;
+                        }
+                    }
+                }
+            };
             add.Click+=(s,e)=>requestEdit(new AdminCommand("","#"),true);
-            refreshAdminCommands=()=> { rebuild();refreshTeleport();spawnItems.Enabled=playersButton.Enabled=!adminCommandBusy && !relativeTeleportBusy; };
+            refreshAdminCommands=()=> { syncCommandRows();refreshTeleport();spawnItems.Enabled=playersButton.Enabled=!adminCommandBusy && !relativeTeleportBusy; };
             var body=new SidebarScrollPanel { Name="AdminControlsBody",Dock=DockStyle.Fill,MinimumContentWidth=180,Padding=new Padding(10,0,10,0) };
             var commandHeader=new SidebarButton { Name="AdminCommandsHeader",Dock=DockStyle.Top,Height=26,SectionHeader=true };
             var teleportHeader=new SidebarButton { Name="AdminTeleportHeader",Dock=DockStyle.Top,Height=26,SectionHeader=true };
@@ -971,7 +1000,7 @@ namespace ScumMiniMap {
             body.Content.Controls.Add(commandHeader);body.Content.Controls.Add(help);
             var content=new Panel { Dock=DockStyle.Fill,Visible=false };
             var contentHeader=new Label { Name="AdminControlsTitle",Dock=DockStyle.Top,Height=38,Padding=new Padding(10,0,8,0),Text=Localization.Get("AdminFloatingTitle").ToUpperInvariant(),
-                Font=new Font("Segoe UI",9.5f,FontStyle.Bold),TextAlign=ContentAlignment.MiddleLeft };
+                Font=OverlayTheme.CachedUiFont(9.5f,FontStyle.Bold),TextAlign=ContentAlignment.MiddleLeft };
             Point? dragOrigin=null;Point dragLocation=Point.Empty;
             contentHeader.Cursor=Cursors.SizeAll;
             contentHeader.MouseDown+=(s,e)=> {
@@ -989,7 +1018,7 @@ namespace ScumMiniMap {
             content.Controls.Add(body);content.Controls.Add(footer);content.Controls.Add(contentHeader);
             var rail=new Panel { Name="AdminControlsRail",Dock=DockStyle.Right,Width=AdminControlsCollapsedWidth-2 };
             var header=new Panel { Name="AdminControlsHeader",Dock=DockStyle.Top,Height=112 };
-            var caption=new Label { Name="AdminRailCaption",Left=2,Top=34,Width=22,Height=72,AccessibleName=Localization.Get("AdminRailTitle"),Font=new Font("Segoe UI",8,FontStyle.Bold) };
+            var caption=new Label { Name="AdminRailCaption",Left=2,Top=34,Width=22,Height=72,AccessibleName=Localization.Get("AdminRailTitle"),Font=OverlayTheme.CachedUiFont(8f,FontStyle.Bold) };
             caption.Paint+=(s,e)=> {
                 var state=e.Graphics.Save();
                 e.Graphics.TranslateTransform(caption.Width/2f,caption.Height/2f);e.Graphics.RotateTransform(-90);
@@ -998,19 +1027,19 @@ namespace ScumMiniMap {
                 e.Graphics.Restore(state);
             };
             var close=new SidebarButton { Name="CloseAdminControls",Text="\u00d7",Left=3,Top=5,Width=20,Height=22,TabStop=false,AccessibleName=Localization.Get("AdminCollapse") };
-            var expand=new SidebarButton { Name="ExpandAdminControls",Left=3,Top=5,Width=20,Height=24,TabStop=false,Font=new Font("Segoe UI",11,FontStyle.Bold) };
+            var expand=new SidebarButton { Name="ExpandAdminControls",Left=3,Top=5,Width=20,Height=24,TabStop=false,Font=OverlayTheme.CachedUiFont(11f,FontStyle.Bold) };
             close.Click+=(s,e)=>DismissAdminControls();
             expand.Click+=(s,e)=>SetAdminControlsExpanded(!adminPanelExpanded);
             caption.Click+=(s,e)=>SetAdminControlsExpanded(!adminPanelExpanded);
             caption.Cursor=Cursors.Hand;
             header.Controls.AddRange(new Control[]{caption,close,expand});
             var commandToggle=new SidebarButton { Name="AdminCommandSectionToggle",Text="\u2261",Left=3,Top=112,Width=20,Height=26,
-                Font=new Font("Segoe UI",12,FontStyle.Bold),AccessibleName=Localization.Get("AdminCommandsSection"),TabStop=false };
+                Font=OverlayTheme.CachedUiFont(12f,FontStyle.Bold),AccessibleName=Localization.Get("AdminCommandsSection"),TabStop=false };
             var teleportToggle=new SidebarButton { Name="AdminTeleportSectionToggle",Text="\u2191",Left=3,Top=144,Width=20,Height=26,
-                Font=new Font("Segoe UI",12,FontStyle.Bold),AccessibleName=Localization.Get("AdminTeleportSection"),TabStop=false };
+                Font=OverlayTheme.CachedUiFont(12f,FontStyle.Bold),AccessibleName=Localization.Get("AdminTeleportSection"),TabStop=false };
             rail.Controls.AddRange(new Control[]{commandToggle,teleportToggle,header});
             form.Controls.Add(content);form.Controls.Add(rail);
-            form.FormBorderStyle=FormBorderStyle.None;form.Padding=new Padding(1);form.Font=new Font("Segoe UI",8.25f);
+            form.FormBorderStyle=FormBorderStyle.None;form.Padding=new Padding(1);form.Font=OverlayTheme.CachedUiFont(8.25f);
             StyleAdminSidebar(form);
             caption.ForeColor=contentHeader.ForeColor=OverlayTheme.Accent;
             help.ForeColor=FullMapSidebarStyle.Secondary;

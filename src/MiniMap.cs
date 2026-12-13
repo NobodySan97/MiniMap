@@ -326,7 +326,6 @@ namespace ScumMiniMap {
 
 
 
-        bool sidebarWildlifeExpanded = true;
         bool sidebarZonesExpanded = false;
         readonly HashSet<string> disabledZoneLayers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -621,8 +620,6 @@ namespace ScumMiniMap {
 
 
 
-        string renderedInfobarText;
-
         string renderedInfobarBase;
 
 
@@ -677,10 +674,6 @@ namespace ScumMiniMap {
 
 
 
-        DateTime previousTime=DateTime.MinValue;
-
-
-
         float targetZoom=1.0f;
 
 
@@ -710,9 +703,12 @@ namespace ScumMiniMap {
             List<LocationAnchor> list = new List<LocationAnchor>();
             if (zones != null) {
                 foreach (MapZone z in zones) {
-                    if (z != null && !string.IsNullOrWhiteSpace(z.Name)) {
-                        list.Add(new LocationAnchor { Name = z.Name, Point = z.Centroid, Zone = z, Radius = 0 });
+                    if (z == null || string.IsNullOrWhiteSpace(z.Name)) continue;
+                    if (z.Points != null && z.Points.Length >= 3) {
+                        string zLayer = string.IsNullOrWhiteSpace(z.Layer) ? "Default" : z.Layer;
+                        if (!showZones || disabledZoneLayers.Contains(zLayer)) continue;
                     }
+                    list.Add(new LocationAnchor { Name = z.Name, Point = z.Centroid, Zone = z, Radius = 0 });
                 }
             }
             if (scumMap != null && scumMap.Markers != null) {
@@ -967,26 +963,6 @@ namespace ScumMiniMap {
 
 
                 mapLevels.Add(reduced); level=reduced;
-
-
-
-            }
-
-
-
-            if(mapLevels.Count>0) {
-
-
-
-                using(Graphics g=Graphics.FromImage(fullMap))g.DrawImage(mapLevels[mapLevels.Count-1],0,0,360,360);
-
-
-
-            } else {
-
-
-
-                using(Graphics g=Graphics.FromImage(fullMap))g.DrawImage(map,0,0,360,360);
 
 
 
@@ -1363,6 +1339,7 @@ namespace ScumMiniMap {
                         Localization.Get("UpdateResetTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Question));
                     if(reset==DialogResult.Yes) {
                         try { if(File.Exists(settingsPath)) File.Delete(settingsPath); } catch(Exception ex) { Program.LogException("Reset update settings",ex); }
+                        Program.ReleaseSingleInstanceMutex();
                         Application.Restart();
                         return;
                     }
@@ -1978,10 +1955,6 @@ namespace ScumMiniMap {
 
 
                     if(closing || IsDisposed) return;
-
-
-
-                    note=Localization.Get("UpdateDownloadComplete");
 
 
 
@@ -3992,10 +3965,6 @@ namespace ScumMiniMap {
 
 
 
-                previousTime = now;
-
-
-
                 motion.Sample(currentPt,p.Yaw,nowSec,false);
 
 
@@ -4013,51 +3982,24 @@ namespace ScumMiniMap {
 
 
             if(zones!=null) {
-
-
-
+                MapZone insideZone=null;
                 foreach(MapZone z in zones) {
                     if(z != null && z.Points != null && z.Points.Length >= 3) {
                         string zLayer = string.IsNullOrWhiteSpace(z.Layer) ? "Default" : z.Layer;
                         if(!showZones || disabledZoneLayers.Contains(zLayer)) continue;
                     }
                     if(z != null && z.Contains(currentPt)) {
-
-
-
+                        insideZone=z;
                         if(lastVisitedZone!=z && zoneChime) {
-
-
-
                             try { System.Media.SystemSounds.Asterisk.Play(); } catch {}
-
-
-
                         }
-
-
-
                         lastVisitedZone=z;
-
-
-
                         lastVisitedTime=DateTime.UtcNow;
-
-
-
                         break;
-
-
-
                     }
-
-
-
                 }
-
-
-
-            }
+                if(insideZone==null)lastVisitedZone=null;
+            }else lastVisitedZone=null;
 
 
 
@@ -5001,54 +4943,6 @@ namespace ScumMiniMap {
 
 
 
-        void DrawScrollableToggle(Graphics g, int x, int y, int w, int h, string label, bool enabled, Rectangle viewport, Action onClick) {
-
-
-
-            Rectangle rowRect = new Rectangle(x, y, w, h);
-
-
-
-            RegisterClickable(rowRect, viewport, onClick);
-
-
-
-            int swW = 22, swH = 12;
-
-
-
-            int swY = y + (h - swH) / 2;
-
-
-
-            Rectangle swRect = new Rectangle(x, swY, swW, swH);
-
-
-
-            DrawSwitchPill(g, swRect, enabled, false);
-
-
-
-            using (Font f = new Font("Segoe UI", 7.2f, enabled ? FontStyle.Bold : FontStyle.Regular))
-
-
-
-            using (Brush textBrush = new SolidBrush(enabled ? Color.WhiteSmoke : Color.FromArgb(160, 170, 180))) {
-
-
-
-                g.DrawString(label, f, textBrush, x + swW + 7, y + 2.0f);
-
-
-
-            }
-
-
-
-        }
-
-
-
         void DrawSwitchPill(Graphics g, Rectangle rect, bool enabled, bool partial) {
 
 
@@ -5118,218 +5012,6 @@ namespace ScumMiniMap {
         }
 
 
-
-        int DrawEmbeddedWildlifeBiomes(Graphics g, int x, int y, int w, Rectangle viewportRect) {
-
-
-
-            int cardH = 144;
-
-
-
-            Rectangle wlCardRect = new Rectangle(x, y, w, cardH);
-
-
-
-            using (GraphicsPath cardPath = new GraphicsPath()) {
-
-
-
-                int r = 8;
-
-
-
-                cardPath.AddArc(wlCardRect.X, wlCardRect.Y, r, r, 180, 90);
-
-
-
-                cardPath.AddArc(wlCardRect.Right - r, wlCardRect.Y, r, r, 270, 90);
-
-
-
-                cardPath.AddArc(wlCardRect.Right - r, wlCardRect.Bottom - r, r, r, 0, 90);
-
-
-
-                cardPath.AddArc(wlCardRect.X, wlCardRect.Bottom - r, r, r, 90, 90);
-
-
-
-                cardPath.CloseFigure();
-
-
-
-                using (Brush bg = new SolidBrush(Color.FromArgb(170, 16, 22, 30))) g.FillPath(bg, cardPath);
-
-
-
-                using (Pen border = new Pen(Color.FromArgb(100, 50, 70, 90), 1.0f)) g.DrawPath(border, cardPath);
-
-
-
-            }
-
-
-
-            var biomes = new[] {
-
-
-
-                new { Color = Color.FromArgb(0, 168, 120), Key = "BiomeMediterranean", Animals = new[] { "Boar", "Chicken", "Donkey", "Goat", "Rabbit" } },
-
-
-
-                new { Color = Color.FromArgb(255, 219, 43), Key = "BiomeMeadow", Animals = new[] { "Bear", "Boar", "Deer", "Horse", "Rabbit", "Wolf" } },
-
-
-
-                new { Color = Color.FromArgb(65, 181, 73), Key = "BiomeForest", Animals = new[] { "Bear", "Boar", "Deer", "Rabbit", "Wolf" } },
-
-
-
-                new { Color = Color.FromArgb(221, 221, 221), Key = "BiomeMountain", Animals = new[] { "Bear", "Deer", "Goat", "Rabbit", "Wolf" } }
-
-
-
-            };
-
-
-
-            using (Font biomeFont = OverlayTheme.UiFont(6.8f, FontStyle.Bold))
-
-
-
-            using (Font animFont = OverlayTheme.UiFont(6.4f, FontStyle.Regular))
-
-
-
-            using (Brush animBrush = new SolidBrush(Color.FromArgb(190, 200, 210))) {
-
-
-
-                for (int i = 0; i < biomes.Length; i++) {
-
-
-
-                    var b = biomes[i];
-
-
-
-                    int rowY = y + 5 + i * 27;
-
-
-
-                    using (Brush sBrush = new SolidBrush(Color.FromArgb(180, b.Color))) {
-
-
-
-                        g.FillEllipse(sBrush, x + 6, rowY + 3, 7, 7);
-
-
-
-                    }
-
-
-
-                    using (Pen sPen = new Pen(b.Color, 1.0f)) {
-
-
-
-                        g.DrawEllipse(sPen, x + 6, rowY + 3, 7, 7);
-
-
-
-                    }
-
-
-
-                    string biomeName = Localization.Get(b.Key);
-
-
-
-                    using (Brush bBrush = new SolidBrush(b.Color)) {
-
-
-
-                        g.DrawString(biomeName, biomeFont, bBrush, x + 18, rowY);
-
-
-
-                    }
-
-
-
-                    string animStr = string.Join(", ", Array.ConvertAll(b.Animals, a => Localization.Get(a)));
-
-
-
-                    g.DrawString(animStr, animFont, animBrush, x + 18, rowY + 12);
-
-
-
-                }
-
-
-
-            }
-
-
-
-            using (Font noteFont = OverlayTheme.UiFont(5.8f, FontStyle.Italic))
-
-
-
-            using (Brush noteBrush = new SolidBrush(Color.FromArgb(135, 155, 170))) {
-
-
-
-                Rectangle noteRect = new Rectangle(x + 6, y + 116, w - 12, 26);
-
-
-
-                g.DrawString(Localization.Get("HuntingLegendNote"), noteFont, noteBrush, noteRect);
-
-
-
-            }
-
-
-
-            return y + cardH + 6;
-
-
-
-        }
-
-
-
-        void DrawSidebarDivider(Graphics g, int x, int y, int w) {
-
-
-
-            using (Pen p = new Pen(Color.FromArgb(60, 60, 75, 90), 1.0f)) {
-
-
-
-                g.DrawLine(p, x, y, x + w, y);
-
-
-
-            }
-
-
-
-        }
-
-
-
-        void DrawMiniButton(Graphics g, Rectangle rect, string text, bool active) {
-            FullMapSidebarStyle.DrawMiniButton(g,rect,text,active);
-        }
-
-        void DrawActionButton(Graphics g, Rectangle rect, string text, Color baseColor) {
-            FullMapSidebarStyle.DrawActionButton(g,rect,text,baseColor);
-        }
 
         void DrawFullMapSidebar(Graphics g,int sidebarX,int sidebarW,int sidebarH) {
             DrawFieldConsoleSidebar(g,sidebarX,sidebarW,sidebarH);
@@ -6491,8 +6173,6 @@ namespace ScumMiniMap {
 
                 infobarScrollStart=DateTime.MinValue;
 
-                renderedInfobarText=text;
-
                 renderedInfobarBase=baseKey;
 
             } else {
@@ -6504,8 +6184,6 @@ namespace ScumMiniMap {
                 }
 
                 infobarScrollActive=true;
-
-                renderedInfobarText=text;
 
                 renderedInfobarBase=baseKey;
 
@@ -6686,8 +6364,6 @@ namespace ScumMiniMap {
 
 
             if(!barActive) {
-
-                renderedInfobarText=null;
 
                 renderedInfobarBase=null;
 

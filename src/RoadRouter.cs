@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.IO.Compression;
 using System.Reflection;
+using System.Threading;
 
 namespace ScumMiniMap {
     // Fixed coverage derived from the bundled map; independent of custom user textures.
@@ -79,7 +80,7 @@ namespace ScumMiniMap {
         }
 
         private volatile bool isLoaded;
-        private readonly object loadLock = new object();
+        private readonly ReaderWriterLockSlim stateLock = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
         public bool IsLoaded { get { return isLoaded; } private set { isLoaded=value; } }
 
         public struct RoadNode {
@@ -145,14 +146,19 @@ namespace ScumMiniMap {
             return Math.Sqrt(dx * dx + dy * dy);
         }
 
-        internal PointF[][] PresentationGeometry() { lock(loadLock) { return edgesList==null?new PointF[0][]:edgesList.Select(edge=>(PointF[])edge.Points.Clone()).ToArray(); } }
+        internal PointF[][] PresentationGeometry() {
+            stateLock.EnterReadLock();
+            try { return edgesList==null?new PointF[0][]:edgesList.Select(edge=>(PointF[])edge.Points.Clone()).ToArray(); }
+            finally { stateLock.ExitReadLock(); }
+        }
         public void InitializeFromResource() {
-            lock(loadLock) { InitializeCore(); }
+            stateLock.EnterWriteLock();
+            try { InitializeCore(); }
+            finally { stateLock.ExitWriteLock(); }
         }
         private void InitializeCore() {
             if (IsLoaded) return;
             try {
-                Assembly asm = Assembly.GetExecutingAssembly();
                 using (Stream raw = InstallationAssets.Open("roads.bin")) {
                     if (raw != null) {
                         using (GZipStream gz = new GZipStream(raw, CompressionMode.Decompress))
@@ -194,7 +200,8 @@ namespace ScumMiniMap {
             return value;
         }
         public void LoadBinary(BinaryReader br) {
-            lock(loadLock) {
+            stateLock.EnterWriteLock();
+            try {
             byte[] magic = br.ReadBytes(4);
             IsLoaded=false;
             if (magic.Length!=4) throw new InvalidDataException("Truncated road header.");
@@ -276,6 +283,8 @@ namespace ScumMiniMap {
             pq = new MinHeap(1024);
 
             IsLoaded = true;
+            } finally {
+                stateLock.ExitWriteLock();
             }
         }
 
@@ -355,8 +364,10 @@ namespace ScumMiniMap {
         }
 
         public SnapResult SnapToComponent(PointF pt, int targetComponent, double maxSearchMeters = 3500.0, RoadRouteMode mode = RoadRouteMode.Shortest) {
-            if (!IsLoaded || edges == null || edges.Length == 0 || targetComponent < 0)
-                return new SnapResult { EdgeIndex = -1, DistanceMeters = double.MaxValue };
+            stateLock.EnterReadLock();
+            try {
+                if (!IsLoaded || edges == null || edges.Length == 0 || targetComponent < 0)
+                    return new SnapResult { EdgeIndex = -1, DistanceMeters = double.MaxValue };
 
             int gu = (int)Math.Floor(pt.X * gridRes);
             int gv = (int)Math.Floor(pt.Y * gridRes);
@@ -424,11 +435,16 @@ namespace ScumMiniMap {
             }
 
             return bestSnap;
+            } finally {
+                stateLock.ExitReadLock();
+            }
         }
 
         public List<SnapResult> SnapToRoadCandidates(PointF pt, double maxSearchMeters = 3000.0, int maxCandidates = 8, RoadRouteMode mode = RoadRouteMode.Shortest) {
-            List<SnapResult> results = new List<SnapResult>(maxCandidates);
-            if (!IsLoaded || edges == null || edges.Length == 0) return results;
+            stateLock.EnterReadLock();
+            try {
+                List<SnapResult> results = new List<SnapResult>(maxCandidates);
+                if (!IsLoaded || edges == null || edges.Length == 0) return results;
 
             int gu = (int)Math.Floor(pt.X * gridRes);
             int gv = (int)Math.Floor(pt.Y * gridRes);
@@ -529,6 +545,9 @@ namespace ScumMiniMap {
             }
 
             return results;
+            } finally {
+                stateLock.ExitReadLock();
+            }
         }
 
         public SnapResult SnapToRoad(PointF pt, double maxSearchMeters = 2000.0) {
@@ -600,7 +619,9 @@ namespace ScumMiniMap {
                 TotalDistanceMeters = DistanceMeters(playerPt, targetPt)
             };
 
-            if (!IsLoaded || !waterMask.IsLoaded) return result;
+            stateLock.EnterReadLock();
+            try {
+                if (!IsLoaded || !waterMask.IsLoaded) return result;
 
             List<SnapResult> startCands = SnapToRoadCandidates(playerPt, 1000.0, 8, mode);
             List<SnapResult> endCands = SnapToRoadCandidates(targetPt, 1000.0, 8, mode);
@@ -649,6 +670,9 @@ namespace ScumMiniMap {
 
             // Road navigation must never invent a swimming/boat crossing.
             return result;
+            } finally {
+                stateLock.ExitReadLock();
+            }
         }
 
         static bool AllowsSurface(RoadEdge edge,RoadRouteMode mode) { return mode!=RoadRouteMode.PavedOnly || edge.Surface==RoadSurface.Paved; }

@@ -586,7 +586,7 @@ namespace ScumMiniMap {
             form.Show();form.BringToFront();if(!diagnosticMode) { form.Activate();Native.ForceForeground(form.Handle); }
         }
         internal Form CreateAdminProfileForm(AdminPlayer player,string page="Overview") {
-            var uiContext=new WindowsFormsSynchronizationContext();
+            var uiContext=(System.Threading.SynchronizationContext.Current as WindowsFormsSynchronizationContext)??new WindowsFormsSynchronizationContext();
             string scope=adminPlayerServer;
             var form=new AdminPlayersWindow { SuppressActivation=diagnosticMode,Text=Localization.T("ProfileTitle",player.Name),ClientSize=new Size(980,700),MinimumSize=new Size(780,580),StartPosition=FormStartPosition.CenterScreen,Font=OverlayTheme.CachedUiFont(9f),ShowInTaskbar=false };
             try {
@@ -611,7 +611,7 @@ namespace ScumMiniMap {
                         button.Click+=(s,e)=>tabs.SelectedTab=pageTab;navigation.Controls.Add(button);
                     }
                     var overview=new FlowLayoutPanel { Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoScroll=true,Padding=new Padding(18) };
-                    var identity=new Label { Name="ProfileIdentity",Width=850,Height=155,Font=new Font("Segoe UI",11f),Text=Localization.T("ProfileIdentity",player.Name,player.PlatformName,player.Id,player.Location==null?Localization.Get("ProfileNoPopulation"):Localization.T("ProfilePopulation",player.SeenUtc.ToLocalTime().ToString("g"),Localization.Get(player.InSnapshot?"PlayersSnapshot":"PlayersHistory"),player.Fame,player.Balance,player.Gold)) };
+                    var identity=new Label { Name="ProfileIdentity",Width=850,Height=155,Font=OverlayTheme.CachedUiFont(11f),Text=Localization.T("ProfileIdentity",player.Name,player.PlatformName,player.Id,player.Location==null?Localization.Get("ProfileNoPopulation"):Localization.T("ProfilePopulation",player.SeenUtc.ToLocalTime().ToString("g"),Localization.Get(player.InSnapshot?"PlayersSnapshot":"PlayersHistory"),player.Fame,player.Balance,player.Gold)) };
                     var summary=new Label { Name="ProfileSummary",Width=850,Height=76 };
                     identity.Padding=new Padding(14);identity.BackColor=OverlayTheme.SurfaceCard;
                     summary.Padding=new Padding(14);summary.BackColor=OverlayTheme.SurfaceCard;
@@ -654,7 +654,9 @@ namespace ScumMiniMap {
                     ProfileViewSnapshot displayedSnapshot=null;
                     bool displayedAll=false;
                     Func<Task> renderProfile=async()=> {
+                        var prevCtx=System.Threading.SynchronizationContext.Current;
                         System.Threading.SynchronizationContext.SetSynchronizationContext(uiContext);
+                        try {
                         int revision=++profileRenderRevision;
                         var snapshot=await LoadProfileView(scope,player.Id);
                         if(closing || form.IsDisposed || !form.IsHandleCreated)return;
@@ -692,10 +694,13 @@ namespace ScumMiniMap {
                         displayedSnapshot=snapshot;displayedAll=all.Checked;
                         };
                         if(form.InvokeRequired)form.Invoke(applySnapshot);else applySnapshot();
+                        } finally { System.Threading.SynchronizationContext.SetSynchronizationContext(prevCtx); }
                     };
-                    Action render=async()=> { System.Threading.SynchronizationContext.SetSynchronizationContext(uiContext);try { await renderProfile(); }catch(Exception error) { if(!form.IsDisposed)status.Text=error.Message; } };
+                    Action render=async()=> { var prevCtx=System.Threading.SynchronizationContext.Current;System.Threading.SynchronizationContext.SetSynchronizationContext(uiContext);try { await renderProfile(); }catch(Exception error) { if(!form.IsDisposed)status.Text=error.Message; }finally { System.Threading.SynchronizationContext.SetSynchronizationContext(prevCtx); } };
                     Func<bool,Task> refreshProfile=async squadReport=> {
+                        var prevCtx=System.Threading.SynchronizationContext.Current;
                         System.Threading.SynchronizationContext.SetSynchronizationContext(uiContext);
+                        try {
                         if(busy)return;busy=true;
                         foreach(Control action in actions.Controls)action.Enabled=false;
                         status.Text=Localization.Get(squadReport?"ProfileRefreshingSquad":"ProfileRefreshingVehicles");
@@ -703,7 +708,7 @@ namespace ScumMiniMap {
                             if(squadReport) { await RefreshAdminSquadsAndFlags(scope,form,text=> { if(!form.IsDisposed)status.Text=text; });if(!form.IsDisposed)await renderProfile();return; }
                             var response=await RequestAdminProfileReport("#ListSpawnedVehicles true",null,form);
                             if(form.IsDisposed)return;
-                            if(response.ClipboardResponse==null) { status.Text=response.Error??Localization.Get(squadReport?"ProfileSquadTimeout":"ProfileVehicleTimeout");return; }
+                            if(response.ClipboardResponse==null) { status.Text=response.Error??Localization.Get("ProfileVehicleTimeout");return; }
                             DateTime seen=DateTime.UtcNow;
                             await Task.Run(()=>ProfileStore.Import(scope,response.ClipboardResponse,seen));
                             if(closing || form.IsDisposed)return;
@@ -711,19 +716,25 @@ namespace ScumMiniMap {
                             status.Text=Localization.T("ProfileImportDone",scope)+(response.ChatClosed?"":"\n"+(response.Error??Localization.Get("SpawnCartCleanupStopped")));
                         }catch(Exception error) { if(!form.IsDisposed)status.Text=error.Message; }
                         finally { busy=false;if(!form.IsDisposed) { foreach(Control action in actions.Controls)action.Enabled=true;if(string.Equals(adminPlayerServer,scope,StringComparison.OrdinalIgnoreCase))RestoreAdminTool(form,Native.AdminGameWindow()); } }
+                        } finally { System.Threading.SynchronizationContext.SetSynchronizationContext(prevCtx); }
                     };
                     refreshAll.Click+=async(s,e)=> {
+                        var prevCtx=System.Threading.SynchronizationContext.Current;
                         System.Threading.SynchronizationContext.SetSynchronizationContext(uiContext);
+                        try {
                         if(busy)return;busy=true;foreach(Control action in actions.Controls)action.Enabled=false;
                         try { await RefreshAdminProfileReports(scope,new[]{player},form,text=> { if(!form.IsDisposed)status.Text=text; },true);if(!form.IsDisposed)await renderProfile(); }
                         catch(Exception error) { if(!form.IsDisposed)status.Text=error.Message; }
                         finally { busy=false;if(!form.IsDisposed) { foreach(Control action in actions.Controls)action.Enabled=true;if(string.Equals(adminPlayerServer,scope,StringComparison.OrdinalIgnoreCase))RestoreAdminTool(form,Native.AdminGameWindow()); } }
+                        } finally { System.Threading.SynchronizationContext.SetSynchronizationContext(prevCtx); }
                     };
                     refreshVehicles.Click+=async(s,e)=>await refreshProfile(false);
                     refreshSquad.Click+=async(s,e)=>await refreshProfile(true);
                     form.FormClosing+=(s,e)=> { if(busy && !closing)e.Cancel=true; };
                     import.Click+=async(s,e)=> {
+                        var prevCtx=System.Threading.SynchronizationContext.Current;
                         System.Threading.SynchronizationContext.SetSynchronizationContext(uiContext);
+                        try {
                         if(busy)return;busy=true;foreach(Control action in actions.Controls)action.Enabled=false;
                         try {
                             string text=Clipboard.GetText();
@@ -734,6 +745,7 @@ namespace ScumMiniMap {
                             status.Text=message;await renderProfile();
                         }catch(Exception error) { if(!form.IsDisposed)status.Text=error.Message; }
                         finally { busy=false;if(!form.IsDisposed)foreach(Control action in actions.Controls)action.Enabled=true; }
+                        } finally { System.Threading.SynchronizationContext.SetSynchronizationContext(prevCtx); }
                     };
                     all.CheckedChanged+=(s,e)=> { try { render(); }catch(Exception error) { status.Text=error.Message; } };
                     map.Click+=(s,e)=> {

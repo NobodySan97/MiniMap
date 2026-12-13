@@ -153,10 +153,11 @@ namespace ScumMiniMap {
                 bool added=false;string previousKey=null;
                 lock(gate) {
                     if(disposed)throw new ObjectDisposedException("RelayGroupStore");group=groups.FirstOrDefault(g=>g.Id==parsed.Id);
-                    if(group==null) { if(groups.Count>=16)throw new RelayGroupLimitException();groups.Add(parsed);group=parsed;added=true; }
-                    else if(group.Key!=parsed.Key) { if(group.Pending!="")throw new InvalidOperationException();previousKey=group.Key;if(group.Session!=null)group.Session.Dispose();group.Session=null;group.Key=parsed.Key; }
+                    if(group==null) { if(groups.Count>=16)throw new RelayGroupLimitException();groups.Add(parsed);group=parsed;added=true;group.OperationInFlight=true; }
+                    else if(group.Key!=parsed.Key) { if(group.Pending!="")throw new InvalidOperationException();previousKey=group.Key;if(group.Session!=null)group.Session.Dispose();group.Session=null;group.Key=parsed.Key;group.OperationInFlight=true; }
                 }
-                try { Save(); }catch { lock(gate) { if(added)groups.Remove(group);else if(previousKey!=null)group.Key=previousKey; }throw; }
+                try { Save(); }catch { lock(gate) { group.OperationInFlight=false;if(added)groups.Remove(group);else if(previousKey!=null)group.Key=previousKey; }throw; }
+                lock(gate)group.OperationInFlight=false;
                 Connect(group);return group;
             }
         }
@@ -313,6 +314,7 @@ namespace ScumMiniMap {
                 groupKeySnapshot=group.Key;groupIdSnapshot=group.Id;ownerSnapshot=group.Owner;
             }
             for(int attempt=0;attempt<2;attempt++) {
+                lock(gate)if(disposed)throw new ObjectDisposedException("RelayGroupStore");
                 MemberLink link=null;
                 bool opened=true;
                 try {

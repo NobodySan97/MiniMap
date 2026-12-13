@@ -306,7 +306,7 @@ def assign_scum_names(zones, matrix, ref_shape, scummap_path):
                 return
             v, cat_cnt = struct.unpack('<HH', f.read(4))
             for _ in range(cat_cnt):
-                cid, slen = struct.unpack('<IB', f.read(5))
+                cid, slen = struct.unpack('<iB', f.read(5))
                 sec = f.read(slen).decode('utf-8', errors='ignore')
                 nlen, = struct.unpack('<B', f.read(1))
                 name = f.read(nlen).decode('utf-8', errors='ignore')
@@ -314,7 +314,7 @@ def assign_scum_names(zones, matrix, ref_shape, scummap_path):
                 categories[cid] = {'sec': sec, 'name': name}
             mcnt, = struct.unpack('<I', f.read(4))
             for _ in range(mcnt):
-                mid, cid, x, y, tlen = struct.unpack('<IIffH', f.read(18))
+                mid, cid, x, y, tlen = struct.unpack('<iiffH', f.read(18))
                 title = f.read(tlen).decode('utf-8', errors='ignore') if tlen > 0 else ''
                 cat_info = categories.get(cid, {})
                 markers.append({

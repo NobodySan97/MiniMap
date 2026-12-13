@@ -32,6 +32,8 @@ namespace ScumMiniMap {
 
         internal SpawnModifierDialog(string itemName,string modifiers):this(itemName,new[]{modifiers},false) {}
 
+        internal static readonly Font PreviewMonoFont=new Font("Consolas",8.5f);
+        internal static readonly Font GridMonoFont=new Font("Consolas",8f);
         internal SpawnModifierDialog(string itemName,IList<string> modifierSets,bool bulk) {
             if(modifierSets==null || modifierSets.Count==0)throw new ArgumentException("Select at least one item.","modifierSets");
             this.bulk=bulk;
@@ -39,7 +41,7 @@ namespace ScumMiniMap {
             string mixedLabel=Localization.Get("SpawnCartModifierMixed");
             Text=Localization.T("SpawnCartModifierTitle",itemName);Name="SpawnModifierDialog";
             ClientSize=new Size(590,bulk?610:550);MinimumSize=new Size(606,bulk?649:589);StartPosition=FormStartPosition.CenterParent;
-            Font=new Font("Segoe UI",9);TopMost=true;MaximizeBox=false;MinimizeBox=false;
+            Font=OverlayTheme.CachedUiFont(9f);TopMost=true;MaximizeBox=false;MinimizeBox=false;
             RightToLeft=Localization.Current==AppLanguage.Arabic?RightToLeft.Yes:RightToLeft.No;
             var help=new Label { Dock=DockStyle.Top,Height=bulk?188:128,Padding=new Padding(14,10,14,0),
                 Text=(bulk?Localization.T("SpawnCartModifierBulkHelp",modifierSets.Count)+"\n":"")+Localization.Get("SpawnCartModifierHelp")+
@@ -138,9 +140,9 @@ namespace ScumMiniMap {
             this.saving=saving;
             Text=Localization.Get(saving?"SpawnCartSave":"SpawnCartLoad");Name="SpawnKitDialog";
             ClientSize=new Size(580,430);MinimumSize=new Size(596,469);StartPosition=FormStartPosition.CenterParent;
-            Font=new Font("Segoe UI",9);MaximizeBox=false;MinimizeBox=false;ShowInTaskbar=false;
+            Font=OverlayTheme.CachedUiFont(9f);MaximizeBox=false;MinimizeBox=false;ShowInTaskbar=false;
             var content=new Panel { Dock=DockStyle.Fill,Padding=new Padding(16,12,16,4) };
-            var heading=new Label { Text=Text,Dock=DockStyle.Top,Height=34,Font=new Font("Segoe UI",14,FontStyle.Bold),ForeColor=OverlayTheme.Accent };
+            var heading=new Label { Text=Text,Dock=DockStyle.Top,Height=34,Font=OverlayTheme.CachedUiFont(14f,FontStyle.Bold),ForeColor=OverlayTheme.Accent };
             var hint=new Label { Text=Localization.Get("SpawnCartKitStorageHint"),Dock=DockStyle.Top,Height=32,ForeColor=OverlayTheme.InkMuted };
             var namePanel=new Panel { Dock=DockStyle.Top,Height=62,Visible=saving };
             name=new TextBox { Name="SpawnKitName",Dock=DockStyle.Bottom,MaxLength=80,Text=defaultName??"",AccessibleName=Localization.Get("SpawnCartKitName") };
@@ -308,10 +310,10 @@ namespace ScumMiniMap {
             Rectangle available=Screen.PrimaryScreen.WorkingArea;
             ClientSize=new Size(Math.Max(984,Math.Min(1440,available.Width-40)),Math.Max(620,Math.Min(820,available.Height-70)));
             MinimumSize=new Size(1000,660);StartPosition=FormStartPosition.CenterScreen;
-            Font=new Font("Segoe UI",9);BackColor=FullMapSidebarStyle.Background;KeyPreview=true;
+            Font=OverlayTheme.CachedUiFont(9f);BackColor=FullMapSidebarStyle.Background;KeyPreview=true;
             var header=new Panel { Dock=DockStyle.Top,Height=76,Padding=new Padding(16,8,16,4) };
-            var heading=new Label { Text=Localization.Get("SpawnCartTitle"),Dock=DockStyle.Top,Height=30,Font=new Font("Segoe UI",14,FontStyle.Bold) };
-            help=new Label { Dock=DockStyle.Fill,Padding=new Padding(0,3,0,0),Text=Localization.Get("SpawnCartLimits"),Font=new Font("Segoe UI",8.5f) };
+            var heading=new Label { Text=Localization.Get("SpawnCartTitle"),Dock=DockStyle.Top,Height=30,Font=OverlayTheme.CachedUiFont(14f,FontStyle.Bold) };
+            help=new Label { Dock=DockStyle.Fill,Padding=new Padding(0,3,0,0),Text=Localization.Get("SpawnCartLimits"),Font=OverlayTheme.CachedUiFont(8.5f) };
             header.Controls.Add(help);header.Controls.Add(heading);
             var split=new SplitContainer { Name="SpawnCartLayout",Size=new Size(1360,620),Dock=DockStyle.Fill,SplitterWidth=10,SplitterDistance=820,
                 Panel1MinSize=540,Panel2MinSize=380,FixedPanel=FixedPanel.None };
@@ -325,7 +327,7 @@ namespace ScumMiniMap {
             expandGroups=ActionButton("SpawnCartExpandGroups",130,()=> { items.SetGroupsCollapsed(false);UpdateResultSelection(); });expandGroups.Name="ExpandSpawnResultGroups";expandGroups.CausesValidation=false;
             collapseGroups=ActionButton("SpawnCartCollapseGroups",130,()=> { items.SetGroupsCollapsed(true);UpdateResultSelection(); });collapseGroups.Name="CollapseSpawnResultGroups";collapseGroups.CausesValidation=false;
             groupActions.Controls.AddRange(new Control[]{expandGroups,collapseGroups});
-            var searchHint=new Label { Text=Localization.Get("SpawnCartSearchHint"),Dock=DockStyle.Bottom,Height=23,Font=new Font("Segoe UI",8),AutoEllipsis=true };
+            var searchHint=new Label { Text=Localization.Get("SpawnCartSearchHint"),Dock=DockStyle.Bottom,Height=23,Font=OverlayTheme.CachedUiFont(8f),AutoEllipsis=true };
             filters.Controls.Add(searchContainer);filters.Controls.Add(new Label { Text=Localization.Get("SpawnCartSearch"),Dock=DockStyle.Top,Height=21 });
             filters.Controls.Add(searchHint);filters.Controls.Add(groupActions);
             categoryTree=new TreeView { Name="SpawnItemCategories",Dock=DockStyle.Left,Width=178,HideSelection=false,ShowLines=true,ShowRootLines=false,
@@ -351,7 +353,7 @@ namespace ScumMiniMap {
             browser.Controls.Add(items);browser.Controls.Add(emptyResults);browser.Controls.Add(categoryTree);
             split.Panel1.Controls.Add(browser);split.Panel1.Controls.Add(filters);split.Panel1.Controls.Add(selection);split.Panel1.Controls.Add(matches);
 
-            var title=new Label { Text=Localization.Get("SpawnCartContents"),Dock=DockStyle.Top,Height=32,ForeColor=OverlayTheme.Accent,Font=new Font("Segoe UI",11,FontStyle.Bold) };
+            var title=new Label { Text=Localization.Get("SpawnCartContents"),Dock=DockStyle.Top,Height=32,ForeColor=OverlayTheme.Accent,Font=OverlayTheme.CachedUiFont(11f,FontStyle.Bold) };
             grid=new DataGridView { Name="SpawnCartEntries",Dock=DockStyle.Fill,AllowUserToAddRows=false,AllowUserToDeleteRows=false,AllowUserToResizeRows=false,
                 RowHeadersVisible=false,AutoGenerateColumns=false,MultiSelect=true,SelectionMode=DataGridViewSelectionMode.FullRowSelect,
                 BorderStyle=BorderStyle.None,BackgroundColor=FullMapSidebarStyle.ButtonSurface,EnableHeadersVisualStyles=false,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill };
@@ -381,7 +383,7 @@ namespace ScumMiniMap {
             save=ActionButton("SpawnCartSave",108,SaveKit);load=ActionButton("SpawnCartLoad",108,LoadKit);
             editModifiers=ActionButton("SpawnCartEditModifiers",170,EditModifiers);editModifiers.Name="EditSpawnModifiers";editModifiers.CausesValidation=false;
             edits.Controls.AddRange(new Control[]{editModifiers,remove,clear,save,load});
-            preview=new TextBox { Name="SpawnCartPreview",Dock=DockStyle.Bottom,Height=86,ReadOnly=true,Multiline=true,ScrollBars=ScrollBars.Both,WordWrap=false,BorderStyle=BorderStyle.FixedSingle,Font=new Font("Consolas",8.5f),
+            preview=new TextBox { Name="SpawnCartPreview",Dock=DockStyle.Bottom,Height=86,ReadOnly=true,Multiline=true,ScrollBars=ScrollBars.Both,WordWrap=false,BorderStyle=BorderStyle.FixedSingle,Font=SpawnModifierDialog.PreviewMonoFont,
                 AccessibleName=Localization.Get("SpawnCartPreview") };
             var previewLabel=new Label { Text=Localization.Get("SpawnCartPreview"),Dock=DockStyle.Bottom,Height=22 };
             summary=new Label { Dock=DockStyle.Bottom,Height=28,TextAlign=ContentAlignment.MiddleLeft };
@@ -394,7 +396,7 @@ namespace ScumMiniMap {
             var source=new LinkLabel { Text=Localization.Get("SpawnCartSource"),AutoSize=true,LinkColor=Color.SkyBlue,ActiveLinkColor=OverlayTheme.Accent };
             source.LinkClicked+=(s,e)=> { try { Process.Start(new ProcessStartInfo("https://scum-db.com/") { UseShellExecute=true }); }catch(Exception) {} };
             status=new Label { Name="SpawnCartStatus",Dock=DockStyle.Fill,Text=Localization.Get("SpawnCartSelect"),Padding=new Padding(0,5,8,0) };
-            submit=new Button { Text=Localization.Get("SpawnCartSend"),Width=170,Height=42,Name="SendSpawnCart",Dock=DockStyle.Bottom,AutoEllipsis=true,CausesValidation=false,Font=new Font("Segoe UI",10,FontStyle.Bold) };
+            submit=new Button { Text=Localization.Get("SpawnCartSend"),Width=170,Height=42,Name="SendSpawnCart",Dock=DockStyle.Bottom,AutoEllipsis=true,CausesValidation=false,Font=OverlayTheme.CachedUiFont(10f,FontStyle.Bold) };
             submit.Click+=(s,e)=>QueueSendCart();
             footer.Controls.Add(source,0,0);footer.Controls.Add(status,0,1);footer.Controls.Add(submit,1,0);footer.SetRowSpan(submit,2);
             var tips=new ToolTip { AutoPopDelay=20000 };tips.SetToolTip(submit,Localization.Get("SpawnCartUnconfirmed"));
@@ -485,7 +487,7 @@ namespace ScumMiniMap {
             grid.DefaultCellStyle.Padding=new Padding(5,2,5,2);
             grid.ColumnHeadersHeight=32;grid.ColumnHeadersHeightSizeMode=DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             grid.Columns[1].DefaultCellStyle.Alignment=DataGridViewContentAlignment.MiddleCenter;
-            grid.Columns[2].DefaultCellStyle.Font=new Font("Consolas",8);grid.Columns[3].DefaultCellStyle.Font=new Font("Consolas",8);
+            grid.Columns[2].DefaultCellStyle.Font=SpawnModifierDialog.GridMonoFont;grid.Columns[3].DefaultCellStyle.Font=SpawnModifierDialog.GridMonoFont;
         }
         void UpdateResultSelection() {
             int count=items.SelectedResultIndices.Count();

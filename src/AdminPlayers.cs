@@ -231,9 +231,12 @@ namespace ScumMiniMap {
             var loaded=PlayerStore.Load(server);var ids=new HashSet<string>(loaded.Select(player=>player.Id));
             return loaded.Concat(ProfileStore.Players(server).Where(member=>!ids.Contains(member.Id))).ToList().AsReadOnly();
         }
+        long adminServerEpoch;
         async Task ReloadAdminPlayersAsync(string server) {
+            long epoch=adminServerEpoch;
             var loaded=await Task.Run(()=>LoadAdminServerSnapshot(server).Players);
-            if(!closing && !IsDisposed)ApplyAdminPlayers(server,loaded);
+            if(!closing && !IsDisposed && epoch==adminServerEpoch && (string.Equals(adminPlayerServer,server,StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(adminPlayerServer)))
+                ApplyAdminPlayers(server,loaded);
         }
         void ApplyAdminPlayers(string server,IList<AdminPlayer> loaded) {
             if(!string.Equals(adminPlayerServer,server,StringComparison.OrdinalIgnoreCase)) {
@@ -296,14 +299,14 @@ namespace ScumMiniMap {
             finally { adminPlayerToolOpening--;UpdateIntensiveWorkPause(); }
         }
         void ShowAdminPlayersCore() {
-            var uiContext=new WindowsFormsSynchronizationContext();
             PrepareUiInput();
             if(adminPlayersPanel!=null && !adminPlayersPanel.IsDisposed) { adminPlayersPanel.Show();if(!diagnosticMode) { adminPlayersPanel.Activate();Native.ForceForeground(adminPlayersPanel.Handle); }return; }
+            var uiContext=(SynchronizationContext.Current as WindowsFormsSynchronizationContext)??new WindowsFormsSynchronizationContext();
             var form=new AdminPlayersWindow { SuppressActivation=diagnosticMode,Text=Localization.Get("PlayersTitle"),ClientSize=new Size(970,590),MinimumSize=new Size(800,500),StartPosition=FormStartPosition.CenterScreen,ShowInTaskbar=false,Font=OverlayTheme.CachedUiFont(9f) };
             adminPlayersPanel=form;
             EventHandler onParentDisposed=(s,e)=> { if(!form.IsDisposed)form.Dispose(); };
             Disposed+=onParentDisposed;
-            form.Disposed+=(s,e)=>Disposed-=onParentDisposed;
+            form.Disposed+=(s,e)=> { Disposed-=onParentDisposed; };
             ProtectToolWindow(form);
             var toolbar=new FlowLayoutPanel { Dock=DockStyle.Top,AutoSize=true,AutoSizeMode=AutoSizeMode.GrowAndShrink,Padding=new Padding(10,4,10,4),WrapContents=true };
             var server=new ComboBox { Name="PlayerServer",Width=205,MaxLength=80,DropDownStyle=ComboBoxStyle.DropDown };
@@ -484,9 +487,11 @@ namespace ScumMiniMap {
             Action render=async()=> { SynchronizationContext.SetSynchronizationContext(uiContext);try { await renderDirectory(false); }catch(Exception error) { if(!form.IsDisposed)status.Text=error.Message; } };
             view.Click+=(s,e)=> { bool useTiles=!tiles.Visible;tileScroll.Visible=useTiles;tiles.Visible=useTiles;paging.Visible=useTiles;list.Visible=!useTiles;if(useTiles)tileScroll.BringToFront();else list.BringToFront();view.Text=Localization.Get(useTiles?"ProfileTableView":"ProfileTileView");updateActions();if(useTiles)refreshTiles(); };
             Action<string> selectServer=async name=> {
+                var prevCtx=SynchronizationContext.Current;
                 SynchronizationContext.SetSynchronizationContext(uiContext);
+                try {
                 if(busy)return;
-                ++renderRevision;busy=true;updateActions();
+                ++renderRevision;++adminServerEpoch;busy=true;updateActions();
                 try {
                     name=PlayerDatabase.ServerName(name);
                     IList<string> savedServers=null;IList<AdminPlayer> loaded=null;
@@ -498,6 +503,7 @@ namespace ScumMiniMap {
                     await renderDirectory(true);if(!form.IsDisposed)status.Text=Localization.T("PlayersScope",name);
                 }catch(Exception error) { if(!form.IsDisposed)status.Text=error.Message; }
                 finally { busy=false;if(!form.IsDisposed)updateActions(); }
+                } finally { SynchronizationContext.SetSynchronizationContext(prevCtx); }
             };
             choose.Click+=(s,e)=> { try { selectServer(server.Text); }catch(Exception error) { status.Text=error.Message; } };
             server.SelectionChangeCommitted+=(s,e)=> { try { selectServer((server.SelectedItem as string)??server.Text); }catch(Exception error) { status.Text=error.Message; } };

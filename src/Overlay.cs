@@ -811,17 +811,17 @@ namespace ScumMiniMap {
         }
     }
     internal sealed class MapMouseShield {
-        int blocked,allowed;
+        int blocked;
         internal bool Suppress(int message,uint data,bool active,bool inside,bool relevantFocus) {
             int bit=message==0x201||message==0x202?1:message==0x204||message==0x205?2:message==0x207||message==0x208?4:message==0x20B||message==0x20C?((data>>16)==1?8:16):0;
             bool down=message==0x201||message==0x204||message==0x207||message==0x20B;
             bool up=message==0x202||message==0x205||message==0x208||message==0x20C;
             if(up&&bit!=0) {
-                bool wasBlocked=(blocked&bit)!=0;blocked&=~bit;allowed&=~bit;
+                bool wasBlocked=(blocked&bit)!=0;blocked&=~bit;
                 if(wasBlocked)return true;return false;
             }
             bool suppress=active&&relevantFocus&&!inside;
-            if(down&&bit!=0) { if(suppress)blocked|=bit;else allowed|=bit; }
+            if(down&&bit!=0&&suppress)blocked|=bit;
             return suppress&&(bit!=0||message==0x20A||message==0x20E);
         }
     }
@@ -1236,9 +1236,6 @@ namespace ScumMiniMap {
         Point fullMapContextPoint;
         Point fullMapContextScreenPoint;
 
-        internal static int FullMapAdminPanelWidth(Rectangle workingArea,Rectangle mapBounds,int requestedWidth) {
-            return Math.Max(0,Math.Min(requestedWidth,mapBounds.Left-workingArea.Left-MapWindow.AdminControlsGap));
-        }
         internal static Rectangle AdminPanelBounds(Rectangle workingArea,Rectangle mapBounds,int requestedWidth,int requestedHeight,out bool dockLeft) {
             int left=Math.Max(0,mapBounds.Left-workingArea.Left-MapWindow.AdminControlsGap);
             int right=Math.Max(0,workingArea.Right-mapBounds.Right-MapWindow.AdminControlsGap);
@@ -1261,7 +1258,7 @@ namespace ScumMiniMap {
         }
         internal static Rectangle FullMapBounds(Rectangle area) {
             if(area.Width<=0 || area.Height<=0)return Rectangle.Empty;
-            int mapSide=area.Height;
+            int mapSide=Math.Min(area.Width,area.Height);
             int x=area.Left+(area.Width-mapSide)/2;
             int sidebarWidth=Math.Min(260,Math.Max(0,area.Right-x-mapSide));
             return new Rectangle(x,area.Top,mapSide+sidebarWidth,mapSide);
@@ -1275,9 +1272,6 @@ namespace ScumMiniMap {
                 ChangingMapMode=true;
                 try {
                 fullMapMode=value;
-                // Physical Ctrl polling belongs to the live sampling timer;
-                // diagnostic windows must not inherit the user's game input.
-                if(!value) UpdateFullMapClickThrough(false,Native.GameFocused());
                 fullMapRightButtonDown=false;
                 if(value) {
                     savedSize=Size;
@@ -1300,6 +1294,9 @@ namespace ScumMiniMap {
                         Size=savedSize;
                         Location=savedLocation;
                     }
+                    // Physical Ctrl polling belongs to the live sampling timer;
+                    // diagnostic windows must not inherit the user's game input.
+                    UpdateFullMapClickThrough(false,Native.GameFocused());
                 }
                 ApplyMousePassthrough();
                 if(fullMapWaypointMenu!=null) fullMapWaypointMenu.Visible=value;
@@ -1539,6 +1536,7 @@ namespace ScumMiniMap {
         }
         // Rebuild only when dimensions, shape, or appearance options change.
         public static void ApplyOpacityAndShape(Bitmap bitmap,int opacity=94,int mapLeft=-1,int mapTop=-1,int mapRight=-1,int mapBottom=-1,string shape="Square",Rectangle? viewport=null) {
+            opacity=Math.Max(0,Math.Min(100,opacity));
             // A fully opaque rectangular bitmap is ready for UpdateLayeredWindow.
             // Avoid LockBits and a full per-pixel marshal/copy pass in full-map mode.
             if(opacity>=100 && shape!="Circle") return;
@@ -1573,7 +1571,7 @@ namespace ScumMiniMap {
                         double mapEdge=Math.Min(Math.Min(x-mapLeft,mapRight-x),Math.Min(y-mapTop,mapBottom-y));
                         if(mapEdge<=0) t=0;
                     }
-                    fadeMask[y*fadeWidth+x]=(byte)Math.Round(t*t*(3-2*t)*opacity/100*255);
+                    fadeMask[y*fadeWidth+x]=(byte)Math.Round(t*opacity/100.0*255);
                 }
             }
             BitmapData data=bitmap.LockBits(new Rectangle(0,0,bitmap.Width,bitmap.Height),ImageLockMode.ReadWrite,PixelFormat.Format32bppPArgb);

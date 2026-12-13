@@ -79,7 +79,10 @@ namespace ScumMiniMap {
         List<MapZone> appFolderZones=new List<MapZone>();
         IEnumerable<MapZone> WpfAllZones() {
             var keys=new HashSet<string>(StringComparer.Ordinal);
-            foreach(var zone in (zones??Enumerable.Empty<MapZone>()).Concat(appFolderZones??Enumerable.Empty<MapZone>()))if(keys.Add(WpfZoneKey(zone)))yield return zone;
+            foreach(var zone in (zones??Enumerable.Empty<MapZone>()).Concat(appFolderZones??Enumerable.Empty<MapZone>())) {
+                if(zone==null||zone.Points==null)continue;
+                if(keys.Add(WpfZoneKey(zone)))yield return zone;
+            }
         }
         internal void WpfRefreshFolderZones(List<MapZone> value) {
             // Downloaded packs use the default SCUM map coordinates.
@@ -266,6 +269,17 @@ namespace ScumMiniMap {
             if(PhysicalKeyCapture.HasConflicts(gameKeys,scans))return Localization.Get("KeyWizardDifferentKeys");
             string error=CurrentAppControls().BindingError(gameKeys[0],scans[0],gameKeys[1],scans[1],gameKeys[2],scans[2]);if(error!=null)return error;
             scumMapKey=gameKeys[0];scumChatKey=gameKeys[1];scumCopyKey=gameKeys[2];scumMapScanCode=scans[0];scumChatScanCode=scans[1];scumCopyScanCode=scans[2];inputGeneration++;SettingsChanged();SaveSettings();return null;
+        }
+        internal void WpfResetControls() {
+            WpfVerifyAccess();
+            Native.CancelActiveCopy();
+            scumMapKey=0x4D;scumMapScanCode=0;
+            scumChatKey=0x54;scumChatScanCode=0;
+            scumCopyModifierKey=Program.DefaultCopyModifierKey;
+            scumCopyKey=Program.DefaultCopyKey;scumCopyScanCode=0;
+            StoreAppControls(new AppControlBindings());
+            controlBindingRevision++;inputGeneration++;fallbackKeysArmed=false;
+            SettingsChanged();SaveSettings();
         }
         internal bool WpfManualMap;
         internal Rectangle WpfMapBounds;

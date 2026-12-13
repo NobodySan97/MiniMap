@@ -247,7 +247,17 @@ export function createRelay(options: tls.TlsOptions, budget: {take(bytes: number
             let peer: tls.TLSSocket | undefined;
             for (const candidate of group) if (members.get(candidate)?.id === target && !members.get(candidate)?.host && !candidate.destroyed) { peer = candidate; break; }
             if (!peer) socket.write('NO\n');
-            else { if (members.get(peer)?.persistent) peer.end(Buffer.alloc(4));else peer.destroy();socket.write('OK\n'); }
+            else {
+              const roomKey = groupId + ':' + roomId;
+              const info = members.get(peer);
+              group.delete(peer);
+              members.delete(peer);
+              if (!group.size) { rooms.delete(roomKey); roomCompact.delete(roomKey); }
+              else announce(roomKey, false);
+              if (info?.persistent) peer.end(Buffer.alloc(4));
+              else peer.destroy();
+              socket.write('OK\n');
+            }
           }
           continue;
         }

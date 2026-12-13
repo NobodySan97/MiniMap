@@ -215,9 +215,10 @@ namespace ScumMiniMap {
             key.Append('|').Append(Identity(State.Route)).Append('|').Append(Identity(State.Target)).Append('|').Append(State.Position!=null);
             foreach(var plan in State.OtherRoutePlans)key.Append('|').Append(plan.Key).Append('|').Append(Identity(plan.Plan));
             foreach(var marker in State.LocalRoute)key.Append('|').Append(SquadState.RouteKey(marker));
-            foreach(var death in State.Saved.Where(zone=>zone.IsDeathMarker))key.Append('|').Append(death.DisplayName);
+            if(stateSavedCount(State.Saved)>0)foreach(var death in State.Saved.Where(zone=>zone.IsDeathMarker))key.Append('|').Append(death.DisplayName);
             string next=key.ToString();if(sharedLayerKey==next)return;
             using(var context=sharedLayer.RenderOpen())DrawMapPass(context,MapPass.Shared);sharedLayerKey=next;SharedLayerBuilds++;
         }
+        static int stateSavedCount(MapZone[] saved) { return saved==null?0:saved.Length; }
     }
 }

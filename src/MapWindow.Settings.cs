@@ -50,11 +50,13 @@ namespace ScumMiniMap {
         bool SettingsVisible { get { return Visible && WindowState!=FormWindowState.Minimized; } }
         bool taskbarMinimized;
         int fieldConsoleSettingsTab;
+        FieldConsoleSettingsView fieldSettingsView;
         void BuildFieldConsoleSettingsTabs() {
             var original=new List<Control>();foreach(Control control in bar.Controls)original.Add(control);
             WpfCaptureSettings(original);
             bar.Controls.Clear();bar.AutoScroll=false;
             var view=new FieldConsoleSettingsView(original,fieldConsoleSettingsTab,index=>fieldConsoleSettingsTab=index);
+            fieldSettingsView=view;
             EventHandler resize=(sender,args)=> { if(!view.IsDisposed)view.Size=new Size(Math.Max(390,bar.ClientSize.Width-bar.Padding.Horizontal-4),Math.Max(180,bar.ClientSize.Height-bar.Padding.Vertical-4)); };
             bar.SizeChanged+=resize;view.Disposed+=(sender,args)=>bar.SizeChanged-=resize;bar.Controls.Add(view);resize(null,EventArgs.Empty);
         }
@@ -270,6 +272,14 @@ namespace ScumMiniMap {
 
 
                 bool foundWelcomed=false, foundLanguage=false, foundTrackingRevision=false;
+                int[] pendingAppKeys=new int[AppControlBindings.AllActions.Length];
+                int[] pendingAppScans=new int[AppControlBindings.AllActions.Length];
+                bool[] seenAppKeys=new bool[AppControlBindings.AllActions.Length];
+                bool[] seenAppScans=new bool[AppControlBindings.AllActions.Length];
+                for(int ai=0;ai<AppControlBindings.AllActions.Length;ai++) {
+                    pendingAppKeys[ai]=AppControlKey(AppControlBindings.AllActions[ai]);
+                    pendingAppScans[ai]=AppControlScanCode(AppControlBindings.AllActions[ai]);
+                }
                 string embeddedSettingsVersion=null;
 
 
@@ -343,12 +353,12 @@ namespace ScumMiniMap {
 
 
 
-                            switch(key) { case "LocationHistory":locationHistory=b;break;case "LocationHistoryTimestamps":locationHistoryTimestamps=b;break;case "GridLabels":gridLabels=b;break;case "GridBorders":gridBorders=b;break;case "ShowStatus":showStatus=b;break;case "ShowZones":showZones=b;break;case "AutoZoom":autoZoom=b;break;case "ShowHeading":showHeading=b;break;case "ShowCompass":showCompass=b;break;case "ZoneChime":zoneChime=b;break;case "ShowCustomWaypoints":showCustomWaypoints=b;break;case "ShowScumMap":showScumMap=b;break;case "ShowZoneLabels":showZoneLabels=b;break;case "SmartLabelLod":smartLabelLod=b;break;case "SidebarWildlifeExpanded":sidebarWildlifeExpanded=b;break;case "SidebarZonesExpanded":sidebarZonesExpanded=b;break; }
+                            switch(key) { case "LocationHistory":locationHistory=b;break;case "LocationHistoryTimestamps":locationHistoryTimestamps=b;break;case "GridLabels":gridLabels=b;break;case "GridBorders":gridBorders=b;break;case "ShowStatus":showStatus=b;break;case "ShowZones":showZones=b;break;case "AutoZoom":autoZoom=b;break;case "ShowHeading":showHeading=b;break;case "ShowCompass":showCompass=b;break;case "ZoneChime":zoneChime=b;break;case "ShowCustomWaypoints":showCustomWaypoints=b;break;case "ShowScumMap":showScumMap=b;break;case "ShowZoneLabels":showZoneLabels=b;break;case "SmartLabelLod":smartLabelLod=b;break;case "SidebarZonesExpanded":sidebarZonesExpanded=b;break; }
                         }
                         if(key=="DisabledZoneLayers") {
                             disabledZoneLayers.Clear();
                             if(!string.IsNullOrWhiteSpace(val)) {
-                                foreach(string dl in val.Split(new[]{',',';'}, StringSplitOptions.RemoveEmptyEntries)) {
+                                foreach(string dl in val.Split(new[]{';'}, StringSplitOptions.RemoveEmptyEntries)) {
                                     string trimmed = dl.Trim();
                                     if(!string.IsNullOrEmpty(trimmed)) disabledZoneLayers.Add(trimmed);
                                 }
@@ -390,14 +400,10 @@ namespace ScumMiniMap {
 
 
                         if(int.TryParse(val,out n)) {
-                            foreach(var action in AppControlBindings.AllActions) {
-                                string prefix="AppControl"+action;
-                                if(key==prefix+"Key" || key==prefix+"ScanCode") {
-                                    var loadedControl=CurrentAppControls();
-                                    loadedControl.Set(action,key==prefix+"Key"?n:AppControlKey(action),
-                                        key==prefix+"ScanCode"?n:AppControlScanCode(action));
-                                    StoreAppControls(loadedControl);
-                                }
+                            for(int ai=0;ai<AppControlBindings.AllActions.Length;ai++) {
+                                string prefix="AppControl"+AppControlBindings.AllActions[ai];
+                                if(key==prefix+"Key") { pendingAppKeys[ai]=n;seenAppKeys[ai]=true; }
+                                else if(key==prefix+"ScanCode") { pendingAppScans[ai]=n;seenAppScans[ai]=true; }
                             }
 
                             if(key=="SettingsShortcutKey" && ValidShortcutKey(n)) settingsShortcutKey=n;
@@ -482,6 +488,11 @@ namespace ScumMiniMap {
                 if(!PhysicalKeyCapture.Valid(settingsShortcutScanCode)) settingsShortcutScanCode=0;
                 if(!PhysicalKeyCapture.Valid(pinShortcutScanCode)) pinShortcutScanCode=0;
                 if(!PhysicalKeyCapture.Valid(searchShortcutScanCode)) searchShortcutScanCode=0;
+                var pendingControls=CurrentAppControls();
+                for(int ai=0;ai<AppControlBindings.AllActions.Length;ai++) {
+                    if(seenAppKeys[ai]||seenAppScans[ai])pendingControls.Set(AppControlBindings.AllActions[ai],pendingAppKeys[ai],pendingAppScans[ai]);
+                }
+                StoreAppControls(pendingControls);
                 var loadedBindings=CurrentAppControls();
                 loadedBindings.Sanitize(scumMapKey,scumMapScanCode,scumChatKey,scumChatScanCode,scumCopyKey,scumCopyScanCode);
                 StoreAppControls(loadedBindings);
@@ -542,7 +553,7 @@ namespace ScumMiniMap {
 
 
 
-            try { var settingsLines=new List<string>(new string[]{"Welcomed=True","SettingsVersion="+VersionString,"TrackingRevision=1","LocationHistory="+locationHistory,"LocationHistoryTimestamps="+locationHistoryTimestamps,"LocationHistoryMinutes="+locationHistoryMinutes,"SuppressCopyKeyReminder="+suppressCopyKeyReminder,"VoiceEnabled="+voiceEnabled,"VoiceName="+voiceName,"VoiceVolume="+voiceVolume,"Language="+Localization.CurrentCode,"GridLabels="+gridLabels,"GridBorders="+gridBorders,"GridOpacity="+gridOpacity,"ShowZones="+showZones,"LabelSize="+labelSize,"Shape="+overlayShape,"ShowHeading="+showHeading,"ShowCompass="+showCompass,"ZoneChime="+zoneChime,"CopyIntervalMs="+copyIntervalMs,"AutoZoom="+autoZoom,"AutoZoomMin="+autoZoomMin,"AutoZoomMax="+autoZoomMax,"ShowStatus="+showStatus,"StatusPos="+statusPos,"Opacity="+mapOpacity,"FullMapOpacity="+fullMapOpacity,"Width="+minimapBounds.Width,"Height="+minimapBounds.Height,"Left="+minimapBounds.Left,"Top="+minimapBounds.Top,"Zoom="+zoom.ToString(CultureInfo.InvariantCulture),"MaxZoom="+maxZoom,"ZoomStep="+zoomStepPercent,"ScumMapKey="+scumMapKey,"ScumChatKey="+scumChatKey,"ScumCopyModifierKey="+scumCopyModifierKey,"ScumCopyKey="+scumCopyKey,"ShowCustomWaypoints="+showCustomWaypoints,"ShowScumMap="+showScumMap,"ScumMapDisabledCats="+(scumMap!=null?scumMap.GetDisabledCategoriesString():""),"ShowZoneLabels="+showZoneLabels,"SmartLabelLod="+smartLabelLod,"SidebarWildlifeExpanded="+sidebarWildlifeExpanded,"SidebarZonesExpanded="+sidebarZonesExpanded,"DisabledZoneLayers="+string.Join(";",disabledZoneLayers),"RouteColor="+ColorTranslator.ToHtml(routeGuidanceColor),"PlayerColor="+ColorTranslator.ToHtml(playerConeColor)});
+            try { var settingsLines=new List<string>(new string[]{"Welcomed=True","SettingsVersion="+VersionString,"TrackingRevision=1","LocationHistory="+locationHistory,"LocationHistoryTimestamps="+locationHistoryTimestamps,"LocationHistoryMinutes="+locationHistoryMinutes,"SuppressCopyKeyReminder="+suppressCopyKeyReminder,"VoiceEnabled="+voiceEnabled,"VoiceName="+voiceName,"VoiceVolume="+voiceVolume,"Language="+Localization.CurrentCode,"GridLabels="+gridLabels,"GridBorders="+gridBorders,"GridOpacity="+gridOpacity,"ShowZones="+showZones,"LabelSize="+labelSize,"Shape="+overlayShape,"ShowHeading="+showHeading,"ShowCompass="+showCompass,"ZoneChime="+zoneChime,"CopyIntervalMs="+copyIntervalMs,"AutoZoom="+autoZoom,"AutoZoomMin="+autoZoomMin,"AutoZoomMax="+autoZoomMax,"ShowStatus="+showStatus,"StatusPos="+statusPos,"Opacity="+mapOpacity,"FullMapOpacity="+fullMapOpacity,"Width="+minimapBounds.Width,"Height="+minimapBounds.Height,"Left="+minimapBounds.Left,"Top="+minimapBounds.Top,"Zoom="+zoom.ToString(CultureInfo.InvariantCulture),"MaxZoom="+maxZoom,"ZoomStep="+zoomStepPercent,"ScumMapKey="+scumMapKey,"ScumChatKey="+scumChatKey,"ScumCopyModifierKey="+scumCopyModifierKey,"ScumCopyKey="+scumCopyKey,"ShowCustomWaypoints="+showCustomWaypoints,"ShowScumMap="+showScumMap,"ScumMapDisabledCats="+(scumMap!=null?scumMap.GetDisabledCategoriesString():""),"ShowZoneLabels="+showZoneLabels,"SmartLabelLod="+smartLabelLod,"SidebarZonesExpanded="+sidebarZonesExpanded,"DisabledZoneLayers="+string.Join(";",disabledZoneLayers),"RouteColor="+ColorTranslator.ToHtml(routeGuidanceColor),"PlayerColor="+ColorTranslator.ToHtml(playerConeColor)});
 
 
 
@@ -588,7 +599,9 @@ namespace ScumMiniMap {
         void FocusLayoutSettings() {
             if(!layoutSettingsRequested || widthOption==null) return;
             layoutSettingsRequested=false;
-            bar.ScrollControlIntoView(widthOption.Parent);
+            if(fieldSettingsView!=null&&!fieldSettingsView.IsDisposed)fieldSettingsView.SelectedIndex=2;
+            var host=widthOption.Parent as ScrollableControl;
+            if(host!=null)host.ScrollControlIntoView(widthOption);else bar.ScrollControlIntoView(widthOption.Parent);
             widthOption.Focus();
         }
 

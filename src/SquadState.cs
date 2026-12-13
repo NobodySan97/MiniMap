@@ -36,7 +36,8 @@ namespace ScumMiniMap {
             string key=owner+":"+m.Id;DateTime first;
             if(!firstPings.TryGetValue(key,out first)) {
                 string prefix=owner+":";
-                int ownerCount=0;foreach(var k in firstPings.Keys)if(k.StartsWith(prefix,StringComparison.Ordinal))ownerCount++;
+                var now=clock();
+                int ownerCount=0;foreach(var entry in firstPings)if(entry.Key.StartsWith(prefix,StringComparison.Ordinal)&&now-entry.Value<TimeSpan.FromSeconds(PingSeconds)&&now>=entry.Value)ownerCount++;
                 if(ownerCount>=32)return false;
                 if(firstPings.Count>=2048) {
                     foreach(var expired in firstPings.Where(p=>clock()-p.Value>=TimeSpan.FromSeconds(PingSeconds)).Select(p=>p.Key).ToArray())firstPings.Remove(expired);

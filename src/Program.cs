@@ -459,9 +459,9 @@ namespace ScumMiniMap {
 
 
             using(System.Threading.Mutex mutex=new System.Threading.Mutex(true,"Local\\ScumMiniMapOverlay",out createdNew)) {
-
-
-
+                singleInstanceMutex=mutex;
+                singleInstanceMutexOwned=createdNew;
+                try {
                 if(!createdNew) {
                     if(zoneFile!=null)return;
                     Localization.DetectSystemLanguage();
@@ -505,13 +505,22 @@ namespace ScumMiniMap {
 
 
                 }
-
-
-
+                } finally {
+                    if(singleInstanceMutex==mutex)singleInstanceMutex=null;
+                    if(singleInstanceMutexOwned) { try { mutex.ReleaseMutex(); }catch(ApplicationException) { } }
+                }
             }
-
-
-
+        }
+        static System.Threading.Mutex singleInstanceMutex;
+        static bool singleInstanceMutexOwned;
+        internal static void ReleaseSingleInstanceMutex() {
+            var mutex=System.Threading.Interlocked.Exchange(ref singleInstanceMutex,null);
+            bool owned=singleInstanceMutexOwned;
+            singleInstanceMutexOwned=false;
+            if(mutex!=null) {
+                if(owned) { try { mutex.ReleaseMutex(); }catch(ApplicationException) { } }
+                try { mutex.Dispose(); }catch { }
+            }
         }
 
 

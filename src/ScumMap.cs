@@ -110,7 +110,7 @@ namespace ScumMiniMap {
         ScumMapMarker[] _outpostMarkers;
         internal ScumMapMarker[] OutpostMarkers {
             get {
-                if(_outpostMarkers==null || (_outpostMarkers.Length==0 && Markers.Count>0))
+                if(_outpostMarkers==null)
                     _outpostMarkers=Markers.Where(m=>m.CategoryId==OutpostCategoryId).ToArray();
                 return _outpostMarkers;
             }
@@ -616,14 +616,16 @@ namespace ScumMiniMap {
             if(Markers.Count==0) return;
             EnsureGridSynced();
 
-            // Compute visible map normalized rectangle [0..1]
             RectangleF clip = g.VisibleClipBounds;
-            float leftNorm = Math.Max(0f, Math.Min(1f, (clip.Left - mapScreenBounds.Left) / mapScreenBounds.Width));
-            float rightNorm = Math.Max(0f, Math.Min(1f, (clip.Right - mapScreenBounds.Left) / mapScreenBounds.Width));
-            float topNorm = Math.Max(0f, Math.Min(1f, (clip.Top - mapScreenBounds.Top) / mapScreenBounds.Height));
-            float bottomNorm = Math.Max(0f, Math.Min(1f, (clip.Bottom - mapScreenBounds.Top) / mapScreenBounds.Height));
-
-            if (leftNorm > rightNorm || topNorm > bottomNorm) return;
+            float rawLeft = (clip.Left - mapScreenBounds.Left) / mapScreenBounds.Width;
+            float rawRight = (clip.Right - mapScreenBounds.Left) / mapScreenBounds.Width;
+            float rawTop = (clip.Top - mapScreenBounds.Top) / mapScreenBounds.Height;
+            float rawBottom = (clip.Bottom - mapScreenBounds.Top) / mapScreenBounds.Height;
+            if (rawRight < 0f || rawLeft > 1f || rawBottom < 0f || rawTop > 1f || rawLeft > rawRight || rawTop > rawBottom) return;
+            float leftNorm = Math.Max(0f, Math.Min(1f, rawLeft));
+            float rightNorm = Math.Max(0f, Math.Min(1f, rawRight));
+            float topNorm = Math.Max(0f, Math.Min(1f, rawTop));
+            float bottomNorm = Math.Max(0f, Math.Min(1f, rawBottom));
 
             // Expand bounds slightly to avoid popping at edges (5% margin)
             float marginX = 25f / mapScreenBounds.Width;
@@ -767,8 +769,6 @@ namespace ScumMiniMap {
             EnsureGridSynced();
 
             float maxDistNormSq = maxDistNorm * maxDistNorm;
-            int cellX = Math.Max(0, Math.Min(GridSize - 1, (int)(mapX * GridSize)));
-            int cellY = Math.Max(0, Math.Min(GridSize - 1, (int)(mapY * GridSize)));
 
             ScumMapMarker closest = null;
             float closestDistSq = maxDistNormSq;

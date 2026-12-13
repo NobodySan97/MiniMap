@@ -916,19 +916,19 @@ namespace ScumMiniMap {
                 Label lblPrompt = new Label {
                     Left = 20, Top = 46, Width = 410, Height = 36,
                     Text = Localization.T("ZeImportModePrompt", Path.GetFileName(fileName)),
-                    ForeColor = OverlayTheme.InkMuted, Font = new Font("Segoe UI", 9f)
+                    ForeColor = OverlayTheme.InkMuted, Font = OverlayTheme.CachedUiFont(9f)
                 };
 
                 RadioButton rbNew = new RadioButton {
                     Left = 24, Top = 86, Width = 145,
                     Text = Localization.Get("ZeImportNewLayer"),
-                    Checked = true, AutoSize = true, ForeColor = OverlayTheme.Ink, Font = new Font("Segoe UI", 9f, FontStyle.Bold)
+                    Checked = true, AutoSize = true, ForeColor = OverlayTheme.Ink, Font = OverlayTheme.CachedUiFont(9f, FontStyle.Bold)
                 };
 
                 TextBox txtNewName = new TextBox {
                     Left = 185, Top = 84, Width = 235,
                     Text = newLayerName, BackColor = OverlayTheme.Surface, ForeColor = OverlayTheme.Ink,
-                    BorderStyle = BorderStyle.FixedSingle, Font = new Font("Segoe UI", 9f)
+                    BorderStyle = BorderStyle.FixedSingle, Font = OverlayTheme.CachedUiFont(9f)
                 };
 
                 string activeLay = !string.IsNullOrEmpty(targetLayer) ? targetLayer : "Default";
@@ -936,19 +936,19 @@ namespace ScumMiniMap {
                 RadioButton rbAppend = new RadioButton {
                     Left = 24, Top = 120, Width = 400,
                     Text = Localization.T("ZeImportAppend", activeLay),
-                    AutoSize = true, ForeColor = OverlayTheme.Ink, Font = new Font("Segoe UI", 9f)
+                    AutoSize = true, ForeColor = OverlayTheme.Ink, Font = OverlayTheme.CachedUiFont(9f)
                 };
 
                 RadioButton rbReplace = new RadioButton {
                     Left = 24, Top = 152, Width = 400,
                     Text = Localization.T("ZeImportReplace", activeLay),
-                    AutoSize = true, ForeColor = OverlayTheme.Ink, Font = new Font("Segoe UI", 9f)
+                    AutoSize = true, ForeColor = OverlayTheme.Ink, Font = OverlayTheme.CachedUiFont(9f)
                 };
 
                 Button btnOk = new Button {
                     Text = Localization.Get("Done"), Left = 240, Top = 204, Width = 90, Height = 32,
                     DialogResult = DialogResult.OK, BackColor = OverlayTheme.Accent, ForeColor = Color.FromArgb(12, 12, 12),
-                    Font = new Font("Segoe UI", 9f, FontStyle.Bold), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand
+                    Font = OverlayTheme.CachedUiFont(9f, FontStyle.Bold), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand
                 };
                 btnOk.FlatAppearance.BorderColor = OverlayTheme.AccentHover;
 
@@ -989,9 +989,9 @@ namespace ScumMiniMap {
                 ShowInTaskbar = false, BackColor = OverlayTheme.Background, ForeColor = OverlayTheme.Ink
             }) {
                 OverlayTheme.Frame(prompt, Localization.Get("ZeNewLayerTitle"), () => prompt.DialogResult = DialogResult.Cancel);
-                Label lbl = new Label { Left = 20, Top = 50, Width = 320, Text = Localization.Get("ZeNewLayerPrompt"), ForeColor = OverlayTheme.InkMuted, Font = new Font("Segoe UI", 9f) };
-            TextBox txt = new TextBox { Left = 20, Top = 76, Width = 320, Text = Localization.Get("ZeLayer") + " " + cboLayer.Items.Count, BackColor = OverlayTheme.Surface, ForeColor = OverlayTheme.Ink, BorderStyle = BorderStyle.FixedSingle, Font = new Font("Segoe UI", 9.5f) };
-                Button ok = new Button { Text = Localization.Get("Done"), Left = 170, Top = 114, Width = 80, Height = 30, DialogResult = DialogResult.OK, BackColor = OverlayTheme.Accent, ForeColor = Color.FromArgb(12, 12, 12), Font = new Font("Segoe UI", 9f, FontStyle.Bold), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
+                Label lbl = new Label { Left = 20, Top = 50, Width = 320, Text = Localization.Get("ZeNewLayerPrompt"), ForeColor = OverlayTheme.InkMuted, Font = OverlayTheme.CachedUiFont(9f) };
+            TextBox txt = new TextBox { Left = 20, Top = 76, Width = 320, Text = Localization.Get("ZeLayer") + " " + cboLayer.Items.Count, BackColor = OverlayTheme.Surface, ForeColor = OverlayTheme.Ink, BorderStyle = BorderStyle.FixedSingle, Font = OverlayTheme.CachedUiFont(9.5f) };
+                Button ok = new Button { Text = Localization.Get("Done"), Left = 170, Top = 114, Width = 80, Height = 30, DialogResult = DialogResult.OK, BackColor = OverlayTheme.Accent, ForeColor = Color.FromArgb(12, 12, 12), Font = OverlayTheme.CachedUiFont(9f, FontStyle.Bold), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
                 ok.FlatAppearance.BorderColor = OverlayTheme.AccentHover;
                 Button cn = new Button { Text = Localization.Get("Cancel"), Left = 260, Top = 114, Width = 80, Height = 30, DialogResult = DialogResult.Cancel, BackColor = OverlayTheme.Surface, ForeColor = OverlayTheme.Ink, FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
                 cn.FlatAppearance.BorderColor = OverlayTheme.Border;
@@ -1036,7 +1036,7 @@ namespace ScumMiniMap {
             }
             foreach(MapZone existingZone in existing??new List<MapZone>()) if(existingZone!=null) zones.Add(existingZone.Clone());
             Text=Localization.Get("ZoneEditorTitle");ClientSize=new Size(1150,740);MinimumSize=new Size(920,620);StartPosition=FormStartPosition.CenterScreen;
-            BackColor=OverlayTheme.Background;ForeColor=OverlayTheme.Ink;Font=new Font("Segoe UI",9);
+            BackColor=OverlayTheme.Background;ForeColor=OverlayTheme.Ink;Font=OverlayTheme.CachedUiFont(9f);
 
             FlowLayoutPanel bar=new FlowLayoutPanel { Dock=DockStyle.Top,AutoSize=true,AutoSizeMode=AutoSizeMode.GrowAndShrink,Padding=new Padding(8) };
             Button open=new Button { Text=Localization.Get("ZeOpenScreenshot"),Width=125 };
@@ -1743,7 +1743,7 @@ namespace ScumMiniMap {
             }
             if(automatic || busy)return;
             if(step!=4 || draft.Count<3) { MessageBox.Show(DialogOwner,Localization.Get("ZePointsRequirementWarning"));return; }
-            if(string.IsNullOrWhiteSpace(name.Text) || name.Text.Length>80 || zones.Count>=500) { MessageBox.Show(DialogOwner,Localization.Get("ZeZonesMaxWarning"));return; }
+            if(string.IsNullOrWhiteSpace(name.Text) || name.Text.Length>80 || zones.Count>=ZoneStore.MaxZones) { MessageBox.Show(DialogOwner,Localization.Get("ZeZonesMaxWarning"));return; }
             string targetLayer = GetSelectedLayer() ?? "Default";
             zones.Add(new MapZone { Name=name.Text.Trim(),Argb=color.ToArgb(),FillArgb=draftFillArgb,Points=draft.Select(p=>ZoneStore.Align(p,s1,s2,m1,m2)).ToArray(),Category=ZoneCategory.Custom,Layer=targetLayer });
             draft.Clear();
