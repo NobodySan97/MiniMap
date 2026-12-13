@@ -54,7 +54,7 @@ namespace ScumMiniMap {
     internal sealed class RelayGroupStore:IDisposable {
         readonly object gate=new object(),operations=new object(),maintenanceLock=new object();readonly string file,routeModesFile,address,certificate;readonly int port;
         readonly Random retryRandom=new Random();readonly Action<string,byte[]> persist;readonly Timer maintenance;
-        int nameRevision,savedNameRevision,routeModeRevision,savedRouteModeRevision;bool nameSaveWorker,routeSaveWorker;DateTime nextNameSave,nextRouteSave;volatile string persistenceError;
+        int nameRevision,savedNameRevision,routeModeRevision,savedRouteModeRevision;bool nameSaveWorker;DateTime nextNameSave;volatile string persistenceError;
         internal string PersistenceError { get { return persistenceError; } }
         readonly List<RelayMembership> groups=new List<RelayMembership>();bool disposed;
         internal string DisplayName;
@@ -119,15 +119,18 @@ namespace ScumMiniMap {
                 }
             }catch(Exception error) { lock(gate)persistenceError=error.Message; }
         }
+        void ProtectAndPersist(string targetFile,string text) {
+            byte[] plain=Encoding.UTF8.GetBytes(text);byte[] encrypted;
+            try { encrypted=Protect(plain,true); }finally { Array.Clear(plain,0,plain.Length); }
+            this.persist(targetFile,encrypted);
+        }
         void SaveRouteModes() {
             string text;int revision;
             lock(gate) {
                 text="1\n"+string.Join("\n",groups.Where(g=>g.RouteMode>=0&&g.RouteModeStamp!="").Select(g=>g.Id+"\t"+g.RouteMode+"\t"+g.RouteModeStamp));
                 revision=routeModeRevision;
             }
-            byte[] plain=Encoding.UTF8.GetBytes(text);byte[] encrypted;
-            try { encrypted=Protect(plain,true); }finally { Array.Clear(plain,0,plain.Length); }
-            this.persist(routeModesFile,encrypted);
+            ProtectAndPersist(routeModesFile,text);
             lock(gate)savedRouteModeRevision=Math.Max(savedRouteModeRevision,revision);
         }
         internal void SetGroupRouteMode(RelayMembership group,int mode) {
@@ -181,8 +184,7 @@ namespace ScumMiniMap {
         void PersistGroups(RelayMembership excluded) {
             string text;int revision;lock(gate) { text="3\n"+Base(DisplayName)+"\n"+string.Join("\n",groups.Where(g=>g!=excluded).Select(g=>g.Code+"\t"+g.Owner+"\t"+g.Pending+"\t"+Base(g.Name)+"\t"+g.NameStamp+"\t1\t"+g.MemberToken+"\t"+(g.AutoConnect?"1":"0")));revision=nameRevision; }
             try {
-                byte[] plain=Encoding.UTF8.GetBytes(text);byte[] encrypted;try { encrypted=Protect(plain,true); }finally { Array.Clear(plain,0,plain.Length); }
-                persist(file,encrypted);lock(gate)savedNameRevision=Math.Max(savedNameRevision,revision);persistenceError=null;
+                ProtectAndPersist(file,text);lock(gate)savedNameRevision=Math.Max(savedNameRevision,revision);persistenceError=null;
             }catch(Exception error) { throw new RelayStorageException(error); }
         }
         static void WriteProtectedFile(string file,byte[] encrypted) {
@@ -300,25 +302,25 @@ namespace ScumMiniMap {
                 }
                 if(changed)nameRevision++;
                 if(routeChanged)routeModeRevision++;
-                if(nameRevision!=savedNameRevision&&!nameSaveWorker&&DateTime.UtcNow>=nextNameSave) { nameSaveWorker=true;System.Threading.Tasks.Task.Run((Action)SaveSynchronizedNames); }
-                if(routeModeRevision!=savedRouteModeRevision&&!routeSaveWorker&&DateTime.UtcNow>=nextRouteSave) { routeSaveWorker=true;System.Threading.Tasks.Task.Run((Action)SaveSynchronizedRouteModes); }
+                if((nameRevision!=savedNameRevision||routeModeRevision!=savedRouteModeRevision)&&!nameSaveWorker&&DateTime.UtcNow>=nextNameSave) { nameSaveWorker=true;System.Threading.Tasks.Task.Run((Action)SaveSynchronizedNames); }
             }
         }
         void SaveSynchronizedNames() {
             try {
                 while(true) {
-                    int revision;lock(operations) { lock(gate) { if(disposed) { nameSaveWorker=false;return; }revision=nameRevision; }Save(); }
-                    lock(gate)if(revision==nameRevision) { nameSaveWorker=false;return; }
+                    int nameRev,routeRev;bool saveNames,saveRoutes;
+                    lock(operations) {
+                        lock(gate) {
+                            if(disposed) { nameSaveWorker=false;return; }
+                            nameRev=nameRevision;routeRev=routeModeRevision;
+                            saveNames=nameRev!=savedNameRevision;saveRoutes=routeRev!=savedRouteModeRevision;
+                        }
+                        if(saveNames)Save();
+                        if(saveRoutes)SaveRouteModes();
+                    }
+                    lock(gate)if(nameRevision==nameRev&&routeModeRevision==routeRev) { nameSaveWorker=false;return; }
                 }
             }catch(Exception error) { lock(gate) { persistenceError=error.Message;nextNameSave=DateTime.UtcNow.AddSeconds(2);nameSaveWorker=false; } }
-        }
-        void SaveSynchronizedRouteModes() {
-            try {
-                while(true) {
-                    int revision;lock(operations) { lock(gate) { if(disposed) { routeSaveWorker=false;return; }revision=routeModeRevision; }SaveRouteModes(); }
-                    lock(gate)if(revision==routeModeRevision) { routeSaveWorker=false;return; }
-                }
-            }catch(Exception error) { lock(gate) { persistenceError=error.Message;nextRouteSave=DateTime.UtcNow.AddSeconds(2);routeSaveWorker=false; } }
         }
         internal SharedMapMarker[] MarkersFor(DirectPositions session,SharedMapMarker[] markers) {
             lock(gate) {
