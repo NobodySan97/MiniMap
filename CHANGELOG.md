@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.5.3] - 2026-12-13
+
+- **Squad GPS Zone Sharing:** Added per-layer **Squad** sharing toggles in Custom zones (`SharedZoneLayers`), encrypted multi-vertex polygon/circle transmission inside `SquadState` (`EncodeZone` / `SharedZones`) over the existing relay, teammate zone rendering and hover labels, and one-click local saving via the map context menu.
+- **Always-Visible Outpost Safe-Zone Circles:** Kept the four green Outpost safe-zone circles visible on both the tactical map and compact HUD even when Outposts or POI categories are turned off.
+- **EXE-Only Delta Updates & Slimmed Release ZIP:** Added `assets-sha256` to `update.txt` so updates download only `SkynettMiniMap.exe` when `assets/map-tiles.bin` and `assets/roads.bin` are unchanged (falling back automatically to `SkynettMiniMap.zip` when assets change), and trimmed `SkynettMiniMap.zip` to the required runtime, asset, manifest, and `ATTRIBUTION.md` files.
+
 ## [2.5.2] - 2026-12-13
 
 - **WPF Startup Update Check & Topmost Prompt:** Triggered the initial update check 3.5 seconds after `WpfFieldConsoleRuntime.Run` starts (once setup/modal dialogs are closed) instead of relying solely on legacy `MapWindow.Shown`, and displayed update confirmation/status prompts through `WpfFieldConsoleRuntime.ShowUpdateDialog` with a centered `Topmost` WPF owner when only the click-through HUD is open.
