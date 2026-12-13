@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.5.8] - 2026-12-13
+
+- **Aligned Outpost Safe-Zone Circles:** Centered the four trader safe-zone circles (`OutpostSafeZoneCenters` in `ScumMap.cs` and `DrawOutpostZones` in `WpfFieldConsole.cs`) with radius `0.0315f` to match SCUM's in-game safe-zone bubbles instead of shifting them onto individual POI pin coordinates (eliminating double offset borders when playing with transparent full-map overlay).
+- **Skip Onboarding Repeat After Updates:** Updated `WpfNeedsOnboarding` so the Field Manual / setup wizard only opens automatically on initial installation or profiles without a completed `OnboardingVersion`, rather than reappearing after every app update.
+- **CI Hygiene:** Updated `actions/setup-node` to `v7.2.0` (Node 24 runtime) and initialized isolated test fields (`RosterVisible`, `SquadRouteDrawing`) to clear `CS0649` warnings.
+
 ## [2.5.7] - 2026-12-13
 
 - **Leader-Controlled Squad Route Mode (with Offline Gossip):** When a squad leader (`IsOwner`) selects `Quickest`, `Shortest`, or `PavedOnly`, the active road-routing mode synchronizes across all squad members (`GRPR` revisioned relay state), persists in DPAPI-encrypted `private-group-routes.dat`, and continues gossiping among teammates even while the leader is offline—applying transparently without altering personal `settings.ini` defaults.
