@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.5.2] - 2026-12-13
+
+- **WPF Startup Update Check & Topmost Prompt:** Triggered the initial update check 3.5 seconds after `WpfFieldConsoleRuntime.Run` starts (once setup/modal dialogs are closed) instead of relying solely on legacy `MapWindow.Shown`, and displayed update confirmation/status prompts through `WpfFieldConsoleRuntime.ShowUpdateDialog` with a centered `Topmost` WPF owner when only the click-through HUD is open.
+
 ## [2.5.1] - 2026-12-13
 
 - **Squad GPS & Relay UX:** Pre-filled the active group invite code in `BuildRelayGroups()`, displayed active groups with copy buttons and non-blocking join feedback in `BuildSetupSquad()`, immediately evicted and announced `KICK`ed peers in `relay/server.ts`, fixed active-ping cap counting in `SquadState.Alive`, fixed route preview bit masks in `SquadRouteControls`, and guarded `OperationInFlight`, `disposed`, and `ReconnectBlocked` state transitions in `RelayGroupStore` and `DirectPositions`.

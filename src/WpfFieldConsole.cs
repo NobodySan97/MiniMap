@@ -1431,7 +1431,34 @@ namespace ScumMiniMap {
                 runtime.StartViews();
                 Program.CompletePostUpdate(folder,runtime.ShowPostUpdate);
                 if(runtime.engine.WpfNeedsOnboarding)runtime.ShowSetupWindow(false);
-                runtime.application.Run();Active=null;
+                var startupUpdateTimer=new DispatcherTimer(DispatcherPriority.Background,runtime.application.Dispatcher) { Interval=TimeSpan.FromMilliseconds(3500) };
+                startupUpdateTimer.Tick+=(s,e)=> {
+                    if(runtime.disposed) { startupUpdateTimer.Stop();return; }
+                    if(runtime.setupWindow!=null||runtime.dialogs.Count>0)return;
+                    startupUpdateTimer.Stop();
+                    runtime.engine.WpfCheckForUpdatesOnStartup();
+                };
+                if(!runtime.diagnostic&&!Program.IsTestBuild&&string.IsNullOrEmpty(Program.LocalUpdateSource))startupUpdateTimer.Start();
+                try { runtime.application.Run(); } finally { startupUpdateTimer.Stop();Active=null; }
+            }
+        }
+        internal bool IsDisposed { get { return disposed; } }
+        internal bool ShowUpdateDialog(string message,string title,bool confirm,bool warning=false) {
+            if(disposed||exitRequested||application==null||!application.Dispatcher.CheckAccess())return false;
+            Window owner=dialogs.LastOrDefault(w=>w!=null&&w.IsVisible)??setupWindow??(tactical!=null&&tactical.IsVisible?tactical:null);
+            Window anchor=null;
+            if(owner==null&&!diagnostic) {
+                anchor=new Window { Width=1,Height=1,WindowStyle=WindowStyle.None,AllowsTransparency=true,Background=Brushes.Transparent,ShowInTaskbar=false,Topmost=true,WindowStartupLocation=WindowStartupLocation.CenterScreen };
+                anchor.Show();owner=anchor;
+            }
+            try {
+                var icon=warning?MessageBoxImage.Warning:MessageBoxImage.Information;
+                var buttons=confirm?MessageBoxButton.YesNo:MessageBoxButton.OK;
+                var fallback=confirm?MessageBoxResult.Yes:MessageBoxResult.OK;
+                var result=owner!=null?MessageBox.Show(owner,message,title,buttons,icon,fallback):MessageBox.Show(message,title,buttons,icon,fallback);
+                return confirm?result==MessageBoxResult.Yes:result==MessageBoxResult.OK;
+            } finally {
+                if(anchor!=null)anchor.Close();
             }
         }
         internal Window BuildPostUpdate(string result) {

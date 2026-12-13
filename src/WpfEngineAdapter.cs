@@ -313,6 +313,11 @@ namespace ScumMiniMap {
         internal void WpfNativeTool(AppControlAction action) {
             switch(action) { case AppControlAction.DeathMarker:TriggerDeathMarker();break;case AppControlAction.ZoneEditor:OpenZoneImport(null);break;case AppControlAction.AdminCommands:ShowAdminCommands();break;case AppControlAction.AdminPlayers:ShowAdminPlayers();break;case AppControlAction.ResetZoom:fullMapZoom=zoom=targetZoom=1;SettingsChanged();break; }
         }
+        internal void WpfCheckForUpdatesOnStartup() {
+            WpfVerifyAccess();
+            if(Program.IsTestBuild||diagnosticMode||!string.IsNullOrEmpty(Program.LocalUpdateSource))return;
+            CheckForUpdates(false);
+        }
         internal void WpfExit() { ExitApp(); }
         internal void WpfPrepareExit() {
             WpfVerifyAccess();if(closing)return;

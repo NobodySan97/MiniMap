@@ -1691,7 +1691,7 @@ namespace ScumMiniMap {
 
 
 
-        public const string VersionString = "2.5.1";
+        public const string VersionString = "2.5.2";
 
 
 
@@ -1892,6 +1892,17 @@ namespace ScumMiniMap {
 
 
 
+        DialogResult ShowUpdatePrompt(string message,string title,MessageBoxButtons buttons,MessageBoxIcon icon) {
+            var wpf=WpfFieldConsoleRuntime.Active;
+            if(wpf!=null && !wpf.IsDisposed) {
+                bool confirm=buttons==MessageBoxButtons.YesNo;
+                return RunUiModal(() => wpf.ShowUpdateDialog(message,title,confirm,icon==MessageBoxIcon.Warning)
+                    ? (confirm?DialogResult.Yes:DialogResult.OK)
+                    : (confirm?DialogResult.No:DialogResult.Cancel));
+            }
+            return RunUiModal(() => MessageBox.Show(UiDialogOwner,message,title,buttons,icon));
+        }
+
         async void CheckForUpdates(bool userInitiated,bool periodic=false) {
 
 
@@ -1942,11 +1953,11 @@ namespace ScumMiniMap {
 
 
 
-                    if(RunUiModal(() => MessageBox.Show(UiDialogOwner, Localization.T("UpdateAvailableDialogMsg", VersionString, release.VersionText, release.Filename),
+                    if(ShowUpdatePrompt(Localization.T("UpdateAvailableDialogMsg", VersionString, release.VersionText, release.Filename),
 
 
 
-                        Localization.Get("UpdateAvailableDialogTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Information)) != DialogResult.Yes) return;
+                        Localization.Get("UpdateAvailableDialogTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Information) != DialogResult.Yes) return;
 
 
 
@@ -1974,7 +1985,7 @@ namespace ScumMiniMap {
 
 
 
-                    RunUiModal(() => MessageBox.Show(UiDialogOwner, Localization.T("UpdateUpToDateMsg", VersionString, release.VersionText), Localization.Get("UpdateUpToDateTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information));
+                    ShowUpdatePrompt(Localization.T("UpdateUpToDateMsg", VersionString, release.VersionText), Localization.Get("UpdateUpToDateTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
 
 
@@ -1986,7 +1997,7 @@ namespace ScumMiniMap {
 
 
 
-                if(userInitiated && !closing && !IsDisposed) RunUiModal(() => MessageBox.Show(UiDialogOwner, Localization.T("UpdateRateLimited",ex.RetryAt.ToLocalTime().ToString("g")), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning));
+                if(userInitiated && !closing && !IsDisposed) ShowUpdatePrompt(Localization.T("UpdateRateLimited",ex.RetryAt.ToLocalTime().ToString("g")), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
 
 
@@ -1994,7 +2005,7 @@ namespace ScumMiniMap {
 
 
 
-                if(userInitiated && !closing && !IsDisposed) RunUiModal(() => MessageBox.Show(UiDialogOwner, Localization.Get("UpdateConnectError"), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning));
+                if(userInitiated && !closing && !IsDisposed) ShowUpdatePrompt(Localization.Get("UpdateConnectError"), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
 
 
@@ -2002,7 +2013,7 @@ namespace ScumMiniMap {
 
 
 
-                if(userInitiated && !closing && !IsDisposed) RunUiModal(() => MessageBox.Show(UiDialogOwner, Localization.Get("UpdateVersionUnknown"), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning));
+                if(userInitiated && !closing && !IsDisposed) ShowUpdatePrompt(Localization.Get("UpdateVersionUnknown"), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
 
 
@@ -2010,7 +2021,7 @@ namespace ScumMiniMap {
 
 
 
-                if(userInitiated && !closing && !IsDisposed) RunUiModal(() => MessageBox.Show(UiDialogOwner, Localization.T("UpdateFailedMsg", ex.Message), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning));
+                if(userInitiated && !closing && !IsDisposed) ShowUpdatePrompt(Localization.T("UpdateFailedMsg", ex.Message), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
 
 
