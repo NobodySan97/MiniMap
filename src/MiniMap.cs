@@ -7322,7 +7322,7 @@ namespace ScumMiniMap {
             routeCalculating=true;
             long request=routeGeneration;
             PointF targetPoint=target.Centroid;
-            RoadRouteMode requestedMode=wpfRouteMode;
+            RoadRouteMode requestedMode=WpfEffectiveRouteMode;
             ThreadPool.QueueUserWorkItem(state=> {
                 RoadRoute result=null; Exception failure=null;
                 try { result=RoadRouter.Instance.FindRoute(playerPt,targetPoint,requestedMode); }

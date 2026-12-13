@@ -1944,8 +1944,11 @@ namespace ScumMiniMap {
             }
             if(relayGroups!=null) {
                 relayGroups.RosterVisible=TacticalVisible;
+                relayGroups.EnsureOwnedRouteMode((int)engine.wpfRouteMode);
                 relayGroups.SynchronizeNames();
-            }
+                int? groupMode=relayGroups.EffectiveRouteMode();
+                engine.WpfSyncSquadRouteMode(groupMode.HasValue?(RoadRouteMode?)groupMode.Value:null);
+            } else engine.WpfSyncSquadRouteMode(null);
             var sharingSessions=(relayGroups==null?new DirectPositions[0]:relayGroups.Sessions).Concat(privatePositions==null?new DirectPositions[0]:new[]{privatePositions}).ToArray();
             if(sharingSessions.Length>0) {
                 var own=OwnSquadPublication();

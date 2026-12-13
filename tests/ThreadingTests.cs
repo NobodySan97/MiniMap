@@ -59,6 +59,24 @@ class ThreadingTests {
             using(var loaded=new RelayGroupStore(root))Check(loaded.Groups.Single().Name=="Latest crew","Coalesced persistence writes the latest name rather than an obsolete snapshot");
             Volatile.Write(ref fail,true);remote.Rename("Retry crew");friend.UpdateMarkers(new[]{new SharedMapMarker { Id=remote.NameStamp,Name=remote.Name,X=0,Y=0 }});Await(()=>host.SnapshotMarkers().Single().Name=="Retry crew");store.SynchronizeNames();Await(()=>store.PersistenceError!=null);Check(store.GroupViews.Single().Name=="Retry crew","Background save failures remain observable without discarding the current group name");
             Volatile.Write(ref fail,false);Await(()=> { store.SynchronizeNames();return store.PersistenceError==null; });using(var loaded=new RelayGroupStore(root))Check(loaded.Groups.Single().Name=="Retry crew","Failed asynchronous name saves retry and recover durably");
+            var leaderDir=Path.Combine(root,"leader-routes");Directory.CreateDirectory(leaderDir);
+            using(var leaderStore=new RelayGroupStore(leaderDir)) {
+                var leaderGroup=new RelayMembership { Id=new string('b',32),Key=secret,Owner=new string('1',64),Pending="",Name="Alpha",Session=host };
+                ((System.Collections.IList)typeof(RelayGroupStore).GetField("groups",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(leaderStore)).Add(leaderGroup);
+                leaderStore.SetGroupRouteMode(leaderGroup,0);
+                Check(leaderGroup.RouteMode==0&&leaderStore.EffectiveRouteMode()==0,"Leader route mode is stored and advertised for the group");
+                friend.UpdateMarkers(leaderStore.MarkersFor(host,new SharedMapMarker[0]));
+                Await(()=>host.SnapshotMarkers().Any(RelayMembership.IsRouteModeMarker));
+                var recvDir=Path.Combine(root,"recv-routes");
+                using(var recvStore=new RelayGroupStore(recvDir)) {
+                    var recvGroup=new RelayMembership { Id=leaderGroup.Id,Key=secret,Owner="",Pending="",Name="Alpha",Session=host };
+                    ((System.Collections.IList)typeof(RelayGroupStore).GetField("groups",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(recvStore)).Add(recvGroup);
+                    recvStore.SynchronizeNames();
+                    Await(()=>recvGroup.RouteMode==0&&recvStore.EffectiveRouteMode()==0&&recvStore.IsRouteModeLockedByLeader());
+                    Check(recvStore.MarkersFor(host,new SharedMapMarker[0]).Any(RelayMembership.IsRouteModeMarker),"Teammate gossips leader route mode even while leader is offline");
+                }
+                Check(File.Exists(Path.Combine(leaderDir,"private-group-routes.dat")),"Group route modes persist to encrypted sidecar");
+            }
         }finally { release.Set();store.Dispose();if(host!=null)host.Dispose();if(friend!=null)friend.Dispose();entered.Dispose();release.Dispose(); }
     }
     static void Main() {

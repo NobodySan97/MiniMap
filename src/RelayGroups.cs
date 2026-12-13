@@ -10,7 +10,8 @@ namespace ScumMiniMap {
     internal sealed class RelayStorageException:IOException { internal RelayStorageException(Exception error):base("Private group storage failed",error) {} }
     internal sealed class RelayGroupLimitException:InvalidOperationException {}
     internal sealed class RelayMembership {
-        internal string Id,Key,Owner,Pending,Name,NameStamp="";
+        internal string Id,Key,Owner,Pending,Name,NameStamp="",RouteModeStamp="";
+        internal int RouteMode=-1;
         internal DirectPositions Session;
         internal bool AutoConnect,OperationInFlight;internal string MemberToken=Guid.NewGuid().ToString("N")+Guid.NewGuid().ToString("N");
         internal DateTime RetryAt,NextRosterAt;internal int RetryCount;internal RelayGroupStore.Member[] Roster=new RelayGroupStore.Member[0];
@@ -18,6 +19,24 @@ namespace ScumMiniMap {
         internal bool IsOwner { get { return !string.IsNullOrEmpty(Owner); } }
         internal string Label { get { return string.IsNullOrWhiteSpace(Name)?Localization.Get("PrivateGroupLabel")+" "+Id.Substring(0,8):Name; } }
         internal static bool IsNameMarker(SharedMapMarker marker) { return marker!=null&&marker.Id!=null&&marker.Id.Length==64&&marker.Id.StartsWith("4752504E",StringComparison.Ordinal); }
+        internal static bool ParseRouteMode(string stamp,out int mode) {
+            mode=-1;
+            return stamp!=null&&stamp.Length==64&&int.TryParse(stamp.Substring(24,2),System.Globalization.NumberStyles.HexNumber,System.Globalization.CultureInfo.InvariantCulture,out mode)&&mode>=0&&mode<=2;
+        }
+        internal static ulong RouteModeRevision(string stamp) {
+            ulong rev;return stamp!=null&&stamp.Length==64&&ulong.TryParse(stamp.Substring(8,16),System.Globalization.NumberStyles.HexNumber,System.Globalization.CultureInfo.InvariantCulture,out rev)?rev:0;
+        }
+        internal static bool IsRouteModeMarker(SharedMapMarker marker) {
+            int mode;
+            return marker!=null&&marker.Id!=null&&marker.Id.Length==64&&marker.Id.StartsWith("47525052",StringComparison.Ordinal)&&marker.Id.All(Uri.IsHexDigit)&&ParseRouteMode(marker.Id,out mode);
+        }
+        internal void SetRouteMode(int mode) {
+            if(mode<0||mode>2)throw new ArgumentOutOfRangeException("mode");
+            ulong rev=RouteModeRevision(RouteModeStamp);
+            if(rev==ulong.MaxValue)throw new InvalidOperationException();
+            RouteMode=mode;
+            RouteModeStamp="47525052"+(rev+1).ToString("X16")+mode.ToString("X2")+Guid.NewGuid().ToString("N").Substring(0,30).ToUpperInvariant()+"00000000";
+        }
         internal static void ValidateGroupName(string value) { if(string.IsNullOrWhiteSpace(value)||value.Length>48||value.Any(char.IsControl))throw new ArgumentException(); }
         internal void Rename(string value) {
             ValidateGroupName(value);ulong revision=0;if(NameStamp.Length==64&&!ulong.TryParse(NameStamp.Substring(8,16),System.Globalization.NumberStyles.HexNumber,System.Globalization.CultureInfo.InvariantCulture,out revision))throw new InvalidDataException();
@@ -33,9 +52,9 @@ namespace ScumMiniMap {
         }
     }
     internal sealed class RelayGroupStore:IDisposable {
-        readonly object gate=new object(),operations=new object(),maintenanceLock=new object();readonly string file,address,certificate;readonly int port;
+        readonly object gate=new object(),operations=new object(),maintenanceLock=new object();readonly string file,routeModesFile,address,certificate;readonly int port;
         readonly Random retryRandom=new Random();readonly Action<string,byte[]> persist;readonly Timer maintenance;
-        int nameRevision,savedNameRevision;bool nameSaveWorker;DateTime nextNameSave;volatile string persistenceError;
+        int nameRevision,savedNameRevision,routeModeRevision,savedRouteModeRevision;bool nameSaveWorker,routeSaveWorker;DateTime nextNameSave,nextRouteSave;volatile string persistenceError;
         internal string PersistenceError { get { return persistenceError; } }
         readonly List<RelayMembership> groups=new List<RelayMembership>();bool disposed;
         internal string DisplayName;
@@ -56,7 +75,7 @@ namespace ScumMiniMap {
         }
         internal RelayGroupStore(string directory,string address=null,int port=0,string certificate=null,Action<string,byte[]> persist=null) {
             this.persist=persist??WriteProtectedFile;
-            file=Path.Combine(directory,"private-groups.dat");this.address=address??DirectPositions.RelayAddress;this.port=port==0?DirectPositions.RelayPort:port;this.certificate=certificate??DirectPositions.RelayCertificate;
+            file=Path.Combine(directory,"private-groups.dat");routeModesFile=Path.Combine(directory,"private-group-routes.dat");this.address=address??DirectPositions.RelayAddress;this.port=port==0?DirectPositions.RelayPort:port;this.certificate=certificate??DirectPositions.RelayCertificate;
             string colorFile=Path.Combine(directory,"private-member-color.dat");
             if(File.Exists(colorFile)) {
                 if(new FileInfo(colorFile).Length>4096)throw new InvalidDataException();
@@ -80,7 +99,66 @@ namespace ScumMiniMap {
                 if(fields[version2?5:4]!="1"||group.Owner.Length!=0&&(group.Owner.Length!=64||!group.Owner.All(Uri.IsHexDigit))||group.Pending!=""&&group.Pending!="CREATE"&&group.Pending!="ROTATE"&&group.Pending!="DELETE"||groups.Any(g=>g.Id==group.Id)||groups.Count>=16)throw new InvalidDataException();groups.Add(group);
             }
             foreach(var group in groups.Where(g=>g.AutoConnect&&g.Pending==""))OpenSession(group);
+            LoadRouteModes();
             maintenance=new Timer(Maintain,null,500,500);
+        }
+        void LoadRouteModes() {
+            if(!File.Exists(routeModesFile))return;
+            try {
+                if(new FileInfo(routeModesFile).Length>32768)return;
+                var lines=Encoding.UTF8.GetString(Protect(File.ReadAllBytes(routeModesFile),false)).Split('\n');
+                if(lines.Length<1||lines[0]!="1")return;
+                foreach(string line in lines.Skip(1).Where(v=>v.Length>0)) {
+                    var fields=line.Split('\t');
+                    if(fields.Length!=3)continue;
+                    int mode;if(!int.TryParse(fields[1],System.Globalization.NumberStyles.Integer,System.Globalization.CultureInfo.InvariantCulture,out mode)||mode<0||mode>2)continue;
+                    string stamp=fields[2];int parsedMode;
+                    if(stamp.Length!=64||!stamp.StartsWith("47525052",StringComparison.Ordinal)||!stamp.All(Uri.IsHexDigit)||!RelayMembership.ParseRouteMode(stamp,out parsedMode)||parsedMode!=mode)continue;
+                    var group=groups.FirstOrDefault(g=>g.Id==fields[0]);
+                    if(group!=null&&RelayMembership.RouteModeRevision(stamp)>RelayMembership.RouteModeRevision(group.RouteModeStamp)) { group.RouteMode=mode;group.RouteModeStamp=stamp; }
+                }
+            }catch(Exception error) { lock(gate)persistenceError=error.Message; }
+        }
+        void SaveRouteModes() {
+            string text;int revision;
+            lock(gate) {
+                text="1\n"+string.Join("\n",groups.Where(g=>g.RouteMode>=0&&g.RouteModeStamp!="").Select(g=>g.Id+"\t"+g.RouteMode+"\t"+g.RouteModeStamp));
+                revision=routeModeRevision;
+            }
+            byte[] plain=Encoding.UTF8.GetBytes(text);byte[] encrypted;
+            try { encrypted=Protect(plain,true); }finally { Array.Clear(plain,0,plain.Length); }
+            this.persist(routeModesFile,encrypted);
+            lock(gate)savedRouteModeRevision=Math.Max(savedRouteModeRevision,revision);
+        }
+        internal void SetGroupRouteMode(RelayMembership group,int mode) {
+            lock(operations) {
+                int previous;string previousStamp;
+                lock(gate) { if(disposed||!groups.Contains(group)||!group.IsOwner)throw new InvalidOperationException();previous=group.RouteMode;previousStamp=group.RouteModeStamp;group.SetRouteMode(mode); }
+                try { SaveRouteModes(); }catch { lock(gate) { group.RouteMode=previous;group.RouteModeStamp=previousStamp; }throw; }
+            }
+        }
+        internal void EnsureOwnedRouteMode(int mode) {
+            if(mode<0||mode>2)return;
+            RelayMembership[] uninitialized;
+            lock(gate)uninitialized=groups.Where(g=>g.IsOwner&&g.Pending==""&&g.RouteMode<0).ToArray();
+            foreach(var group in uninitialized)SetGroupRouteMode(group,mode);
+        }
+        internal void SetOwnedRouteMode(int mode) {
+            if(mode<0||mode>2)return;
+            RelayMembership[] owned;
+            lock(gate)owned=groups.Where(g=>g.IsOwner&&g.Pending==""&&g.RouteMode!=mode).ToArray();
+            foreach(var group in owned)SetGroupRouteMode(group,mode);
+        }
+        internal int? EffectiveRouteMode() {
+            lock(gate) {
+                var owned=groups.Where(g=>g.Session!=null&&g.IsOwner&&g.RouteMode>=0).OrderByDescending(g=>RelayMembership.RouteModeRevision(g.RouteModeStamp)).FirstOrDefault();
+                if(owned!=null)return owned.RouteMode;
+                var synced=groups.Where(g=>g.Session!=null&&g.RouteMode>=0).OrderByDescending(g=>RelayMembership.RouteModeRevision(g.RouteModeStamp)).FirstOrDefault();
+                return synced!=null?(int?)synced.RouteMode:null;
+            }
+        }
+        internal bool IsRouteModeLockedByLeader() {
+            lock(gate)return !groups.Any(g=>g.Session!=null&&g.IsOwner)&&groups.Any(g=>g.Session!=null&&!g.IsOwner&&g.RouteMode>=0);
         }
         static readonly UTF8Encoding Utf8Strict=new UTF8Encoding(false,true);
         static string Text(string value) { return Utf8Strict.GetString(Convert.FromBase64String(value)); }
@@ -210,12 +288,20 @@ namespace ScumMiniMap {
         internal void Rename(RelayMembership group,string name) { lock(operations) { string previous,stamp;lock(gate) { if(disposed||!groups.Contains(group))throw new InvalidOperationException();previous=group.Name;stamp=group.NameStamp;group.Rename(name); }try { Save(); }catch { lock(gate) { group.Name=previous;group.NameStamp=stamp; }throw; } } }
         internal void SynchronizeNames() {
             lock(gate) {
-                bool changed=false;foreach(var group in groups.Where(g=>g.Session!=null)) {
-                    var latest=group.Session.SnapshotMarkers().Where(RelayMembership.IsNameMarker).Where(m=>m.Name.Length<=48).OrderByDescending(m=>m.Id,StringComparer.Ordinal).FirstOrDefault();
+                bool changed=false,routeChanged=false;foreach(var group in groups.Where(g=>g.Session!=null)) {
+                    var snapshot=group.Session.SnapshotMarkers();
+                    var latest=snapshot.Where(RelayMembership.IsNameMarker).Where(m=>m.Name.Length<=48).OrderByDescending(m=>m.Id,StringComparer.Ordinal).FirstOrDefault();
                     if(latest!=null&&string.CompareOrdinal(latest.Id,group.NameStamp)>0) { group.Name=latest.Name;group.NameStamp=latest.Id;changed=true; }
+                    var latestRoute=snapshot.Where(RelayMembership.IsRouteModeMarker).OrderByDescending(m=>RelayMembership.RouteModeRevision(m.Id)).ThenByDescending(m=>m.Id,StringComparer.Ordinal).FirstOrDefault();
+                    if(latestRoute!=null) {
+                        int incomingMode;ulong incomingRev=RelayMembership.RouteModeRevision(latestRoute.Id),currentRev=RelayMembership.RouteModeRevision(group.RouteModeStamp);
+                        if(RelayMembership.ParseRouteMode(latestRoute.Id,out incomingMode)&&incomingRev>currentRev) { group.RouteMode=incomingMode;group.RouteModeStamp=latestRoute.Id;routeChanged=true; }
+                    }
                 }
                 if(changed)nameRevision++;
+                if(routeChanged)routeModeRevision++;
                 if(nameRevision!=savedNameRevision&&!nameSaveWorker&&DateTime.UtcNow>=nextNameSave) { nameSaveWorker=true;System.Threading.Tasks.Task.Run((Action)SaveSynchronizedNames); }
+                if(routeModeRevision!=savedRouteModeRevision&&!routeSaveWorker&&DateTime.UtcNow>=nextRouteSave) { routeSaveWorker=true;System.Threading.Tasks.Task.Run((Action)SaveSynchronizedRouteModes); }
             }
         }
         void SaveSynchronizedNames() {
@@ -226,10 +312,22 @@ namespace ScumMiniMap {
                 }
             }catch(Exception error) { lock(gate) { persistenceError=error.Message;nextNameSave=DateTime.UtcNow.AddSeconds(2);nameSaveWorker=false; } }
         }
+        void SaveSynchronizedRouteModes() {
+            try {
+                while(true) {
+                    int revision;lock(operations) { lock(gate) { if(disposed) { routeSaveWorker=false;return; }revision=routeModeRevision; }SaveRouteModes(); }
+                    lock(gate)if(revision==routeModeRevision) { routeSaveWorker=false;return; }
+                }
+            }catch(Exception error) { lock(gate) { persistenceError=error.Message;nextRouteSave=DateTime.UtcNow.AddSeconds(2);routeSaveWorker=false; } }
+        }
         internal SharedMapMarker[] MarkersFor(DirectPositions session,SharedMapMarker[] markers) {
             lock(gate) {
-                var group=groups.FirstOrDefault(g=>g.Session==session);if(group==null||group.NameStamp=="")return markers;
-                return new[]{new SharedMapMarker { Id=group.NameStamp,Name=group.Name,X=0,Y=0 }}.Concat(markers).Take(128).ToArray();
+                var group=groups.FirstOrDefault(g=>g.Session==session);if(group==null)return markers;
+                var meta=new List<SharedMapMarker>(2);
+                if(group.NameStamp!="")meta.Add(new SharedMapMarker { Id=group.NameStamp,Name=group.Name,X=0,Y=0 });
+                if(group.RouteMode>=0&&group.RouteModeStamp!="")meta.Add(new SharedMapMarker { Id=group.RouteModeStamp,Name="route-mode:"+group.RouteMode,X=0,Y=0 });
+                if(meta.Count==0)return markers;
+                return meta.Concat(markers).Take(128).ToArray();
             }
         }
         internal void Rotate(RelayMembership group) {
@@ -398,7 +496,7 @@ namespace ScumMiniMap {
         }
         static string StableId(RelayMembership group,string peer) { var member=group.Roster.FirstOrDefault(m=>m.PeerId==peer);return member==null?peer:peer.Substring(0,8)+member.Id.Substring(8,24); }
         internal SharedMapMarker[] Markers() {
-            lock(gate)return groups.Where(g=>g.Session!=null).SelectMany(g=>g.Session.SnapshotMarkers().Where(m=>!RelayMembership.IsNameMarker(m)&&!g.Roster.Any(member=>member.PeerId==m.OwnerId&&!member.Online)).Select(m=>new SharedMapMarker { Id=m.Id,Name=m.Name,Owner=m.Owner+" · "+g.Label,OwnerId=g.Id+":"+StableId(g,m.OwnerId),X=m.X,Y=m.Y,Death=m.Death })).ToArray();
+            lock(gate)return groups.Where(g=>g.Session!=null).SelectMany(g=>g.Session.SnapshotMarkers().Where(m=>!RelayMembership.IsNameMarker(m)&&!RelayMembership.IsRouteModeMarker(m)&&!g.Roster.Any(member=>member.PeerId==m.OwnerId&&!member.Online)).Select(m=>new SharedMapMarker { Id=m.Id,Name=m.Name,Owner=m.Owner+" · "+g.Label,OwnerId=g.Id+":"+StableId(g,m.OwnerId),X=m.X,Y=m.Y,Death=m.Death })).ToArray();
         }
         public void Dispose() { lock(gate) { disposed=true;maintenance.Dispose();foreach(var group in groups)if(group.Session!=null) { group.Session.Dispose();group.Session=null; }foreach(var link in memberLinks.Values)link.Dispose();memberLinks.Clear(); } }
     }

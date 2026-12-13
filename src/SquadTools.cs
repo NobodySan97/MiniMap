@@ -97,7 +97,13 @@ namespace ScumMiniMap {
             var modes=new WrapPanel();var modeButtons=new List<Button>();
             foreach(RoadRouteMode mode in Enum.GetValues(typeof(RoadRouteMode))) {
                 var choice=mode;var button=WpfFieldTheme.Button(S("RouteMode"+mode),()=> {
-                    engine.WpfSetRouteMode(choice);ownRouteSignature=null;activeRouteSignature=null;
+                    if(relayGroups!=null&&relayGroups.IsRouteModeLockedByLeader())return;
+                    engine.WpfSetRouteMode(choice);
+                    if(relayGroups!=null) {
+                        try { relayGroups.SetOwnedRouteMode((int)choice); }
+                        catch(Exception error) { Program.LogException("SetGroupRouteMode",error); }
+                    }
+                    ownRouteSignature=null;activeRouteSignature=null;
                     UpdateRoutePreviews();filterIdentity=null;Refresh();redraw();
                 });button.Tag="route-mode-"+mode;modeButtons.Add(button);modes.Children.Add(button);
             }
@@ -106,7 +112,8 @@ namespace ScumMiniMap {
             var stopNavigation=WpfFieldTheme.Button(S("SquadStopNav"),()=> { StopSquadNavigation();filterIdentity=null;Refresh();redraw(); });stopNavigation.Tag="route-stop-navigation";navActions.Children.Add(stopNavigation);routePage.Children.Add(navActions);
             var routes=new StackPanel();routePage.Children.Add(routes);string routeIdentity=null;
             redraw=()=> {
-                foreach(var button in modeButtons) { bool active=(string)button.Tag=="route-mode-"+engine.WpfRouteMode;button.Background=active?WpfFieldTheme.Amber:WpfFieldTheme.Panel;button.Foreground=active?WpfFieldTheme.Ground:WpfFieldTheme.Ink; }
+                bool modeLocked=relayGroups!=null&&relayGroups.IsRouteModeLockedByLeader();
+                foreach(var button in modeButtons) { bool active=(string)button.Tag=="route-mode-"+engine.WpfRouteMode;button.IsEnabled=!modeLocked;button.Background=active?WpfFieldTheme.Amber:WpfFieldTheme.Panel;button.Foreground=active?WpfFieldTheme.Ground:WpfFieldTheme.Ink; }
                 var state=engine.WpfSnapshot(true);state.LocalRoute=squad.Stops;state.OwnRoutePlan=ownRoutePlanner.Plan;state.SquadPlan=UsesOwnNavigationPlan?ownRoutePlanner.Plan:squadRoutePlanner.Plan;state.SquadPlanning=UsesOwnNavigationPlan?ownRoutePlanner.Busy:squadRoutePlanner.Busy;
                 string navSummary=state.Target==null?"":SquadTargetSummary(state);
                 navigation.Text=S("FieldTarget")+": "+(state.Target==null?S("KeyNone"):state.Target.DisplayName)+(state.Target==null?"":" · "+navSummary);

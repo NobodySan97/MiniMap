@@ -51,7 +51,23 @@ namespace ScumMiniMap {
         readonly List<WpfSettingDescriptor> wpfSettings=new List<WpfSettingDescriptor>();
         int wpfDefaultsRevision;
         internal RoadRouteMode wpfRouteMode=RoadRouteMode.Shortest;
-        internal RoadRouteMode WpfRouteMode { get { return wpfRouteMode; } }
+        internal RoadRouteMode? wpfSquadRouteMode;
+        internal RoadRouteMode WpfEffectiveRouteMode { get { return wpfSquadRouteMode??wpfRouteMode; } }
+        internal RoadRouteMode WpfRouteMode { get { return WpfEffectiveRouteMode; } }
+        internal void WpfSyncSquadRouteMode(RoadRouteMode? mode) {
+            WpfVerifyAccess();
+            if(mode==wpfSquadRouteMode)return;
+            var previous=WpfEffectiveRouteMode;
+            wpfSquadRouteMode=mode;
+            if(WpfEffectiveRouteMode!=previous) {
+                routeGeneration++;activeRoute=null;lastRouteTarget=null;
+                if(searchTarget!=null&&position!=null) {
+                    if(routeCalculating)wpfQueuedTarget=searchTarget;
+                    else UpdateRouteAsync(ToMap(position),searchTarget);
+                }
+                lastFrameKey=null;
+            }
+        }
         internal void WpfSetRouteMode(RoadRouteMode mode) {
             WpfVerifyAccess();if(!Enum.IsDefined(typeof(RoadRouteMode),mode)||mode==wpfRouteMode)return;
             wpfRouteMode=mode;routeGeneration++;activeRoute=null;lastRouteTarget=null;
