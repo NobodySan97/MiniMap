@@ -1487,6 +1487,58 @@ namespace ScumMiniMap {
             }
         }
         internal bool IsDisposed { get { return disposed; } }
+        internal sealed class UpdateProgressDialog:IDisposable {
+            readonly Window window;
+            readonly TextBlock status;
+            readonly ProgressBar bar;
+            readonly WpfFieldConsoleRuntime runtime;
+            bool closed;
+            internal UpdateProgressDialog(WpfFieldConsoleRuntime runtime,string title,string initialStatus) {
+                this.runtime=runtime;
+                window=runtime.Window(title,460,170);
+                window.ResizeMode=ResizeMode.NoResize;
+                window.Topmost=true;
+                window.ShowActivated=!runtime.diagnostic;
+                if(runtime.diagnostic) { window.WindowStartupLocation=WindowStartupLocation.Manual;window.Left=-32000;window.Top=-32000; }
+                window.Closed+=(s,e)=>closed=true;
+                var layout=new StackPanel { Margin=new Thickness(24) };
+                layout.Children.Add(WpfFieldTheme.Text(title,18,WpfFieldTheme.Ink,true));
+                status=WpfFieldTheme.Text(initialStatus,14,WpfFieldTheme.Muted);
+                status.TextWrapping=TextWrapping.Wrap;
+                status.Margin=new Thickness(0,10,0,12);
+                layout.Children.Add(status);
+                bar=new ProgressBar { Height=14,Minimum=0,Maximum=100,IsIndeterminate=true,Foreground=WpfFieldTheme.Amber,Background=WpfFieldTheme.Panel,BorderBrush=WpfFieldTheme.Line };
+                layout.Children.Add(bar);
+                window.Content=layout;
+                window.Show();
+            }
+            internal void Report(long received,long total) {
+                if(closed||runtime.disposed||runtime.application==null||runtime.application.Dispatcher.HasShutdownStarted)return;
+                runtime.application.Dispatcher.BeginInvoke(new Action(()=> {
+                    if(closed||runtime.disposed)return;
+                    if(received<0) {
+                        bar.IsIndeterminate=false;bar.Value=100;
+                        status.Text=Localization.Get("UpdateReadyRestarting");
+                    } else if(total>0) {
+                        double pct=Math.Max(0,Math.Min(100,received*100.0/total));
+                        bar.IsIndeterminate=false;bar.Value=pct;
+                        status.Text=string.Format(CultureInfo.CurrentCulture,"{0}  {1:0}% ({2:0.0} / {3:0.0} MB)",Localization.Get("UpdateDownloading"),pct,received/1048576.0,total/1048576.0);
+                    } else {
+                        bar.IsIndeterminate=true;
+                        status.Text=received>0?string.Format(CultureInfo.CurrentCulture,"{0}  ({1:0.0} MB)",Localization.Get("UpdateDownloading"),received/1048576.0):Localization.Get("UpdateDownloading");
+                    }
+                }));
+            }
+            public void Dispose() {
+                if(closed||runtime.application==null||runtime.application.Dispatcher.HasShutdownStarted)return;
+                if(runtime.application.Dispatcher.CheckAccess()) { if(!closed)window.Close(); }
+                else runtime.application.Dispatcher.BeginInvoke(new Action(()=> { if(!closed)window.Close(); }));
+            }
+        }
+        internal UpdateProgressDialog OpenUpdateProgress(string title,string initialStatus) {
+            if(disposed||exitRequested||application==null||!application.Dispatcher.CheckAccess())return null;
+            return new UpdateProgressDialog(this,title,initialStatus);
+        }
         internal bool ShowUpdateDialog(string message,string title,bool confirm,bool warning=false) {
             if(disposed||exitRequested||application==null||!application.Dispatcher.CheckAccess())return false;
             Window owner=dialogs.LastOrDefault(w=>w!=null&&w.IsVisible)??setupWindow??(tactical!=null&&tactical.IsVisible?tactical:null);

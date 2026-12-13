@@ -145,8 +145,9 @@ namespace ScumMiniMap {
             }
             return null;
         }
-        public void Download(UpdateRelease release, string destination) { Download(release, destination, null); }
-        internal void Download(UpdateRelease release, string destination, Func<bool> assetsMatchInstalled) {
+        public void Download(UpdateRelease release, string destination) { Download(release, destination, null, null); }
+        internal void Download(UpdateRelease release, string destination, Func<bool> assetsMatchInstalled) { Download(release, destination, assetsMatchInstalled, null); }
+        internal void Download(UpdateRelease release, string destination, Func<bool> assetsMatchInstalled, Action<long,long> onProgress) {
             // Local cache is a notification hint, never authority for executable bytes.
             var authoritative=CheckVersion(release.VersionText);
             if(authoritative.Sha256!=release.Sha256 || authoritative.PackageSha256!=release.PackageSha256 || authoritative.AssetsSha256!=release.AssetsSha256)
@@ -162,13 +163,15 @@ namespace ScumMiniMap {
                 if(fetch==Fetch) {
                     string tempZip=destination+"."+Guid.NewGuid().ToString("N")+".zip.partial";
                     try {
-                        DownloadToFile(DownloadUri(release),128*1024*1024,tempZip,release.PackageSha256);
+                        DownloadToFile(DownloadUri(release),128*1024*1024,tempZip,release.PackageSha256,onProgress);
+                        if(onProgress!=null)onProgress(-1,-1);
                         using(var stream=File.OpenRead(tempZip))UpdatePackage.Extract(stream,destination,release);
                         return;
                     } finally { if(File.Exists(tempZip))try { File.Delete(tempZip); }catch(IOException) {}catch(UnauthorizedAccessException) {} }
                 }
                 byte[] package=fetch(DownloadUri(release),128*1024*1024);
                 using(var stream=new MemoryStream(package,false))if(InstallationAssets.Digest(stream)!=release.PackageSha256)throw new InvalidDataException("Update package checksum mismatch.");
+                if(onProgress!=null)onProgress(-1,-1);
                 UpdatePackage.Extract(package,destination,release);return;
             }
             // The caller chooses a new file. Never overwrite a running installation or existing file.
@@ -177,7 +180,8 @@ namespace ScumMiniMap {
             try {
                 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(staging)));
                 if(fetch==Fetch) {
-                    DownloadToFile(exeUri,128*1024*1024,staging,authoritative.Sha256);
+                    DownloadToFile(exeUri,128*1024*1024,staging,authoritative.Sha256,onProgress);
+                    if(onProgress!=null)onProgress(-1,-1);
                     using(var check=new FileStream(staging,FileMode.Open,FileAccess.Read,FileShare.Read)) {
                         if(check.ReadByte()!='M' || check.ReadByte()!='Z') throw new InvalidDataException("The update is not a Windows executable.");
                     }
@@ -188,6 +192,7 @@ namespace ScumMiniMap {
                 using(var stream=new FileStream(staging,FileMode.CreateNew,FileAccess.Write,FileShare.None)) stream.Write(bytes,0,bytes.Length);
                 authoritative.VerifyFile(staging);
                 if(bytes.Length<2 || bytes[0]!='M' || bytes[1]!='Z') throw new InvalidDataException("The update is not a Windows executable.");
+                if(onProgress!=null)onProgress(-1,-1);
                 File.Move(staging,destination);
             } finally { if(File.Exists(staging))try { File.Delete(staging); }catch(IOException) {}catch(UnauthorizedAccessException) {} }
         }
@@ -200,19 +205,22 @@ namespace ScumMiniMap {
             string host=uri.DnsSafeHost.ToLowerInvariant();
             return steam?host=="steamcommunity.com":host=="github.com" || host=="release-assets.githubusercontent.com" || host=="objects.githubusercontent.com" || host=="github-releases.githubusercontent.com";
         }
-        static void DownloadToFile(Uri uri,int limit,string path,string expectedSha256) {
-            FetchStream(uri,limit,false,input=> {
+        static void DownloadToFile(Uri uri,int limit,string path,string expectedSha256,Action<long,long> onProgress=null) {
+            FetchStream(uri,limit,false,(input,contentLength)=> {
                 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));
                 using(var sha=SHA256.Create())
                 using(var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
                     byte[] buffer=new byte[32768];
-                    long total=0;int count;
+                    long total=0,lastReported=0;int count;
+                    if(onProgress!=null)onProgress(0,contentLength);
                     while((count=input.Read(buffer,0,buffer.Length))>0) {
                         total+=count;
                         if(total>limit)throw new InvalidDataException("Update response exceeds the size limit.");
                         sha.TransformBlock(buffer,0,count,null,0);
                         output.Write(buffer,0,count);
+                        if(onProgress!=null && total-lastReported>=65536) { lastReported=total;onProgress(total,contentLength); }
                     }
+                    if(onProgress!=null)onProgress(total,contentLength);
                     sha.TransformFinalBlock(new byte[0],0,0);
                     string actual=BitConverter.ToString(sha.Hash).Replace("-","").ToLowerInvariant();
                     if(!string.Equals(actual,expectedSha256,StringComparison.Ordinal))throw new InvalidDataException("Update package checksum mismatch.");
@@ -248,7 +256,8 @@ namespace ScumMiniMap {
             }
             return false;
         }
-        static void FetchStream(Uri uri,int limit,bool steam,Action<Stream> consume) {
+        static void FetchStream(Uri uri,int limit,bool steam,Action<Stream> consume) { FetchStream(uri,limit,steam,(stream,len)=>consume(stream)); }
+        static void FetchStream(Uri uri,int limit,bool steam,Action<Stream,long> consume) {
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
             for(int redirect=0;redirect<=5;redirect++) {
                 if(!AllowedDownloadUri(uri,steam))throw new InvalidDataException("Unapproved download endpoint.");
@@ -274,7 +283,7 @@ namespace ScumMiniMap {
                     }
                     if(status!=200)throw new InvalidDataException("Unexpected download response.");
                     if(response.ContentLength>limit) throw new InvalidDataException("Update response exceeds the size limit.");
-                    using(var input=response.GetResponseStream())consume(input);
+                    using(var input=response.GetResponseStream())consume(input,response.ContentLength);
                     return;
                 }
             }

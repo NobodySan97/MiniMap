@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.5.5] - 2026-12-13
+
+- **Update Download Progress Window & Error Feedback:** Added a real-time WPF/WinForms progress bar dialog showing download percentage, downloaded MB, and restart verification status while installing an update, and surfaced download/install errors even when triggered from the automatic startup prompt.
+
 ## [2.5.4] - 2026-12-13
 
 - **Backwards-Compatible Fast Updates (`assets.txt`):** Kept `update.txt` in the standard 4-line `schema=2` format so `v2.5.0`–`v2.5.2` recognize and auto-update cleanly, while publishing `assets-sha256` in a separate `assets.txt` release asset (`UpdateService.AssetsManifestUri`) for EXE-only updates on `v2.5.4+`.

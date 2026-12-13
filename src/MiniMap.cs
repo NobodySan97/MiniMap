@@ -1692,7 +1692,7 @@ namespace ScumMiniMap {
 
 
 
-        public const string VersionString = "2.5.4";
+        public const string VersionString = "2.5.5";
 
 
 
@@ -1729,18 +1729,41 @@ namespace ScumMiniMap {
 
 
             note=Localization.Get("UpdateDownloading");
+            var wpf=WpfFieldConsoleRuntime.Active;
+            var progressDialog=wpf!=null && !wpf.IsDisposed?wpf.OpenUpdateProgress(Localization.Get("UpdateCheckTitle"),note):null;
+            Form legacyProgress=null;ProgressBar legacyBar=null;Label legacyLabel=null;
+            if(progressDialog==null && !diagnosticMode) {
+                legacyProgress=new Form { Text=Localization.Get("UpdateCheckTitle"),ClientSize=new Size(420,120),FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,MinimizeBox=false,ControlBox=false,StartPosition=FormStartPosition.CenterScreen,TopMost=true };
+                legacyLabel=new Label { Dock=DockStyle.Top,Height=48,Padding=new Padding(16,14,16,4),Text=note,AutoEllipsis=true };
+                legacyBar=new ProgressBar { Dock=DockStyle.Top,Height=18,Style=ProgressBarStyle.Marquee,Margin=new Padding(16,4,16,12) };
+                legacyProgress.Controls.Add(legacyBar);legacyProgress.Controls.Add(legacyLabel);
+                OverlayTheme.Style(legacyProgress);legacyProgress.Show();
+            }
 
 
 
             try {
+                Action<long,long> onProgress=(received,total)=> {
+                    if(progressDialog!=null) { progressDialog.Report(received,total);return; }
+                    if(legacyProgress==null || legacyProgress.IsDisposed || !legacyProgress.IsHandleCreated)return;
+                    try {
+                        legacyProgress.BeginInvoke(new Action(()=> {
+                            if(legacyProgress.IsDisposed)return;
+                            if(received<0) { legacyBar.Style=ProgressBarStyle.Continuous;legacyBar.Value=100;legacyLabel.Text=Localization.Get("UpdateReadyRestarting"); }
+                            else if(total>0) { int pct=Math.Max(0,Math.Min(100,(int)(received*100L/total)));legacyBar.Style=ProgressBarStyle.Continuous;legacyBar.Value=pct;legacyLabel.Text=string.Format(CultureInfo.CurrentCulture,"{0}  {1}% ({2:0.0} / {3:0.0} MB)",Localization.Get("UpdateDownloading"),pct,received/1048576.0,total/1048576.0); }
+                            else if(received>0) { legacyLabel.Text=string.Format(CultureInfo.CurrentCulture,"{0}  ({1:0.0} MB)",Localization.Get("UpdateDownloading"),received/1048576.0); }
+                        }));
+                    } catch { }
+                };
 
 
 
-                await Task.Run(()=>service.Download(release,staged));
+                await Task.Run(()=>service.Download(release,staged,null,onProgress));
 
 
 
                 if(closing || IsDisposed) { UpdatePackage.Cleanup(staged); return; }
+                onProgress(-1,-1);
                 await Task.Run(()=>RestartWithVerifiedUpdate(staged,installed));
 
 
@@ -1757,6 +1780,9 @@ namespace ScumMiniMap {
 
 
 
+            } finally {
+                if(progressDialog!=null)progressDialog.Dispose();
+                if(legacyProgress!=null && !legacyProgress.IsDisposed)legacyProgress.Dispose();
             }
 
 
@@ -1913,6 +1939,7 @@ namespace ScumMiniMap {
 
 
             updateCheckRunning = true;
+            bool downloadApproved = false;
             updateCheckSchedule.RecordCheck(DateTime.UtcNow);
 
 
@@ -1962,6 +1989,7 @@ namespace ScumMiniMap {
 
 
 
+                    downloadApproved = true;
                     await DownloadAndInstallUpdate(service,release);
 
 
@@ -1998,7 +2026,7 @@ namespace ScumMiniMap {
 
 
 
-                if(userInitiated && !closing && !IsDisposed) ShowUpdatePrompt(Localization.T("UpdateRateLimited",ex.RetryAt.ToLocalTime().ToString("g")), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                if((userInitiated || downloadApproved) && !closing && !IsDisposed) ShowUpdatePrompt(Localization.T("UpdateRateLimited",ex.RetryAt.ToLocalTime().ToString("g")), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
 
 
@@ -2006,7 +2034,7 @@ namespace ScumMiniMap {
 
 
 
-                if(userInitiated && !closing && !IsDisposed) ShowUpdatePrompt(Localization.Get("UpdateConnectError"), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                if((userInitiated || downloadApproved) && !closing && !IsDisposed) ShowUpdatePrompt(Localization.Get("UpdateConnectError"), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
 
 
@@ -2014,7 +2042,7 @@ namespace ScumMiniMap {
 
 
 
-                if(userInitiated && !closing && !IsDisposed) ShowUpdatePrompt(Localization.Get("UpdateVersionUnknown"), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                if((userInitiated || downloadApproved) && !closing && !IsDisposed) ShowUpdatePrompt(Localization.Get("UpdateVersionUnknown"), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
 
 
@@ -2022,7 +2050,7 @@ namespace ScumMiniMap {
 
 
 
-                if(userInitiated && !closing && !IsDisposed) ShowUpdatePrompt(Localization.T("UpdateFailedMsg", ex.Message), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                if((userInitiated || downloadApproved) && !closing && !IsDisposed) ShowUpdatePrompt(Localization.T("UpdateFailedMsg", ex.Message), Localization.Get("UpdateCheckTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
 
 
