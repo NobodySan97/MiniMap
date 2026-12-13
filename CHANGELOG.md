@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.5.6] - 2026-12-13
+
+- **Leader-Controlled Squad Route Mode (with Offline Gossip):** When a squad leader (`IsOwner`) selects `Quickest`, `Shortest`, or `PavedOnly`, the active road-routing mode synchronizes across all squad members (`GRPR` revisioned relay state), persists in DPAPI-encrypted `private-group-routes.dat`, and continues gossiping among teammates even while the leader is offline—applying transparently without altering personal `settings.ini` defaults.
+
 ## [2.5.5] - 2026-12-13
 
 - **Update Download Progress Window & Error Feedback:** Added a real-time WPF/WinForms progress bar dialog showing download percentage, downloaded MB, and restart verification status while installing an update, and surfaced download/install errors even when triggered from the automatic startup prompt.

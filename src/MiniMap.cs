@@ -1692,7 +1692,7 @@ namespace ScumMiniMap {
 
 
 
-        public const string VersionString = "2.5.5";
+        public const string VersionString = "2.5.6";
 
 
 
