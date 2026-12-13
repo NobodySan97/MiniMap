@@ -36,6 +36,23 @@ namespace ScumMiniMap {
                 stream.Position=0;return stream;
             }catch { if(stream!=null)stream.Dispose();throw; }
         }
+        internal static string AssetsManifestDigest(string directory) {
+            if(string.IsNullOrEmpty(directory)||!Directory.Exists(directory)||(File.GetAttributes(directory)&FileAttributes.ReparsePoint)!=0)return null;
+            var manifest=new StringBuilder();
+            foreach(string name in Names) {
+                string path=Path.Combine(directory,name);
+                if(!File.Exists(path))return null;
+                manifest.Append(name).Append('=').Append(Digest(path)).Append('\n');
+            }
+            using(var stream=new MemoryStream(Encoding.UTF8.GetBytes(manifest.ToString()),false))return Digest(stream);
+        }
+        internal static bool MatchesInstalledDigest(string expectedAssetsSha256) {
+            if(string.IsNullOrEmpty(expectedAssetsSha256))return false;
+            try {
+                string directory=Path.Combine(Path.GetDirectoryName(typeof(InstallationAssets).Assembly.Location),"assets");
+                return string.Equals(AssetsManifestDigest(directory),expectedAssetsSha256,StringComparison.OrdinalIgnoreCase);
+            }catch(IOException) { return false; }catch(UnauthorizedAccessException) { return false; }
+        }
         internal static void Validate() { foreach(string name in Names)using(var stream=Open(name)) { if(stream==null)throw new FileNotFoundException("Extract the complete MiniMap ZIP, including its assets folder.",name); } }
     }
 }

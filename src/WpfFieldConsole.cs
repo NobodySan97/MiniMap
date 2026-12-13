@@ -416,7 +416,7 @@ namespace ScumMiniMap {
         internal WpfTerrainTiles Terrain;
         internal Action<DrawingPoint> PanChanged;
         internal Action ClearRouteRequested,StopNavigationRequested;
-        internal Action<MapZone> DeleteWaypointRequested;
+        internal Action<MapZone> DeleteWaypointRequested,SaveSharedZoneRequested;
         internal Action<string> HoverChanged;
         internal void ClearHover() { ToolTip=null;hoverText=null;if(HoverChanged!=null)HoverChanged(null); }
         long lastHover;
@@ -424,8 +424,9 @@ namespace ScumMiniMap {
         internal string HoverDetails(DrawingPoint at) {
             if(State==null)return null;
             var store=State.Store;var parts=new List<string>();double side=MapSide(State,ActualWidth,ActualHeight,Compact);if(side<=0)return null;
-            foreach(var shared in State.SharedMarkers.Where(sharedItem=>MarkerDistance(new DrawingPoint((float)sharedItem.X,(float)sharedItem.Y),at)<=14/side))parts.Add(SharedMarkerLabel(shared));
-            if(store==null||!store.MasterEnabled)return parts.Count==0?null:string.Join(Environment.NewLine,parts);
+            foreach(var shared in State.SharedMarkers.Where(sharedItem=>!SquadState.IsZone(sharedItem)&&MarkerDistance(new DrawingPoint((float)sharedItem.X,(float)sharedItem.Y),at)<=14/side))parts.Add(SharedMarkerLabel(shared));
+            foreach(var sharedZone in SharedZonesAt(at))parts.Add((string.IsNullOrEmpty(sharedZone.Owner)?Localization.Get("ProfileSquad"):sharedZone.Owner)+" · "+sharedZone.Name);
+            if(store==null||!store.MasterEnabled)return parts.Count==0?null:string.Join(Environment.NewLine,parts.Distinct());
             double hit=18/side;var cluster=Index(PoiClusters(State,ActualWidth,ActualHeight,Compact)).Query(new Rect(at.X-hit,at.Y-hit,hit*2,hit*2)).Where(c=>MarkerDistance(c.Point,at)<=(c.Radius+3)/side).OrderBy(c=>MarkerDistance(c.Point,at)).FirstOrDefault();
             var marker=cluster==null?null:cluster.Members[0];
             if(cluster!=null&&cluster.Members.Count>1) { parts.Add(cluster.Members.Count.ToString(CultureInfo.CurrentCulture)+" × "+string.Join(", ",cluster.Members.Select(m=>Localization.GetMapObjectName(m.Title)).Distinct().Take(6))+(cluster.Members.Count>6?" …":""));marker=null; }
@@ -544,7 +545,22 @@ namespace ScumMiniMap {
             for(int i=0;i<plan.Legs.Length;i++)DrawStreamedRoute(dc,plan.Legs[i],ink,plan.Verified[i],point);
         }
         static string SharedMarkerLabel(SharedMapMarker marker) { int kind;string name=SquadState.IsPing(marker)&&int.TryParse(marker.Id.Substring(8,2),NumberStyles.HexNumber,CultureInfo.InvariantCulture,out kind)&&kind<3?Localization.Get(new[]{"PingDanger","PingLoot","PingPickup"}[kind]):marker.Death?Localization.Get("DeathName"):marker.Name;return (SquadState.IsStop(marker)?Localization.Get(SquadState.IsShared(marker)?"SquadRoute":"SoloRoute")+" · ":marker.Id==SharedMapMarker.GpsId?Localization.Get("SoloRoute")+" · ":"")+marker.Owner+" · "+(SquadState.IsStop(marker)?(SquadState.StopIndex(marker)+1)+". ":"")+name; }
-        SharedMapMarker SharedMarkerAt(DrawingPoint at) { double side=State==null?0:MapSide(State,ActualWidth,ActualHeight,Compact);if(side<=0)return null;return State.SharedMarkers.Where(marker=>MarkerDistance(new DrawingPoint((float)marker.X,(float)marker.Y),at)<=14/side).OrderBy(marker=>MarkerDistance(new DrawingPoint((float)marker.X,(float)marker.Y),at)).FirstOrDefault(); }
+        SharedMapMarker SharedMarkerAt(DrawingPoint at) { double side=State==null?0:MapSide(State,ActualWidth,ActualHeight,Compact);if(side<=0)return null;return State.SharedMarkers.Where(marker=>!SquadState.IsZone(marker)&&MarkerDistance(new DrawingPoint((float)marker.X,(float)marker.Y),at)<=14/side).OrderBy(marker=>MarkerDistance(new DrawingPoint((float)marker.X,(float)marker.Y),at)).FirstOrDefault(); }
+        static bool PointInRing(double[] xs,double[] ys,DrawingPoint at) {
+            if(xs==null||ys==null||xs.Length<3)return false;
+            bool inside=false;
+            for(int i=0,j=xs.Length-1;i<xs.Length;j=i++)if((ys[i]>at.Y)!=(ys[j]>at.Y)&&at.X<(xs[j]-xs[i])*(at.Y-ys[i])/(ys[j]-ys[i])+xs[i])inside=!inside;
+            return inside;
+        }
+        static DrawingPoint ZoneCentre(double[] xs,double[] ys) {
+            double sx=0,sy=0;int n=xs==null?0:xs.Length;if(n==0)return new DrawingPoint();
+            for(int i=0;i<n;i++) { sx+=xs[i];sy+=ys[i]; }
+            return new DrawingPoint((float)(sx/n),(float)(sy/n));
+        }
+        IEnumerable<SharedZonePolygon> SharedZonesAt(DrawingPoint at) {
+            if(State==null||State.SharedMarkers==null)return Enumerable.Empty<SharedZonePolygon>();
+            return SquadState.SharedZones(State.SharedMarkers).Where(z=>PointInRing(z.Xs,z.Ys,at));
+        }
         MapZone SharedDestination(DrawingPoint at) { var marker=SharedMarkerAt(at);return marker==null?null:new MapZone { Name=SharedMarkerLabel(marker),Category=ZoneCategory.Custom,Layer="Shared markers",Points=new[]{new DrawingPoint((float)marker.X,(float)marker.Y)},Argb=System.Drawing.Color.Cyan.ToArgb() }; }
         void NavigateTo(DrawingPoint at) {
             var destination=SharedDestination(at);
@@ -584,6 +600,16 @@ namespace ScumMiniMap {
             menu.Items.Add(new Separator());var clear=new MenuItem { Header=Localization.Get("WpfClearRoute"),IsEnabled=State!=null&&(State.Target!=null||State.LocalRoute.Length>0) };clear.Click+=(s,e)=> { if(ClearRouteRequested!=null)ClearRouteRequested(); };menu.Items.Add(clear);
             var saved=State==null||State.Saved==null||hitDistance<=0?null:State.Saved.Where(z=>z.Points!=null&&z.Points.Length==1&&MarkerDistance(target,z.Centroid)<=hitDistance).OrderByDescending(z=>z.IsDeathMarker).ThenBy(z=>MarkerDistance(target,z.Centroid)).FirstOrDefault();
             if(saved!=null&&MarkerDistance(target,saved.Centroid)<=hitDistance) { var delete=new MenuItem { Header=Localization.T("DeleteWaypointNamed",saved.DisplayName) };delete.Click+=(s,e)=> { if(DeleteWaypointRequested!=null)DeleteWaypointRequested(saved); };menu.Items.Add(delete); }
+            var sharedZone=SaveSharedZoneRequested==null?null:SharedZonesAt(target).FirstOrDefault(z=>!string.IsNullOrEmpty(z.OwnerId));
+            if(sharedZone!=null) {
+                var saveShared=new MenuItem { Header=Localization.Get("ZeSaveZones")+": "+sharedZone.Name };
+                saveShared.Click+=(s,e)=> {
+                    var pts=new DrawingPoint[sharedZone.Xs.Length];
+                    for(int i=0;i<pts.Length;i++)pts[i]=new DrawingPoint((float)sharedZone.Xs[i],(float)sharedZone.Ys[i]);
+                    SaveSharedZoneRequested(new MapZone { Name=sharedZone.Name,Argb=sharedZone.Argb,FillArgb=sharedZone.FillArgb,Category=ZoneCategory.Custom,Layer=string.IsNullOrWhiteSpace(sharedZone.Owner)?Localization.Get("ProfileSquad"):sharedZone.Owner,Points=pts });
+                };
+                menu.Items.Add(saveShared);
+            }
             if(AdminMenuAt!=null) { var admin=AdminMenuAt(target);if(admin!=null) { menu.Items.Add(new Separator());menu.Items.Add(admin); } }
             return menu;
         }
@@ -721,7 +747,7 @@ namespace ScumMiniMap {
         }
         sealed class CompactWorldScene { internal string Key;internal BitmapSource Image;internal DrawingPoint Centre;internal double Span,Side,Pad; }
         static bool ShouldUseCompactWorldScene(WpfMapState state) {
-            return state!=null&&(state.Opacity>0||state.Grid||(state.Store!=null&&state.Store.MasterEnabled)||(state.History&&state.Trail!=null&&state.Trail.Length>1)||(state.Zones&&state.Saved!=null&&state.Saved.Length>0));
+            return state!=null&&(state.Opacity>0||state.Grid||(state.Store!=null&&(state.Store.MasterEnabled||state.Store.OutpostMarkers.Length>0))||(state.History&&state.Trail!=null&&state.Trail.Length>1)||(state.Zones&&state.Saved!=null&&state.Saved.Length>0));
         }
         string CompactWorldKey(double width,double height,double side,double dpi) {
             string store=Identity(State.Store)+"|"+(State.Store==null?"":State.Store.GetFilterHashKey()+"|"+State.Store.MasterEnabled);
@@ -745,7 +771,7 @@ namespace ScumMiniMap {
             for(int row=0;row<5;row++)for(int col=0;col<5;col++)Label(dc,""+"DCBAZ"[row]+(4-col),new Point(left+col*side/5+8,top+row*side/5+8),WpfFieldTheme.Ink,Math.Max(9,State.LabelSize));
         }
         void DrawOutpostZones(DrawingContext dc,double left,double top,double side,Rect viewport) {
-            if(State.Store==null||!State.Store.MasterEnabled||!State.Store.IsCategoryEnabled(ScumMapStore.OutpostCategoryId))return;
+            if(State.Store==null||State.Store.OutpostMarkers.Length==0)return;
             double r=ScumMapStore.OutpostZoneRadiusNorm*side;if(r<1)return;
             foreach(var m in State.Store.OutpostMarkers) {
                 var at=new Point(left+m.X*side,top+m.Y*side);
@@ -767,16 +793,25 @@ namespace ScumMiniMap {
                 dc.Pop();
             }
         }
+        void DrawPolygonGeometry(DrawingContext dc,double left,double top,double side,Rect viewport,DrawingPoint[] points,int argb,int fillArgb) {
+            if(points==null||points.Length<2)return;
+            if(points.Length==2) {
+                var a=new Point(left+points[0].X*side,top+points[0].Y*side);var b=new Point(left+points[1].X*side,top+points[1].Y*side);
+                if(Rect.Intersect(new Rect(a,b),viewport).IsEmpty)return;
+                dc.DrawLine(new Pen(FrozenBrush(argb),1.8),a,b);return;
+            }
+            var geometry=zoneGeometryCache.GetValue(points,ring=>WorldGeometry(new[]{ring}));
+            var bounds=geometryBoundsCache.GetValue(geometry,g=>new GeometryBounds(g)).Value;
+            bounds.Transform(new Matrix(side,0,0,side,left,top));
+            if(!bounds.IntersectsWith(viewport))return;
+            dc.PushTransform(new MatrixTransform(side,0,0,side,left,top));
+            dc.DrawGeometry(FrozenBrush(fillArgb),new Pen(FrozenBrush(argb),1.8/side),geometry);
+            dc.Pop();
+        }
         void DrawZonePolygons(DrawingContext dc,double left,double top,double side,Rect viewport) {
             foreach(var zone in State.Saved.Where(z=>z.Points!=null&&z.Points.Length>2)) {
                 int fillArgb=zone.FillArgb??(((zone.IsFaction||zone.Category==ZoneCategory.Faction?75:40)<<24)|(zone.Argb&0xFFFFFF));
-                var geometry=zoneGeometryCache.GetValue(zone.Points,points=>WorldGeometry(new[]{points}));
-                var bounds=geometryBoundsCache.GetValue(geometry,g=>new GeometryBounds(g)).Value;
-                bounds.Transform(new Matrix(side,0,0,side,left,top));
-                if(!bounds.IntersectsWith(viewport))continue;
-                dc.PushTransform(new MatrixTransform(side,0,0,side,left,top));
-                dc.DrawGeometry(FrozenBrush(fillArgb),new Pen(FrozenBrush(zone.Argb),1.8/side),geometry);
-                dc.Pop();
+                DrawPolygonGeometry(dc,left,top,side,viewport,zone.Points,zone.Argb,fillArgb);
             }
         }
         CompactWorldScene EnsureCompactWorldScene(double width,double height,double side,DrawingPoint centre,double dpi) {
@@ -886,6 +921,13 @@ namespace ScumMiniMap {
             }
             }
             if(pass==MapPass.All||pass==MapPass.Shared) {
+            foreach(var sz in SquadState.SharedZones(State.SharedMarkers)) {
+                var pts=new DrawingPoint[sz.Xs.Length];
+                for(int i=0;i<pts.Length;i++)pts[i]=new DrawingPoint((float)sz.Xs[i],(float)sz.Ys[i]);
+                DrawPolygonGeometry(dc,left,top,side,layerViewport,pts,sz.Argb,sz.FillArgb);
+                var c=point(ZoneCentre(sz.Xs,sz.Ys));
+                if(VisibleMarker(c,w,h,rotation))Label(dc,(!Compact&&!string.IsNullOrEmpty(sz.Owner)?sz.Owner+" · ":"")+sz.Name,c,FrozenBrush(sz.Argb),Compact?11:13);
+            }
             RouteVerticesDrawn=0;
             if(State.Route!=null&&State.Route.Success&&State.Position!=null&&State.Route.Polyline!=null&&State.Route.Polyline.Length>0) {
                 var path=State.Route.Polyline;var ink=RouteInk(State.ActiveSquadRoute);DrawStreamedRoute(dc,path,ink,true,point);
@@ -900,6 +942,7 @@ namespace ScumMiniMap {
                 if(!ready) { var dotPen=RoutePen(OwnerInk(route[0].OwnerId),RouteThickness,false,true);for(int i=1;i<route.Length;i++)dc.DrawLine(dotPen,point(new DrawingPoint((float)route[i-1].X,(float)route[i-1].Y)),point(new DrawingPoint((float)route[i].X,(float)route[i].Y))); }
             }
             foreach(var marker in State.SharedMarkers) {
+                if(SquadState.IsZone(marker))continue;
                 var at=point(new DrawingPoint((float)marker.X,(float)marker.Y));if(!VisibleMarker(at,w,h,rotation))continue;var ink=marker.Death?deathInk:OwnerInk(marker.OwnerId);
                 if(SquadState.IsPing(marker))ink=marker.Id.Substring(8,2)=="00"?deathInk:marker.Id.Substring(8,2)=="01"?WpfFieldTheme.Amber:WpfFieldTheme.Cyan;
                 var markerPen=RoutePen(ink,2,true);
@@ -1389,6 +1432,7 @@ namespace ScumMiniMap {
             key.Append('|').Append(state.Location).Append('|').Append(state.Shape).Append('|').Append(state.RouteSummary).Append('|').Append(state.TrackingStatus).Append('|').Append(state.TrackingPaused);
             key.Append('|').Append(state.Opacity).Append('|').Append(state.MapKey).Append('|').Append(state.MapScan).Append('|').Append(state.ChatKey).Append('|').Append(state.CopyKey).Append('|').Append(state.CopyModifier);
             key.Append('|').Append(state.Zoom).Append('|').Append(state.Pan.X).Append(',').Append(state.Pan.Y);
+            if(state.SharedZoneLayers!=null)foreach(var sharedLayer in state.SharedZoneLayers.OrderBy(s=>s,StringComparer.Ordinal))key.Append('|').Append(sharedLayer);
             if(state.Bindings!=null)foreach(var action in AppControlBindings.AllActions)key.Append(',').Append(state.Bindings.Key(action)).Append(':').Append(state.Bindings.ScanCode(action));
             return key.ToString();
         }
@@ -1631,6 +1675,7 @@ namespace ScumMiniMap {
             tacticalMap.RouteStopAt=AddSquadStop;tacticalMap.RouteDestination=AddSquadDestination;tacticalMap.PingAt=(kind,p)=>SendPing(kind,p);tacticalMap.PingAvailable=CanSendPing;tacticalMap.RoutesRequested=ShowRoutes;
             tacticalMap.RouteNavigate=StartSquadRoute;tacticalMap.RouteRemove=RemoveOwnRouteStop;tacticalMap.RouteKind=ChangeOwnRouteKind;tacticalMap.RouteUndo=UndoOwnRouteStop;tacticalMap.RouteClear=ClearOwnRoute;tacticalMap.NavigatePeer=FollowSquadPeer;
             tacticalMap.ClearRouteRequested=ClearMapRoute;tacticalMap.StopNavigationRequested=()=> { StopSquadNavigation();Refresh(); };tacticalMap.DeleteWaypointRequested=marker=> { engine.WpfDeleteWaypoint(marker);Refresh(); };
+            tacticalMap.SaveSharedZoneRequested=zone=> { if(engine.WpfSaveSharedZone(zone)) { filterIdentity=null;RefreshInteraction(); } };
             tacticalMap.NavigateAt=p=>NavigateDestination(engine.WpfClickedTarget(p,(float)(8/Math.Max(1,Math.Min(tacticalMap.ActualWidth,tacticalMap.ActualHeight)*(tacticalMap.State!=null?tacticalMap.State.Zoom:1f)))));tacticalMap.WaypointAt=p=>ShowAddWaypoint(p);tacticalMap.ZoomRequested=d=> { engine.WpfZoom(true,d);RefreshCamera(); };tacticalMap.PanChanged=p=> { engine.WpfPan(p);RefreshCamera(); };
             tacticalMap.NavigateShared=NavigateDestination;
             tacticalMap.AdminMenuAt=point=> {
@@ -1720,7 +1765,15 @@ namespace ScumMiniMap {
             var customRow=new DockPanel();var customMaster=new CheckBox { IsChecked=state.Zones,Width=42,Tag="custom-zones:master",ToolTip=Localization.Get("ShowSavedZones") };customMaster.Checked+=(s,e)=> { if(!rebuilding) { engine.WpfLayer("zones",true);RefreshInteraction(); } };customMaster.Unchecked+=(s,e)=> { if(!rebuilding) { engine.WpfLayer("zones",false);RefreshInteraction(); } };DockPanel.SetDock(customMaster,Dock.Right);customRow.Children.Add(customMaster);
             var customExpand=WpfFieldTheme.Button((state.CustomZonesExpanded?"⌄  ":"›  ")+Localization.Get("ShowSavedZones"),()=> { engine.WpfExpandZones();filterIdentity=null;RefreshInteraction(); });customExpand.Tag="custom-zones:expand";customExpand.HorizontalContentAlignment=HorizontalAlignment.Left;customExpand.Padding=new Thickness(0,8,0,8);customExpand.Margin=new Thickness(0);customExpand.Background=Brushes.Transparent;customRow.Children.Add(customExpand);sidebar.Children.Add(customRow);
             if(state.CustomZonesExpanded&&state.CustomZones!=null)foreach(var group in state.CustomZones.GroupBy(z=>z.Layer).OrderBy(g=>g.Key,StringComparer.CurrentCultureIgnoreCase)) {
-                string layer=group.Key;var layerToggle=new CheckBox { Content=layer,IsChecked=group.First().LayerEnabled,Margin=new Thickness(12,4,0,4),Tag="custom-zone-layer:"+layer };layerToggle.Checked+=(s,e)=> { if(!rebuilding) { engine.WpfZoneLayerToggle(layer,true);filterIdentity=null;RefreshInteraction(); } };layerToggle.Unchecked+=(s,e)=> { if(!rebuilding) { engine.WpfZoneLayerToggle(layer,false);filterIdentity=null;RefreshInteraction(); } };sidebar.Children.Add(layerToggle);
+                string layer=group.Key;
+                bool layerShared=state.SharedZoneLayers!=null&&state.SharedZoneLayers.Any(s=>string.Equals(s,layer,StringComparison.OrdinalIgnoreCase));
+                var layerRow=new DockPanel { Margin=new Thickness(12,4,0,4) };
+                var sharePill=new ToggleButton { Content=Localization.Get("ProfileSquad"),IsChecked=layerShared,Tag="custom-zone-share:"+layer,Margin=new Thickness(6,0,0,0),Padding=new Thickness(8,2,8,2),FontSize=11,Foreground=layerShared?WpfFieldTheme.Ground:WpfFieldTheme.Muted,Background=layerShared?WpfFieldTheme.Cyan:WpfFieldTheme.Panel,BorderBrush=WpfFieldTheme.Line,BorderThickness=new Thickness(1),Cursor=Cursors.Hand,ToolTip=Localization.Get("PrivatePositions")+" · "+layer };
+                var shareTemplate=new ControlTemplate(typeof(ToggleButton));var shareBorder=new FrameworkElementFactory(typeof(Border));shareBorder.SetValue(Border.CornerRadiusProperty,new CornerRadius(10));shareBorder.SetValue(Border.BackgroundProperty,new TemplateBindingExtension(Control.BackgroundProperty));shareBorder.SetValue(Border.BorderBrushProperty,new TemplateBindingExtension(Control.BorderBrushProperty));shareBorder.SetValue(Border.BorderThicknessProperty,new TemplateBindingExtension(Control.BorderThicknessProperty));shareBorder.SetValue(Border.PaddingProperty,new TemplateBindingExtension(Control.PaddingProperty));shareBorder.AppendChild(new FrameworkElementFactory(typeof(ContentPresenter)));shareTemplate.VisualTree=shareBorder;sharePill.Template=shareTemplate;
+                System.Windows.Automation.AutomationProperties.SetName(sharePill,Localization.Get("ProfileSquad")+": "+layer);
+                sharePill.Click+=(s,e)=> { engine.WpfZoneShareToggle(layer,sharePill.IsChecked==true);filterIdentity=null;RefreshInteraction(); };
+                DockPanel.SetDock(sharePill,Dock.Right);layerRow.Children.Add(sharePill);
+                var layerToggle=new CheckBox { Content=layer,IsChecked=group.First().LayerEnabled,Margin=new Thickness(0),Tag="custom-zone-layer:"+layer };layerToggle.Checked+=(s,e)=> { if(!rebuilding) { engine.WpfZoneLayerToggle(layer,true);filterIdentity=null;RefreshInteraction(); } };layerToggle.Unchecked+=(s,e)=> { if(!rebuilding) { engine.WpfZoneLayerToggle(layer,false);filterIdentity=null;RefreshInteraction(); } };layerRow.Children.Add(layerToggle);sidebar.Children.Add(layerRow);
                 foreach(var option in group.OrderBy(z=>z.Zone.DisplayName,StringComparer.CurrentCultureIgnoreCase)) {
                     string zoneKey=option.Key;var row=new CheckBox { Content=option.Zone.DisplayName,IsChecked=option.Enabled,Margin=new Thickness(28,2,0,2),Tag="custom-zone:"+zoneKey,ToolTip=option.Zone.DisplayName };
                     row.Checked+=(s,e)=> { if(!rebuilding) { engine.WpfZoneToggle(zoneKey,true);filterIdentity=null;RefreshInteraction(); } };row.Unchecked+=(s,e)=> { if(!rebuilding) { engine.WpfZoneToggle(zoneKey,false);filterIdentity=null;RefreshInteraction(); } };sidebar.Children.Add(row);
@@ -1843,7 +1896,8 @@ namespace ScumMiniMap {
             }
             var sharingSessions=(relayGroups==null?new DirectPositions[0]:relayGroups.Sessions).Concat(privatePositions==null?new DirectPositions[0]:new[]{privatePositions}).ToArray();
             if(sharingSessions.Length>0) {
-                var sharingSnapshot=engine.WpfSnapshot(false);var markers=OwnSquadPublication().Concat(engine.WpfSharedMarkers()).Take(128).ToArray();foreach(var session in sharingSessions) { session.Update(sharingSnapshot.Tracking&&!sharingSnapshot.TrackingPaused?sharingSnapshot.Position:null,sharingSnapshot.Updated);session.UpdateMarkers(relayGroups==null?markers:relayGroups.MarkersFor(session,markers)); }
+                var own=OwnSquadPublication();
+                var sharingSnapshot=engine.WpfSnapshot(false);var markers=own.Concat(engine.WpfSharedMarkersBudget(Math.Max(0,128-own.Length))).Take(128).ToArray();foreach(var session in sharingSessions) { session.Update(sharingSnapshot.Tracking&&!sharingSnapshot.TrackingPaused?sharingSnapshot.Position:null,sharingSnapshot.Updated);session.UpdateMarkers(relayGroups==null?markers:relayGroups.MarkersFor(session,markers)); }
             }
             UpdateSquad();UpdateRoutePreviews();foreach(var peer in playerRoster) { TextBlock label;if(playerStatusLabels.TryGetValue(peer.Id,out label))label.Text=PeerStatus(peer); }
             if(!diagnostic) {

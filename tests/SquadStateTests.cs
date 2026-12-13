@@ -48,6 +48,14 @@ class SquadStateTests {
             }
             Check(lockedRejected&&File.ReadAllBytes(file).SequenceEqual(saved)&&Directory.GetFiles(folder,"*.tmp").Length==0,"Failed atomic replacement preserves saved bytes and cleans temporary files");
             File.WriteAllBytes(file,new byte[]{1,2,3});bool rejected=false;try { MapPresetFile.Load(file); }catch(IOException) { rejected=true; }Check(rejected,"Truncated presets fail closed");
+            var xs=Enumerable.Range(0,48).Select(i=>.5+.05*Math.Cos(i*Math.PI*2/48)).ToArray();
+            var ys=Enumerable.Range(0,48).Select(i=>.5+.05*Math.Sin(i*Math.PI*2/48)).ToArray();
+            var encodedZone=SquadState.EncodeZone("0123456789ABCDEF","FEDCBA9876543210","Loot x 1.5",unchecked((int)0xFFFFD847),unchecked((int)0x40FFD847),xs,ys);
+            foreach(var m in encodedZone)m.OwnerId="mate1";
+            Check(encodedZone.Length==SquadState.MaximumZoneVertices&&encodedZone.All(SquadState.IsZone),"Zone encoding downsamples large polygons cleanly into valid shared markers");
+            var decodedZones=SquadState.SharedZones(encodedZone.Reverse());
+            Check(decodedZones.Length==1&&decodedZones[0].Name=="Loot x 1.5"&&decodedZones[0].Argb==unchecked((int)0xFFFFD847)&&decodedZones[0].FillArgb==unchecked((int)0x40FFD847)&&decodedZones[0].Xs.Length==SquadState.MaximumZoneVertices,"Shuffled encrypted markers restore full zone geometry and colours");
+            Check(SquadState.SharedZones(encodedZone.Skip(1)).Length==0,"Incomplete shared zones never render partially");
         }finally { foreach(string item in Directory.GetFiles(folder))File.Delete(item);Directory.Delete(folder); }
     }
 }

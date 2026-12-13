@@ -364,6 +364,15 @@ namespace ScumMiniMap {
                                 }
                             }
                         }
+                        if(key=="SharedZoneLayers") {
+                            sharedZoneLayers.Clear();
+                            if(!string.IsNullOrWhiteSpace(val)) {
+                                foreach(string sl in val.Split(new[]{';'}, StringSplitOptions.RemoveEmptyEntries)) {
+                                    string trimmed = sl.Trim();
+                                    if(!string.IsNullOrEmpty(trimmed)) sharedZoneLayers.Add(trimmed);
+                                }
+                            }
+                        }
                         if(key=="DisabledWpfZones") { disabledWpfZones.Clear();foreach(string id in val.Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries))disabledWpfZones.Add(id); }
                         if(key=="ScumMapDisabledCats") {
                             if(scumMap!=null) scumMap.ApplyDisabledCategoriesString(val);
@@ -565,7 +574,8 @@ namespace ScumMiniMap {
                     "WpfDefaultsRevision="+wpfDefaultsRevision,"RouteHistoryColor="+ColorTranslator.ToHtml(routeHistoryColor),
                     "SettingsShortcutKey="+settingsShortcutKey,"PinShortcutKey="+pinShortcutKey,"SearchShortcutKey="+searchShortcutKey,
                     "SettingsShortcutScanCode="+settingsShortcutScanCode,"PinShortcutScanCode="+pinShortcutScanCode,"SearchShortcutScanCode="+searchShortcutScanCode,
-                    "DisabledWpfZones="+string.Join(";",disabledWpfZones)});
+                    "DisabledWpfZones="+string.Join(";",disabledWpfZones),
+                    "SharedZoneLayers="+string.Join(";",sharedZoneLayers)});
                 foreach(var action in AppControlBindings.AllActions) {
                     // Preserve legacy keys for the first three actions; new actions have stable names.
                     if(action==AppControlAction.Settings || action==AppControlAction.AddWaypoint || action==AppControlAction.Search) continue;

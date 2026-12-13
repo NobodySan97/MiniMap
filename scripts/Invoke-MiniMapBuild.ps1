@@ -118,7 +118,12 @@ try {
         }
     }finally{$packageArchive.Dispose()}
     if($Configuration -eq 'Release') {
-        & (Join-Path $PSScriptRoot 'New-UpdateManifest.ps1') -Executable $exe -Package (Join-Path $stage $zipName) -OutputPath (Join-Path $stage 'update.txt')
+        $assetManifestHash=(Get-FileHash -LiteralPath (Join-Path $stage 'package.txt') -Algorithm SHA256).Hash
+        # Match InstallationAssets.AssetsManifestDigest ("map-tiles.bin=<sha>\nroads.bin=<sha>\n")
+        $assetsText = ($assetLines -join "`n") + "`n"
+        $sha=[Security.Cryptography.SHA256]::Create()
+        try { $assetsSha = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($assetsText))).Replace('-','').ToLowerInvariant() } finally { $sha.Dispose() }
+        & (Join-Path $PSScriptRoot 'New-UpdateManifest.ps1') -Executable $exe -Package (Join-Path $stage $zipName) -AssetsSha256 $assetsSha -OutputPath (Join-Path $stage 'update.txt')
     }
     & powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File (Join-Path $buildRoot 'tests\Test-BuildArtifacts.ps1') -PackageDirectory $stage -Configuration $Configuration
     if ($LASTEXITCODE -ne 0) { throw 'Package integrity checks failed.' }

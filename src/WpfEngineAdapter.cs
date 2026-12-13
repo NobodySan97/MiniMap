@@ -28,6 +28,7 @@ namespace ScumMiniMap {
         internal ScumMapStore Store;
         internal MapZone[] Saved;
         internal WpfZoneOption[] CustomZones;
+        internal string[] SharedZoneLayers;
         internal bool CustomZonesExpanded;
         internal PointF[] Trail;
         internal string Location,Shape,RouteSummary,TrackingStatus;
@@ -119,6 +120,21 @@ namespace ScumMiniMap {
             disabledWpfZones.Clear();foreach(var item in previousZones)disabledWpfZones.Add(item);disabledZoneLayers.Clear();foreach(var item in previousLayers)disabledZoneLayers.Add(item);showZones=previousShow;SettingsChanged();return false;
         }
         internal void WpfZoneLayerToggle(string layer,bool enabled) { if(enabled)disabledZoneLayers.Remove(layer);else disabledZoneLayers.Add(layer);if(enabled)showZones=true;SettingsChanged();SaveSettings(); }
+        internal void WpfZoneShareToggle(string layer,bool shared) { if(string.IsNullOrWhiteSpace(layer))layer="Default";if(shared)sharedZoneLayers.Add(layer);else sharedZoneLayers.Remove(layer);SettingsChanged();SaveSettings(); }
+        internal bool WpfSaveSharedZone(MapZone zone) {
+            WpfVerifyAccess();
+            if(zone==null||zone.Points==null||zone.Points.Length<2||string.IsNullOrWhiteSpace(zone.Name))return false;
+            var candidate=zone.Clone();candidate.Category=ZoneCategory.Custom;
+            if(string.IsNullOrWhiteSpace(candidate.Layer))candidate.Layer="Squad";
+            var existing=zones??new List<MapZone>();
+            string key=WpfZoneKey(candidate);
+            if(existing.Any(z=>WpfZoneKey(z)==key))return true;
+            if(existing.Count>=ZoneStore.MaxZones)return false;
+            var next=new List<MapZone>(existing) { candidate };
+            if(!TryCommitZones(next,this))return false;
+            disabledZoneLayers.Remove(candidate.Layer);disabledWpfZones.Remove(key);showZones=true;
+            SettingsChanged();SaveSettings();return true;
+        }
         internal void WpfExpandZones() { sidebarZonesExpanded=!sidebarZonesExpanded;SettingsChanged();SaveSettings(); }
         internal void WpfInitializeDefaults() {
             if(scumMap!=null)foreach(var category in scumMap.Categories)category.DefaultEnabled=true;
@@ -154,18 +170,35 @@ namespace ScumMiniMap {
         internal bool WpfZoneVisible(MapZone zone) {
             return zone!=null&&(!WpfCustomZone(zone)||(!disabledZoneLayers.Contains(string.IsNullOrWhiteSpace(zone.Layer)?"Default":zone.Layer)&&!disabledWpfZones.Contains(WpfZoneKey(zone))));
         }
-        internal SharedMapMarker[] WpfSharedMarkers() {
+        static string HexHash16(string value) {
+            using(var hash=System.Security.Cryptography.SHA256.Create())
+                return BitConverter.ToString(hash.ComputeHash(System.Text.Encoding.UTF8.GetBytes(value??""))).Replace("-","").Substring(0,16);
+        }
+        internal SharedMapMarker[] WpfSharedMarkers() { return WpfSharedMarkersBudget(128); }
+        internal SharedMapMarker[] WpfSharedMarkersBudget(int maxMarkers) {
             var markers=new List<SharedMapMarker>();
+            if(maxMarkers<=0)return new SharedMapMarker[0];
             if(searchTarget!=null&&!object.ReferenceEquals(searchTarget,wpfUnsharedTarget)&&searchTarget.Points!=null&&searchTarget.Points.Length>0) {
                 var point=searchTarget.Centroid;string name=searchTarget.DisplayName??"";if(name.Length>96)name=name.Substring(0,96);
                 var gps=new SharedMapMarker { Id=SharedMapMarker.GpsId,Name=name,X=point.X,Y=point.Y };
                 if(SharedMapMarker.Valid(gps))markers.Add(gps);
             }
             markers.AddRange((zones??new List<MapZone>()).Where(zone=>zone.Category==ZoneCategory.Custom&&zone.Points!=null&&zone.Points.Length==1)
-                .OrderByDescending(zone=>zone.IsDeathMarker).ThenByDescending(zone=>zone.DeathCreatedUtc??DateTime.MinValue).Take(128)
+                .OrderByDescending(zone=>zone.IsDeathMarker).ThenByDescending(zone=>zone.DeathCreatedUtc??DateTime.MinValue).Take(Math.Max(0,maxMarkers-markers.Count))
                 .Select(zone=>new SharedMapMarker { Id=GetZoneCache(zone).HexId,Name=(zone.IsDeathMarker?Localization.Get("DeathName"):zone.DisplayName)??"",Death=zone.IsDeathMarker,X=zone.Points[0].X,Y=zone.Points[0].Y })
                 .Select(marker=> { if(marker.Name.Length>96)marker.Name=marker.Name.Substring(0,96);return marker; }).Where(SharedMapMarker.Valid));
-            return markers.Take(128).ToArray();
+            if(sharedZoneLayers.Count>0&&markers.Count<maxMarkers) {
+                foreach(var zone in WpfAllZones()) {
+                    if(zone.Points==null||zone.Points.Length<2||!WpfZoneVisible(zone))continue;
+                    string layer=string.IsNullOrWhiteSpace(zone.Layer)?"Default":zone.Layer;
+                    if(!sharedZoneLayers.Contains(layer))continue;
+                    int fillArgb=zone.FillArgb??(((zone.IsFaction||zone.Category==ZoneCategory.Faction?75:40)<<24)|(zone.Argb&0xFFFFFF));
+                    var encoded=SquadState.EncodeZone(GetZoneCache(zone).HexId,HexHash16(layer),zone.DisplayName,zone.Argb,fillArgb,
+                        zone.Points.Select(p=>(double)p.X).ToArray(),zone.Points.Select(p=>(double)p.Y).ToArray());
+                    if(encoded.Length>0&&markers.Count+encoded.Length<=maxMarkers)markers.AddRange(encoded);
+                }
+            }
+            return markers.Take(maxMarkers).ToArray();
         }
         internal WpfMapState WpfSnapshot(bool tactical) {
             WpfVerifyAccess();
@@ -173,7 +206,7 @@ namespace ScumMiniMap {
             if(cachedTrailRevision!=locationHistoryRevision) { cachedTrail=locationHistoryPoints.Select(p=>p.MapPoint).ToArray();cachedTrailRevision=locationHistoryRevision; }
             if(tactical&&wpfFollowPlayer&&position!=null)fullMapPan=ToMap(position);
             return new WpfMapState { Position=position,Updated=updated,Target=searchTarget,Route=activeRoute,Calculating=routeCalculating,
-                RotateMap=wpfRotateMap,PoiClustering=wpfPoiClustering,ZoneRevision=wpfZoneRevision,CustomZonesExpanded=sidebarZonesExpanded,CustomZones=cachedZoneOptions,
+                RotateMap=wpfRotateMap,PoiClustering=wpfPoiClustering,ZoneRevision=wpfZoneRevision,CustomZonesExpanded=sidebarZonesExpanded,CustomZones=cachedZoneOptions,SharedZoneLayers=sharedZoneLayers.ToArray(),
                 Grid=gridBorders,GridLabels=gridLabels,GridOpacity=gridOpacity,LabelSize=labelSize,SmartLabels=smartLabelLod,Zones=showZones,Waypoints=showCustomWaypoints,History=locationHistory,Labels=showZoneLabels,Tracking=TrackingEnabled,
                 Heading=showHeading,Compass=showCompass,Status=showStatus,StatusAbove=statusPos=="Above",HudWidth=overlay.MinimapBounds.Width,HudHeight=overlay.MinimapBounds.Height,HudLeft=overlay.MinimapBounds.Left,HudTop=overlay.MinimapBounds.Top,PlayerColor=playerConeColor.ToArgb(),RouteColor=routeGuidanceColor.ToArgb(),Store=scumMap,Saved=cachedVisibleZones,Trail=cachedTrail,
                 HistoryColor=routeHistoryColor.ToArgb(),TrackingStatus=WpfTrackingStatus(),TrackingPaused=IntensiveWorkPaused||chat.Paused||inventoryInputLocked,

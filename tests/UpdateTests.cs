@@ -107,6 +107,22 @@ static class UpdateTests {
         Check(launches==1 && !Directory.Exists(UpdatePackage.AssetDirectory(staged)),"Successful package install cleans staging and launches once");
         CheckBytes(installed,exe,"Successful package install replaces EXE");
         Check(Directory.GetFiles(Path.Combine(installDir,"assets"),"*.previous").Length==0,"Successful package install cleans owned backups");
+        string assetsDigest=InstallationAssets.AssetsManifestDigest(Path.Combine(installDir,"assets"));
+        string smartManifest="schema=2\nversion=1.2.10\nsha256="+exeHash+"\npackage-sha256="+packageHash+"\nassets-sha256="+assetsDigest+"\n";
+        var smartRelease=UpdateRelease.Parse(smartManifest);
+        var fetchedUris=new List<string>();
+        var smartService=new UpdateService("owner/releases",root,(uri,limit)=> { fetchedUris.Add(uri.AbsolutePath);return uri.AbsolutePath.EndsWith("update.txt")?Encoding.UTF8.GetBytes(smartManifest):uri.AbsolutePath.EndsWith("/SkynettMiniMap.exe")?exe:package; });
+        string exeOnlyStaged=Path.Combine(root,"exe-only.update.exe");
+        typeof(UpdateService).GetMethod("Download",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic,null,new[]{typeof(UpdateRelease),typeof(string),typeof(Func<bool>)},null)
+            .Invoke(smartService,new object[]{smartRelease,exeOnlyStaged,(Func<bool>)(()=>true)});
+        Check(fetchedUris.Exists(u=>u.EndsWith("/SkynettMiniMap.exe")) && !fetchedUris.Exists(u=>u.EndsWith("/SkynettMiniMap.zip")),"Unchanged assets download only the EXE");
+        CheckBytes(exeOnlyStaged,exe,"EXE-only update verified");
+        launches=0;UpdatePackage.ReplaceAndLaunch(exeOnlyStaged,installed,Digest(exe),identity,path=>launches++);
+        Check(launches==1,"EXE-only update installs cleanly against verified local assets");
+        fetchedUris.Clear();string fallbackStaged=Path.Combine(root,"zip-fallback.update.exe");
+        typeof(UpdateService).GetMethod("Download",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic,null,new[]{typeof(UpdateRelease),typeof(string),typeof(Func<bool>)},null)
+            .Invoke(smartService,new object[]{smartRelease,fallbackStaged,(Func<bool>)(()=>false)});
+        Check(fetchedUris.Exists(u=>u.EndsWith("/SkynettMiniMap.zip")) && !fetchedUris.Exists(u=>u.EndsWith("/SkynettMiniMap.exe")),"Changed assets automatically fall back to full ZIP");
     }
     static void CheckSchedule() {
         DateTime start=new DateTime(2026,10,9,12,0,0,DateTimeKind.Utc);

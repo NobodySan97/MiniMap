@@ -328,6 +328,7 @@ namespace ScumMiniMap {
 
         bool sidebarZonesExpanded = false;
         readonly HashSet<string> disabledZoneLayers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        readonly HashSet<string> sharedZoneLayers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
 
 

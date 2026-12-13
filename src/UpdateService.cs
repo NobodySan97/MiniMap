@@ -25,6 +25,7 @@ namespace ScumMiniMap {
         public Version Version { get; private set; }
         public string Sha256 { get; private set; }
         public string PackageSha256 { get; private set; }
+        public string AssetsSha256 { get; private set; }
         public bool IsPackage { get { return PackageSha256!=null; } }
         public string VersionText { get { return Version.ToString(3); } }
         public string Filename { get { return "v" + VersionText + " - SkynettMiniMap.exe"; } }
@@ -39,16 +40,18 @@ namespace ScumMiniMap {
                 if(split < 1 || values.ContainsKey(line.Substring(0,split))) throw new FormatException("Invalid update manifest field.");
                 values.Add(line.Substring(0,split), line.Substring(split+1));
             }
-            string schema, version, hash, packageHash=null;
+            string schema, version, hash, packageHash=null, assetsHash=null;
             Version parsed;
+            bool hasAssets=values.TryGetValue("assets-sha256",out assetsHash);
             if(!values.TryGetValue("schema",out schema) || (schema!="1" && schema!="2") ||
-               values.Count!=(schema=="2"?4:3) ||
+               values.Count!=(schema=="2"?(hasAssets?5:4):3) ||
                (schema=="2" && (!values.TryGetValue("package-sha256",out packageHash) || !Regex.IsMatch(packageHash,@"\A[0-9a-fA-F]{64}\z"))) ||
+               (hasAssets && (schema!="2" || !Regex.IsMatch(assetsHash,@"\A[0-9a-fA-F]{64}\z"))) ||
                !values.TryGetValue("version",out version) || !Regex.IsMatch(version,@"\A(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\z") ||
                !System.Version.TryParse(version + ".0",out parsed) ||
                !values.TryGetValue("sha256",out hash) || !Regex.IsMatch(hash,@"\A[0-9a-fA-F]{64}\z"))
                 throw new FormatException("The update manifest does not describe a valid stable release.");
-            return new UpdateRelease { Version=parsed, Sha256=hash.ToLowerInvariant(),PackageSha256=packageHash==null?null:packageHash.ToLowerInvariant() };
+            return new UpdateRelease { Version=parsed, Sha256=hash.ToLowerInvariant(),PackageSha256=packageHash==null?null:packageHash.ToLowerInvariant(),AssetsSha256=assetsHash==null?null:assetsHash.ToLowerInvariant() };
         }
         public void VerifyFile(string path) {
             string actual;
@@ -72,6 +75,9 @@ namespace ScumMiniMap {
             fetch=transport ?? Fetch;
         }
         public Uri ManifestUri { get { return new Uri("https://github.com/"+repository+"/releases/latest/download/update.txt"); } }
+        public Uri ExecutableDownloadUri(UpdateRelease release) {
+            return new Uri("https://github.com/"+repository+"/releases/download/v"+release.VersionText+"/SkynettMiniMap.exe");
+        }
         public Uri DownloadUri(UpdateRelease release) {
             return new Uri("https://github.com/"+repository+"/releases/download/v"+release.VersionText+"/"+(release.IsPackage?"SkynettMiniMap.zip":"SkynettMiniMap.exe"));
         }
@@ -124,12 +130,15 @@ namespace ScumMiniMap {
                 return date;
             return now.AddMinutes(5);
         }
-        public void Download(UpdateRelease release, string destination) {
+        public void Download(UpdateRelease release, string destination) { Download(release, destination, null); }
+        internal void Download(UpdateRelease release, string destination, Func<bool> assetsMatchInstalled) {
             // Local cache is a notification hint, never authority for executable bytes.
             var authoritative=CheckVersion(release.VersionText);
-            if(authoritative.Sha256!=release.Sha256 || authoritative.PackageSha256!=release.PackageSha256)
+            if(authoritative.Sha256!=release.Sha256 || authoritative.PackageSha256!=release.PackageSha256 || authoritative.AssetsSha256!=release.AssetsSha256)
                 throw new InvalidDataException("The release identity changed. Check for updates again.");
-            if(release.IsPackage) {
+            bool exeOnly=authoritative.IsPackage && !string.IsNullOrEmpty(authoritative.AssetsSha256)
+                && (assetsMatchInstalled!=null ? assetsMatchInstalled() : InstallationAssets.MatchesInstalledDigest(authoritative.AssetsSha256));
+            if(authoritative.IsPackage && !exeOnly) {
                 if(fetch==Fetch) {
                     string tempZip=destination+"."+Guid.NewGuid().ToString("N")+".zip.partial";
                     try {
@@ -144,11 +153,20 @@ namespace ScumMiniMap {
             }
             // The caller chooses a new file. Never overwrite a running installation or existing file.
             string staging=destination+"."+Guid.NewGuid().ToString("N")+".partial";
+            Uri exeUri=exeOnly?ExecutableDownloadUri(authoritative):DownloadUri(authoritative);
             try {
                 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(staging)));
-                byte[] bytes=fetch(DownloadUri(release),128*1024*1024);
+                if(fetch==Fetch) {
+                    DownloadToFile(exeUri,128*1024*1024,staging,authoritative.Sha256);
+                    using(var check=new FileStream(staging,FileMode.Open,FileAccess.Read,FileShare.Read)) {
+                        if(check.ReadByte()!='M' || check.ReadByte()!='Z') throw new InvalidDataException("The update is not a Windows executable.");
+                    }
+                    File.Move(staging,destination);
+                    return;
+                }
+                byte[] bytes=fetch(exeUri,128*1024*1024);
                 using(var stream=new FileStream(staging,FileMode.CreateNew,FileAccess.Write,FileShare.None)) stream.Write(bytes,0,bytes.Length);
-                release.VerifyFile(staging);
+                authoritative.VerifyFile(staging);
                 if(bytes.Length<2 || bytes[0]!='M' || bytes[1]!='Z') throw new InvalidDataException("The update is not a Windows executable.");
                 File.Move(staging,destination);
             } finally { if(File.Exists(staging))try { File.Delete(staging); }catch(IOException) {}catch(UnauthorizedAccessException) {} }
@@ -355,7 +373,11 @@ namespace ScumMiniMap {
                 throw new IOException("The approved MiniMap path does not match the installation.");
             string stagedAssetIdentity=UpdatePackage.AssetIdentity(staged);
             using(var requiredAssets=typeof(InstallationAssets).Assembly.GetManifestResourceStream("installation-assets.txt"))
-                if(requiredAssets!=null && stagedAssetIdentity=="")throw new InvalidDataException("The update is missing its installation assets. Use the complete ZIP package.");
+                if(requiredAssets!=null && stagedAssetIdentity=="") {
+                    string installedAssets=Path.Combine(Path.GetDirectoryName(installed),"assets");
+                    if(!Directory.Exists(installedAssets))throw new InvalidDataException("The update is missing its installation assets. Use the complete ZIP package.");
+                    stagedAssetIdentity=UpdatePackage.DirectoryIdentity(installedAssets);
+                }
             string stagedHash=Hash(staged),installedHash=Hash(installed);
             string directory=Path.Combine(Path.GetTempPath(),"ScumMiniMap-update-"+Guid.NewGuid().ToString("N"));
             using(var identity=WindowsIdentity.GetCurrent())
@@ -458,7 +480,8 @@ namespace ScumMiniMap {
                 if(pid<0 || (pid==0? ticks!=0:ticks<=0))throw new InvalidDataException("Invalid update parent identity.");
                 if(Hash(executing)!=helperHash || Hash(staged)!=hash || Hash(installed)!=oldHash)
                     throw new InvalidDataException("Update files changed before installation.");
-                if(UpdatePackage.AssetIdentity(staged)!=assetIdentity)throw new InvalidDataException("Update assets changed before installation.");
+                string currentAssets=Directory.Exists(UpdatePackage.AssetDirectory(staged))?UpdatePackage.AssetIdentity(staged):UpdatePackage.DirectoryIdentity(Path.Combine(Path.GetDirectoryName(installed),"assets"));
+                if(currentAssets!=assetIdentity)throw new InvalidDataException("Update assets changed before installation.");
                 if(UpdateBootstrap.ReadStableVersion(staged)<=UpdateBootstrap.ReadStableVersion(installed))
                     throw new InvalidDataException("The replacement must be a newer stable MiniMap release.");
                 File.WriteAllText(status,"Update pending: preparing to close MiniMap.");

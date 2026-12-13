@@ -12,8 +12,8 @@ namespace ScumMiniMap {
             if(!Directory.Exists(directory))return "";
             return DirectoryIdentity(directory);
         }
-        static string DirectoryIdentity(string directory) {
-            if((File.GetAttributes(directory)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("Installation assets must not be a directory link.");
+        internal static string DirectoryIdentity(string directory) {
+            if(!Directory.Exists(directory)||(File.GetAttributes(directory)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("Installation assets must not be a directory link.");
             return string.Join(":",InstallationAssets.Names.Select(name=>InstallationAssets.Digest(Path.Combine(directory,name))).ToArray());
         }
         internal static void Cleanup(string staged) {
@@ -84,8 +84,12 @@ namespace ScumMiniMap {
         }
         internal static void ReplaceAndLaunch(string staged,string installed,string hash,string assetIdentity,Action<string> launch) {
             if(assetIdentity=="") { UpdateInstaller.ReplaceAndLaunch(staged,installed,hash,launch);return; }
-            if(AssetIdentity(staged)!=assetIdentity)throw new InvalidDataException("Staged assets changed.");
             string target=Path.Combine(Path.GetDirectoryName(installed),"assets");
+            if(!Directory.Exists(AssetDirectory(staged))) {
+                if(DirectoryIdentity(target)!=assetIdentity)throw new InvalidDataException("Installed assets do not match the updated executable.");
+                UpdateInstaller.ReplaceAndLaunch(staged,installed,hash,launch);return;
+            }
+            if(AssetIdentity(staged)!=assetIdentity)throw new InvalidDataException("Staged assets changed.");
             Directory.CreateDirectory(target);
             if((File.GetAttributes(target)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("Installation assets must not be a directory link.");
             var changed=new List<string>();var backups=new Dictionary<string,string>();

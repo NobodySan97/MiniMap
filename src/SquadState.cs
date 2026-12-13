@@ -9,8 +9,14 @@ namespace ScumMiniMap {
     // Optional marker identities keep the encrypted v3 transport interoperable.
     // Older clients show ordinary named markers; newer clients also understand
     // ping expiry and route ordering. No new relay messages or services are used.
+    internal sealed class SharedZonePolygon {
+        internal string Id,Name,Owner,OwnerId;
+        internal int Argb,FillArgb;
+        internal double[] Xs,Ys;
+    }
     internal sealed class SquadState {
-        internal const int PingSeconds=60,MaximumStops=16;
+        internal const int PingSeconds=60,MaximumStops=16,MaximumZoneVertices=36;
+        const string ZonePrefix="5A4F4E45";
         readonly Func<DateTime> clock;
         readonly Dictionary<string,DateTime> firstPings=new Dictionary<string,DateTime>(StringComparer.Ordinal);
         readonly List<SharedMapMarker> pings=new List<SharedMapMarker>();
@@ -68,6 +74,51 @@ namespace ScumMiniMap {
         }
         internal static SharedMapMarker[][] Routes(IEnumerable<SharedMapMarker> markers) {
             return markers.Where(IsStop).GroupBy(RouteKey).Select(g=>g.OrderBy(StopIndex).Take(MaximumStops).ToArray()).Where(g=>g.Select(StopIndex).SequenceEqual(Enumerable.Range(0,g.Length))).ToArray();
+        }
+        static bool HexByte(string id,int offset,out int value) {
+            return int.TryParse(id.Substring(offset,2),NumberStyles.HexNumber,CultureInfo.InvariantCulture,out value);
+        }
+        static bool HexInt(string id,int offset,out int value) {
+            uint raw;bool ok=uint.TryParse(id.Substring(offset,8),NumberStyles.HexNumber,CultureInfo.InvariantCulture,out raw);value=unchecked((int)raw);return ok;
+        }
+        internal static bool IsZone(SharedMapMarker m) {
+            if(m==null||m.Id==null||m.Id.Length!=64||!m.Id.StartsWith(ZonePrefix,StringComparison.Ordinal)||!m.Id.All(Uri.IsHexDigit))return false;
+            int idx,cnt;return HexByte(m.Id,40,out idx)&&HexByte(m.Id,42,out cnt)&&cnt>=2&&cnt<=MaximumZoneVertices&&idx>=0&&idx<cnt;
+        }
+        internal static int ZoneVertexIndex(SharedMapMarker m) { int idx;return m!=null&&m.Id!=null&&m.Id.Length==64&&HexByte(m.Id,40,out idx)?idx:int.MaxValue; }
+        internal static int ZoneVertexCount(SharedMapMarker m) { int cnt;return m!=null&&m.Id!=null&&m.Id.Length==64&&HexByte(m.Id,42,out cnt)?cnt:0; }
+        internal static string ZoneKey(SharedMapMarker m) { return (m.OwnerId??"")+":"+m.Id.Substring(8,16)+":"+m.Id.Substring(44,16); }
+        internal static SharedMapMarker[] EncodeZone(string keyHex16,string layerHex16,string name,int argb,int fillArgb,double[] xs,double[] ys) {
+            if(xs==null||ys==null||xs.Length!=ys.Length||xs.Length<2||string.IsNullOrEmpty(keyHex16)||keyHex16.Length<16||string.IsNullOrEmpty(layerHex16)||layerHex16.Length<16)return new SharedMapMarker[0];
+            string cleanName=new string((name??"").Where(c=>!char.IsControl(c)).ToArray()).Trim();
+            if(cleanName.Length==0)cleanName="Zone";
+            if(cleanName.Length>96)cleanName=cleanName.Substring(0,96);
+            int count=Math.Min(xs.Length,MaximumZoneVertices);
+            string head=ZonePrefix+keyHex16.Substring(0,16).ToUpperInvariant()+unchecked((uint)argb).ToString("X8",CultureInfo.InvariantCulture)+unchecked((uint)fillArgb).ToString("X8",CultureInfo.InvariantCulture);
+            string tail=count.ToString("X2",CultureInfo.InvariantCulture)+layerHex16.Substring(0,16).ToUpperInvariant()+"0000";
+            var encoded=new List<SharedMapMarker>(count);
+            for(int i=0;i<count;i++) {
+                int src=count==xs.Length?i:(i*xs.Length)/count;
+                var marker=new SharedMapMarker { Id=head+i.ToString("X2",CultureInfo.InvariantCulture)+tail,Name=cleanName,X=xs[src],Y=ys[src] };
+                if(!SharedMapMarker.Valid(marker))return new SharedMapMarker[0];
+                encoded.Add(marker);
+            }
+            return encoded.ToArray();
+        }
+        internal static SharedZonePolygon[] SharedZones(IEnumerable<SharedMapMarker> markers) {
+            if(markers==null)return new SharedZonePolygon[0];
+            var result=new List<SharedZonePolygon>();
+            foreach(var group in markers.Where(IsZone).GroupBy(ZoneKey)) {
+                var ordered=group.OrderBy(ZoneVertexIndex).Take(MaximumZoneVertices).ToArray();
+                int count=ZoneVertexCount(ordered[0]);
+                if(ordered.Length!=count||!ordered.Select(ZoneVertexIndex).SequenceEqual(Enumerable.Range(0,count)))continue;
+                int argb,fillArgb;if(!HexInt(ordered[0].Id,24,out argb)||!HexInt(ordered[0].Id,32,out fillArgb))continue;
+                result.Add(new SharedZonePolygon {
+                    Id=ZoneKey(ordered[0]),Name=ordered[0].Name,Owner=ordered[0].Owner,OwnerId=ordered[0].OwnerId,
+                    Argb=argb,FillArgb=fillArgb,Xs=ordered.Select(m=>m.X).ToArray(),Ys=ordered.Select(m=>m.Y).ToArray()
+                });
+            }
+            return result.ToArray();
         }
     }
     internal sealed class MapPreset {
