@@ -35,7 +35,7 @@ namespace ScumMiniMap {
             bool complete=false;
             try {
                 using(var zip=new ZipArchive(packageStream,ZipArchiveMode.Read,true)) {
-                    var allowed=new HashSet<string>(new[]{"SkynettMiniMap.exe","package.txt","README.md","CHANGELOG.md","ATTRIBUTION.md","detect_zones.py","requirements.txt","Start-MiniMap.cmd","Update-MiniMap.cmd","keyboard-setup.png","assets/","assets/map-tiles.bin","assets/roads.bin"},StringComparer.Ordinal);
+                    var allowed=new HashSet<string>(new[]{"SkynettMiniMap.exe","package.txt","ATTRIBUTION.md","assets/","assets/map-tiles.bin","assets/roads.bin"},StringComparer.Ordinal);
                     var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);long total=0;
                     foreach(var entry in zip.Entries) {
                         if(!allowed.Contains(entry.FullName) || !seen.Add(entry.FullName) || entry.Length>128*1024*1024)throw new InvalidDataException("Unexpected update ZIP entry.");

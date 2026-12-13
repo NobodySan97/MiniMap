@@ -94,12 +94,9 @@ try {
     if ($Configuration -eq 'Release') {
         $packageManifest="version=$version`nSkynettMiniMap.exe="+(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()+"`n"+($assetLines | ForEach-Object {'assets/'+$_} | Out-String).Trim()+"`n"
         [IO.File]::WriteAllText((Join-Path $stage 'package.txt'),$packageManifest,[Text.UTF8Encoding]::new($false))
-        foreach ($doc in @('README.md','CHANGELOG.md')) { Copy-Item -LiteralPath (Join-Path $buildRoot $doc) -Destination $stage }
-        Copy-Item -LiteralPath (Join-Path $res 'keyboard-setup.png') -Destination $stage
-        foreach ($asset in @('detect_zones.py','requirements.txt','Start-MiniMap.cmd','Update-MiniMap.cmd')) { Copy-Item -LiteralPath (Join-Path $pack $asset) -Destination $stage }
-        $packageNames = @($exeName,'README.md','CHANGELOG.md','ATTRIBUTION.md','detect_zones.py','requirements.txt','Start-MiniMap.cmd','Update-MiniMap.cmd','package.txt','keyboard-setup.png','assets')
+        $packageNames = @($exeName,'ATTRIBUTION.md','package.txt','assets')
         $zipName = 'SkynettMiniMap.zip'
-        $notes = "SCUM MiniMap, made for the Skynett community.`n`n" + $section.Groups[1].Value.Trim() + "`n`nDownload and extract the complete SkynettMiniMap.zip. Keep assets beside SkynettMiniMap.exe. For the first upgrade from an EXE-only release, run Update-MiniMap.cmd from the extracted folder. Later updates verify and install the complete package. Saved settings, zones and kits are retained. The EXE alone is not a complete installation.`n"
+        $notes = "SCUM MiniMap, made for the Skynett community.`n`n" + $section.Groups[1].Value.Trim() + "`n`nDownload and extract the complete SkynettMiniMap.zip. Keep assets beside SkynettMiniMap.exe. Updates verify and install the complete package automatically. Saved settings, zones and kits are retained. The EXE alone is not a complete installation.`n"
         [IO.File]::WriteAllText((Join-Path $stage 'release-notes.md'), $notes, [Text.UTF8Encoding]::new($false))
     } else {
         Copy-Item -LiteralPath (Join-Path $buildRoot 'TESTING-RESPONSIVENESS.md') -Destination (Join-Path $stage 'TESTING.md')

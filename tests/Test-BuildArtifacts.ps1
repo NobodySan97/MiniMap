@@ -69,7 +69,7 @@ if ($executionLevels.Count -ne 1 -or $executionLevels[0].GetAttribute('level') -
 $version = (Get-Item -LiteralPath $exe).VersionInfo.ProductVersion
 if ($Configuration -eq 'Release') {
     if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release product version.' }
-    $expected = @($exeName,'README.md','CHANGELOG.md','ATTRIBUTION.md','detect_zones.py','requirements.txt','Start-MiniMap.cmd','Update-MiniMap.cmd','package.txt','keyboard-setup.png','assets/map-tiles.bin','assets/roads.bin')
+    $expected = @($exeName,'ATTRIBUTION.md','package.txt','assets/map-tiles.bin','assets/roads.bin')
 } else {
     if ($version -notmatch '^\d+\.\d+\.\d+-test$') { throw 'Invalid test product version.' }
     if (Test-Path -LiteralPath (Join-Path $artifactRoot 'update.txt')) { throw 'Test packages must not include an updater manifest.' }

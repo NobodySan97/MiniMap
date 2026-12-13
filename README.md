@@ -18,7 +18,7 @@ SCUM MiniMap is an external map overlay and road-navigation utility for SCUM, bu
 4. In SCUM Controls, bind **Copy Location** to **NumPad /** (without Ctrl, Shift, or Alt), or set the exact same single key in both SCUM and MiniMap.
 5. Complete the first-time setup checklist by confirming your **Copy Location** key in-game, then click **Done** (or continue through optional appearance, map layer, zoom, and Squad GPS pages).
 
-- **Upgrading from an older EXE-only release:** Extract the full ZIP and run `Update-MiniMap.cmd`. Subsequent automatic updates download and verify the complete package automatically (`update.txt` + `SkynettMiniMap.zip`, SHA-256 checked before replacing `SkynettMiniMap.exe` and `assets/`).
+- **Upgrading from an older release:** Extract the full ZIP into a folder keeping `SkynettMiniMap.exe` and `assets/` together (or run `SkynettMiniMap.exe -InstallUpdate`). Subsequent automatic updates download and verify the complete package automatically (`update.txt` + `SkynettMiniMap.zip`, SHA-256 checked before replacing `SkynettMiniMap.exe` and `assets/`).
 - **Profiles & data:** Release settings, zones, presets, and kits are stored in `%LOCALAPPDATA%\ScumMiniMap` (`%LOCALAPPDATA%\ScumMiniMap-ResponsivenessTest` for Test builds). Installation assets are checksum-verified at startup; re-extract the full ZIP if modified or missing.
 - **MusicalScumbag users:** Use the updated **F10** auto-walk build so it does not conflict with MiniMap's default `NumPad /` binding.
 
