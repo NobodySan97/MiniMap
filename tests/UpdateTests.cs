@@ -108,14 +108,19 @@ static class UpdateTests {
         CheckBytes(installed,exe,"Successful package install replaces EXE");
         Check(Directory.GetFiles(Path.Combine(installDir,"assets"),"*.previous").Length==0,"Successful package install cleans owned backups");
         string assetsDigest=InstallationAssets.AssetsManifestDigest(Path.Combine(installDir,"assets"));
-        string smartManifest="schema=2\nversion=1.2.10\nsha256="+exeHash+"\npackage-sha256="+packageHash+"\nassets-sha256="+assetsDigest+"\n";
-        var smartRelease=UpdateRelease.Parse(smartManifest);
+        string baseManifest="schema=2\nversion=1.2.10\nsha256="+exeHash+"\npackage-sha256="+packageHash+"\n";
+        var smartRelease=UpdateRelease.Parse(baseManifest);
         var fetchedUris=new List<string>();
-        var smartService=new UpdateService("owner/releases",root,(uri,limit)=> { fetchedUris.Add(uri.AbsolutePath);return uri.AbsolutePath.EndsWith("update.txt")?Encoding.UTF8.GetBytes(smartManifest):uri.AbsolutePath.EndsWith("/SkynettMiniMap.exe")?exe:package; });
+        var smartService=new UpdateService("owner/releases",root,(uri,limit)=> {
+            fetchedUris.Add(uri.AbsolutePath);
+            if(uri.AbsolutePath.EndsWith("update.txt"))return Encoding.UTF8.GetBytes(baseManifest);
+            if(uri.AbsolutePath.EndsWith("/assets.txt"))return Encoding.UTF8.GetBytes("assets-sha256="+assetsDigest+"\n");
+            return uri.AbsolutePath.EndsWith("/SkynettMiniMap.exe")?exe:package;
+        });
         string exeOnlyStaged=Path.Combine(root,"exe-only.update.exe");
         typeof(UpdateService).GetMethod("Download",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic,null,new[]{typeof(UpdateRelease),typeof(string),typeof(Func<bool>)},null)
             .Invoke(smartService,new object[]{smartRelease,exeOnlyStaged,(Func<bool>)(()=>true)});
-        Check(fetchedUris.Exists(u=>u.EndsWith("/SkynettMiniMap.exe")) && !fetchedUris.Exists(u=>u.EndsWith("/SkynettMiniMap.zip")),"Unchanged assets download only the EXE");
+        Check(fetchedUris.Exists(u=>u.EndsWith("/assets.txt")) && fetchedUris.Exists(u=>u.EndsWith("/SkynettMiniMap.exe")) && !fetchedUris.Exists(u=>u.EndsWith("/SkynettMiniMap.zip")),"Unchanged assets fetch assets.txt and download only the EXE");
         CheckBytes(exeOnlyStaged,exe,"EXE-only update verified");
         launches=0;UpdatePackage.ReplaceAndLaunch(exeOnlyStaged,installed,Digest(exe),identity,path=>launches++);
         Check(launches==1,"EXE-only update installs cleanly against verified local assets");
@@ -123,6 +128,15 @@ static class UpdateTests {
         typeof(UpdateService).GetMethod("Download",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic,null,new[]{typeof(UpdateRelease),typeof(string),typeof(Func<bool>)},null)
             .Invoke(smartService,new object[]{smartRelease,fallbackStaged,(Func<bool>)(()=>false)});
         Check(fetchedUris.Exists(u=>u.EndsWith("/SkynettMiniMap.zip")) && !fetchedUris.Exists(u=>u.EndsWith("/SkynettMiniMap.exe")),"Changed assets automatically fall back to full ZIP");
+        fetchedUris.Clear();string missingAssetsStaged=Path.Combine(root,"zip-no-assets-txt.update.exe");
+        var legacyRepoService=new UpdateService("owner/releases",root,(uri,limit)=> {
+            fetchedUris.Add(uri.AbsolutePath);
+            if(uri.AbsolutePath.EndsWith("/assets.txt"))throw new WebException("Not found");
+            return uri.AbsolutePath.EndsWith("update.txt")?Encoding.UTF8.GetBytes(baseManifest):package;
+        });
+        typeof(UpdateService).GetMethod("Download",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic,null,new[]{typeof(UpdateRelease),typeof(string),typeof(Func<bool>)},null)
+            .Invoke(legacyRepoService,new object[]{smartRelease,missingAssetsStaged,(Func<bool>)(()=>true)});
+        Check(fetchedUris.Exists(u=>u.EndsWith("/SkynettMiniMap.zip")),"Missing assets.txt cleanly falls back to full ZIP");
     }
     static void CheckSchedule() {
         DateTime start=new DateTime(2026,10,9,12,0,0,DateTimeKind.Utc);

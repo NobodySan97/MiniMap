@@ -35,6 +35,7 @@ jobs:
             release/ci/SkynettMiniMap.exe
             release/ci/SkynettMiniMap.zip
             release/ci/update.txt
+            release/ci/assets.txt
             release/ci/release-notes.md
             release/candidate-checks/*.log
             release/candidate-checks/verification.json
@@ -89,6 +90,7 @@ jobs:
             release-package/ci/SkynettMiniMap.exe
             release-package/ci/SkynettMiniMap.zip
             release-package/ci/update.txt
+            release-package/ci/assets.txt
           )
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$tag" "${assets[@]}" --clobber --repo "$GITHUB_REPOSITORY"

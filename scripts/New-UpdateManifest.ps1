@@ -13,7 +13,11 @@ $content="schema=1`nversion=$version`nsha256=$hash`n"
 if($Package) {
     $packageHash=(Get-FileHash -LiteralPath $Package -Algorithm SHA256).Hash.ToLowerInvariant()
     $content="schema=2`nversion=$version`nsha256=$hash`npackage-sha256=$packageHash`n"
-    if($AssetsSha256) { $content+="assets-sha256=$($AssetsSha256.ToLowerInvariant())`n" }
 }
-[IO.File]::WriteAllText([IO.Path]::GetFullPath($OutputPath), $content, [Text.UTF8Encoding]::new($false))
+$manifestPath = [IO.Path]::GetFullPath($OutputPath)
+[IO.File]::WriteAllText($manifestPath, $content, [Text.UTF8Encoding]::new($false))
+if($Package -and $AssetsSha256) {
+    $assetsPath = Join-Path (Split-Path $manifestPath -Parent) 'assets.txt'
+    [IO.File]::WriteAllText($assetsPath, "assets-sha256=$($AssetsSha256.ToLowerInvariant())`n", [Text.UTF8Encoding]::new($false))
+}
 Write-Output "Generated update manifest for v$version"

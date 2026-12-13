@@ -75,6 +75,9 @@ namespace ScumMiniMap {
             fetch=transport ?? Fetch;
         }
         public Uri ManifestUri { get { return new Uri("https://github.com/"+repository+"/releases/latest/download/update.txt"); } }
+        public Uri AssetsManifestUri(UpdateRelease release) {
+            return new Uri("https://github.com/"+repository+"/releases/download/v"+release.VersionText+"/assets.txt");
+        }
         public Uri ExecutableDownloadUri(UpdateRelease release) {
             return new Uri("https://github.com/"+repository+"/releases/download/v"+release.VersionText+"/SkynettMiniMap.exe");
         }
@@ -130,14 +133,31 @@ namespace ScumMiniMap {
                 return date;
             return now.AddMinutes(5);
         }
+        static string ParseAssetsSha256(string manifest) {
+            if(string.IsNullOrWhiteSpace(manifest) || manifest.Length>4096)return null;
+            foreach(string raw in manifest.TrimStart('\uFEFF').Split('\n')) {
+                string line=raw.Trim();
+                int split=line.IndexOf('=');
+                if(split>0 && string.Equals(line.Substring(0,split),"assets-sha256",StringComparison.Ordinal)) {
+                    string hash=line.Substring(split+1).Trim();
+                    if(Regex.IsMatch(hash,@"\A[0-9a-fA-F]{64}\z"))return hash.ToLowerInvariant();
+                }
+            }
+            return null;
+        }
         public void Download(UpdateRelease release, string destination) { Download(release, destination, null); }
         internal void Download(UpdateRelease release, string destination, Func<bool> assetsMatchInstalled) {
             // Local cache is a notification hint, never authority for executable bytes.
             var authoritative=CheckVersion(release.VersionText);
             if(authoritative.Sha256!=release.Sha256 || authoritative.PackageSha256!=release.PackageSha256 || authoritative.AssetsSha256!=release.AssetsSha256)
                 throw new InvalidDataException("The release identity changed. Check for updates again.");
-            bool exeOnly=authoritative.IsPackage && !string.IsNullOrEmpty(authoritative.AssetsSha256)
-                && (assetsMatchInstalled!=null ? assetsMatchInstalled() : InstallationAssets.MatchesInstalledDigest(authoritative.AssetsSha256));
+            string expectedAssetsSha=authoritative.AssetsSha256;
+            if(string.IsNullOrEmpty(expectedAssetsSha) && authoritative.IsPackage) {
+                try { expectedAssetsSha=ParseAssetsSha256(Encoding.UTF8.GetString(fetch(AssetsManifestUri(authoritative),4096))); }
+                catch(WebException) { }catch(IOException) { }catch(FormatException) { }
+            }
+            bool exeOnly=authoritative.IsPackage && !string.IsNullOrEmpty(expectedAssetsSha)
+                && (assetsMatchInstalled!=null ? assetsMatchInstalled() : InstallationAssets.MatchesInstalledDigest(expectedAssetsSha));
             if(authoritative.IsPackage && !exeOnly) {
                 if(fetch==Fetch) {
                     string tempZip=destination+"."+Guid.NewGuid().ToString("N")+".zip.partial";

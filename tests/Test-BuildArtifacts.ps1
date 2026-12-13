@@ -83,7 +83,9 @@ if ($Configuration -eq 'Release') {
     $assetHashText = (@('map-tiles.bin','roads.bin' | ForEach-Object { $_ + '=' + (Get-FileHash -LiteralPath (Join-Path $artifactRoot ('assets/'+$_)) -Algorithm SHA256).Hash.ToLowerInvariant() }) -join "`n") + "`n"
     $shaObj=[Security.Cryptography.SHA256]::Create()
     try { $assetsSha = [BitConverter]::ToString($shaObj.ComputeHash([Text.Encoding]::UTF8.GetBytes($assetHashText))).Replace('-','').ToLowerInvariant() } finally { $shaObj.Dispose() }
-    if ($manifest -ne "schema=2`nversion=$version`nsha256=$hash`npackage-sha256=$packageHash`nassets-sha256=$assetsSha") { throw 'Manifest/package mismatch.' }
+    if ($manifest -ne "schema=2`nversion=$version`nsha256=$hash`npackage-sha256=$packageHash") { throw 'Manifest/package mismatch.' }
+    $assetsManifest = [IO.File]::ReadAllText((Join-Path $artifactRoot 'assets.txt')).Trim()
+    if ($assetsManifest -ne "assets-sha256=$assetsSha") { throw 'Assets manifest mismatch.' }
 }
 $zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $artifactRoot $zipName))
 try {

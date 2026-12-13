@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.5.4] - 2026-12-13
+
+- **Backwards-Compatible Fast Updates (`assets.txt`):** Kept `update.txt` in the standard 4-line `schema=2` format so `v2.5.0`–`v2.5.2` recognize and auto-update cleanly, while publishing `assets-sha256` in a separate `assets.txt` release asset (`UpdateService.AssetsManifestUri`) for EXE-only updates on `v2.5.4+`.
+
 ## [2.5.3] - 2026-12-13
 
 - **Squad GPS Zone Sharing:** Added per-layer **Squad** sharing toggles in Custom zones (`SharedZoneLayers`), encrypted multi-vertex polygon/circle transmission inside `SquadState` (`EncodeZone` / `SharedZones`) over the existing relay, teammate zone rendering and hover labels, and one-click local saving via the map context menu.
