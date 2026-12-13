@@ -15,7 +15,7 @@ namespace ScumMiniMap {
         internal bool HasOrigin;
         internal int MissingRoads { get { return Verified.Count(v=>!v); } }
     }
-    internal sealed class SquadRouteDrawing { internal string Key,Name;internal bool Shared;internal SquadRoutePlan Plan; }
+    internal sealed class SquadRouteDrawing { internal string Key=null,Name=null;internal bool Shared=false;internal SquadRoutePlan Plan=null; }
     // A single bounded worker coalesces edits and abandons obsolete work between
     // legs. All road searches run away from the WPF dispatcher.
     internal sealed class SquadRoutePlanner:IDisposable {

@@ -264,7 +264,7 @@ namespace ScumMiniMap {
                 CloseMemberManagement(group);
             }
         }
-        internal volatile bool RosterVisible;
+        internal volatile bool RosterVisible = false;
         void Maintain(object unused) {
             if(!Monitor.TryEnter(maintenanceLock))return;
             try {
