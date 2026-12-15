@@ -349,13 +349,13 @@ namespace ScumMiniMap {
             if(compact&&fields[10]=="="&&markers.Count!=0)throw new InvalidDataException();
             return new Publication { Id=fields[1],Peer=new PrivatePositions.Peer { Id=fields[1],Name=fields[2],Position=position,Updated=stamp },Sequence=incomingSequence,Seen=now.AddMilliseconds(-heartbeatAge),Markers=compact&&fields[10]=="="?null:markers.ToArray() };
         }
-        byte[] Encode(Publication publication,DateTime now) {
+        byte[] Encode(Publication publication,DateTime now,byte[] encryptionKey,byte[] authenticationKey) {
             var peer=publication.Peer;var p=PrivatePositions.Fresh(peer.Updated,now)?peer.Position:null;
             int age=p==null?0:(int)Math.Max(0,Math.Min(30000,(now-peer.Updated).TotalMilliseconds));
             var fields=new[]{publication.Compact?"4":"3",publication.Id,peer.Name,publication.Sequence.ToString(CultureInfo.InvariantCulture),age.ToString(CultureInfo.InvariantCulture),((int)Math.Max(0,(now-publication.Seen).TotalMilliseconds)).ToString(CultureInfo.InvariantCulture),p!=null?p.X.ToString("R",CultureInfo.InvariantCulture):"-",p!=null?p.Y.ToString("R",CultureInfo.InvariantCulture):"-",p!=null?p.Z.ToString("R",CultureInfo.InvariantCulture):"-",p!=null?p.Yaw.ToString("R",CultureInfo.InvariantCulture):"-"};
             if(publication.Compact)fields=fields.Concat(new[]{publication.IncludeMarkers?"M":"="}).ToArray();
             string markerRows=string.Concat((publication.IncludeMarkers?publication.Markers:new SharedMapMarker[0]).Select(marker=>"\n"+marker.Id+"\t"+(marker.Death?"D":"W")+"\t"+Convert.ToBase64String(Encoding.UTF8.GetBytes(marker.Name))+"\t"+marker.X.ToString("R",CultureInfo.InvariantCulture)+"\t"+marker.Y.ToString("R",CultureInfo.InvariantCulture)));
-            return PrivatePositions.SealDerived(encKey,macKey,string.Join("\t",fields)+markerRows);
+            return PrivatePositions.SealDerived(encryptionKey,authenticationKey,string.Join("\t",fields)+markerRows);
         }
         void Read(Link link) {
             try {
@@ -388,7 +388,7 @@ namespace ScumMiniMap {
         void Tick(object unused) {
             if(stopped||Interlocked.Exchange(ref ticking,1)!=0)return;
             try {
-                Link[] connections;byte[][] packets;bool compact;var now=clock();
+                Link[] connections;Publication[] outgoing;byte[] encryptionKey=null,authenticationKey=null;bool compact;var now=clock();
                 lock(gate) {
                     if(stopped)return;
                     foreach(var stale in publications.Where(pair=>!PrivatePositions.Fresh(pair.Value.Seen,now)).Select(pair=>pair.Key).ToArray()) {
@@ -404,10 +404,18 @@ namespace ScumMiniMap {
                     compact=Relay&&persistentMember&&compactUpdates;bool includeMarkers=!compact||markerRevision!=lastMarkerRevision||now>=nextFullMarkers;
                     if(includeMarkers) { lastMarkerRevision=markerRevision;nextFullMarkers=now.AddSeconds(5); }
                     var own=new Publication { Compact=compact,IncludeMarkers=includeMarkers,Id=id,Peer=new PrivatePositions.Peer { Name=name,Updated=valid?updated:now,Position=valid?p:null },Sequence=++sequence,Seen=now,Markers=localMarkers };publications[id]=own;
-                    // Re-encode relayed publications with their current age so
-                    // forwarding never makes an old captured location fresh.
-                    packets=host?publications.Values.Select(value=>Encode(value,now)).ToArray():new[]{Encode(own,now)};connections=links.ToArray();
+                    outgoing=host?publications.Values.ToArray():new[]{own};
+                    connections=links.ToArray();
+                    // Snapshot the keys so encoding can run outside the gate. The UI
+                    // thread no longer waits for every relayed publication to be sealed.
+                    if(connections.Length>0) { encryptionKey=(byte[])encKey.Clone();authenticationKey=(byte[])macKey.Clone(); }
                 }
+                if(connections.Length==0)return;
+                // Re-encode relayed publications with their current age so
+                // forwarding never makes an old captured location fresh.
+                byte[][] packets;
+                try { packets=outgoing.Select(value=>Encode(value,now,encryptionKey,authenticationKey)).ToArray(); }
+                finally { Array.Clear(encryptionKey,0,encryptionKey.Length);Array.Clear(authenticationKey,0,authenticationKey.Length); }
                 foreach(var connection in connections)try { var stream=connection.Stream;foreach(var packet in packets) { if(stopped)return;WriteFrame(stream,packet,compact);Interlocked.Add(ref SentBytes,packet.Length+4); } }catch(Exception) { connection.Client.Close(); }
             }catch(Exception e) { if(!stopped)error=e.Message; }finally { Interlocked.Exchange(ref ticking,0); }
         }

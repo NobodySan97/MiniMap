@@ -119,8 +119,6 @@ namespace ScumMiniMap {
         static readonly Brush tacticalHitSurface=WpfFieldTheme.ColorBrush("#01000000");
         static readonly Brush deathInk=WpfFieldTheme.ColorBrush("#FF654F");
         static readonly Pen groundPen2=FrozenPen(WpfFieldTheme.Ground,2),groundPen15=FrozenPen(WpfFieldTheme.Ground,1.5),cyanPen2=FrozenPen(WpfFieldTheme.Cyan,2),inkPen1=FrozenPen(WpfFieldTheme.Ink,1),deathPen2=FrozenPen(deathInk,2);
-        static readonly Brush outpostZoneFill=WpfFieldTheme.ColorBrush("#245FB846");
-        static readonly Pen outpostZonePen=FrozenPen(WpfFieldTheme.ColorBrush("#E05FB846"),2);
         static readonly StreamGeometry playerArrowGeometry=BuildPlayerArrowGeometry();
         static readonly Dictionary<long,Pen> routePenCache=new Dictionary<long,Pen>();
         static Pen FrozenPen(Brush brush,double thickness,DashStyle dash=null) {
@@ -557,9 +555,15 @@ namespace ScumMiniMap {
             for(int i=0;i<n;i++) { sx+=xs[i];sy+=ys[i]; }
             return new DrawingPoint((float)(sx/n),(float)(sy/n));
         }
+        SharedZonePolygon[] SharedZoneShapes() {
+            if(State==null||State.SharedMarkers==null)return new SharedZonePolygon[0];
+            if(!object.ReferenceEquals(State.SharedZoneSource,State.SharedMarkers)||State.SharedZoneShapes==null) {
+                State.SharedZoneSource=State.SharedMarkers;State.SharedZoneShapes=SquadState.SharedZones(State.SharedMarkers);
+            }
+            return State.SharedZoneShapes;
+        }
         IEnumerable<SharedZonePolygon> SharedZonesAt(DrawingPoint at) {
-            if(State==null||State.SharedMarkers==null)return Enumerable.Empty<SharedZonePolygon>();
-            return SquadState.SharedZones(State.SharedMarkers).Where(z=>PointInRing(z.Xs,z.Ys,at));
+            return SharedZoneShapes().Where(z=>PointInRing(z.Xs,z.Ys,at));
         }
         MapZone SharedDestination(DrawingPoint at) { var marker=SharedMarkerAt(at);return marker==null?null:new MapZone { Name=SharedMarkerLabel(marker),Category=ZoneCategory.Custom,Layer="Shared markers",Points=new[]{new DrawingPoint((float)marker.X,(float)marker.Y)},Argb=System.Drawing.Color.Cyan.ToArgb() }; }
         void NavigateTo(DrawingPoint at) {
@@ -770,15 +774,6 @@ namespace ScumMiniMap {
         void DrawGridLabels(DrawingContext dc,double left,double top,double side) {
             for(int row=0;row<5;row++)for(int col=0;col<5;col++)Label(dc,""+"DCBAZ"[row]+(4-col),new Point(left+col*side/5+8,top+row*side/5+8),WpfFieldTheme.Ink,Math.Max(9,State.LabelSize));
         }
-        void DrawOutpostZones(DrawingContext dc,double left,double top,double side,Rect viewport) {
-            if(State.Store==null||State.Store.OutpostMarkers.Length==0)return;
-            double r=ScumMapStore.OutpostZoneRadiusNorm*side;if(r<1)return;
-            foreach(var center in ScumMapStore.OutpostSafeZoneCenters) {
-                var at=new Point(left+center.X*side,top+center.Y*side);
-                if(at.X+r<viewport.Left||at.X-r>viewport.Right||at.Y+r<viewport.Top||at.Y-r>viewport.Bottom)continue;
-                dc.DrawEllipse(outpostZoneFill,outpostZonePen,at,r,r);
-            }
-        }
         void DrawHabitats(DrawingContext dc,double left,double top,double side,Rect viewport) {
             if(State.Store==null||!State.Store.MasterEnabled)return;
             foreach(var habitat in State.Store.Habitats.AsEnumerable().Reverse().Where(State.Store.IsHabitatEnabled)) {
@@ -835,7 +830,6 @@ namespace ScumMiniMap {
                 DrawTerrainLayer(dc,span,span,worldLeft,worldTop,side,dpi,0);
                 if(State.GridOpacity>0&&State.Grid) { dc.PushOpacity(State.GridOpacity/100.0);DrawGridLines(dc,worldLeft,worldTop,side,viewport);dc.Pop(); }
                 DrawHabitats(dc,worldLeft,worldTop,side,viewport);
-                DrawOutpostZones(dc,worldLeft,worldTop,side,viewport);
                 if(State.History&&State.Trail!=null&&State.Trail.Length>1) {
                     DrawLine(dc,State.Trail.Select(p=>new Point(worldLeft+p.X*side,worldTop+p.Y*side)),RoutePen(FrozenBrush(State.HistoryColor),2,true));
                 }
@@ -882,7 +876,6 @@ namespace ScumMiniMap {
                     dc.Pop();
                 }
                 DrawHabitats(dc,left,top,side,layerViewport);
-                DrawOutpostZones(dc,left,top,side,layerViewport);
             }
             }
             if((pass==MapPass.All||pass==MapPass.Trail)&&!useCompactScene&&State.History&&State.Trail!=null&&State.Trail.Length>1)DrawLine(dc,State.Trail.Select(point),RoutePen(FrozenBrush(State.HistoryColor),2,true));
@@ -921,7 +914,7 @@ namespace ScumMiniMap {
             }
             }
             if(pass==MapPass.All||pass==MapPass.Shared) {
-            foreach(var sz in SquadState.SharedZones(State.SharedMarkers)) {
+            foreach(var sz in SharedZoneShapes()) {
                 var pts=new DrawingPoint[sz.Xs.Length];
                 for(int i=0;i<pts.Length;i++)pts[i]=new DrawingPoint((float)sz.Xs[i],(float)sz.Ys[i]);
                 DrawPolygonGeometry(dc,left,top,side,layerViewport,pts,sz.Argb,sz.FillArgb);
@@ -1376,6 +1369,7 @@ namespace ScumMiniMap {
         readonly System.Diagnostics.Stopwatch refreshClock=System.Diagnostics.Stopwatch.StartNew();
         long lastRefresh=-1000;
         long lastRouteTextRefresh=-1000;
+        long nextRelayNameSync;
         Button deathRemovalButton;
         string chromeLanguage;
         IntPtr inputTacticalHandle;
@@ -1401,40 +1395,77 @@ namespace ScumMiniMap {
             }
             foreach(object child in LogicalTreeHelper.GetChildren(root)) { var dependency=child as DependencyObject;if(dependency!=null)RefreshLocalizedChrome(dependency); }
         }
+        static void IdentityText(ref ulong hash,string value) {
+            if(value==null) { hash=(hash^0xFFFFFFFFFFFFFFFFUL)*1099511628211UL;return; }
+            for(int i=0;i<value.Length;i++)hash=(hash^value[i])*1099511628211UL;
+            hash=(hash^0x1FUL)*1099511628211UL;
+        }
+        static void IdentityNumber(ref ulong hash,long value) {
+            hash=(hash^(ulong)value)*1099511628211UL;
+        }
+        static void IdentityDouble(ref ulong hash,double value) {
+            IdentityNumber(ref hash,BitConverter.DoubleToInt64Bits(value));
+        }
+        static void IdentityObject(ref ulong hash,object value) {
+            IdentityNumber(ref hash,value==null?0:System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(value));
+        }
+        static void IdentityPlan(ref ulong hash,SquadRoutePlan plan) {
+            IdentityNumber(ref hash,plan==null?-1:plan.Revision);
+        }
+        // Fold every rendered field into a compact identity. This runs on each
+        // refresh, so avoid rebuilding and comparing multi-kilobyte strings.
         static string VisualIdentity(WpfMapState state) {
-            var key=new System.Text.StringBuilder(256);key.Append(Localization.Current).Append('|');
-            if(state.Position!=null)key.Append(state.Position.X).Append(',').Append(state.Position.Y).Append(',').Append(state.Position.Yaw);else key.Append("null");
-            key.Append('|').Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(state.Target));
-            key.Append('|').Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(state.Route));
-            key.Append('|').Append(state.Calculating).Append('|').Append(state.Grid).Append('|').Append(state.Zones).Append('|').Append(state.Waypoints).Append('|').Append(state.History).Append('|').Append(state.Labels).Append('|').Append(state.Tracking).Append('|').Append(state.Heading).Append('|').Append(state.Compass).Append('|').Append(state.Status);
-            key.Append('|').Append(state.HudWidth).Append('|').Append(state.HudHeight).Append('|').Append(state.HudLeft).Append('|').Append(state.HudTop).Append('|').Append(state.PlayerColor).Append('|').Append(state.RouteColor).Append('|').Append(state.HistoryColor);
-            key.Append('|').Append(state.StatusAbove).Append('|').Append(state.RotateMap).Append('|').Append(state.PoiClustering);
-            if(state.Peers!=null)foreach(var peer in state.Peers) {
-                key.Append(peer.Id).Append('|').Append(peer.Name);
-                if(peer.Position!=null)key.Append(peer.Position.X).Append(peer.Position.Y).Append(peer.Position.Yaw);
+            ulong hash=14695981039346656037UL;
+            IdentityNumber(ref hash,(int)Localization.Current);
+            if(state.Position==null)IdentityText(ref hash,"null");
+            else { IdentityText(ref hash,"position");IdentityDouble(ref hash,state.Position.X);IdentityDouble(ref hash,state.Position.Y);IdentityDouble(ref hash,state.Position.Yaw); }
+            IdentityObject(ref hash,state.Target);IdentityObject(ref hash,state.Route);
+            IdentityNumber(ref hash,state.Calculating?1:0);IdentityNumber(ref hash,state.Grid?1:0);IdentityNumber(ref hash,state.Zones?1:0);IdentityNumber(ref hash,state.Waypoints?1:0);
+            IdentityNumber(ref hash,state.History?1:0);IdentityNumber(ref hash,state.Labels?1:0);IdentityNumber(ref hash,state.Tracking?1:0);IdentityNumber(ref hash,state.Heading?1:0);
+            IdentityNumber(ref hash,state.Compass?1:0);IdentityNumber(ref hash,state.Status?1:0);
+            IdentityDouble(ref hash,state.HudWidth);IdentityDouble(ref hash,state.HudHeight);IdentityDouble(ref hash,state.HudLeft);IdentityDouble(ref hash,state.HudTop);
+            IdentityNumber(ref hash,state.PlayerColor);IdentityNumber(ref hash,state.RouteColor);IdentityNumber(ref hash,state.HistoryColor);
+            IdentityNumber(ref hash,state.StatusAbove?1:0);IdentityNumber(ref hash,state.RotateMap?1:0);IdentityNumber(ref hash,state.PoiClustering?1:0);
+            if(state.Peers==null)IdentityText(ref hash,"null");
+            else {
+                IdentityNumber(ref hash,state.Peers.Length);
+                foreach(var peer in state.Peers) {
+                    IdentityText(ref hash,peer.Id);IdentityText(ref hash,peer.Name);
+                    if(peer.Position==null)IdentityText(ref hash,"null");
+                    else { IdentityText(ref hash,"position");IdentityDouble(ref hash,peer.Position.X);IdentityDouble(ref hash,peer.Position.Y);IdentityDouble(ref hash,peer.Position.Yaw); }
+                }
             }
-            key.Append('|');
-            if(state.SharedMarkers!=null)foreach(var marker in state.SharedMarkers)key.Append('|').Append(marker.OwnerId).Append('|').Append(marker.Owner).Append('|').Append(marker.Id).Append('|').Append(marker.Name).Append('|').Append(marker.Death).Append('|').Append(marker.X).Append('|').Append(marker.Y);
-            key.Append('|').Append(state.SquadPlan!=null?state.SquadPlan.Revision.ToString(CultureInfo.InvariantCulture):"null");
-            key.Append('|').Append(state.OwnRoutePlan!=null?state.OwnRoutePlan.Revision.ToString(CultureInfo.InvariantCulture):"null");
-            key.Append('|');
-            if(state.OtherRoutePlans!=null)foreach(var route in state.OtherRoutePlans)key.Append(route.Key).Append(route.Name).Append(route.Shared).Append(route.Plan!=null?route.Plan.Revision:0);
-            key.Append('|').Append(state.LocalRoute!=null?state.LocalRoute.Length:0);
-            if(state.LocalRoute!=null)foreach(var m in state.LocalRoute)key.Append(':').Append(m.Id).Append(':').Append(m.X).Append(':').Append(m.Y);
-            key.Append('|').Append(state.ActiveSquadRoute).Append('|').Append(state.OwnRouteSummary).Append('|').Append(state.LocalPeerId);
-            key.Append('|').Append(state.SquadPlanning).Append('|').Append(state.SquadNavigating).Append('|').Append(state.ActiveSquadShared);
-            key.Append('|').Append(state.GridLabels).Append('|').Append(state.SmartLabels).Append('|').Append(state.GridOpacity).Append('|').Append(state.LabelSize).Append('|').Append(state.ZoneRevision);
-            key.Append('|').Append(state.Store!=null?state.Store.GetFilterHashKey():"null");
-            key.Append('|').Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(state.Saved));
-            if(state.Saved!=null)foreach(var death in state.Saved.Where(zone=>zone.IsDeathMarker))key.Append('|').Append(death.DisplayName);
-            key.Append('|').Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(state.CustomZones)).Append('|').Append(state.CustomZonesExpanded);
-            key.Append('|').Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(state.Trail));
-            key.Append('|').Append(state.Location).Append('|').Append(state.Shape).Append('|').Append(state.RouteSummary).Append('|').Append(state.TrackingStatus).Append('|').Append(state.TrackingPaused);
-            key.Append('|').Append(state.Opacity).Append('|').Append(state.MapKey).Append('|').Append(state.MapScan).Append('|').Append(state.ChatKey).Append('|').Append(state.CopyKey).Append('|').Append(state.CopyModifier);
-            key.Append('|').Append(state.Zoom).Append('|').Append(state.Pan.X).Append(',').Append(state.Pan.Y);
-            if(state.SharedZoneLayers!=null)foreach(var sharedLayer in state.SharedZoneLayers.OrderBy(s=>s,StringComparer.Ordinal))key.Append('|').Append(sharedLayer);
-            if(state.Bindings!=null)foreach(var action in AppControlBindings.AllActions)key.Append(',').Append(state.Bindings.Key(action)).Append(':').Append(state.Bindings.ScanCode(action));
-            return key.ToString();
+            IdentityNumber(ref hash,unchecked((long)WpfMapState.MarkersSignature(state.SharedMarkers)));
+            IdentityPlan(ref hash,state.SquadPlan);IdentityPlan(ref hash,state.OwnRoutePlan);
+            if(state.OtherRoutePlans==null)IdentityText(ref hash,"null");
+            else {
+                IdentityNumber(ref hash,state.OtherRoutePlans.Length);
+                foreach(var route in state.OtherRoutePlans) { IdentityText(ref hash,route.Key);IdentityText(ref hash,route.Name);IdentityNumber(ref hash,route.Shared?1:0);IdentityPlan(ref hash,route.Plan); }
+            }
+            if(state.LocalRoute==null)IdentityText(ref hash,"null");
+            else {
+                IdentityNumber(ref hash,state.LocalRoute.Length);
+                foreach(var m in state.LocalRoute) { IdentityText(ref hash,m.Id);IdentityDouble(ref hash,m.X);IdentityDouble(ref hash,m.Y); }
+            }
+            IdentityText(ref hash,state.ActiveSquadRoute);IdentityText(ref hash,state.OwnRouteSummary);IdentityText(ref hash,state.LocalPeerId);
+            IdentityNumber(ref hash,state.SquadPlanning?1:0);IdentityNumber(ref hash,state.SquadNavigating?1:0);IdentityNumber(ref hash,state.ActiveSquadShared?1:0);
+            IdentityNumber(ref hash,state.GridLabels?1:0);IdentityNumber(ref hash,state.SmartLabels?1:0);IdentityNumber(ref hash,state.GridOpacity);IdentityNumber(ref hash,state.LabelSize);IdentityNumber(ref hash,state.ZoneRevision);
+            IdentityText(ref hash,state.Store!=null?state.Store.GetFilterHashKey():"null");
+            IdentityObject(ref hash,state.Saved);
+            if(state.Saved!=null)foreach(var death in state.Saved.Where(zone=>zone.IsDeathMarker))IdentityText(ref hash,death.DisplayName);
+            IdentityObject(ref hash,state.CustomZones);IdentityNumber(ref hash,state.CustomZonesExpanded?1:0);
+            IdentityObject(ref hash,state.Trail);
+            IdentityText(ref hash,state.Location);IdentityText(ref hash,state.Shape);IdentityText(ref hash,state.RouteSummary);IdentityText(ref hash,state.TrackingStatus);IdentityNumber(ref hash,state.TrackingPaused?1:0);
+            IdentityNumber(ref hash,state.Opacity);IdentityNumber(ref hash,state.MapKey);IdentityNumber(ref hash,state.MapScan);IdentityNumber(ref hash,state.ChatKey);IdentityNumber(ref hash,state.CopyKey);IdentityNumber(ref hash,state.CopyModifier);
+            IdentityDouble(ref hash,state.Zoom);IdentityDouble(ref hash,state.Pan.X);IdentityDouble(ref hash,state.Pan.Y);
+            if(state.SharedZoneLayers==null)IdentityText(ref hash,"null");
+            else {
+                IdentityNumber(ref hash,state.SharedZoneLayers.Length);
+                foreach(var sharedLayer in state.SharedZoneLayers.OrderBy(s=>s,StringComparer.Ordinal))IdentityText(ref hash,sharedLayer);
+            }
+            if(state.Bindings==null)IdentityText(ref hash,"null");
+            else foreach(var action in AppControlBindings.AllActions) { IdentityNumber(ref hash,state.Bindings.Key(action));IdentityNumber(ref hash,state.Bindings.ScanCode(action)); }
+            return hash.ToString("X16",CultureInfo.InvariantCulture);
         }
         [DllImport("user32.dll")]static extern bool SetWindowPos(IntPtr window,IntPtr after,int x,int y,int width,int height,uint flags);
         [DllImport("user32.dll",EntryPoint="ShowWindow")]static extern bool ShowNativeWindow(IntPtr window,int command);
@@ -1943,18 +1974,24 @@ namespace ScumMiniMap {
                 if(zoneOpenRead==null&&DateTime.UtcNow>=nextZoneOpenRead) { nextZoneOpenRead=DateTime.UtcNow.AddSeconds(1);string profile=engine.WpfDataFolder;zoneOpenRead=System.Threading.Tasks.Task.Run(()=>ZoneFileOpen.Take(profile)); }
             }
             if(relayGroups!=null) {
-                relayGroups.RosterVisible=TacticalVisible;
                 relayGroups.EnsureOwnedRouteMode((int)engine.wpfRouteMode);
-                relayGroups.SynchronizeNames();
+                if(refreshClock.ElapsedMilliseconds>=nextRelayNameSync) { nextRelayNameSync=refreshClock.ElapsedMilliseconds+1000;relayGroups.SynchronizeNames(); }
                 int? groupMode=relayGroups.EffectiveRouteMode();
                 engine.WpfSyncSquadRouteMode(groupMode.HasValue?(RoadRouteMode?)groupMode.Value:null);
             } else engine.WpfSyncSquadRouteMode(null);
             var sharingSessions=(relayGroups==null?new DirectPositions[0]:relayGroups.Sessions).Concat(privatePositions==null?new DirectPositions[0]:new[]{privatePositions}).ToArray();
+            WpfMapState controlsSnapshot=null;
             if(sharingSessions.Length>0) {
+                controlsSnapshot=engine.WpfSnapshot(false);
                 var own=OwnSquadPublication();
-                var sharingSnapshot=engine.WpfSnapshot(false);var markers=own.Concat(engine.WpfSharedMarkersBudget(Math.Max(0,128-own.Length))).Take(128).ToArray();foreach(var session in sharingSessions) { session.Update(sharingSnapshot.Tracking&&!sharingSnapshot.TrackingPaused?sharingSnapshot.Position:null,sharingSnapshot.Updated);session.UpdateMarkers(relayGroups==null?markers:relayGroups.MarkersFor(session,markers)); }
+                var markers=own.Concat(engine.WpfSharedMarkersBudget(Math.Max(0,128-own.Length))).Take(128).ToArray();foreach(var session in sharingSessions) { session.Update(controlsSnapshot.Tracking&&!controlsSnapshot.TrackingPaused?controlsSnapshot.Position:null,controlsSnapshot.Updated);session.UpdateMarkers(relayGroups==null?markers:relayGroups.MarkersFor(session,markers)); }
             }
-            UpdateSquad();UpdateRoutePreviews();foreach(var peer in playerRoster) { TextBlock label;if(playerStatusLabels.TryGetValue(peer.Id,out label))label.Text=PeerStatus(peer); }
+            var allSquadMarkers=ReceivedSquadMarkers(false);
+            var allSquadRoutes=SquadState.Routes(allSquadMarkers);
+            var squadRoster=RefreshSquad(controlsSnapshot??(controlsSnapshot=engine.WpfSnapshot(false)),allSquadMarkers,allSquadRoutes);
+            var squadMarkers=allSquadMarkers.Where(PlayerMarkerVisible).ToArray();
+            var squadRoutes=allSquadRoutes.Where(route=>PlayerMarkerVisible(route[0])).ToArray();
+            UpdateRoutePreviews(controlsSnapshot,squadMarkers,squadRoutes);foreach(var peer in playerRoster) { TextBlock label;if(playerStatusLabels.TryGetValue(peer.Id,out label))label.Text=PeerStatus(peer); }
             if(!diagnostic) {
                 SyncHudVisibilityCore(false,null);
                 if(!TacticalVisible&&!hud.IsVisible) { StopHudMotion();return; }
@@ -1966,7 +2003,7 @@ namespace ScumMiniMap {
             lastPresentedTarget=state.Target;
             if(fullView)SyncCameraControls(state);
             var compact=fullView&&hudView?engine.WpfSnapshot(false):state;
-            PopulateSharedMapState(state,compact,sharingSessions);
+            PopulateSharedMapState(state,compact,sharingSessions,squadMarkers,squadRoster,squadRoutes);
             bool hasDeaths=state.Saved.Any(marker=>marker.IsDeathMarker);
             if(deathRemovalButton.IsEnabled!=hasDeaths)deathRemovalButton.IsEnabled=hasDeaths;
             if(chromeLanguage!=Localization.CurrentCode) { chromeLanguage=Localization.CurrentCode;RefreshLocalizedChrome(tactical);addTargetStop.ToolTip=S("MapGpsSavedHelp");if(settingsWindow!=null)RefreshLocalizedChrome(settingsWindow); }
@@ -2186,13 +2223,14 @@ namespace ScumMiniMap {
             var nudges=BuildPixelNudges((dx,dy)=>NudgeWindow(window,dx,dy));DockPanel.SetDock(nudges,Dock.Bottom);layout.Children.Add(nudges);
             var preview=new Grid();preview.RowDefinitions.Add(new RowDefinition { Height=new GridLength(state.StatusAbove&&state.Status?60:state.HudHeight) });preview.RowDefinitions.Add(new RowDefinition { Height=new GridLength(state.StatusAbove&&state.Status?state.HudHeight:state.Status?60:0) });var map=new WpfMapSurface { Compact=true,BaseMap=geography,Terrain=terrain,State=state };Grid.SetRow(map,state.StatusAbove&&state.Status?1:0);preview.Children.Add(map);var info=WpfFieldTheme.Card(WpfFieldTheme.Text(state.Location,14),new Thickness(12));Grid.SetRow(info,state.StatusAbove&&state.Status?0:1);info.Visibility=state.Status?Visibility.Visible:Visibility.Collapsed;preview.Children.Add(info);preview.Cursor=Cursors.SizeAll;preview.MouseLeftButtonDown+=(s,e)=> { if(e.ButtonState==MouseButtonState.Pressed)window.DragMove(); };layout.Children.Add(preview);window.Content=layout;return window;
         }
-        void PopulateSharedMapState(WpfMapState state,WpfMapState compact,DirectPositions[] sessions=null) {
+        void PopulateSharedMapState(WpfMapState state,WpfMapState compact,DirectPositions[] sessions=null,SharedMapMarker[] markers=null,PrivatePositions.Peer[] roster=null,SharedMapMarker[][] routes=null) {
             if(sessions==null)sessions=(relayGroups==null?new DirectPositions[0]:relayGroups.Sessions).Concat(privatePositions==null?new DirectPositions[0]:new[]{privatePositions}).ToArray();
             if(sessions.Length>0) {
-                state.Peers=compact.Peers=(privatePositions==null?new PrivatePositions.Peer[0]:privatePositions.Snapshot()).Concat(relayGroups==null?new PrivatePositions.Peer[0]:relayGroups.Roster(true)).Where(peer=>(PlayerVisibility(peer.Id)&1)!=0).ToArray();
-                state.SharedMarkers=compact.SharedMarkers=squad.Receive((privatePositions==null?new SharedMapMarker[0]:privatePositions.SnapshotMarkers()).Concat(relayGroups==null?new SharedMapMarker[0]:relayGroups.Markers()).Where(PlayerMarkerVisible)).Concat(squad.Local().Select(m=> {m.Owner=S("PrivateGroupSurvivor");return m;})).ToArray();
+                var peers=roster??(privatePositions==null?new PrivatePositions.Peer[0]:privatePositions.Roster()).Concat(relayGroups==null?new PrivatePositions.Peer[0]:relayGroups.Roster()).ToArray();
+                state.Peers=compact.Peers=peers.Where(peer=>peer.Position!=null&&(PlayerVisibility(peer.Id)&1)!=0).ToArray();
+                state.SharedMarkers=compact.SharedMarkers=squad.Receive(markers??ReceivedSquadMarkers(),false).Concat(squad.Local().Select(m=> {m.Owner=S("PrivateGroupSurvivor");return m;})).ToArray();
             } else state.SharedMarkers=compact.SharedMarkers=squad.Local();
-            state.LocalPeerId=compact.LocalPeerId=sessions.Select(session=>session.LocalId).FirstOrDefault();AddRouteState(state,compact);
+            state.LocalPeerId=compact.LocalPeerId=sessions.Select(session=>session.LocalId).FirstOrDefault();AddRouteState(state,compact,markers,routes);
         }
 
         void ShowPrivatePositions() { Modal(BuildRelayGroups()); }

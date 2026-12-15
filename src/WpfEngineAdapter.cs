@@ -17,6 +17,8 @@ namespace ScumMiniMap {
         internal bool PoiClustering=true;
         internal PrivatePositions.Peer[] Peers=new PrivatePositions.Peer[0];
         internal SharedMapMarker[] SharedMarkers=new SharedMapMarker[0];
+        internal SharedMapMarker[] SharedZoneSource;
+        internal SharedZonePolygon[] SharedZoneShapes;
         internal SquadRoutePlan SquadPlan,OwnRoutePlan;
         internal SquadRouteDrawing[] OtherRoutePlans=new SquadRouteDrawing[0];
         internal SharedMapMarker[] LocalRoute=new SharedMapMarker[0];
@@ -41,6 +43,25 @@ namespace ScumMiniMap {
             var copy=(WpfMapState)MemberwiseClone();
             copy.Position=position;
             return copy;
+        }
+        static void HashMarkerText(ref ulong hash,string value) {
+            if(value==null) { hash=(hash^0xFFFFFFFFFFFFFFFFUL)*1099511628211UL;return; }
+            for(int i=0;i<value.Length;i++)hash=(hash^value[i])*1099511628211UL;
+            hash=(hash^0x1FUL)*1099511628211UL;
+        }
+        // A compact identity lets every render path detect marker changes without
+        // rebuilding multi-kilobyte strings from all shared markers each frame.
+        internal static ulong MarkersSignature(SharedMapMarker[] markers) {
+            ulong hash=14695981039346656037UL;
+            if(markers!=null)foreach(var marker in markers) {
+                if(marker==null)continue;
+                HashMarkerText(ref hash,marker.OwnerId);HashMarkerText(ref hash,marker.Owner);HashMarkerText(ref hash,marker.Id);HashMarkerText(ref hash,marker.Name);
+                hash=(hash^(marker.Death?1UL:0UL))*1099511628211UL;
+                hash=(hash^(ulong)BitConverter.DoubleToInt64Bits(marker.X))*1099511628211UL;
+                hash=(hash^(ulong)BitConverter.DoubleToInt64Bits(marker.Y))*1099511628211UL;
+                hash=(hash^0x9E3779B97F4A7C15UL)*1099511628211UL;
+            }
+            return hash;
         }
     }
     internal sealed class WpfSettingDescriptor { internal string Group,GroupKey;internal int Tab;internal System.Windows.Forms.Control Control; }
@@ -190,6 +211,51 @@ namespace ScumMiniMap {
             using(var hash=System.Security.Cryptography.SHA256.Create())
                 return BitConverter.ToString(hash.ComputeHash(System.Text.Encoding.UTF8.GetBytes(value??""))).Replace("-","").Substring(0,16);
         }
+        int cachedSharedZoneRevision=-1;
+        string cachedSharedZoneLayersKey,cachedSharedZoneSignature;
+        List<MapZone> cachedSharedZoneZones,cachedSharedZoneFolder;
+        int cachedSharedZoneZoneCount=-1,cachedSharedZoneFolderCount=-1;
+        List<SharedMapMarker[]> cachedSharedZoneGroups=new List<SharedMapMarker[]>();
+        List<SharedMapMarker[]> WpfSharedZoneGroups() {
+            string layersKey=sharedZoneLayers.Count==0?"":string.Join(";",sharedZoneLayers.OrderBy(layer=>layer,StringComparer.OrdinalIgnoreCase));
+            int zoneCount=zones==null?0:zones.Count,folderCount=appFolderZones==null?0:appFolderZones.Count;
+            if(wpfZoneRevision==cachedSharedZoneRevision&&layersKey==cachedSharedZoneLayersKey&&object.ReferenceEquals(zones,cachedSharedZoneZones)&&object.ReferenceEquals(appFolderZones,cachedSharedZoneFolder)&&zoneCount==cachedSharedZoneZoneCount&&folderCount==cachedSharedZoneFolderCount)return cachedSharedZoneGroups;
+            var selected=new List<MapZone>();
+            if(sharedZoneLayers.Count>0)foreach(var zone in WpfAllZones()) {
+                if(zone.Points==null||zone.Points.Length<2||!WpfZoneVisible(zone))continue;
+                string layer=string.IsNullOrWhiteSpace(zone.Layer)?"Default":zone.Layer;
+                if(!sharedZoneLayers.Contains(layer))continue;
+                selected.Add(zone);
+                if(selected.Count>=32)break;
+            }
+            // Unrelated settings also bump wpfZoneRevision: compare the actual
+            // shared geometry before paying for zone encoding again.
+            var signature=new System.Text.StringBuilder(layersKey);
+            foreach(var zone in selected) {
+                int fillArgb=zone.FillArgb??(((zone.IsFaction||zone.Category==ZoneCategory.Faction?75:40)<<24)|(zone.Argb&0xFFFFFF));
+                signature.Append('|').Append(GetZoneCache(zone).HexId).Append('|').Append(string.IsNullOrWhiteSpace(zone.Layer)?"Default":zone.Layer).Append('|').Append(zone.DisplayName??"").Append('|').Append(zone.Argb).Append('|').Append(fillArgb);
+            }
+            string zoneSignature=signature.ToString();
+            if(zoneSignature==cachedSharedZoneSignature) {
+                cachedSharedZoneRevision=wpfZoneRevision;cachedSharedZoneLayersKey=layersKey;
+                cachedSharedZoneZones=zones;cachedSharedZoneFolder=appFolderZones;cachedSharedZoneZoneCount=zoneCount;cachedSharedZoneFolderCount=folderCount;
+                return cachedSharedZoneGroups;
+            }
+            // Keep every shared polygon complete while fitting more zones into the
+            // fixed 128-marker transport budget: coarser shapes instead of silently
+            // dropping whole zones.
+            int verticesPerZone=Math.Min(SquadState.MaximumZoneVertices,Math.Max(2,64/Math.Max(1,selected.Count)));
+            var groups=new List<SharedMapMarker[]>(selected.Count);
+            foreach(var zone in selected) {
+                int fillArgb=zone.FillArgb??(((zone.IsFaction||zone.Category==ZoneCategory.Faction?75:40)<<24)|(zone.Argb&0xFFFFFF));
+                var encoded=SquadState.EncodeZone(GetZoneCache(zone).HexId,HexHash16(string.IsNullOrWhiteSpace(zone.Layer)?"Default":zone.Layer),zone.DisplayName,zone.Argb,fillArgb,
+                    zone.Points.Select(p=>(double)p.X).ToArray(),zone.Points.Select(p=>(double)p.Y).ToArray(),verticesPerZone);
+                if(encoded.Length>0)groups.Add(encoded);
+            }
+            cachedSharedZoneRevision=wpfZoneRevision;cachedSharedZoneLayersKey=layersKey;cachedSharedZoneSignature=zoneSignature;cachedSharedZoneGroups=groups;
+            cachedSharedZoneZones=zones;cachedSharedZoneFolder=appFolderZones;cachedSharedZoneZoneCount=zoneCount;cachedSharedZoneFolderCount=folderCount;
+            return cachedSharedZoneGroups;
+        }
         internal SharedMapMarker[] WpfSharedMarkers() { return WpfSharedMarkersBudget(128); }
         internal SharedMapMarker[] WpfSharedMarkersBudget(int maxMarkers) {
             var markers=new List<SharedMapMarker>();
@@ -199,21 +265,17 @@ namespace ScumMiniMap {
                 var gps=new SharedMapMarker { Id=SharedMapMarker.GpsId,Name=name,X=point.X,Y=point.Y };
                 if(SharedMapMarker.Valid(gps))markers.Add(gps);
             }
+            if(sharedZoneLayers.Count>0&&markers.Count<maxMarkers) {
+                int zoneBudget=Math.Min(64,Math.Max(0,maxMarkers-markers.Count)),zoneLimit=markers.Count+zoneBudget;
+                foreach(var group in WpfSharedZoneGroups()) {
+                    if(markers.Count+group.Length>zoneLimit)continue;
+                    markers.AddRange(group);
+                }
+            }
             markers.AddRange((zones??new List<MapZone>()).Where(zone=>zone.Category==ZoneCategory.Custom&&zone.Points!=null&&zone.Points.Length==1)
                 .OrderByDescending(zone=>zone.IsDeathMarker).ThenByDescending(zone=>zone.DeathCreatedUtc??DateTime.MinValue).Take(Math.Max(0,maxMarkers-markers.Count))
                 .Select(zone=>new SharedMapMarker { Id=GetZoneCache(zone).HexId,Name=(zone.IsDeathMarker?Localization.Get("DeathName"):zone.DisplayName)??"",Death=zone.IsDeathMarker,X=zone.Points[0].X,Y=zone.Points[0].Y })
                 .Select(marker=> { if(marker.Name.Length>96)marker.Name=marker.Name.Substring(0,96);return marker; }).Where(SharedMapMarker.Valid));
-            if(sharedZoneLayers.Count>0&&markers.Count<maxMarkers) {
-                foreach(var zone in WpfAllZones()) {
-                    if(zone.Points==null||zone.Points.Length<2||!WpfZoneVisible(zone))continue;
-                    string layer=string.IsNullOrWhiteSpace(zone.Layer)?"Default":zone.Layer;
-                    if(!sharedZoneLayers.Contains(layer))continue;
-                    int fillArgb=zone.FillArgb??(((zone.IsFaction||zone.Category==ZoneCategory.Faction?75:40)<<24)|(zone.Argb&0xFFFFFF));
-                    var encoded=SquadState.EncodeZone(GetZoneCache(zone).HexId,HexHash16(layer),zone.DisplayName,zone.Argb,fillArgb,
-                        zone.Points.Select(p=>(double)p.X).ToArray(),zone.Points.Select(p=>(double)p.Y).ToArray());
-                    if(encoded.Length>0&&markers.Count+encoded.Length<=maxMarkers)markers.AddRange(encoded);
-                }
-            }
             return markers.Take(maxMarkers).ToArray();
         }
         internal WpfMapState WpfSnapshot(bool tactical) {

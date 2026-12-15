@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.5.9] - 2026-12-15
+
+- **WPF Responsiveness:** Reused the controls snapshot across relay publication, roster and route work, computed squad routes once per refresh and shared them across previews/route state, reused shared-zone polygons for drawing and hover, replaced multi-kilobyte `VisualIdentity` string building with a 64-bit FNV-1a hash, and added a compact `MarkersSignature` for map streaming and identity checks.
+- **Position and Marker Hygiene:** Kept `GetLocationDescription` cached while stationary by comparing X/Y/Z instead of object references, removed the redundant marker copy in `SquadState.Receive`, and limited relay name synchronization to once per second.
+- **Relay Lock Contention:** `DirectPositions.Tick` now snapshots publications and keys under the lock, then performs AES/HMAC encoding and socket writes outside it; temporary key copies are zeroed in `finally`.
+- **Squad Roster and Shared Routes:** Roster polling is no longer tied to the tactical map, fetches immediately when a session opens and keeps positionless members out of rendered peers; shared-route reconciliation uses `engine.WpfCurrentTarget` so a stale snapshot cannot cancel fresh navigation.
+- **Shared Zones:** Encoded every shared polygon completely with a per-zone vertex budget, allocated 64 markers to zones before waypoints/death markers, cached encoded shapes and invalidated them only on real geometry/layer/name/colour changes, and rendered two-point zones as lines.
+- **Outpost Safe Zones:** Removed the app-drawn green safe-zone circles from the WPF and legacy GDI renderers because the in-game map already shows them, leaving outpost pins unchanged.
+
 ## [2.5.8] - 2026-12-13
 
 - **Aligned Outpost Safe-Zone Circles:** Centered the four trader safe-zone circles (`OutpostSafeZoneCenters` in `ScumMap.cs` and `DrawOutpostZones` in `WpfFieldConsole.cs`) with radius `0.0315f` to match SCUM's in-game safe-zone bubbles instead of shifting them onto individual POI pin coordinates (eliminating double offset borders when playing with transparent full-map overlay).

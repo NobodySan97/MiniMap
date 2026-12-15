@@ -264,7 +264,6 @@ namespace ScumMiniMap {
                 CloseMemberManagement(group);
             }
         }
-        internal volatile bool RosterVisible = false;
         void Maintain(object unused) {
             if(!Monitor.TryEnter(maintenanceLock))return;
             try {
@@ -277,7 +276,7 @@ namespace ScumMiniMap {
                         }
                         if(group.Session==null||group.Session.Error!=null&&!group.Session.ReconnectBlocked&&DateTime.UtcNow>=group.RetryAt)OpenSession(group);
                         if(!group.Session.Ready)continue;group.RetryCount=0;
-                        if(!RosterVisible||DateTime.UtcNow<group.NextRosterAt)continue;
+                        if(DateTime.UtcNow<group.NextRosterAt)continue;
                         group.NextRosterAt=DateTime.UtcNow.AddSeconds(15);pollRoster=true;
                     }
                     if(pollRoster) {

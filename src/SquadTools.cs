@@ -47,20 +47,19 @@ namespace ScumMiniMap {
             string age=p.Updated==DateTime.MinValue?S("PlayerNoLocation"):S("SquadUpdated")+" "+Math.Max(0,(int)(DateTime.UtcNow-p.Updated).TotalSeconds)+" s";
             return S(connected?"PlayerConnected":"SquadOffline")+" · "+(p.Position==null?S("PlayerNoLocation"):S("PlayerLiveLocation"))+" · "+age;
         }
-        void UpdateSquad() {
+        PrivatePositions.Peer[] RefreshSquad(WpfMapState state,SharedMapMarker[] markers,SharedMapMarker[][] routes=null) {
             var now=DateTime.UtcNow;
             var current=(privatePositions==null?new PrivatePositions.Peer[0]:privatePositions.Roster()).Concat(relayGroups==null?new PrivatePositions.Peer[0]:relayGroups.Roster()).ToArray();
             foreach(var p in current) { PrivatePositions.Peer previous;if(p.Position==null)p.Updated=knownPlayers.TryGetValue(p.Id,out previous)?previous.Updated:DateTime.MinValue;knownPlayers[p.Id]=p;if(p.Online)playerSeen[p.Id]=now;else playerSeen.Remove(p.Id); }
             foreach(string id in knownPlayers.Keys.Where(id=>id.Contains(":")&&!current.Any(p=>p.Id==id)).ToArray()) { knownPlayers.Remove(id);playerSeen.Remove(id); }
             foreach(string id in playerSeen.Where(p=>now-p.Value>TimeSpan.FromMinutes(5)).Select(p=>p.Key).ToArray()) { playerSeen.Remove(id);knownPlayers.Remove(id); }
             playerRoster=knownPlayers.Values.OrderBy(p=>p.Name,StringComparer.CurrentCultureIgnoreCase).Select(p=>new PrivatePositions.Peer { Id=p.Id,Name=p.Name,Updated=p.Updated,Position=current.Any(c=>c.Id==p.Id)?p.Position:null }).ToArray();
-            SyncSelectedSharedRoute();
-            var state=engine.WpfSnapshot(false);
+            SyncSelectedSharedRoute(markers,routes);
             // A manual destination or Clear takes precedence over squad navigation.
-            if(squadTarget!=null&&!object.ReferenceEquals(squadTarget,state.Target)||(followingPeer!=null&&squadTarget==null&&state.Target!=null)) { followingPeer=null;activeStops=new SharedMapMarker[0];squadTarget=null;squadRoutePlanner.Clear();activeRouteSignature=null; }
+            if(squadTarget!=null&&!object.ReferenceEquals(squadTarget,engine.WpfCurrentTarget)||(followingPeer!=null&&squadTarget==null&&engine.WpfCurrentTarget!=null)) { followingPeer=null;activeStops=new SharedMapMarker[0];squadTarget=null;squadRoutePlanner.Clear();activeRouteSignature=null; }
             if(followingPeer!=null) {
                 var peer=current.FirstOrDefault(p=>p.Id==followingPeer);
-                if(peer==null||peer.Position==null) { bool clear=squadTarget!=null;squadTarget=null;if(clear)engine.WpfClear();return; }
+                if(peer==null||peer.Position==null) { bool clear=squadTarget!=null;squadTarget=null;if(clear)engine.WpfClear();return current; }
                 var destination=MapWindow.ToMap(peer.Position);
                 if(now>=nextSquadRoute&&(squadTarget==null||DestinationSearch.Metres(squadTarget.Centroid,destination)>=25)) { squadTarget=new MapZone { Name=S("SquadFollow")+": "+peer.Name,Points=new[]{destination} };engine.WpfSquadTarget(squadTarget);nextSquadRoute=now.AddSeconds(2); }
             }
@@ -68,10 +67,12 @@ namespace ScumMiniMap {
                 int previousStop=activeStop;
                 if(state.Position!=null&&state.Tracking&&!state.TrackingPaused&&PrivatePositions.Fresh(state.Updated,now)&&DestinationSearch.Metres(MapWindow.ToMap(state.Position),new DrawingPoint((float)activeStops[activeStop].X,(float)activeStops[activeStop].Y))<40)activeStop++;
                 if(activeStop>=activeStops.Length) { engine.WpfClear();activeStops=new SharedMapMarker[0];squadTarget=null; }
-                else if(previousStop!=activeStop||squadTarget==null||!object.ReferenceEquals(squadTarget,state.Target))SetSquadStop();
+                else if(previousStop!=activeStop||squadTarget==null||!object.ReferenceEquals(squadTarget,engine.WpfCurrentTarget))SetSquadStop();
                 else { var stop=activeStops[activeStop];if(squadTarget.Centroid.X!=(float)stop.X||squadTarget.Centroid.Y!=(float)stop.Y)SetSquadStop(); }
             }
+            return current;
         }
+        void UpdateSquad() { RefreshSquad(engine.WpfSnapshot(false),ReceivedSquadMarkers(false)); }
         void SetSquadStop() { var m=activeStops[activeStop];squadTarget=new MapZone { Name=(activeStop+1)+"/"+activeStops.Length+" · "+m.Name,Points=new[]{new DrawingPoint((float)m.X,(float)m.Y)} };engine.WpfSquadTarget(squadTarget); }
         void StartSquadRoute(SharedMapMarker[] stops) { if(stops.Length==0)return;followingPeer=null;activeStops=stops.Select(m=>m.Copy()).ToArray();activeStop=0;SetSquadStop();Refresh(); }
         void NavigateDestination(MapZone destination) { bool hadFollow=followingPeer!=null;StopSquadNavigation();engine.WpfTarget(destination);if(hadFollow)filterIdentity=null;lastRefresh=-1000;Refresh(); }

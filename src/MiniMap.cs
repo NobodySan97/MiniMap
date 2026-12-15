@@ -1692,7 +1692,7 @@ namespace ScumMiniMap {
 
 
 
-        public const string VersionString = "2.5.8";
+        public const string VersionString = "2.5.9";
 
 
 
@@ -5896,6 +5896,14 @@ namespace ScumMiniMap {
 
 
 
+        // Game samples arrive as fresh Position objects even when the player did
+        // not move, so compare coordinates instead of references to keep the
+        // location label cache effective while standing still.
+        static bool SamePosition(Position a,Position b) {
+            if(ReferenceEquals(a,b))return true;
+            return a!=null&&b!=null&&a.X==b.X&&a.Y==b.Y&&a.Z==b.Z;
+        }
+
         string GetLocationDescription() {
 
 
@@ -5916,7 +5924,7 @@ namespace ScumMiniMap {
 
 
 
-                ReferenceEquals(cachedLocationPosition,position) &&
+                SamePosition(cachedLocationPosition,position) &&
 
 
 

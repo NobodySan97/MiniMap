@@ -14,7 +14,7 @@ namespace ScumMiniMap {
         static DrawingPoint[] StopPoints(SharedMapMarker[] stops) { return stops.Select(m=>new DrawingPoint((float)m.X,(float)m.Y)).ToArray(); }
         static bool OriginChanged(DrawingPoint? previous,DrawingPoint? next) { return previous.HasValue!=next.HasValue||previous.HasValue&&next.HasValue&&DestinationSearch.Metres(previous.Value,next.Value)>=25; }
         static DrawingPoint? PlanningPoint(Position position) { if(position==null)return null;var p=MapWindow.ToMap(position);return !float.IsNaN(p.X)&&!float.IsNaN(p.Y)&&p.X>=0&&p.X<=1&&p.Y>=0&&p.Y<=1?(DrawingPoint?)p:null; }
-        DrawingPoint? PlanningOrigin() { var state=engine.WpfSnapshot(false);return state.Position!=null&&PrivatePositions.Fresh(state.Updated,DateTime.UtcNow)?PlanningPoint(state.Position):null; }
+        DrawingPoint? PlanningOrigin(WpfMapState state) { return state.Position!=null&&PrivatePositions.Fresh(state.Updated,DateTime.UtcNow)?PlanningPoint(state.Position):null; }
         SharedMapMarker[] ReceivedSquadMarkers(bool visible=true) { return (privatePositions==null?new SharedMapMarker[0]:privatePositions.SnapshotMarkers()).Concat(relayGroups==null?new SharedMapMarker[0]:relayGroups.Markers()).Where(m=>!visible||PlayerMarkerVisible(m)).ToArray(); }
         SharedMapMarker[] OwnSquadPublication() {
             // Following a squad route neither republishes it nor advertises a
@@ -52,8 +52,8 @@ namespace ScumMiniMap {
             return Math.Min(activeStop,next.Length-1);
         }
         bool UsesOwnNavigationPlan { get { return activeStop==0&&activeStops.Length>0&&activeStops[0].OwnerId==null; } }
-        void UpdateRoutePreviews() {
-            var now=DateTime.UtcNow;var origin=PlanningOrigin();var own=squad.Stops;string signature=engine.WpfRouteMode+":"+StopSignature(own);
+        void UpdateRoutePreviews(WpfMapState state=null,SharedMapMarker[] markers=null,SharedMapMarker[][] routes=null) {
+            var now=DateTime.UtcNow;var origin=PlanningOrigin(state??engine.WpfSnapshot(false));var own=squad.Stops;string signature=engine.WpfRouteMode+":"+StopSignature(own);
             if(own.Length==0) { if(ownRouteSignature!="")ownRoutePlanner.Clear();ownRouteSignature=""; }
             else if(signature!=ownRouteSignature||now-ownPlanRequested>=TimeSpan.FromSeconds(2)&&OriginChanged(ownPlanOrigin,origin)) {
                 bool originOnly=signature==ownRouteSignature;
@@ -67,9 +67,9 @@ namespace ScumMiniMap {
                     activeRouteSignature=signature;activePlanOrigin=origin;activePlanRequested=now;squadRoutePlanner.Update(origin,StopPoints(remaining),engine.WpfRouteMode,originOnly);
                 }
             }
-            var markers=ReceivedSquadMarkers();var routes=SquadState.Routes(markers).ToList();
-            routes.AddRange(markers.Where(m=>m.Id==SharedMapMarker.GpsId).Select(m=>new[]{m}));var alive=new HashSet<string>(StringComparer.Ordinal);
-            foreach(var route in routes.Take(256)) {
+            markers=markers??ReceivedSquadMarkers();var routeList=(routes??SquadState.Routes(markers)).ToList();
+            routeList.AddRange(markers.Where(m=>m.Id==SharedMapMarker.GpsId).Select(m=>new[]{m}));var alive=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var route in routeList.Take(256)) {
                 string owner=route[0].OwnerId??"";
                 int visMask=route[0].Id==SharedMapMarker.GpsId?2:16;
                 if((PlayerVisibility(owner)&visMask)==0)continue;
@@ -80,9 +80,9 @@ namespace ScumMiniMap {
             }
             foreach(string key in remoteRoutes.Keys.Where(key=>!alive.Contains(key)).ToArray()) { remoteRoutes[key].Planner.Dispose();remoteRoutes.Remove(key); }
         }
-        void SyncSelectedSharedRoute() {
+        void SyncSelectedSharedRoute(SharedMapMarker[] markers=null,SharedMapMarker[][] routes=null) {
             if(activeStops.Length==0||activeStops[0].OwnerId==null)return;
-            string key=SquadState.RouteKey(activeStops[0]);var current=SquadState.Routes(ReceivedSquadMarkers(false)).FirstOrDefault(r=>SquadState.RouteKey(r[0])==key);
+            string key=SquadState.RouteKey(activeStops[0]);var current=(routes??SquadState.Routes(markers??ReceivedSquadMarkers(false))).FirstOrDefault(r=>SquadState.RouteKey(r[0])==key);
             if(current==null) { StopSquadNavigation();return; }
             if(StopSignature(current)!=StopSignature(activeStops)) { activeStop=AlignedStop(current);activeStops=current;SetSquadStop(); }
         }
@@ -106,7 +106,7 @@ namespace ScumMiniMap {
             }
             return state.RouteSummary;
         }
-        void AddRouteState(WpfMapState state,WpfMapState compact) {
+        void AddRouteState(WpfMapState state,WpfMapState compact,SharedMapMarker[] markers=null,SharedMapMarker[][] routes=null) {
             state.LocalRoute=compact.LocalRoute=squad.Stops;state.OwnRoutePlan=compact.OwnRoutePlan=ownRoutePlanner.Plan;
             state.SquadPlan=compact.SquadPlan=UsesOwnNavigationPlan?ownRoutePlanner.Plan:squadRoutePlanner.Plan;state.SquadPlanning=compact.SquadPlanning=UsesOwnNavigationPlan?ownRoutePlanner.Busy:squadRoutePlanner.Busy;
             state.SquadNavigating=compact.SquadNavigating=followingPeer!=null||activeStops.Length>0;
@@ -114,7 +114,7 @@ namespace ScumMiniMap {
             state.ActiveSquadShared=compact.ActiveSquadShared=activeStops.Length>0&&SquadState.IsShared(activeStops[0]);
             if(state.LocalRoute.Length>0)state.OwnRouteSummary=compact.OwnRouteSummary=OwnRouteStatusSummary(state);
             if(activeStops.Length>activeStop&&state.Target!=null&&state.Position!=null)state.RouteSummary=compact.RouteSummary=SquadTargetSummary(state);
-            var markers=ReceivedSquadMarkers();var descriptions=SquadState.Routes(markers).Select(r=>new { Key=SquadState.RouteKey(r[0]),Marker=r[0] }).Concat(markers.Where(m=>m.Id==SharedMapMarker.GpsId).Select(m=>new { Key=(m.OwnerId??"")+":gps",Marker=m })).ToArray();
+            var routeMarkers=markers??ReceivedSquadMarkers();var routeList=routes??SquadState.Routes(routeMarkers);var descriptions=routeList.Select(r=>new { Key=SquadState.RouteKey(r[0]),Marker=r[0] }).Concat(routeMarkers.Where(m=>m.Id==SharedMapMarker.GpsId).Select(m=>new { Key=(m.OwnerId??"")+":gps",Marker=m })).ToArray();
             state.OtherRoutePlans=compact.OtherRoutePlans=remoteRoutes.Where(p=>p.Value.Planner.Plan!=null).Select(p=> {
                 var marker=descriptions.FirstOrDefault(d=>d.Key==p.Key);return new SquadRouteDrawing { Key=p.Key,Name=marker==null?"":marker.Marker.Owner,Shared=marker!=null&&SquadState.IsShared(marker.Marker),Plan=p.Value.Planner.Plan };
             }).ToArray();

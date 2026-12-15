@@ -53,9 +53,9 @@ namespace ScumMiniMap {
             }
             return clock()-first<TimeSpan.FromSeconds(PingSeconds)&&clock()>=first;
         }
-        internal SharedMapMarker[] Receive(IEnumerable<SharedMapMarker> markers) {
+        internal SharedMapMarker[] Receive(IEnumerable<SharedMapMarker> markers,bool copy=true) {
             foreach(var key in firstPings.Where(p=>clock()-p.Value>TimeSpan.FromMinutes(5)).Select(p=>p.Key).ToArray())firstPings.Remove(key);
-            return markers.Where(SharedMapMarker.Valid).Where(m=>!IsPing(m)||Alive(m,m.OwnerId??"")).Select(m=>m.Copy()).ToArray();
+            return markers.Where(SharedMapMarker.Valid).Where(m=>!IsPing(m)||Alive(m,m.OwnerId??"")).Select(m=>copy?m.Copy():m).ToArray();
         }
         internal SharedMapMarker[] Local() {
             pings.RemoveAll(p=>!Alive(p,"local"));return pings.Concat(stops).Select(m=>m.Copy()).ToArray();
@@ -88,12 +88,12 @@ namespace ScumMiniMap {
         internal static int ZoneVertexIndex(SharedMapMarker m) { int idx;return m!=null&&m.Id!=null&&m.Id.Length==64&&HexByte(m.Id,40,out idx)?idx:int.MaxValue; }
         internal static int ZoneVertexCount(SharedMapMarker m) { int cnt;return m!=null&&m.Id!=null&&m.Id.Length==64&&HexByte(m.Id,42,out cnt)?cnt:0; }
         internal static string ZoneKey(SharedMapMarker m) { return (m.OwnerId??"")+":"+m.Id.Substring(8,16)+":"+m.Id.Substring(44,16); }
-        internal static SharedMapMarker[] EncodeZone(string keyHex16,string layerHex16,string name,int argb,int fillArgb,double[] xs,double[] ys) {
+        internal static SharedMapMarker[] EncodeZone(string keyHex16,string layerHex16,string name,int argb,int fillArgb,double[] xs,double[] ys,int maximumVertices=MaximumZoneVertices) {
             if(xs==null||ys==null||xs.Length!=ys.Length||xs.Length<2||string.IsNullOrEmpty(keyHex16)||keyHex16.Length<16||string.IsNullOrEmpty(layerHex16)||layerHex16.Length<16)return new SharedMapMarker[0];
             string cleanName=new string((name??"").Where(c=>!char.IsControl(c)).ToArray()).Trim();
             if(cleanName.Length==0)cleanName="Zone";
             if(cleanName.Length>96)cleanName=cleanName.Substring(0,96);
-            int count=Math.Min(xs.Length,MaximumZoneVertices);
+            int count=Math.Min(xs.Length,Math.Max(2,Math.Min(maximumVertices,MaximumZoneVertices)));
             string head=ZonePrefix+keyHex16.Substring(0,16).ToUpperInvariant()+unchecked((uint)argb).ToString("X8",CultureInfo.InvariantCulture)+unchecked((uint)fillArgb).ToString("X8",CultureInfo.InvariantCulture);
             string tail=count.ToString("X2",CultureInfo.InvariantCulture)+layerHex16.Substring(0,16).ToUpperInvariant()+"0000";
             var encoded=new List<SharedMapMarker>(count);

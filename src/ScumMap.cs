@@ -106,13 +106,6 @@ namespace ScumMiniMap {
             public float Radius;
         }
         public const int OutpostCategoryId = 80;
-        public const float OutpostZoneRadiusNorm = 0.0315f;
-        internal static readonly PointF[] OutpostSafeZoneCenters = new[] {
-            new PointF(0.0310f, 0.5550f),
-            new PointF(0.5030f, 0.2240f),
-            new PointF(0.3980f, 0.8510f),
-            new PointF(0.8070f, 0.7715f)
-        };
         ScumMapMarker[] _outpostMarkers;
         internal ScumMapMarker[] OutpostMarkers {
             get {
@@ -362,18 +355,6 @@ namespace ScumMiniMap {
                         p.Transform(transform);
                         using(Brush fill=new SolidBrush(System.Drawing.Color.FromArgb(35,System.Drawing.Color.FromArgb(h.Color)))) g.FillPath(fill,p);
                         using(Pen outline=new Pen(System.Drawing.Color.FromArgb(175,System.Drawing.Color.FromArgb(h.Color)),1.1f)) g.DrawPath(outline,p);
-                    }
-                }
-                if(OutpostMarkers.Length > 0 && MasterEnabled && IsCategoryEnabled(OutpostCategoryId)) {
-                    using(Brush fill=new SolidBrush(System.Drawing.Color.FromArgb(36,95,184,70)))
-                    using(Pen outline=new Pen(System.Drawing.Color.FromArgb(224,95,184,70),2f)) {
-                        foreach(var m in OutpostSafeZoneCenters) {
-                            float cx=mapBounds.Left+m.X*mapBounds.Width, cy=mapBounds.Top+m.Y*mapBounds.Height;
-                            float rx=OutpostZoneRadiusNorm*mapBounds.Width, ry=OutpostZoneRadiusNorm*mapBounds.Height;
-                            if(cx+rx<clip.Left || cx-rx>clip.Right || cy+ry<clip.Top || cy-ry>clip.Bottom) continue;
-                            g.FillEllipse(fill,cx-rx,cy-ry,rx*2f,ry*2f);
-                            g.DrawEllipse(outline,cx-rx,cy-ry,rx*2f,ry*2f);
-                        }
                     }
                 }
             } finally { g.Restore(state); }

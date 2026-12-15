@@ -210,7 +210,7 @@ namespace ScumMiniMap {
         }
         void UpdateSharedLayer(string camera) {
             var key=new System.Text.StringBuilder(camera).Append('|').Append(Localization.CurrentCode).Append('|').Append(State.LocalPeerId).Append('|').Append(State.RouteColor).Append('|').Append(State.ActiveSquadRoute).Append('|').Append(State.ZoneRevision).Append('|').Append(Identity(State.Saved));
-            foreach(var marker in State.SharedMarkers)key.Append('|').Append(marker.OwnerId).Append('|').Append(marker.Owner).Append('|').Append(marker.Id).Append('|').Append(marker.Name).Append('|').Append(marker.Death).Append('|').Append(marker.X).Append('|').Append(marker.Y);
+            key.Append('|').Append(WpfMapState.MarkersSignature(State.SharedMarkers).ToString("X16",System.Globalization.CultureInfo.InvariantCulture));
             key.Append('|').Append(Identity(State.OwnRoutePlan)).Append('|').Append(Identity(State.SquadPlan));
             key.Append('|').Append(Identity(State.Route)).Append('|').Append(Identity(State.Target)).Append('|').Append(State.Position!=null);
             foreach(var plan in State.OtherRoutePlans)key.Append('|').Append(plan.Key).Append('|').Append(Identity(plan.Plan));
