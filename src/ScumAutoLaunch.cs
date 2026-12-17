@@ -87,8 +87,10 @@ namespace ScumMiniMap {
         }
         internal static string TaskXml(string sid,string script) {
             Func<string,string> escape=value=>SecurityElement.Escape(value);
-            string powershell=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),@"WindowsPowerShell\v1.0\powershell.exe");
-            return "<?xml version=\"1.0\" encoding=\"utf-16\"?><Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"><Triggers><LogonTrigger><Enabled>true</Enabled><UserId>"+escape(sid)+"</UserId></LogonTrigger></Triggers><Principals><Principal id=\"User\"><UserId>"+escape(sid)+"</UserId><LogonType>InteractiveToken</LogonType><RunLevel>HighestAvailable</RunLevel></Principal></Principals><Settings><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy><DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries><StopIfGoingOnBatteries>false</StopIfGoingOnBatteries><ExecutionTimeLimit>PT0S</ExecutionTimeLimit></Settings><Actions Context=\"User\"><Exec><Command>"+escape(powershell)+"</Command><Arguments>"+escape("-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \""+script+"\"")+"</Arguments></Exec></Actions></Task>";
+            string system=Environment.GetFolderPath(Environment.SpecialFolder.System);
+            string powershell=Path.Combine(system,@"WindowsPowerShell\v1.0\powershell.exe");
+            string conhost=Path.Combine(system,"conhost.exe");
+            return "<?xml version=\"1.0\" encoding=\"utf-16\"?><Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"><Triggers><LogonTrigger><Enabled>true</Enabled><UserId>"+escape(sid)+"</UserId></LogonTrigger></Triggers><Principals><Principal id=\"User\"><UserId>"+escape(sid)+"</UserId><LogonType>InteractiveToken</LogonType><RunLevel>HighestAvailable</RunLevel></Principal></Principals><Settings><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy><DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries><StopIfGoingOnBatteries>false</StopIfGoingOnBatteries><ExecutionTimeLimit>PT0S</ExecutionTimeLimit></Settings><Actions Context=\"User\"><Exec><Command>"+escape(conhost)+"</Command><Arguments>"+escape("--headless \""+powershell+"\" -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \""+script+"\"")+"</Arguments></Exec></Actions></Task>";
         }
         internal static void SetEnabled(bool enabled) {
             string task=TaskName;

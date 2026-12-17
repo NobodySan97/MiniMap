@@ -28,7 +28,11 @@ class ScumAutoLaunchTests {
         Check(xml.SelectSingleNode("//t:LogonTrigger/t:UserId",ns).InnerText=="S-1-5-21-test","per-user trigger");
         Check(xml.SelectSingleNode("//t:RunLevel",ns).InnerText=="HighestAvailable","app elevation");
         Check(xml.SelectSingleNode("//t:ExecutionTimeLimit",ns).InnerText=="PT0S","watcher survives long sessions");
-        Check(xml.SelectSingleNode("//t:Arguments",ns).InnerText.Contains("\"C:\\Map & Test\\watch.ps1\""),"quoted path roundtrip");
+        var command=xml.SelectSingleNode("//t:Command",ns).InnerText;
+        var arguments=xml.SelectSingleNode("//t:Arguments",ns).InnerText;
+        Check(command.EndsWith("conhost.exe",StringComparison.OrdinalIgnoreCase),"hidden host command");
+        Check(arguments.StartsWith("--headless ",StringComparison.Ordinal),"headless watcher launch");
+        Check(arguments.Contains("\"C:\\Map & Test\\watch.ps1\""),"quoted path roundtrip");
         File.WriteAllText(args[0],ScumAutoLaunch.WatcherScript);
         Console.WriteLine(checks+" auto-launch lifetime/task checks passed.");return 0;
     }
