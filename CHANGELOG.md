@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.5.10] - 2026-12-17
+
+- **SCUM Auto-Launch:** The Windows logon watcher task now starts through `conhost.exe --headless` instead of launching `powershell.exe` directly, preventing the brief PowerShell console flash while keeping SCUM auto-launch enabled.
+
 ## [2.5.9] - 2026-12-15
 
 - **WPF Responsiveness:** Reused the controls snapshot across relay publication, roster and route work, computed squad routes once per refresh and shared them across previews/route state, reused shared-zone polygons for drawing and hover, replaced multi-kilobyte `VisualIdentity` string building with a 64-bit FNV-1a hash, and added a compact `MarkersSignature` for map streaming and identity checks.
